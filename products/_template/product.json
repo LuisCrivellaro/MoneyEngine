@@ -2,7 +2,7 @@
   "id": "__PRODUCT_ID__",
   "name": "__PRODUCT_NAME__",
   "status": "idea",
-  "format": null,
+  "format": "pwa",
   "markets": ["BR"],
   "brand": {
     "name": null,
@@ -33,5 +33,40 @@
   "approvals": {
     "publishedBy": null,
     "publishApprovalTaskId": null
+  },
+  "build": {
+    "copy": [
+      {
+        "from": "design/icon.svg",
+        "to": "icon.svg"
+      }
+    ]
+  },
+  "pwa": {
+    "id": "__PRODUCT_ID__",
+    "name": "__PRODUCT_NAME__",
+    "shortName": "__SHORT_NAME__",
+    "description": "__PRODUCT_NAME__",
+    "lang": "pt-BR",
+    "themeColor": "#2f4858",
+    "backgroundColor": "#f6f1e9",
+    "icons": [
+      {
+        "src": "icon-192.png",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+      {
+        "src": "icon-512.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      },
+      {
+        "src": "icon-512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "maskable"
+      }
+    ]
   }
 }

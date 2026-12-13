@@ -92,6 +92,8 @@ describe('AppService', () => {
     assert.equal((await a.activate(good)).ok, true);
     const st = await a.updateRevocations(['lic_teste_0001', 'invalido com espaço']);
     assert.deepEqual(st, { licensed: false, reason: 'revogada' });
+    // uma cópia velha da lista (cache, rede instável) não desfaz o cancelamento
+    assert.deepEqual(await a.updateRevocations([]), { licensed: false, reason: 'revogada' });
   });
 
   it('apagar tudo exige a palavra APAGAR e recria o padrão', async () => {
@@ -163,5 +165,19 @@ describe('AppService', () => {
       await a.menuPdf({ recipeIds: [r.id], channelId: 'balcao' }),
     );
     assert.doesNotMatch(paid, /DEMONSTRA/);
+  });
+
+  it('orçamento soma a taxa fixa do canal uma vez por pedido, não por unidade', async () => {
+    const a = await fresh();
+    const { r } = await seed(a);
+    const d = await a.load();
+    const balcao = d.channels.find((c) => c.id === 'balcao');
+    assert.ok(balcao);
+    await a.saveChannel({ ...balcao, fixedCents: 200 });
+    const text = new TextDecoder('latin1').decode(
+      await a.quotePdf({ items: [{ recipeId: r.id, quantity: 50 }], channelId: 'balcao', validDays: 7 }),
+    );
+    const matches = text.match(/Taxa por pedido/g) ?? [];
+    assert.equal(matches.length, 1);
   });
 });

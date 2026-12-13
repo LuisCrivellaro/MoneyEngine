@@ -106,8 +106,14 @@ export class App {
   private route(): { id: string; path: string[]; params: URLSearchParams } {
     const raw = location.hash.replace(/^#\/?/, '');
     const [p = '', q = ''] = raw.split('?');
-    const parts = p.split('/').filter(Boolean).map(decodeURIComponent);
-    const id = parts[0] && this.screens[parts[0]] ? parts[0] : 'receitas';
+    let parts: string[];
+    try {
+      parts = p.split('/').filter(Boolean).map(decodeURIComponent);
+    } catch {
+      parts = []; // "%E0" e afins: endereço inválido volta para a tela inicial
+    }
+    // Object.hasOwn: "#/constructor" não pode casar com propriedade herdada de Object.
+    const id = parts[0] && Object.hasOwn(this.screens, parts[0]) ? parts[0] : 'receitas';
     return { id, path: parts.slice(1), params: new URLSearchParams(q) };
   }
 

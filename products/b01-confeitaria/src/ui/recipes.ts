@@ -128,6 +128,9 @@ function recipeEditor(ctx: Ctx, id?: string): HTMLElement {
     : [];
   const linesBox = h('div', { class: 'lines' });
   const result = h('div', { class: 'price-tag', 'aria-live': 'polite' });
+  // Barra fixa do celular: só o total, sempre do mesmo tamanho (o painel completo fica no fim do
+  // formulário). Um painel fixo que cresce ao perder o foco cobria o botão no meio do toque.
+  const totalBar = h('p', { class: 'editor__total num', 'aria-hidden': 'true' });
   const portionOptions = [...new Set([...(existing ? [existing.portionLabel] : []), ...PORTION_LABELS])];
 
   const form = h(
@@ -358,6 +361,7 @@ function recipeEditor(ctx: Ctx, id?: string): HTMLElement {
     const draft = read(false) as Recipe;
     const { fixedCosts, settings } = ctx.data;
     if (!draft.yieldPortions || !draft.items.length) {
+      totalBar.textContent = 'Custo por unidade: —';
       result.replaceChildren(
         h('p', { class: 'price-tag__label' }, 'Custo por unidade vendida'),
         h('p', { class: 'muted' }, 'Informe o rendimento e pelo menos um ingrediente com quantidade.'),
@@ -365,6 +369,7 @@ function recipeEditor(ctx: Ctx, id?: string): HTMLElement {
       return;
     }
     const c = recipeCost(draft, ingredients, fixedCosts, settings);
+    totalBar.textContent = `Custo por ${draft.portionLabel}: ${c.ok ? money(c.perPortionCents) : '—'}`;
     const rows: [string, string][] = [
       [`Ingredientes${draft.lossBps ? ' (com perda)' : ''}`, money(c.perPortion.ingredientsCents)],
       [`Sua mão de obra (${draft.prepMinutes} min)`, money(c.perPortion.laborCents)],
@@ -457,6 +462,7 @@ function recipeEditor(ctx: Ctx, id?: string): HTMLElement {
     ),
     h('p', {}, h('a', { href: '#/receitas' }, '← Receitas')),
     h('div', { class: 'editor__grid' }, form, h('aside', { class: 'editor__result' }, result)),
+    totalBar,
     h(
       'div',
       { class: 'actions' },

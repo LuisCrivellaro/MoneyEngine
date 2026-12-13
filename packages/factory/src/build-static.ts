@@ -124,8 +124,19 @@ export function buildStatic(i: StaticBuildInput): StaticBuildResult {
   walk(out);
 
   if (i.pwa) {
+    // Manifesto apontando para ícone que não existe deixa o app sem instalação, sem erro visível.
+    const missing = [...new Set(i.pwa.icons.map((x) => x.src))].filter((src) => !files.includes(`./${src}`));
+    if (missing.length)
+      throw new ValidationError(
+        `Ícones do manifesto ausentes no build: ${missing.join(', ')}. Gere com: me products icons <slug>`,
+      );
     fs.writeFileSync(path.join(out, 'manifest.webmanifest'), JSON.stringify(buildManifest(i.pwa), null, 2));
-    const shell = ['./', ...files.filter((f) => f !== './index.html'), './manifest.webmanifest'];
+    // revoked.json fica fora do pré-cache: a lista de cancelamentos vem sempre da rede.
+    const shell = [
+      './',
+      ...files.filter((f) => f !== './index.html' && !f.endsWith('/revoked.json')),
+      './manifest.webmanifest',
+    ];
     fs.writeFileSync(path.join(out, 'sw.js'), buildServiceWorker(i.pwa.id, i.version, shell));
     files.push('./manifest.webmanifest', './sw.js');
   }

@@ -188,13 +188,37 @@ describe('preço por canal', () => {
     assert.equal(old?.stale, true);
   });
 
-  it('canais do iFood vêm desligados, com fonte e aviso de não afiliação', () => {
+  it('canais do iFood vêm desligados, com fonte, aviso de não afiliação e nome neutro', () => {
     const def = defaultChannels(today);
     for (const c of def.filter((x) => x.id.startsWith('ifood'))) {
       assert.equal(c.active, false);
       assert.match(c.source, /^https:\/\//);
       assert.match(c.note, /não afiliado/);
+      assert.match(c.name, /^Marketplace de delivery \(ex\.: iFood\)/);
     }
+  });
+
+  it('exemplo do comercial: 60 / 0,77 = R$ 77,92', () => {
+    // 23% de taxa e nenhuma margem: o preço cobre custo e taxa, nada mais.
+    const ch = { ...(chans[0] as Channel), percentBps: 2_300 };
+    const [p] = channelPrices(6_000, [ch], { marginBps: 0, taxBps: 0 }, today);
+    assert.equal(p?.priceCents, 7_793); // 77,922... arredondado para cima: nunca abaixo do custo
+    assert.ok(Math.abs((p?.priceCents ?? 0) - 7_792) <= 1);
+  });
+
+  it('taxa fixa é por pedido: entra uma vez, não em cada porção', () => {
+    const ch = { ...(chans[0] as Channel), percentBps: 1_000, fixedCents: 100 };
+    const [p] = channelPrices(1_000, [ch], { marginBps: 2_000, taxBps: 0 }, today);
+    // porção: 10 / (1 − 30%) = 14,29; taxa fixa por pedido: 1 / 0,7 = 1,43
+    assert.equal(p?.priceCents, 1_429);
+    assert.equal(p?.orderFeeCents, 143);
+    // pedido de 50 unidades: 50 × 14,29 + 1,43 cobre 50 × custo + taxa fixa + 10% + margem
+    const total = 50 * (p?.priceCents ?? 0) + (p?.orderFeeCents ?? 0);
+    const left = total - 50 * 1_000 - 100 - Math.round(total * 0.1);
+    assert.ok(left >= Math.floor(total * 0.2), `sobra ${left} de ${total}`);
+    assert.ok(total < 50 * 1_429 + 50 * 143, 'antes a taxa fixa era cobrada 50 vezes');
+    const [semFixa] = channelPrices(1_000, [chans[0] as Channel], { marginBps: 0, taxBps: 0 }, today);
+    assert.equal(semFixa?.orderFeeCents, 0);
   });
 });
 

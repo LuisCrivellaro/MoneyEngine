@@ -234,13 +234,16 @@ export class AppService {
     return { ok: true };
   }
 
-  /** Atualiza a lista de revogação (baixada quando há internet). */
+  /**
+   * Atualiza a lista de revogação (baixada quando há internet). Une com a lista guardada em vez de
+   * substituir: uma cópia velha (cache, rede instável) nunca desfaz um cancelamento. Cancelamento
+   * por engano se resolve com licença nova, não "descancelando" (ver suporte/procedimentos.md).
+   */
   async updateRevocations(list: unknown): Promise<LicenseState> {
     const doc = await this.store.get(licenses, 'main');
     if (doc && Array.isArray(list)) {
-      const revoked = list.filter(
-        (x): x is string => typeof x === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(x),
-      );
+      const fresh = list.filter((x): x is string => typeof x === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(x));
+      const revoked = [...new Set([...doc.revoked, ...fresh])].slice(-10_000);
       await this.store.put(licenses, { ...doc, revoked, checkedOnlineAt: this.now().toISOString() });
     }
     return this.licenseState();
@@ -329,6 +332,7 @@ export class AppService {
     const chosen = recipeIds.map((id) => d.recipes.find((r) => r.id === id)).filter((r): r is Recipe => !!r);
     if (!chosen.length) throw new ValidationError('Escolha pelo menos uma receita.');
     const out: { recipe: Recipe; priceCents: number }[] = [];
+    let orderFeeCents = 0;
     for (const r of chosen) {
       const cost = recipeCost(r, d.ingredients, d.fixedCosts, d.settings);
       if (!cost.ok) throw new ValidationError(`Receita "${r.name}": ${cost.problems[0]}`);
@@ -340,12 +344,13 @@ export class AppService {
       );
       if (!p?.ok) throw new ValidationError(`Receita "${r.name}": ${p?.reason ?? 'sem preço'}`);
       out.push({ recipe: r, priceCents: p.priceCents });
+      orderFeeCents = p.orderFeeCents;
     }
-    return { d, out };
+    return { d, out, orderFeeCents };
   }
 
   async menuPdf(input: { recipeIds: string[]; channelId: string }): Promise<Uint8Array> {
-    const { d, out } = await this.pricesFor(input.recipeIds, input.channelId);
+    const { d, out, orderFeeCents } = await this.pricesFor(input.recipeIds, input.channelId);
     const lic = await this.licenseState();
     const who = d.settings.businessName || 'Meu negócio';
     return simpleReport({
@@ -353,6 +358,7 @@ export class AppService {
       subtitle:
         new Intl.DateTimeFormat('pt-BR').format(this.now()) +
         (d.settings.contact ? ` · ${d.settings.contact}` : ''),
+      paragraphs: orderFeeCents ? [`Taxa por pedido: ${formatMoney(orderFeeCents)}.`] : [],
       columns: [
         { header: 'Produto', width: 280 },
         { header: 'Porção', width: 110 },
@@ -373,7 +379,7 @@ export class AppService {
       throw new ValidationError('Validade: de 1 a 365 dias.');
     const customer = (input.customer ?? '').trim().slice(0, 80);
     const note = (input.note ?? '').trim().slice(0, 300);
-    const { d, out } = await this.pricesFor([...qty.keys()], input.channelId);
+    const { d, out, orderFeeCents } = await this.pricesFor([...qty.keys()], input.channelId);
     const lic = await this.licenseState();
     const who = d.settings.businessName || 'Meu negócio';
     let total = 0;
@@ -387,6 +393,10 @@ export class AppService {
         formatMoney(priceCents * q),
       ];
     });
+    if (orderFeeCents) {
+      total += orderFeeCents;
+      rows.push(['Taxa por pedido', '1', formatMoney(orderFeeCents), formatMoney(orderFeeCents)]);
+    }
     rows.push(['Total', '', '', formatMoney(total)]);
     const paragraphs = [
       customer ? `Cliente: ${customer}` : '',

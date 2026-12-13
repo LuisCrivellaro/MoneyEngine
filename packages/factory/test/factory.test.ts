@@ -170,6 +170,20 @@ describe('backup cifrado', () => {
     await assert.rejects(decryptBackup(env, 'senha-forte-1', 'outro-app'), /outro produto/);
     await assert.rejects(encryptBackup('meu-app', {}, 'curta', fast), /mínimo/);
   });
+
+  it('recusa parâmetros adulterados antes de derivar a chave (sem travar a aba)', async () => {
+    const env = await encryptBackup('meu-app', { x: 1 }, 'senha-forte-1', fast);
+    const started = Date.now();
+    for (const bad of [
+      { ...env, kdf: { ...env.kdf, iterations: 2 ** 31 - 1 } },
+      { ...env, kdf: { ...env.kdf, iterations: 10 } },
+      { ...env, kdf: { ...env.kdf, salt: 'AAAA' } },
+      { ...env, kdf: { ...env.kdf, salt: 'não é base64!' } },
+      { ...env, cipher: { ...env.cipher, iv: 'A'.repeat(200) } },
+    ])
+      await assert.rejects(decryptBackup(bad, 'senha-forte-1', 'meu-app'), /parâmetros de chave inválidos/);
+    assert.ok(Date.now() - started < 2_000, 'recusa sem rodar o PBKDF2');
+  });
 });
 
 interface Receita extends Doc {

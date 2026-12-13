@@ -604,17 +604,29 @@ textarea.input {
   position: sticky;
   bottom: calc(var(--nav-h) + var(--space-2));
 }
-/* No celular, enquanto um campo está em edição, o painel fixo encolhe para só o total
-   e a rolagem deixa espaço para ele: o campo em edição nunca fica escondido atrás. */
+/* No celular o painel completo fica no fim do formulário e uma barra fixa, de altura constante,
+   mostra só o total. Nada muda de tamanho com o foco: um toque nunca cai em outro lugar. */
+.editor__total {
+  display: none;
+}
 @media (max-width: 1023px) {
   html:has(.editor) {
-    scroll-padding-bottom: calc(var(--nav-h) + 7rem);
+    scroll-padding-bottom: calc(var(--nav-h) + 4.5rem);
   }
-  .editor:has(input:focus, select:focus)
-    .editor__result
-    .price-tag
-    > :not(.price-tag__label, .price-tag__value, .field__error) {
-    display: none;
+  .editor__result {
+    position: static;
+  }
+  .editor__total {
+    display: block;
+    position: sticky;
+    bottom: calc(var(--nav-h) + var(--space-2));
+    margin: var(--space-3) 0 0;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-m);
+    background: var(--c-paper);
+    border: var(--border-w) solid var(--c-line);
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
   }
 }
 @media (min-width: 1024px) {

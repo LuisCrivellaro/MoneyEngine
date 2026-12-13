@@ -687,21 +687,30 @@ async function main(argv: string[]): Promise<number> {
       if (sub !== 'new') break;
       const id = slug(rest[0], 'slug');
       if (id.startsWith('_')) throw new ValidationError('slug reservado');
-      const name = need(a, 'name');
+      const name = need(a, 'name').trim();
+      // O nome entra em JSON, HTML, SVG e código: só letras, números, espaço e pontuação simples.
+      if (!/^[\p{L}\p{N}][\p{L}\p{N} .,:()-]{1,59}$/u.test(name))
+        throw new ValidationError('--name: 2 a 60 caracteres (letras, números, espaço e . , : ( ) -)');
+      const shortName = name.slice(0, 12).trim();
       const src = path.join(config.rootDir, 'products', '_template');
       const dst = path.join(config.rootDir, 'products', id);
       if (fs.existsSync(dst)) throw new ValidationError(`Produto já existe: products/${id}`);
       fs.cpSync(src, dst, { recursive: true });
-      for (const f of ['product.json', 'README.md']) {
+      for (const f of ['product.json', 'README.md', 'src/main.ts', 'public/index.html', 'design/icon.svg']) {
         const p = path.join(dst, f);
+        if (!fs.existsSync(p)) continue;
         fs.writeFileSync(
           p,
-          fs.readFileSync(p, 'utf8').replaceAll('__PRODUCT_ID__', id).replaceAll('__PRODUCT_NAME__', name),
+          fs
+            .readFileSync(p, 'utf8')
+            .replaceAll('__PRODUCT_ID__', id)
+            .replaceAll('__PRODUCT_NAME__', name)
+            .replaceAll('__SHORT_NAME__', shortName),
         );
       }
-      out(
-        `Produto criado em products/${id} (status: idea). Registre a pesquisa no MoneyEngine Brain antes de desenvolver.`,
-      );
+      out(`Produto criado em products/${id} (status: idea), já com app PWA mínimo da fábrica.`);
+      out(`Avaliar: me products icons ${id} && me products build ${id} && me products serve ${id}`);
+      out('Registre a pesquisa no MoneyEngine Brain antes de desenvolver.');
       return 0;
     }
 

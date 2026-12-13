@@ -14,7 +14,7 @@ Só estas funções podem aparecer como benefício. O que não está aqui não e
 2. Ficha técnica de receita: ingredientes, rendimento, perda, custo total e custo por porção.
 3. Custos fixos com rateio.
 4. Preço por canal (balcão, WhatsApp, iFood, cartão, Pix) pela fórmula preço = custo / (1 - taxas), com taxas editáveis, datadas e com fonte.
-5. PDF de orçamento e de cardápio, com nome e logotipo da usuária.
+5. PDF de orçamento e de cardápio, com o nome do negócio e o contato da usuária (sem logotipo: o gerador de PDF não leva imagem; achado A01 da auditoria).
 6. Backup cifrado por arquivo (exportar e importar).
 7. PWA instalável, sem login, dados no aparelho, funciona sem internet depois de instalado.
 
@@ -65,7 +65,7 @@ Subheadline sugerida: "Cadastre insumos, monte a ficha técnica e veja o preço 
 | Divide o custo fixo entre os produtos | Rateio (item 3) |
 | Vê o preço mínimo para cada canal com a fórmula visível | Preço por canal (item 4) |
 | Atualiza a taxa quando ela muda, vendo data e fonte | Taxas editáveis e datadas (item 4) |
-| Envia orçamento e cardápio em PDF com seu nome e logotipo | PDF (item 5) |
+| Envia orçamento e cardápio em PDF com o nome do negócio e o contato | PDF (item 5) |
 | Guarda tudo no aparelho e leva para outro aparelho por arquivo | Backup cifrado (item 6) |
 | Paga uma vez | Modelo de venda |
 
@@ -174,7 +174,7 @@ Rodapé do onboarding: "Valores de exemplo não são recomendação de preço."
 | Promessa | Cumprimento |
 |---|---|
 | Custo por porção com perda e rendimento | Ficha técnica (MVP 2) |
-| Preço por canal pela fórmula de divisão | MVP 4; teste de unidade com o exemplo 60 / 0,77 = R$ 77,92 (exemplo rotulado) |
+| Preço por canal pela fórmula de divisão | MVP 4; teste de unidade `exemplo do comercial: 60 / 0,77 = R$ 77,92` em `test/domain.test.ts` |
 | Taxas editáveis, datadas, com fonte | MVP 4 |
 | PDF de orçamento e cardápio | MVP 5 |
 | Dados no aparelho, backup cifrado | MVP 6 e 7 |

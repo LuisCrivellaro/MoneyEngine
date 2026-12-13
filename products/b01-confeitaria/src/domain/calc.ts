@@ -111,11 +111,14 @@ export interface ChannelPrice {
   channelName: string;
   ok: boolean;
   reason?: string;
+  /** Preço por porção, sem a taxa fixa (que é cobrada uma vez por pedido). */
   priceCents: number;
   feesCents: number;
   taxCents: number;
   profitCents: number;
   marginBps: number;
+  /** Valor a somar UMA vez por pedido para cobrir a taxa fixa do canal (0 se não houver). */
+  orderFeeCents: number;
   /** Dias desde a conferência da taxa. */
   rateAgeDays: number;
   stale: boolean;
@@ -131,8 +134,10 @@ export function daysBetween(fromIso: string, today: string): number {
 }
 
 /**
- * Preço por porção em cada canal: (custo + taxa fixa) ÷ (1 − taxas − imposto − margem).
- * A taxa entra dividindo, não somando. O imposto é tratado como taxa sobre o preço.
+ * Preço por porção em cada canal: custo ÷ (1 − taxas − imposto − margem). A taxa entra dividindo,
+ * não somando; o imposto é tratado como taxa sobre o preço. A taxa fixa do canal é POR PEDIDO:
+ * vira `orderFeeCents` = taxa fixa ÷ (mesmo divisor), somado uma vez ao pedido, nunca por porção
+ * (antes entrava em cada porção e um orçamento de 50 unidades cobrava a taxa 50 vezes).
  */
 export function channelPrices(
   perPortionCents: number,
@@ -160,13 +165,20 @@ export function channelPrices(
           taxCents: 0,
           profitCents: 0,
           marginBps: 0,
+          orderFeeCents: 0,
         };
       const r = priceFor({
         costCents: perPortionCents,
-        fixedFeeCents: c.fixedCents,
         percentFeesBps: [c.percentBps, s.taxBps],
         targetMarginBps: s.marginBps,
       });
+      const orderFeeCents = c.fixedCents
+        ? priceFor({
+            costCents: c.fixedCents,
+            percentFeesBps: [c.percentBps, s.taxBps],
+            targetMarginBps: s.marginBps,
+          }).priceCents
+        : 0;
       const taxCents = Math.round((r.priceCents * s.taxBps) / 10_000);
       return {
         ...base,
@@ -176,6 +188,7 @@ export function channelPrices(
         taxCents,
         profitCents: r.profitCents,
         marginBps: r.marginBps,
+        orderFeeCents,
       };
     });
 }
@@ -230,7 +243,7 @@ export function defaultChannels(today: string): Omit<Channel, 'updatedAt'>[] {
     },
     {
       id: 'ifood-basico',
-      name: 'iFood Plano Básico',
+      name: 'Marketplace de delivery (ex.: iFood), plano básico',
       percentBps: 1_520,
       fixedCents: 0,
       checkedAt: '2026-12-13',
@@ -241,7 +254,7 @@ export function defaultChannels(today: string): Omit<Channel, 'updatedAt'>[] {
     },
     {
       id: 'ifood-entrega',
-      name: 'iFood Plano Entrega',
+      name: 'Marketplace de delivery (ex.: iFood), plano com entrega',
       percentBps: 2_620,
       fixedCents: 0,
       checkedAt: '2026-12-13',

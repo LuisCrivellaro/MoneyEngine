@@ -49,7 +49,7 @@ export function pricesScreen(ctx: Ctx): HTMLElement {
     h(
       'p',
       { class: 'calc-line num' },
-      'Exemplo com valores de exemplo: custo R$ 10,00, taxa de 20% e margem de 20%. Somando: R$ 10,00 + 20% = R$ 12,00 (errado). Dividindo: R$ 10,00 ÷ (1 − 20% − 20%) = R$ 16,67.',
+      'Exemplo com valores de exemplo: custo R$ 10,00, taxa de 20% e margem de 20%. Somando os 40% ao custo: R$ 10,00 + 40% = R$ 14,00, e sobram só 8,6% (não 20%). Dividindo: R$ 10,00 ÷ (1 − 20% − 20%) = R$ 16,67, e sobram os 20%.',
     ),
   );
   if (!priced.length)
@@ -144,10 +144,9 @@ export function pricesScreen(ctx: Ctx): HTMLElement {
         ]
           .filter(Boolean)
           .join(' − ');
-        const base = ch.fixedCents
-          ? `(${money(cost.perPortionCents)} + ${money(ch.fixedCents)} fixos)`
-          : money(cost.perPortionCents);
+        const base = money(cost.perPortionCents);
         const age = daysBetween(ch.checkedAt, ctx.today);
+        const noFee = ch.percentBps === 0 && ch.fixedCents === 0;
         return h(
           'article',
           { class: 'price-tag' },
@@ -157,6 +156,13 @@ export function pricesScreen(ctx: Ctx): HTMLElement {
                 h('p', { class: 'price-tag__value num' }, money(p.priceCents)),
                 h('p', { class: 'num' }, `Sobra por ${recipe.portionLabel}: ${money(p.profitCents)}`),
                 h('p', { class: 'calc-line num' }, `${base} ÷ (1 − ${pct}) = ${money(p.priceCents)}`),
+                p.orderFeeCents
+                  ? h(
+                      'p',
+                      { class: 'calc-line num' },
+                      `Mais ${money(p.orderFeeCents)} por pedido (taxa fixa de ${money(ch.fixedCents)} ÷ o mesmo divisor), uma vez só, não por ${recipe.portionLabel}.`,
+                    )
+                  : null,
               ]
             : h(
                 'p',
@@ -164,21 +170,26 @@ export function pricesScreen(ctx: Ctx): HTMLElement {
                 icon('alerta', 16),
                 ' Taxas, imposto e margem somam 100% ou mais. Não existe preço que cubra isso. Reduza a margem ou confira as taxas.',
               ),
-          ch.confirmed
-            ? h(
-                'p',
-                { class: 'tag' },
-                `Taxa conferida em ${dateBr(ch.checkedAt)}${ch.source ? ` · ${shortSource(ch.source)}` : ''}`,
-              )
-            : h(
-                'p',
-                { class: 'tag tag--warn' },
-                icon('alerta', 16),
-                ch.percentBps === 0 && ch.fixedCents === 0
-                  ? ' Taxa não preenchida: este preço ainda não inclui a taxa deste canal. Edite e marque "Conferi esta taxa".'
-                  : ` Taxa de exemplo${ch.source ? ` (${shortSource(ch.source)}, ${dateBr(ch.checkedAt)})` : ''}: troque pela do seu plano e marque "Conferi esta taxa".`,
-              ),
-          ch.confirmed && age > 90
+          ch.confirmed && noFee
+            ? h('p', { class: 'tag' }, 'Sem taxa neste canal.')
+            : ch.confirmed
+              ? h(
+                  'p',
+                  { class: 'tag' },
+                  `Taxa conferida em ${dateBr(ch.checkedAt)}${ch.source ? ` · ${shortSource(ch.source)}` : ''}`,
+                )
+              : h(
+                  'p',
+                  { class: 'tag tag--warn' },
+                  icon('alerta', 16),
+                  noFee
+                    ? ' Taxa não preenchida: este preço ainda não inclui a taxa deste canal. Edite e marque "Conferi esta taxa".'
+                    : ` Taxa de exemplo${ch.source ? ` (${shortSource(ch.source)}, ${dateBr(ch.checkedAt)})` : ''}: troque pela do seu plano e marque "Conferi esta taxa".`,
+                ),
+          /iFood/i.test(`${ch.name} ${ch.note}`)
+            ? h('p', { class: 'muted' }, 'Não afiliado ao iFood.')
+            : null,
+          ch.confirmed && !noFee && age > 90
             ? h(
                 'p',
                 { class: 'tag tag--warn' },

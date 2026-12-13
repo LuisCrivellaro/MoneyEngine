@@ -23,6 +23,9 @@ function sandbox(main: string) {
   fs.mkdirSync(path.join(root, 'products/demo/public'), { recursive: true });
   fs.writeFileSync(path.join(root, 'products/demo/src/main.ts'), main);
   fs.writeFileSync(path.join(root, 'products/demo/public/index.html'), '<!doctype html><title>demo</title>');
+  fs.writeFileSync(path.join(root, 'products/demo/public/revoked.json'), '[]');
+  for (const icon of ['icon-192.png', 'icon-512.png'])
+    fs.writeFileSync(path.join(root, 'products/demo/public', icon), 'png de teste');
   fs.mkdirSync(path.join(root, 'products/demo/design'), { recursive: true });
   fs.writeFileSync(path.join(root, 'products/demo/design/tokens.css'), ':root{}');
   return root;
@@ -62,6 +65,11 @@ describe('build estático de produto', () => {
       pwa,
     });
     assert.equal(fs.readFileSync(path.join(outDir, 'tokens.css'), 'utf8'), ':root{}');
+    assert.ok(fs.existsSync(path.join(outDir, 'revoked.json')));
+    assert.ok(
+      !fs.readFileSync(path.join(outDir, 'sw.js'), 'utf8').includes('revoked.json'),
+      'lista de cancelamentos fora do pré-cache',
+    );
     assert.ok(fs.readFileSync(path.join(outDir, 'sw.js'), 'utf8').includes('./tokens.css'));
     assert.deepEqual(r.modules, [
       'products/demo/src/main.js',
@@ -77,6 +85,25 @@ describe('build estático de produto', () => {
     );
     const mod = await import(pathToFileURL(path.join(outDir, 'app/products/demo/src/main.js')).href);
     assert.equal(mod.result.priceCents, 2000);
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+
+  it('recusa manifesto que aponta para ícone ausente, com a instrução para gerar', () => {
+    const root = sandbox('export const x = 1;');
+    fs.rmSync(path.join(root, 'products/demo/public/icon-512.png'));
+    assert.throws(
+      () =>
+        buildStatic({
+          rootDir: root,
+          entry: 'products/demo/src/main.ts',
+          allowedDirs: ['products/demo/src'],
+          publicDir: 'products/demo/public',
+          outDir: path.join(root, 'products/demo/dist'),
+          version: 'v1',
+          pwa,
+        }),
+      /icon-512\.png.*me products icons/,
+    );
     fs.rmSync(root, { recursive: true, force: true });
   });
 

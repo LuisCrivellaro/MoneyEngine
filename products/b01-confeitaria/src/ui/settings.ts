@@ -454,6 +454,11 @@ function aboutPanel(ctx: Ctx): HTMLElement {
     h(
       'p',
       {},
+      'Calcula com os dados que você informa. Não emite nota fiscal nem calcula imposto. Não afiliado ao iFood.',
+    ),
+    h(
+      'p',
+      {},
       h('a', { href: './privacidade.html' }, 'Política de privacidade'),
       ' · ',
       h('a', { href: './termos.html' }, 'Termos de uso'),

@@ -10,6 +10,19 @@ export const BACKUP_FORMAT = 'moneyengine-backup';
 export const BACKUP_VERSION = 1;
 /** Iterações do PBKDF2-SHA-256 (recomendação OWASP de 2023 em diante: 600 mil). */
 export const PBKDF2_ITERATIONS = 600_000;
+/** Maior número de iterações aceito ao abrir um backup (protege contra arquivo adulterado). */
+export const PBKDF2_MAX_ITERATIONS = 5_000_000;
+
+/** Base64 do tamanho exato esperado, ou undefined (nunca lança). */
+function safeBytes(v: unknown, size: number): Uint8Array<ArrayBuffer> | undefined {
+  if (typeof v !== 'string' || v.length > 64) return undefined;
+  try {
+    const b = fromBase64(v);
+    return b.length === size ? b : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 export interface BackupEnvelope {
   format: typeof BACKUP_FORMAT;
@@ -92,15 +105,23 @@ export async function decryptBackup(
   if (e.version !== BACKUP_VERSION) throw new ValidationError(`versão de backup não suportada: ${e.version}`);
   if (e.app !== expectedApp) throw new ValidationError(`backup de outro produto (${e.app})`);
   if (!e.kdf || !e.cipher || typeof e.data !== 'string') throw new ValidationError('backup incompleto');
-  if (!Number.isInteger(e.kdf.iterations) || e.kdf.iterations < 1_000)
+  // Teto de iterações: um arquivo adulterado com 2^31 iterações travaria a aba ao restaurar.
+  if (
+    !Number.isInteger(e.kdf.iterations) ||
+    e.kdf.iterations < 1_000 ||
+    e.kdf.iterations > PBKDF2_MAX_ITERATIONS
+  )
     throw new ValidationError('backup com parâmetros de chave inválidos');
-  const key = await deriveKey(password, fromBase64(e.kdf.salt), e.kdf.iterations);
+  const salt = safeBytes(e.kdf.salt, 16);
+  const iv = safeBytes(e.cipher.iv, 12);
+  if (!salt || !iv) throw new ValidationError('backup com parâmetros de chave inválidos');
+  const key = await deriveKey(password, salt, e.kdf.iterations);
   const header = { app: e.app, version: e.version };
   try {
     const plain = await crypto.subtle.decrypt(
       {
         name: 'AES-GCM',
-        iv: fromBase64(e.cipher.iv),
+        iv,
         additionalData: enc.encode(JSON.stringify(header)),
       },
       key,

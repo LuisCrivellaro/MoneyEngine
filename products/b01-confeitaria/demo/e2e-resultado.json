@@ -1,0 +1,68 @@
+{
+  "produto": "b01-confeitaria",
+  "executadoEm": "2026-12-13T20:10:37.243Z",
+  "dados": "fictícios",
+  "passos": [
+    {
+      "passo": "abre o app e mostra o onboarding",
+      "ok": true
+    },
+    {
+      "passo": "onboarding em 3 passos",
+      "ok": true
+    },
+    {
+      "passo": "cadastra 3 insumos e mostra o custo por unidade",
+      "ok": true,
+      "detalhe": "R$ 7,49 / 395 g = R$ 18,96 por kg"
+    },
+    {
+      "passo": "monta a ficha técnica e a conta por unidade fecha",
+      "ok": true,
+      "detalhe": "custo por unidade 1.50 = soma das 4 partes"
+    },
+    {
+      "passo": "preço por canal com a conta visível",
+      "ok": true,
+      "detalhe": "balcão R$ 1,88"
+    },
+    {
+      "passo": "salva backup cifrado",
+      "ok": true,
+      "detalhe": "calda-backup-2026-12-13.calda, 4555 bytes, sem texto legível"
+    },
+    {
+      "passo": "apaga a receita e restaura do backup",
+      "ok": true,
+      "detalhe": "senha errada recusada; receita de volta"
+    },
+    {
+      "passo": "ativa licença de TESTE",
+      "ok": true,
+      "detalhe": "adulterado recusado; válido ativo"
+    },
+    {
+      "passo": "funciona sem internet (servidor desligado)",
+      "ok": true,
+      "detalhe": "abriu do cache com os dados"
+    },
+    {
+      "passo": "licença cancelada (reembolso) chega ao app instalado",
+      "ok": true,
+      "detalhe": "volta ao modo demonstração, dados preservados"
+    },
+    {
+      "passo": "endereço malformado volta para a tela inicial",
+      "ok": true
+    },
+    {
+      "passo": "sem erros de JavaScript na página",
+      "ok": true
+    },
+    {
+      "passo": "tela de desktop",
+      "ok": true
+    }
+  ],
+  "falhas": 0
+}

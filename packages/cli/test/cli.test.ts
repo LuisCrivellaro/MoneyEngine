@@ -73,6 +73,41 @@ describe('CLI me', () => {
       /\| Auditor \| teste \|/,
     );
   });
+  test('novo produto pelo template: nome validado, marcadores trocados, build funciona', () => {
+    const id = `zz-tmpl-${process.pid}`;
+    const dir = path.join(import.meta.dirname, '..', '..', '..', 'products', id);
+    try {
+      assert.equal(me('products', 'new', id, '--name', '<script>').code, 2, 'nome com HTML é recusado');
+      assert.equal(fs.existsSync(dir), false);
+      const n = me('products', 'new', id, '--name', 'Produto de Teste');
+      assert.equal(n.code, 0, n.err);
+      // Ícones de mentira no lugar do Edge: o build só confere que existem.
+      for (const f of ['icon-192.png', 'icon-512.png']) fs.writeFileSync(path.join(dir, 'public', f), 'png');
+      const b = me('products', 'build', id, '--version', 'v1');
+      assert.equal(b.code, 0, b.out + b.err);
+      const dist = path.join(dir, 'dist');
+      for (const f of [
+        'index.html',
+        'sw.js',
+        'manifest.webmanifest',
+        'icon.svg',
+        `app/products/${id}/src/main.js`,
+      ])
+        assert.ok(fs.existsSync(path.join(dist, f)), f);
+      const all = ['index.html', 'manifest.webmanifest', `app/products/${id}/src/main.js`]
+        .map((f) => fs.readFileSync(path.join(dist, f), 'utf8'))
+        .join('\n');
+      assert.doesNotMatch(all, /__PRODUCT_|__SHORT_NAME__/);
+      assert.match(all, /Produto de Teste/);
+      assert.equal(
+        JSON.parse(fs.readFileSync(path.join(dist, 'manifest.webmanifest'), 'utf8')).short_name,
+        'Produto de T',
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   test('licenças de teste: gera chave, emite e cancela sem gravar e-mail', () => {
     const k = me('products', 'license', 'keygen', 'demo-lic');
     assert.equal(k.code, 0, k.err);
