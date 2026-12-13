@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "C:\\Users\\Pichau\\MoneyEngine Brain"
+    ],
+    "allow": [
+      "Bash(node \"C:/Users/Pichau/MoneyEngine Brain/.brain/me-brain.mjs\" status)",
+      "Bash(node \"C:/Users/Pichau/MoneyEngine Brain/.brain/me-brain.mjs\" buscar *)",
+      "Bash(node \"C:/Users/Pichau/MoneyEngine Brain/.brain/me-brain.mjs\" validar)",
+      "Read(//c/Users/Pichau/MoneyEngine Brain/**)"
+    ],
+    "deny": [
+      "Edit(//c/Users/Pichau/AI Brain/**)",
+      "Write(//c/Users/Pichau/AI Brain/**)",
+      "Read(//c/Users/Pichau/MoneyEngine Brain/.obsidian/workspace*.json)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/Pichau/MoneyEngine Brain/.brain/me-brain.mjs\" status || echo \"MoneyEngine Brain INACESSIVEL em C:/Users/Pichau/MoneyEngine Brain: avise o usuario e nao finja ter consultado a memoria.\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
