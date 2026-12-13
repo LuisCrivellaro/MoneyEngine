@@ -12,15 +12,27 @@
     "maxGlobalConcurrency": 4
   },
   "approval": {
+    "$comment": "Nível 2 (sensitiveActions): só com aprovação do Luis. Nível 3 (restrictedActions): nenhum agente executa, nem com aprovação. Nível 1: o resto (pesquisa, rascunho, código local, testes, documentação, memória). Ver docs/autonomy.md.",
     "sensitiveActions": [
       "spend_money",
       "publish",
       "contact_customer",
       "create_account",
-      "refund",
       "change_budget",
+      "send_email",
+      "change_price",
+      "activate_integration",
+      "deploy"
+    ],
+    "restrictedActions": [
+      "move_money",
+      "refund",
+      "change_credentials",
+      "change_permissions",
       "delete_data",
-      "send_email"
+      "hire_service",
+      "change_finance_rules",
+      "disable_security"
     ],
     "costApprovalThresholdCents": 0,
     "approvers": ["luis"],

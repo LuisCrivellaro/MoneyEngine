@@ -71,6 +71,33 @@ describe('Equipe de agentes: definições', () => {
     assert.equal(prompts.size, 12, 'nenhum prompt repetido');
   });
 
+  test('Etapa 04: cada agente tem skill de papel, biblioteca sob demanda e MCPs válidos', () => {
+    const mcp = Object.keys(
+      JSON.parse(fs.readFileSync(path.join(root, '.mcp.json'), 'utf8')).mcpServers as object,
+    );
+    const roleSkills = new Set<string>();
+    for (const a of agents.list()) {
+      const own = a.skills.filter((s) => !['moneyengine-brain', 'moneyengine-tasks'].includes(s));
+      assert.equal(own.length, 1, `${a.id}: uma skill própria de papel`);
+      assert.match(own[0] ?? '', /^moneyengine-/);
+      roleSkills.add(own[0] ?? '');
+      for (const s of a.skillLibrary) {
+        assert.ok(fs.existsSync(path.join(root, '.claude', 'skills', s, 'SKILL.md')), `${a.id}: ${s} existe`);
+        assert.ok(!a.skills.includes(s), `${a.id}: ${s} não repete as pré-carregadas`);
+      }
+      assert.ok(a.runtime.tools.includes('Skill'), `${a.id}: usa a biblioteca sob demanda`);
+      for (const s of a.runtime.mcpServers)
+        assert.ok(mcp.includes(s), `${a.id}: MCP ${s} existe no .mcp.json`);
+      const md = renderClaudeAgent(a);
+      for (const s of a.runtime.mcpServers) assert.match(md, new RegExp(`mcp__${s}__\\*`));
+      assert.ok(md.includes('## Ferramentas e skills'), `${a.id}: seção de ferramentas`);
+      for (const s of a.runtime.mcpServers)
+        assert.ok(claudeAllowedTools(a).includes(`mcp__${s}__*`), `${a.id}: allowedTools com ${s}`);
+    }
+    assert.ok(roleSkills.size >= 11, 'skills de papel específicas');
+    assert.deepEqual(agents.get('copywriter').runtime.mcpServers, [], 'MCP só para quem precisa');
+  });
+
   test('custo: modelo mais barato para tarefas simples, mais forte só onde importa', () => {
     assert.equal(agents.get('customer-success').runtime.model, 'haiku');
     assert.equal(agents.get('auditor').runtime.model, 'opus');
@@ -139,7 +166,8 @@ describe('Guarda de ferramentas', () => {
       checkToolUse(def, 'Write', { file_path }, root).allow;
     assert.ok(!w(hunter, 'products/x/a.ts'), 'offer-hunter não tem Write');
     assert.ok(w(dev, 'products/x/src/a.ts'));
-    assert.ok(w(dev, path.join(root, 'packages', 'shared', 'src', 'x.ts')));
+    assert.ok(!w(dev, path.join(root, 'packages', 'shared', 'src', 'x.ts')), 'núcleo protegido (Etapa 05)');
+    assert.ok(w(dev, path.join(root, 'packages', 'componente-novo', 'src', 'x.ts')));
     assert.ok(!w(dev, '.env'));
     assert.ok(!w(dev, '../fora/do/repo.txt'));
     assert.ok(!w(dev, 'configs/operation.json'));

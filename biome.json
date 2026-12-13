@@ -6,7 +6,16 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/dist", "!**/data", "!**/logs", "!**/node_modules", "!**/*.md"]
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/data",
+      "!**/logs",
+      "!**/node_modules",
+      "!**/*.md",
+      "!.claude/skills",
+      "!assets/creative-templates"
+    ]
   },
   "formatter": {
     "enabled": true,

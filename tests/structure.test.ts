@@ -119,11 +119,22 @@ describe('Proteção de arquivos sensíveis', () => {
       `[A-Z]:[\\\\/]Users[\\\\/]|/home/[a-z]|/Users/[A-Za-z]${process.env.CI ? '' : `|\\b${user}\\b`}`,
       'i',
     );
+    // Falsos positivos revisados à mão em skills de terceiros (referências a variáveis, nomes de robôs,
+    // código). Exceção exata por arquivo + trecho: qualquer outro achado no mesmo arquivo continua falhando.
+    const allow = JSON.parse(
+      fs.readFileSync(path.join(root, 'configs', 'secret-scan-allowlist.json'), 'utf8'),
+    ) as { entries: { file: string; match: string; reason: string }[] };
+    const allowed = (f: string, match: string) =>
+      allow.entries.some(
+        (e) => (e.file === f || f === 'configs/secret-scan-allowlist.json') && match.startsWith(e.match),
+      );
     const problems: string[] = [];
     for (const f of shipped) {
       if (!TEXT.test(path.basename(f)) || f === 'package-lock.json') continue;
       const text = fs.readFileSync(path.join(root, f), 'utf8');
-      for (const s of findSecrets(text)) problems.push(`${f}: possível segredo (${s.pattern})`);
+      for (const s of findSecrets(text))
+        if (!allowed(f, text.slice(s.index, s.index + 120)))
+          problems.push(`${f}: possível segredo (${s.pattern})`);
       if (personal.test(text)) problems.push(`${f}: caminho ou nome de usuário pessoal`);
     }
     assert.deepEqual(problems, []);

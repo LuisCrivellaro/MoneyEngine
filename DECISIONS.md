@@ -128,3 +128,33 @@ Formato: contexto, decisão, motivo, alternativas, consequência. Mais recente p
 
 - **Decisão:** `configs/finance-policy.json` com orçamento diário e mensal, limite de prejuízo, CAC máximo, reserva de caixa e capital de giro, tudo zero e `status: draft`. Rascunho bloqueia qualquer gasto; mesmo aprovada, a checagem só chega a "precisa de aprovação do Luis".
 - **Motivo:** nenhum gasto sem decisão explícita; valores dependem de dados que ainda não existem.
+
+### D-021. Ferramentas locais como devDependencies exatas, sem navegador baixado
+
+- **Decisão:** `playwright-core` e `axe-core` com versão exata em devDependencies; o navegador é o Edge do sistema (`channel: msedge`). Semgrep roda via `uvx semgrep@<versão>` com `--metrics off`, sem instalação global. FFmpeg e a voz do Windows já existiam.
+- **Motivo:** custo zero, nada de binários extras, versões reprodutíveis; nenhum pacote com script de instalação.
+
+### D-022. Skills de terceiros copiadas com commit fixo; regras do MoneyEngine prevalecem
+
+- **Decisão:** skills de terceiros entram em `.claude/skills/` copiadas de um commit fixo (`configs/vendored-skills.json`), com `SOURCE.md` (origem, licença, linhas removidas). Linhas de parceiros pagos são removidas. Skills com binário, telemetria, hooks ou origem não verificável são rejeitadas. Os alertas do teste de segredos nelas são liberados por exceção exata (`configs/secret-scan-allowlist.json`), nunca por pasta.
+- **Motivo:** reaproveitar método de qualidade sem depender de atualização automática nem trazer comportamento escondido.
+
+### D-023. Skill de papel pré-carregada; biblioteca sob demanda
+
+- **Decisão:** cada agente pré-carrega `moneyengine-brain`, `moneyengine-tasks` e uma skill própria de papel. As demais ficam em `skillLibrary` e são carregadas sob demanda (ferramenta `Skill` no Claude Code; pastas `.claude/skills` e `.agents/skills` no OpenBot). O registro de agentes recusa skill inexistente.
+- **Motivo:** contexto pequeno e barato; a regra do MoneyEngine sempre presente.
+
+### D-024. MCP só onde precisa; no OpenBot, pela interface
+
+- **Decisão:** `.mcp.json` com Playwright (versão fixa, `--isolated`, Edge headless) e Context7. Só os 6 agentes que navegam ou consultam documentação recebem MCP. No OpenBot o Luis liga os MCPs no app (o app não lê `.mcp.json`). O plugin Obsidian do catálogo foi rejeitado.
+- **Motivo:** MCP consome contexto e amplia a superfície de ataque; o plugin Obsidian contornaria o lock e a guarda de segredos do `me brain`.
+
+### D-025. Catálogo de ferramentas com evidência obrigatória
+
+- **Decisão:** `configs/tools.json` é a fonte única das ferramentas (situação, custo, licença, ambientes, agentes, teste). `validateCatalog` recusa "gratuita e funcional" sem teste aprovado com data e evidência. A matriz de capacidades é gerada (`me tools matrix`) e publicada no cofre (`me tools publish`, notas com `gerado: true` que nunca sobrescrevem nota humana). O Orchestrator consulta a matriz antes de delegar.
+- **Motivo:** pedido explícito de não marcar ferramenta como funcional sem prova; uma fonte só para código, agentes e cofre.
+
+### D-026. Pasta de rascunho `data/creative` para Designer e Creative Producer
+
+- **Decisão:** `data/creative` (ignorada pelo git) entra no escopo de escrita desses dois agentes, além de `products/`. Os outros seguem só em `products/` e no cofre.
+- **Motivo:** achado do teste prático: a skill de criativos mandava salvar roteiros numa pasta que a guarda (corretamente) bloqueava.

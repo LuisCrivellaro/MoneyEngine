@@ -34,18 +34,22 @@
     "required": [
       "MoneyEngine Brain (leitura/escrita via packages/memory)",
       "fila de tarefas (packages/core)",
-      "pesquisa web"
+      "pesquisa web",
+      "me creative (render, video, narrate, formats)",
+      "FFmpeg local",
+      "Edge via Playwright",
+      "voz pt-BR do Windows"
     ],
     "future": [
-      "Gerador de imagens (pendente)",
-      "Editor de vídeo (pendente)",
-      "Síntese de voz licenciada (pendente)"
+      "Geração de imagem/vídeo por IA (fal, Runway, Higgsfield: pagos, pendentes)",
+      "Narração premium (ElevenLabs, paga, pendente)",
+      "Remotion (grátis até 3 pessoas; instalar quando houver necessidade)"
     ]
   },
   "dependencies": ["copywriter", "designer", "product-developer"],
   "permissions": {
     "vaultWrite": ["06 - Creative Factory", "18 - Assets"],
-    "repoWrite": ["products"],
+    "repoWrite": ["products", "data/creative"],
     "taskTypes": ["creative.image", "creative.video", "creative.script", "creative.library"],
     "canDelegateTo": ["designer", "copywriter"],
     "maxConcurrentTasks": 2,
@@ -56,7 +60,7 @@
     "Usa somente conteúdo original ou com direitos liberados e registrados.",
     "Não mostra o Luis; todo conteúdo é sem rosto.",
     "Não cria criativos que sugiram resultados ou depoimentos falsos.",
-    "Definido e testado na Etapa 03; só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
+    "Equipado na Etapa 04 (ferramentas em `me tools list --agent creative-producer`); só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
   ],
   "completionCriteria": [
     "Cada criativo tem origem e licença de todos os elementos registradas.",
@@ -87,7 +91,7 @@
       "target": null
     }
   ],
-  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-compliance"],
+  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-creative-studio"],
   "qualityCriteria": [
     "Todo criativo registrado com os 10 campos obrigatórios.",
     "Direitos de uso documentados para cada ativo.",
@@ -108,8 +112,10 @@
     "model": "sonnet",
     "effort": "medium",
     "maxTurns": 30,
-    "tools": ["Read", "Grep", "Glob", "Bash", "Write"],
+    "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Skill"],
     "bash": ["npm run me -- ", "node packages/cli/src/main.ts "],
-    "openbotName": "MoneyEngine Creative Producer"
-  }
+    "openbotName": "MoneyEngine Creative Producer",
+    "mcpServers": ["playwright"]
+  },
+  "skillLibrary": ["ad-creative", "social", "frontend-design", "moneyengine-compliance"]
 }

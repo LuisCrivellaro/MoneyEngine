@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<!--
+  Template MoneyEngine: oferta simples (gancho + benefício + CTA).
+  Variáveis: headline, sub, cta, tag, accent (cor hex). Automáticas: width, height, ratio, format.
+  Fontes do sistema (sem download, sem licença extra). Zona segura: margens em % da altura.
+-->
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: {{width}}px; height: {{height}}px; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: #0f1115;
+    color: #f5f5f2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 14% 8% 22% 8%;
+    gap: calc({{width}}px * 0.035);
+    position: relative;
+    overflow: hidden;
+  }
+  body::before {
+    content: "";
+    position: absolute;
+    inset: auto -20% -30% auto;
+    width: 80%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, {{accent}}55 0%, transparent 65%);
+  }
+  .tag {
+    align-self: flex-start;
+    font-size: calc({{width}}px * 0.03);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: {{accent}};
+    border: 2px solid {{accent}};
+    border-radius: 999px;
+    padding: 0.35em 0.9em;
+  }
+  h1 {
+    font-size: calc({{width}}px * 0.085);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    max-width: 92%;
+  }
+  p {
+    font-size: calc({{width}}px * 0.042);
+    line-height: 1.35;
+    color: #c9cbd1;
+    max-width: 88%;
+  }
+  .cta {
+    align-self: flex-start;
+    margin-top: calc({{width}}px * 0.02);
+    font-size: calc({{width}}px * 0.042);
+    font-weight: 700;
+    background: {{accent}};
+    color: #0f1115;
+    border-radius: calc({{width}}px * 0.02);
+    padding: 0.6em 1.2em;
+  }
+</style>
+</head>
+<body>
+  <span class="tag">{{tag}}</span>
+  <h1>{{headline}}</h1>
+  <p>{{sub}}</p>
+  <span class="cta">{{cta}}</span>
+</body>
+</html>

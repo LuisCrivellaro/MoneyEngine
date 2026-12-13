@@ -34,9 +34,11 @@
     "required": [
       "MoneyEngine Brain (leitura/escrita via packages/memory)",
       "fila de tarefas (packages/core)",
-      "pesquisa web"
+      "pesquisa web",
+      "biblioteca Metodologias de Copy (cofre)",
+      "me research reviews (linguagem do cliente)"
     ],
-    "future": ["Plataforma de e-mail marketing (pendente)", "Ferramenta de teste A/B de páginas (pendente)"]
+    "future": ["Ferramenta de e-mail (Resend/Brevo, conta, pendente)"]
   },
   "dependencies": ["market-researcher", "product-developer", "designer"],
   "permissions": {
@@ -47,7 +49,7 @@
       "06 - Creative Factory/Angulos Publicitarios"
     ],
     "repoWrite": ["products"],
-    "taskTypes": ["copy.sales_page", "copy.email", "copy.ad", "copy.vsl", "copy.ab_test"],
+    "taskTypes": ["copy.sales_page", "copy.email", "copy.ad", "copy.vsl", "copy.ab_test", "copy.organic"],
     "canDelegateTo": ["designer", "creative-producer"],
     "maxConcurrentTasks": 2,
     "humanApprovalRequiredFor": ["spend_money", "publish", "send_email"]
@@ -57,7 +59,7 @@
     "Nunca usa escassez falsa, como contadores ou estoque fictícios.",
     "Nunca faz promessas enganosas ou garantias de ganho que o produto não sustenta.",
     "Anúncios devem ser transparentes; a marca é sem rosto e o Luis não aparece.",
-    "Definido e testado na Etapa 03; só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
+    "Equipado na Etapa 04 (ferramentas em `me tools list --agent copywriter`); só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
   ],
   "completionCriteria": [
     "Cada afirmação factual tem base verificável no produto ou em dado registrado.",
@@ -94,7 +96,7 @@
       "target": null
     }
   ],
-  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-compliance"],
+  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-offer-copy"],
   "qualityCriteria": [
     "Cada promessa é verificável pelo produto entregue.",
     "Zero depoimento inventado, escassez falsa, prova fabricada ou ganho garantido.",
@@ -115,8 +117,20 @@
     "model": "sonnet",
     "effort": "medium",
     "maxTurns": 30,
-    "tools": ["Read", "Grep", "Glob", "Bash", "Write"],
+    "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Skill"],
     "bash": ["npm run me -- ", "node packages/cli/src/main.ts "],
-    "openbotName": "MoneyEngine Copywriter"
-  }
+    "openbotName": "MoneyEngine Copywriter",
+    "mcpServers": []
+  },
+  "skillLibrary": [
+    "copywriting",
+    "copy-editing",
+    "cro",
+    "marketing-psychology",
+    "offers",
+    "emails",
+    "ab-testing",
+    "product-marketing",
+    "moneyengine-compliance"
+  ]
 }

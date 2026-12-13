@@ -36,9 +36,10 @@
   "tools": {
     "required": [
       "MoneyEngine Brain (leitura/escrita via packages/memory)",
-      "fila de tarefas (packages/core)"
+      "fila de tarefas (packages/core)",
+      "matriz de capacidades (`me tools matrix`)"
     ],
-    "future": ["Painel de status da operação (pendente)", "Notificações ao Luis (pendente)"]
+    "future": ["Rotina diária no OpenBot (decisão do Luis)", "Notificação ao Luis (pendente)"]
   },
   "dependencies": [],
   "permissions": {
@@ -74,7 +75,7 @@
     "Nunca aprova gastos; somente o Luis aprova.",
     "Não executa o trabalho especializado dos outros agentes; apenas coordena.",
     "Não altera conteúdo escrito por outros agentes nas pastas deles.",
-    "Definido e testado na Etapa 03; só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
+    "Equipado na Etapa 04 (ferramentas em `me tools list --agent orchestrator`); só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
   ],
   "completionCriteria": [
     "Toda tarefa delegada tem responsável, critérios de aceitação e prioridade registrados na fila.",
@@ -136,7 +137,7 @@
       "target": null
     }
   ],
-  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-compliance"],
+  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-orchestration"],
   "qualityCriteria": [
     "Cada tarefa delegada tem um único dono, critérios de aceitação verificáveis e dependências explícitas.",
     "Nenhuma tarefa duplicada aberta para o mesmo objetivo.",
@@ -159,8 +160,10 @@
     "model": "sonnet",
     "effort": "medium",
     "maxTurns": 25,
-    "tools": ["Read", "Grep", "Glob", "Bash"],
+    "tools": ["Read", "Grep", "Glob", "Bash", "Skill"],
     "bash": ["npm run me -- ", "node packages/cli/src/main.ts "],
-    "openbotName": "MoneyEngine Orchestrator"
-  }
+    "openbotName": "MoneyEngine Orchestrator",
+    "mcpServers": []
+  },
+  "skillLibrary": ["moneyengine-compliance"]
 }

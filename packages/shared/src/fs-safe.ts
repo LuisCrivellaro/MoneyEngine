@@ -54,6 +54,7 @@ export async function withLock<T>(
   const timeoutMs = opts.timeoutMs ?? 10_000;
   const staleMs = opts.staleMs ?? 30_000;
   fs.mkdirSync(lockDir, { recursive: true });
+  // nosemgrep: ajinabraham.njsscan.crypto.crypto_node.node_sha1 -- SHA-1 só para nomear o arquivo de lock, sem uso de segurança
   const lockFile = path.join(lockDir, `${createHash('sha1').update(key.toLowerCase()).digest('hex')}.lock`);
   const started = Date.now();
   let fd: number | undefined;
@@ -83,6 +84,7 @@ export async function withLock<T>(
       if (Date.now() - started > timeoutMs) {
         throw new LockTimeoutError(`Recurso ocupado por outro agente: ${key}`, { key, lockFile });
       }
+      // nosemgrep: ajinabraham.njsscan.crypto.crypto_node.node_insecure_random_generator -- espaçamento entre tentativas, sem uso de segurança
       await sleep(20 + Math.floor(Math.random() * 40));
     }
   }

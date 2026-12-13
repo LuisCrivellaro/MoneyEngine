@@ -1,5 +1,5 @@
 import { isRecord, str, strArray, ValidationError } from '../../shared/src/index.ts';
-import type { NewTaskInput, Task } from './types.ts';
+import type { NewTaskInput, Task, TaskEvent } from './types.ts';
 
 /**
  * Protocolo de comunicação entre agentes (docs/agent-protocol.md).
@@ -135,4 +135,102 @@ Siga a skill moneyengine-tasks. Ao terminar, registre o resultado UMA vez:
 Se não for possível concluir:
   npm run me -- tasks fail ${task.id} --worker ${workerId} --error "motivo" [--no-retry]
 Não aprove nada, não gaste, não publique e não contate ninguém.`;
+}
+
+/** Visão padronizada de uma tarefa (docs/agent-protocol.md): os campos do protocolo da Etapa 05. */
+export interface TaskEnvelope {
+  id: string;
+  requester: string;
+  owner: string;
+  product: string | null;
+  objective: string;
+  priority: Task['priority'];
+  context: string;
+  files: string[];
+  dependencies: string[];
+  expectedResult: string;
+  acceptanceCriteria: string[];
+  status: Task['status'];
+  statusLabel: string;
+  history: { at: string; kind: string; actor: string; message: string }[];
+  estimatedCostCents: number;
+  /** Custo de IA informado pelos executores (USD); null se nenhuma execução informou custo. */
+  actualCostUsd: number | null;
+  runs: number;
+  approval: { required: boolean; state: Task['approval']; reason: string | null };
+  reviewer: string | null;
+  blockers: string[];
+  nextAction: string;
+}
+
+/**
+ * Monta o envelope a partir da tarefa e do histórico. Bloqueios e próxima ação vêm da última mensagem
+ * ou do resultado entregue; o custo realizado soma os eventos de uso (nunca inventa zero).
+ */
+export function taskEnvelope(
+  task: Task,
+  events: TaskEvent[],
+  labels: Record<string, string>,
+  depStatus: (id: string) => string,
+): TaskEnvelope {
+  const i = task.inputs;
+  const usage = events.filter((e) => e.kind === 'usage');
+  const costs = usage.map((e) => (e.data as { costUsd?: number | null } | null)?.costUsd);
+  const known = costs.filter((c): c is number => typeof c === 'number');
+  const lastMsg = [...events].reverse().find((e) => e.kind === 'message')?.data as
+    | { nextAction?: string; blockers?: string[] }
+    | undefined;
+  const result = task.result as { nextAction?: string; blockers?: string[] } | null;
+  const blockers = [...(lastMsg?.blockers ?? []), ...(result?.blockers ?? [])];
+  for (const d of task.dependsOn) {
+    const st = depStatus(d);
+    if (st !== 'succeeded') blockers.push(`dependência ${d}: ${labels[st] ?? st}`);
+  }
+  if (task.status === 'awaiting_approval') blockers.push(`aprovação do Luis: ${task.approvalReason ?? ''}`);
+  if (task.status === 'in_review') blockers.push(`revisão de ${task.reviewer}`);
+  if (task.lastError && ['ready', 'failed', 'blocked'].includes(task.status))
+    blockers.push(`último erro: ${task.lastError}`);
+  const defaultNext: Record<string, string> = {
+    ready: `${task.agent} executa a tarefa`,
+    pending: 'aguardar as dependências',
+    running: `${task.agent} está executando`,
+    awaiting_approval: 'Luis aprova ou rejeita (me approvals)',
+    in_review: `${task.reviewer} revisa o resultado (me tasks review)`,
+    paused: 'retomar quando fizer sentido (me tasks resume)',
+    failed: 'Luis decide: reenfileirar ou cancelar',
+    blocked: 'resolver a dependência ou a aprovação recusada',
+    cancelled: 'nenhuma',
+    succeeded: 'nenhuma',
+  };
+  return {
+    id: task.id,
+    requester: task.createdBy,
+    owner: task.agent,
+    product: task.productId,
+    objective: typeof i.objective === 'string' && i.objective ? i.objective : task.title,
+    priority: task.priority,
+    context: typeof i.context === 'string' ? i.context : '',
+    files: Array.isArray(i.files) ? i.files.map(String) : [],
+    dependencies: task.dependsOn,
+    expectedResult: task.expectedResult,
+    acceptanceCriteria: task.acceptanceCriteria,
+    status: task.status,
+    statusLabel: labels[task.status] ?? task.status,
+    history: events.map((e) => ({ at: e.at, kind: e.kind, actor: e.actor, message: e.message })),
+    estimatedCostCents: task.estimatedCostCents,
+    actualCostUsd: known.length ? Math.round(known.reduce((a, b) => a + b, 0) * 10_000) / 10_000 : null,
+    runs: usage.length,
+    approval: {
+      required: task.approval !== 'not_required',
+      state: task.approval,
+      reason: task.approvalReason,
+    },
+    reviewer: task.reviewer,
+    blockers,
+    nextAction:
+      (task.status === 'succeeded' && result?.nextAction) ||
+      lastMsg?.nextAction ||
+      defaultNext[task.status] ||
+      '',
+  };
 }

@@ -35,12 +35,15 @@
     "required": [
       "MoneyEngine Brain (leitura/escrita via packages/memory)",
       "fila de tarefas (packages/core)",
-      "pesquisa web"
+      "pesquisa web",
+      "me research (HN, App Store, avaliações)",
+      "me browse (Edge local)",
+      "MCP playwright",
+      "me finance max-cac"
     ],
     "future": [
-      "Google Trends (pendente)",
-      "Ferramentas de palavras-chave (pendente)",
-      "Meta Ad Library (pendente)"
+      "Volume de busca (Semrush/Ahrefs/DataForSEO, pago, pendente)",
+      "Google Trends API (alfa, pendente)"
     ]
   },
   "dependencies": ["offer-hunter"],
@@ -60,7 +63,7 @@
     "Nunca declara uma oferta validada sem critérios objetivos e fontes registradas.",
     "Não compra relatórios, ferramentas ou assinaturas sem aprovação do Luis.",
     "Não copia material protegido de concorrentes; apenas analisa e resume.",
-    "Definido e testado na Etapa 03; só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
+    "Equipado na Etapa 04 (ferramentas em `me tools list --agent market-researcher`); só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
   ],
   "completionCriteria": [
     "Toda conclusão cita fontes com data de acesso.",
@@ -91,7 +94,7 @@
       "target": null
     }
   ],
-  "skills": ["moneyengine-brain", "moneyengine-tasks"],
+  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-research"],
   "qualityCriteria": [
     "Cada afirmação marcada como evidência (com fonte), hipótese ou estimativa.",
     "Recomendação usa os critérios mínimos de validação e explica qual falhou, se houver.",
@@ -112,8 +115,10 @@
     "model": "sonnet",
     "effort": "high",
     "maxTurns": 40,
-    "tools": ["Read", "Grep", "Glob", "Bash", "WebSearch", "WebFetch"],
+    "tools": ["Read", "Grep", "Glob", "Bash", "WebSearch", "WebFetch", "Skill"],
     "bash": ["npm run me -- ", "node packages/cli/src/main.ts "],
-    "openbotName": "MoneyEngine Market Researcher"
-  }
+    "openbotName": "MoneyEngine Market Researcher",
+    "mcpServers": ["playwright"]
+  },
+  "skillLibrary": ["customer-research", "competitor-profiling", "pricing", "offers", "product-marketing"]
 }

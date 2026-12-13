@@ -33,13 +33,13 @@
     "required": [
       "MoneyEngine Brain (leitura/escrita via packages/memory)",
       "fila de tarefas (packages/core)",
-      "pesquisa web"
+      "pesquisa web",
+      "me research e me browse (temas e tendências)",
+      "me creative (peças sem rosto)"
     ],
     "future": [
-      "Agendador de redes sociais (pendente)",
-      "Plataforma de e-mail marketing (pendente)",
-      "Google Search Console (pendente)",
-      "Ferramenta de palavras-chave (pendente)"
+      "Agendadores com API oficial (Buffer, Metricool, Postiz: conta, pendentes)",
+      "Google Search Console (conta, pendente)"
     ]
   },
   "dependencies": ["market-researcher", "copywriter", "creative-producer"],
@@ -56,7 +56,7 @@
     "Não pratica spam, compra de seguidores, automação abusiva nem listas de e-mail sem consentimento.",
     "Não cria contas em redes ou ferramentas sem aprovação.",
     "Conteúdo é sem rosto e sem depoimentos inventados.",
-    "Definido e testado na Etapa 03; só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
+    "Equipado na Etapa 04 (ferramentas em `me tools list --agent organic-growth`); só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
   ],
   "completionCriteria": [
     "Cada peça tem canal, objetivo, público e data sugerida.",
@@ -98,7 +98,7 @@
       "target": null
     }
   ],
-  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-compliance"],
+  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-organic"],
   "qualityCriteria": [
     "Conteúdo útil, original e ligado a um produto ou objetivo comercial.",
     "Nada de spam, engajamento artificial ou automação proibida pelas plataformas.",
@@ -119,8 +119,20 @@
     "model": "sonnet",
     "effort": "medium",
     "maxTurns": 30,
-    "tools": ["Read", "Grep", "Glob", "Bash", "Write", "WebSearch", "WebFetch"],
+    "tools": ["Read", "Grep", "Glob", "Bash", "Write", "WebSearch", "WebFetch", "Skill"],
     "bash": ["npm run me -- ", "node packages/cli/src/main.ts "],
-    "openbotName": "MoneyEngine Organic Growth"
-  }
+    "openbotName": "MoneyEngine Organic Growth",
+    "mcpServers": []
+  },
+  "skillLibrary": [
+    "seo-audit",
+    "ai-seo",
+    "schema",
+    "content-strategy",
+    "social",
+    "launch",
+    "lead-magnets",
+    "emails",
+    "moneyengine-creative-studio"
+  ]
 }

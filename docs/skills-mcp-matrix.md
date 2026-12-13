@@ -1,38 +1,52 @@
 # Matriz de skills, MCPs e ferramentas por agente
 
-Situação em 2026-12-13 (Etapa 03). **Nada foi instalado nesta etapa** além das três skills do projeto. A instalação em massa é da Etapa 04 e cada item pago exige aprovação do Luis.
+Situação em 2026-12-13 (Etapa 04). A fonte da verdade não é este arquivo:
 
-Legenda de situação: **ok** = disponível e usado; **catálogo** = existe no catálogo de plugins do OpenBot, não instalado; **conta** = exige conta ou credencial (Etapa 05+); **pago** = tem custo.
-
-## Comum a todos
-
-| Item | Tipo | Situação |
+| O quê | Fonte | Como ver |
 |---|---|---|
-| `moneyengine-brain` | skill do projeto | ok |
-| `moneyengine-tasks` | skill do projeto | ok |
-| `moneyengine-compliance` | skill do projeto | ok (agentes que escrevem, publicam, desenvolvem ou auditam) |
-| CLI `me` (fila, cofre, finanças, relatório) | ferramenta local | ok |
-| Read, Grep, Glob | Claude Code | ok |
+| Catálogo de ferramentas (55), com situação, custo, licença, ambientes e evidência de teste | `configs/tools.json` | `npm run me -- tools list [--agent ID]`, `tools show <id>` |
+| Matriz de capacidades (o que cada agente pode usar já e o que está pendente) | gerada do catálogo | `npm run me -- tools matrix`; nota "Matriz de Capacidades" no cofre (`tools publish`) |
+| Skills e MCPs de cada agente | `agents/<id>/agent.json` (`skills`, `skillLibrary`, `runtime.mcpServers`) | `npm run me -- agents show <id>` |
+| Origem e licença das skills de terceiros | `configs/vendored-skills.json` + `SOURCE.md` em cada skill | — |
 
-## Por agente
+Regra: ferramenta só é `gratuita_funcional` com teste aprovado, data e evidência (`validateCatalog` recusa o contrário).
 
-| Agente | Já tem | Falta | Alternativa gratuita | Dependências | Prioridade (Etapa 04) |
-|---|---|---|---|---|---|
-| Orchestrator | CLI `me`, relatório | painel web, notificação ao Luis | `me report --save` no cofre; rotina do OpenBot | OpenBot aberto | alta: rotina diária no OpenBot |
-| Offer Hunter | WebSearch, WebFetch | busca e raspagem robustas (Firecrawl, Exa, Tavily, Apify: **catálogo**, planos gratuitos limitados); Meta Ad Library API (**conta**) | páginas públicas: Meta Ads Library, TikTok Creative Center, Google Trends, Product Hunt, Reddit, Hacker News | nenhuma | alta: 1 ferramenta de busca/raspagem com plano gratuito |
-| Market Researcher | WebSearch, WebFetch | SEO e volume de busca (Ahrefs, Semrush: **catálogo, pago**) | Google Trends, Keyword Planner (conta Google), avaliações públicas | Offer Hunter | média |
-| Product Developer | Bash restrito, Edit/Write em `products/`, `packages/`, testes | GitHub MCP (opcional), Supabase, Vercel/Cloudflare (**catálogo, conta**), Stripe (**catálogo, conta**) | Node 24, SQLite, git e gh já instalados | aprovação do produto | alta: Cloudflare/Supabase quando houver produto aprovado |
-| Designer | Edit/Write em `products/`, `docs/` | skill de frontend (ex.: `frontend-design`), bibliotecas de UI, Figma e Canva (**catálogo**; Canva também como conector pessoal do Luis, não ligado ao projeto) | HTML/CSS, fontes livres (Google Fonts), ícones livres | copy aprovada | alta: skill de frontend + biblioteca de componentes |
-| Copywriter | Write em `products/`, `docs/`; skill de conformidade | revisão de estilo humano (skills de escrita disponíveis na conta: avaliar) | revisão do Auditor | pesquisa de público | média |
-| Creative Producer | biblioteca de 100 ângulos, Write | geração de imagem e vídeo (Runway, ElevenLabs: **catálogo, pago**; Canva: **catálogo**) | roteiros + especificações; ferramentas livres de edição | copy, produto | alta: 1 gerador de imagem com plano gratuito |
-| Traffic Manager | `me finance max-cac`, WebSearch | Meta Ads MCP (**catálogo, conta**); Google/TikTok Ads (**conta**) | planos e análise com dados exportados pelo Luis | política financeira aprovada | média (só leitura de métricas primeiro) |
-| Organic Growth | WebSearch, WebFetch, Write | agendamento e e-mail (Beehiiv, Resend: **catálogo, conta**) | calendário no cofre; publicação manual aprovada | produto | média |
-| Customer Success | leitura de base de respostas, CLI | canal de atendimento e e-mail (**conta**) | base de respostas no repositório | produto e termos | baixa até haver vendas |
-| Financial Analyst | ledger, política, CAC, reconciliação | relatórios da Hotmart e do gateway (**conta**); PostHog (**catálogo**) | export CSV/JSON manual das plataformas | Hotmart (Etapa 05) | média |
-| Auditor | Bash restrito (`npm test`, `npm run`, git leitura), WebFetch | scanner de dependências e segurança | `npm audit` (sem instalar), revisão manual | entregas dos outros | média |
+## Skills e MCPs por agente
 
-## Observações
+Todos pré-carregam `moneyengine-brain` e `moneyengine-tasks`. A skill de papel também é pré-carregada; a biblioteca é sob demanda (ferramenta `Skill` no Claude Code; pasta de skills no OpenBot).
 
-- Plugins do catálogo do OpenBot foram apenas listados (pasta `resources/plugin-catalog` da instalação); nenhum foi avaliado em uso.
-- Conectores pessoais da conta Claude do Luis (ex.: Canva, Notion) não fazem parte do projeto e não foram usados.
-- Antes de instalar qualquer MCP: verificar licença, permissões pedidas, custo e se envia dados para fora; registrar a decisão no cofre.
+| Agente | Skill de papel | Biblioteca sob demanda | MCP |
+|---|---|---|---|
+| Auditor | `moneyengine-quality-audit` | security-audit, web-design-guidelines, seo-audit, moneyengine-compliance | playwright, context7 |
+| Copywriter | `moneyengine-offer-copy` | copywriting, copy-editing, cro, marketing-psychology, offers, emails, ab-testing, product-marketing, moneyengine-compliance | - |
+| Creative Producer | `moneyengine-creative-studio` | ad-creative, social, frontend-design, moneyengine-compliance | playwright |
+| Customer Success | `moneyengine-support` | onboarding, churn-prevention, emails, customer-research | - |
+| Designer | `moneyengine-design-system` | frontend-design, web-design-guidelines, ui-ux-pro-max, cro, moneyengine-compliance | playwright, context7 |
+| Financial Analyst | `moneyengine-unit-economics` | pricing | - |
+| Market Researcher | `moneyengine-research` | customer-research, competitor-profiling, pricing, offers, product-marketing | playwright |
+| Offer Hunter | `moneyengine-research` | customer-research, competitor-profiling, offers, pricing | playwright |
+| Orchestrator | `moneyengine-orchestration` | moneyengine-compliance | - |
+| Organic Growth | `moneyengine-organic` | seo-audit, ai-seo, schema, content-strategy, social, launch, lead-magnets, emails, moneyengine-creative-studio | - |
+| Product Developer | `moneyengine-product-stack` | react-best-practices, composition-patterns, supabase-postgres-best-practices, frontend-design, security-audit, moneyengine-compliance | playwright, context7 |
+| Traffic Manager | `moneyengine-paid-traffic` | ads, ad-creative, conversion-tracking, analytics, attribution, ab-testing | - |
+
+MCP só para quem navega ou consulta documentação. Quem não tem MCP usa os comandos `me` (mais baratos em contexto).
+
+## Comandos locais da Etapa 04
+
+| Comando | Para quê | Dependência |
+|---|---|---|
+| `me research sources / hn / appstore / reviews` | pesquisa em APIs públicas oficiais, com fonte e data | nenhuma (fetch) |
+| `me browse <url>` | ler página pública, capturar tela; para em captcha | playwright-core + Edge |
+| `me creative formats / render / narrate / video` | criativos sem rosto: HTML → PNG, voz pt-BR, vídeo com legendas | Edge, FFmpeg, voz do Windows |
+| `me audit a11y / deps / code` | acessibilidade (axe-core), dependências (npm audit), Semgrep sem telemetria | axe-core, uvx |
+| `me finance unit / ads / utm` | lucro por venda, leitura de mídia, UTM padronizada | nenhuma |
+| `me tools list / show / matrix / publish` | catálogo e matriz; publica as bibliotecas no cofre | nenhuma |
+
+## Antes de instalar algo novo
+
+1. Procurar no catálogo (`me tools list`) e no cofre (`me brain recall`) se já existe ou foi rejeitado.
+2. Verificar licença, scripts de instalação (`npm view <pkg> scripts`), permissões, telemetria, custo e para onde envia dados.
+3. Versão fixa (devDependency `--save-exact`, `@x.y.z` no MCP, commit fixo para skills).
+4. Teste real com evidência em `data/evidence/`; só então `gratuita_funcional` no `configs/tools.json`.
+5. `npm run me -- tools publish` e registro da decisão no cofre.

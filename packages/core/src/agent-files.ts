@@ -28,6 +28,26 @@ const FORBIDDEN_COMMANDS: { re: RegExp; why: string }[] = [
   },
 ];
 
+/**
+ * Caminhos que nenhum agente escreve, mesmo dentro do escopo (nível 3: permissões, segurança,
+ * limites e regras financeiras). Mudança aqui é do Luis, pelo Claude Code com ele presente.
+ */
+export const PROTECTED_PATHS: { re: RegExp; why: string }[] = [
+  { re: /^configs(\/|$)/, why: 'limites, rotinas e política financeira (nível 3)' },
+  { re: /^agents(\/|$)/, why: 'permissões e prompts dos agentes (nível 3)' },
+  { re: /^\.claude(\/|$)/, why: 'configuração e guarda do Claude Code (nível 3)' },
+  { re: /^\.mcp\.json$/, why: 'servidores MCP (nível 3)' },
+  {
+    re: /^packages\/(core|cli|shared|integrations|memory|finance|commerce|toolkit)(\/|$)/,
+    why: 'núcleo da operação: fila, guarda, limites e integrações (nível 3)',
+  },
+  { re: /^(tests|workflows)(\/|$)/, why: 'testes e workflows oficiais (mudança revisada)' },
+  {
+    re: /^(package(-lock)?\.json|biome\.json|tsconfig[^/]*\.json)$/,
+    why: 'dependências e configuração do projeto',
+  },
+];
+
 /** Separadores de shell que permitiriam encadear um comando fora do prefixo liberado. */
 const CHAINING = /(&&|\|\||;|\||`|\$\(|>|<|\n)/;
 
@@ -75,6 +95,8 @@ export function checkToolUse(
         reason: 'escrita fora do repositório (o cofre é escrito só pela CLI `me brain`)',
       };
     if (/(^|\/)\.env(\.|$)|(^|\/)secrets\//.test(rel)) return { allow: false, reason: 'arquivo de segredos' };
+    const prot = PROTECTED_PATHS.find((p) => p.re.test(rel));
+    if (prot) return { allow: false, reason: `${rel} é protegido: ${prot.why}` };
     const ok = def.permissions.repoWrite.some((scope) => rel === scope || rel.startsWith(`${scope}/`));
     return ok
       ? { allow: true, reason: 'dentro do escopo de escrita' }
@@ -88,7 +110,7 @@ export function checkToolUse(
 
 /** Regras de --allowedTools para execução sem supervisão (`claude -p`). */
 export function claudeAllowedTools(def: AgentDefinition): string[] {
-  const rules: string[] = [];
+  const rules: string[] = def.runtime.mcpServers.map((s) => `mcp__${s}__*`);
   for (const t of def.runtime.tools) {
     if (t === 'Bash')
       for (const p of def.runtime.bash) rules.push(`Bash(${p.endsWith(' ') ? `${p.trimEnd()} *` : `${p}*`})`);
@@ -133,6 +155,10 @@ Toda execução termina com o resultado JSON do protocolo (\`summary\`, \`status
 - Comandos permitidos: ${def.runtime.bash.length ? def.runtime.bash.map((b) => `\`${b.trim()}\``).join(', ') : 'nenhum'} (um comando por vez, sem encadear)
 - Ações que exigem o Luis: ${p.humanApprovalRequiredFor.join(', ')}
 
+## Ferramentas e skills
+- Catálogo do que você pode usar, com situação e permissões: \`npm run me -- tools list --agent ${def.id}\` (fonte: \`configs/tools.json\`). Ferramenta "pendente" ou "depende de ..." não está disponível: não finja que usou.
+- Skills pré-carregadas: ${def.skills.map((s) => `\`${s}\``).join(', ')}.
+${def.skillLibrary.length ? `- Biblioteca sob demanda (carregue só a que a tarefa pedir, pela ferramenta Skill ou lendo \`.claude/skills/<nome>/SKILL.md\`): ${def.skillLibrary.map((s) => `\`${s}\``).join(', ')}. Skills de terceiros são referência de método: as regras do MoneyEngine (honestidade, aprovação, custo) valem acima delas.\n` : ''}${def.runtime.mcpServers.length ? `- MCPs: ${def.runtime.mcpServers.map((s) => `\`${s}\``).join(', ')} (no OpenBot, configurados pelo Luis no app; sem eles, use os comandos \`me\` equivalentes).\n` : ''}
 ## Limitações
 ${bullets(def.limitations)}
 
@@ -173,13 +199,13 @@ export function renderClaudeAgent(def: AgentDefinition): string {
   return `---
 name: ${def.id}
 description: ${JSON.stringify(description)}
-tools: ${def.runtime.tools.join(', ')}
+tools: ${[...def.runtime.tools, ...def.runtime.mcpServers.map((s) => `mcp__${s}__*`)].join(', ')}
 model: ${def.runtime.model}
 effort: ${def.runtime.effort}
 maxTurns: ${def.runtime.maxTurns}
 skills:
 ${def.skills.map((s) => `  - ${s}`).join('\n')}
-hooks:
+${def.runtime.mcpServers.length ? `mcpServers:\n${def.runtime.mcpServers.map((s) => `  - ${s}`).join('\n')}\n` : ''}hooks:
   PreToolUse:
     - matcher: "Bash|Edit|Write"
       hooks:

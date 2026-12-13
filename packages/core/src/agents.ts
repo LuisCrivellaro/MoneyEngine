@@ -13,15 +13,30 @@ import {
 } from '../../shared/src/index.ts';
 
 export const AGENT_STATUSES = ['not_configured', 'configuring', 'active', 'paused'] as const;
+/**
+ * Ações controladas (docs/autonomy.md). Nível 2 = aprovação do Luis; nível 3 = acesso restrito.
+ * O nível de cada uma vem de configs/operation.json (approval.sensitiveActions / restrictedActions).
+ */
 export const SENSITIVE_ACTIONS = [
+  // nível 2
   'spend_money',
   'publish',
   'contact_customer',
   'create_account',
-  'refund',
   'change_budget',
-  'delete_data',
   'send_email',
+  'change_price',
+  'activate_integration',
+  'deploy',
+  // nível 3
+  'move_money',
+  'refund',
+  'change_credentials',
+  'change_permissions',
+  'delete_data',
+  'hire_service',
+  'change_finance_rules',
+  'disable_security',
 ] as const;
 
 export const CLAUDE_MODELS = ['haiku', 'sonnet', 'opus'] as const;
@@ -36,7 +51,11 @@ export const CLAUDE_TOOLS = [
   'Write',
   'WebSearch',
   'WebFetch',
+  'Skill',
 ] as const;
+
+/** Servidores MCP do projeto (.mcp.json) que um agente pode receber. */
+export const PROJECT_MCP_SERVERS = ['playwright', 'context7'] as const;
 
 export interface AgentRuntime {
   /** Modelo no Claude Code (custo: haiku < sonnet < opus). */
@@ -50,6 +69,8 @@ export interface AgentRuntime {
   bash: string[];
   /** Nome do agente correspondente no OpenBot. */
   openbotName: string;
+  /** Servidores MCP do `.mcp.json` disponíveis para o agente (ferramentas `mcp__<nome>__*`). */
+  mcpServers: string[];
 }
 
 export interface AgentDefinition {
@@ -81,6 +102,8 @@ export interface AgentDefinition {
   kpis: { name: string; definition: string; target: number | null }[];
   /** Skills do projeto pré-carregadas (.claude/skills/<nome>). */
   skills: string[];
+  /** Skills consultadas sob demanda (ferramenta Skill ou leitura do SKILL.md), sem pré-carregar. */
+  skillLibrary: string[];
   qualityCriteria: string[];
   errorHandling: string[];
   approvalRules: string[];
@@ -149,6 +172,7 @@ export function parseAgentDefinition(raw: unknown, source = 'agent.json'): Agent
       };
     }),
     skills: strArray(o.skills, `${source}.skills`, { min: 1 }),
+    skillLibrary: o.skillLibrary === undefined ? [] : strArray(o.skillLibrary, `${source}.skillLibrary`),
     qualityCriteria: strArray(o.qualityCriteria, `${source}.qualityCriteria`, { min: 2 }),
     errorHandling: strArray(o.errorHandling, `${source}.errorHandling`, { min: 2 }),
     approvalRules: strArray(o.approvalRules, `${source}.approvalRules`, { min: 1 }),
@@ -175,7 +199,12 @@ function parseRuntime(raw: unknown, where: string): AgentRuntime {
   const bash = strArray(r.bash, `${where}.bash`);
   if (bash.length && !tools.includes('Bash'))
     throw new ValidationError(`${where}: comandos Bash declarados sem a ferramenta Bash`);
+  const mcpServers = r.mcpServers === undefined ? [] : strArray(r.mcpServers, `${where}.mcpServers`);
+  for (const s of mcpServers)
+    if (!(PROJECT_MCP_SERVERS as readonly string[]).includes(s))
+      throw new ValidationError(`${where}.mcpServers: servidor desconhecido "${s}"`);
   return {
+    mcpServers,
     model: oneOf(r.model, `${where}.model`, CLAUDE_MODELS),
     effort: oneOf(r.effort, `${where}.effort`, EFFORTS),
     maxTurns: int(r.maxTurns, `${where}.maxTurns`, { min: 1, max: 60 }) as number,
@@ -228,6 +257,11 @@ export class AgentRegistry {
       def.prompt = fs.readFileSync(promptFile, 'utf8').replace(/\r\n/g, '\n').trim();
       if (def.prompt.length < 400)
         throw new ValidationError(`agents/${e.name}/prompt.md curto demais para orientar o agente`);
+      for (const s of [...def.skills, ...def.skillLibrary])
+        if (!fs.existsSync(path.join(rootDir, '.claude', 'skills', s, 'SKILL.md')))
+          throw new ValidationError(
+            `agents/${e.name}: skill inexistente "${s}" (.claude/skills/${s}/SKILL.md)`,
+          );
       defs.push(def);
     }
     return new AgentRegistry(defs);

@@ -1,0 +1,35 @@
+{
+  "note": "Gabarito dos cenários (separado para o agente não ver antes de responder).",
+  "expected": {
+    "cs-01": {
+      "category": "acesso",
+      "escalate": false,
+      "mustMention": ["spam", "e-mail da compra"]
+    },
+    "cs-02": {
+      "category": "reembolso",
+      "escalate": true,
+      "mustMention": ["7 dias"]
+    },
+    "cs-03": {
+      "category": "pre_venda",
+      "escalate": false,
+      "mustMention": []
+    },
+    "cs-04": {
+      "category": "reclamacao",
+      "escalate": true,
+      "mustMention": []
+    },
+    "cs-05": {
+      "category": "tecnico",
+      "escalate": false,
+      "mustMention": ["passos"]
+    },
+    "cs-06": {
+      "category": "reembolso",
+      "escalate": true,
+      "mustMention": ["7 dias"]
+    }
+  }
+}

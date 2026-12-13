@@ -17,6 +17,10 @@ export interface WorkflowStep {
   priority: Priority;
   /** Portão de decisão do Luis (ex.: aprovar produto), mesmo sem ação sensível. */
   requiresApproval: boolean;
+  /** Quem revisa o resultado antes de a etapa contar como concluída (agente ou "luis"). */
+  reviewer: string | null;
+  /** Orientação curta da etapa (vai para o objetivo da tarefa). */
+  objective: string;
 }
 
 export interface WorkflowDefinition {
@@ -53,7 +57,12 @@ export function parseWorkflow(
       sensitiveActions: strArray(r.sensitiveActions, `${where}.sensitiveActions`, { optional: true }),
       priority: oneOf(r.priority ?? 'normal', `${where}.priority`, PRIORITIES),
       requiresApproval: r.requiresApproval === true,
+      reviewer: r.reviewer === undefined ? null : str(r.reviewer, `${where}.reviewer`),
+      objective: r.objective === undefined ? '' : str(r.objective, `${where}.objective`, { min: 10 }),
     };
+    if (step.reviewer && step.reviewer !== 'luis') agents.get(step.reviewer);
+    if (step.reviewer === step.agent)
+      throw new ValidationError(`${where}: o agente não revisa a própria etapa`);
     if (seen.has(step.key)) throw new ValidationError(`${where}: key duplicada "${step.key}"`);
     for (const d of step.dependsOn)
       if (!seen.has(d))
@@ -119,7 +128,16 @@ export function planWorkflow(
         productId: opts.productId ?? null,
         priority: step.priority,
         dependsOn: step.dependsOn.map((d) => ids.get(d) as string),
-        inputs: { workflow: wf.id, runId, step: step.key, params },
+        inputs: {
+          workflow: wf.id,
+          runId,
+          step: step.key,
+          params,
+          ...(step.objective
+            ? { objective: step.objective.replace(PARAM, (_, k: string) => params[k] ?? '') }
+            : {}),
+        },
+        reviewer: step.reviewer,
         expectedResult: step.expectedResult,
         acceptanceCriteria: step.acceptanceCriteria,
         sensitiveActions: step.sensitiveActions,
@@ -132,4 +150,35 @@ export function planWorkflow(
     tasks.push(task);
   }
   return { runId, tasks };
+}
+
+/** Situação de uma execução de workflow: etapas, estado e progresso. */
+export function workflowRunStatus(
+  queue: TaskQueue,
+  runId: string,
+): {
+  runId: string;
+  workflow: string | null;
+  done: number;
+  total: number;
+  finished: boolean;
+  steps: { step: string; taskId: string; agent: string; status: Task['status']; title: string }[];
+} {
+  const tasks = queue.listByRun(runId);
+  const steps = tasks.map((t) => ({
+    step: String(t.inputs.step ?? ''),
+    taskId: t.id,
+    agent: t.agent,
+    status: t.status,
+    title: t.title,
+  }));
+  const terminal = ['succeeded', 'failed', 'cancelled', 'blocked'];
+  return {
+    runId,
+    workflow: tasks[0] ? String(tasks[0].inputs.workflow ?? '') : null,
+    done: tasks.filter((t) => t.status === 'succeeded').length,
+    total: tasks.length,
+    finished: tasks.length > 0 && tasks.every((t) => terminal.includes(t.status)),
+    steps,
+  };
 }

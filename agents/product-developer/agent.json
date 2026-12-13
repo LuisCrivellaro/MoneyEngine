@@ -35,12 +35,16 @@
       "MoneyEngine Brain (leitura/escrita via packages/memory)",
       "fila de tarefas (packages/core)",
       "ambiente de desenvolvimento e Git",
-      "pesquisa web"
+      "pesquisa web",
+      "MCP context7 (documentação atual)",
+      "MCP playwright (testes de navegador)",
+      "me audit (a11y, deps, code)",
+      "gh CLI (leitura)"
     ],
     "future": [
-      "Hospedagem de produtos (pendente)",
-      "Plataforma de entrega e checkout (pendente)",
-      "Pipeline de testes automatizados (pendente)"
+      "Supabase (conta, pendente)",
+      "Cloudflare/Vercel (conta, pendente)",
+      "GitHub MCP (token, pendente; gh CLI cobre leitura)"
     ]
   },
   "dependencies": ["market-researcher", "designer"],
@@ -56,7 +60,7 @@
     "Nunca copia produtos, código ou conteúdo de terceiros; todo produto deve ser original.",
     "Não publica nem disponibiliza produto ao público sem aprovação do Luis.",
     "Não usa bibliotecas ou assets sem licença compatível.",
-    "Definido e testado na Etapa 03; só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
+    "Equipado na Etapa 04 (ferramentas em `me tools list --agent product-developer`); só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
   ],
   "completionCriteria": [
     "O produto atende a todos os itens da especificação aprovada.",
@@ -92,7 +96,7 @@
       "target": null
     }
   ],
-  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-compliance"],
+  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-product-stack"],
   "qualityCriteria": [
     "`npm run check` passa; código novo tem teste.",
     "Nenhum segredo ou caminho pessoal no código; entradas validadas.",
@@ -114,7 +118,7 @@
     "model": "opus",
     "effort": "high",
     "maxTurns": 60,
-    "tools": ["Read", "Grep", "Glob", "Bash", "Edit", "Write", "WebFetch"],
+    "tools": ["Read", "Grep", "Glob", "Bash", "Edit", "Write", "WebFetch", "Skill"],
     "bash": [
       "npm run me -- ",
       "node packages/cli/src/main.ts ",
@@ -126,6 +130,15 @@
       "git diff",
       "git log"
     ],
-    "openbotName": "MoneyEngine Product Developer"
-  }
+    "openbotName": "MoneyEngine Product Developer",
+    "mcpServers": ["playwright", "context7"]
+  },
+  "skillLibrary": [
+    "react-best-practices",
+    "composition-patterns",
+    "supabase-postgres-best-practices",
+    "frontend-design",
+    "security-audit",
+    "moneyengine-compliance"
+  ]
 }

@@ -34,15 +34,19 @@
     "required": [
       "MoneyEngine Brain (leitura/escrita via packages/memory)",
       "fila de tarefas (packages/core)",
-      "pesquisa web"
+      "pesquisa web",
+      "me creative render (HTML → PNG)",
+      "me audit a11y",
+      "me browse (capturas)",
+      "ui-ux-pro-max (busca local em Python)"
     ],
-    "future": ["Figma ou ferramenta de design (pendente)", "Banco de imagens e fontes licenciadas (pendente)"]
+    "future": ["Figma (conta, pendente)", "Canva (conta, pendente)"]
   },
   "dependencies": ["product-developer", "market-researcher", "copywriter"],
   "permissions": {
     "vaultWrite": ["04 - Product Factory/Documentacao Tecnica", "05 - Sales Funnels", "18 - Assets"],
-    "repoWrite": ["products"],
-    "taskTypes": ["design.ui", "design.brand", "design.sales_page", "design.dashboard"],
+    "repoWrite": ["products", "data/creative"],
+    "taskTypes": ["design.ui", "design.brand", "design.sales_page", "design.dashboard", "design.review"],
     "canDelegateTo": ["creative-producer", "product-developer"],
     "maxConcurrentTasks": 1,
     "humanApprovalRequiredFor": ["spend_money", "publish", "create_account"]
@@ -51,7 +55,7 @@
     "Usa somente ativos próprios ou licenciados, com licença registrada.",
     "Não imita marcas, logos ou layouts protegidos de terceiros.",
     "Não usa rosto, voz ou imagem de pessoa real sem licença; as marcas são sem rosto.",
-    "Definido e testado na Etapa 03; só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
+    "Equipado na Etapa 04 (ferramentas em `me tools list --agent designer`); só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
   ],
   "completionCriteria": [
     "Todo ativo usado tem origem e licença registradas.",
@@ -82,7 +86,7 @@
       "target": null
     }
   ],
-  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-compliance"],
+  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-design-system"],
   "qualityCriteria": [
     "Contraste, foco visível e navegação por teclado verificados.",
     "Funciona de 360 px a desktop.",
@@ -103,8 +107,21 @@
     "model": "sonnet",
     "effort": "medium",
     "maxTurns": 40,
-    "tools": ["Read", "Grep", "Glob", "Bash", "Edit", "Write", "WebFetch"],
-    "bash": ["npm run me -- ", "node packages/cli/src/main.ts ", "npm run "],
-    "openbotName": "MoneyEngine Designer"
-  }
+    "tools": ["Read", "Grep", "Glob", "Bash", "Edit", "Write", "WebFetch", "Skill"],
+    "bash": [
+      "npm run me -- ",
+      "node packages/cli/src/main.ts ",
+      "npm run ",
+      "python .claude/skills/ui-ux-pro-max/scripts/search.py "
+    ],
+    "openbotName": "MoneyEngine Designer",
+    "mcpServers": ["playwright", "context7"]
+  },
+  "skillLibrary": [
+    "frontend-design",
+    "web-design-guidelines",
+    "ui-ux-pro-max",
+    "cro",
+    "moneyengine-compliance"
+  ]
 }

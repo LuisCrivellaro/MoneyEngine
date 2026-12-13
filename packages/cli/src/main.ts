@@ -13,9 +13,21 @@ import {
   TASK_STATUSES,
   TaskQueue,
 } from '../../core/src/index.ts';
-import { CURRENCIES, formatMoney, LedgerStore, summarize } from '../../finance/src/index.ts';
+import { CURRENCIES, formatMoney, LedgerStore, roas, summarize } from '../../finance/src/index.ts';
 import { INTEGRATIONS, OpenBotExecutor } from '../../integrations/src/index.ts';
 import { NOTE_TYPE_NAMES, type NoteType, Vault, type VaultActor } from '../../memory/src/index.ts';
+import { requireHuman } from './human.ts';
+import {
+  central,
+  commerce,
+  financeRecommend,
+  improve,
+  logs,
+  routines,
+  tasksOps,
+  tick,
+  workflowsOps,
+} from './ops.ts';
 import {
   createLogger,
   type FmValueLike,
@@ -36,6 +48,7 @@ import {
   type TeamContext,
   tasksProtocol,
 } from './team.ts';
+import { audit, browse, creative, financeExtra, research, tools } from './tools.ts';
 
 interface Args {
   pos: string[];
@@ -178,6 +191,19 @@ const HELP = `MoneyEngine ${VERSION} — Discover. Build. Sell. Scale.
                [--infra C] [--support C] [--ai C] [--margin-bps N] [--json]
   me finance check-spend --amount C [--spent-today C] [--spent-month C] [--profit C] [--cac C] [--cash C]
   me finance reconcile --from AAAA-MM-DD --to AAAA-MM-DD --external-file export.json
+  me finance unit --price C --cac C [--platform-fee-bps N] [--platform-fixed C] [--tax-bps N] [--refund-bps N]
+               [--infra C] [--support C] [--ai C]   Lucro por venda, ROAS de equilíbrio
+  me finance ads --spend C --impressions N --clicks N --conversions N [--revenue C] [--max-cac C]
+  me finance utm --url U --source S --medium M --campaign C [--content X] [--term T]
+
+  me tools list [--agent ID] [--json] | show <id> | matrix | publish   Catálogo e matriz (configs/tools.json)
+  me research sources | hn "termo" [--tags show_hn] [--recent] | appstore "termo" [--country br]
+              | reviews <idApp> [--country br]     Fontes públicas oficiais ([--json] com fonte e data)
+  me browse <url> [--screenshot arq.png] [--full] [--json]   Lê página pública no Edge (para em captcha)
+  me creative formats | render --template F --formats a,b --out DIR [--name N] [--var k=v ...]
+              | narrate --text "..." --out f.wav | video --images a,b --format ID --out f.mp4
+                [--seconds N] [--audio f.wav] [--captions-file linhas.txt]
+  me audit a11y <url> | --html F | deps | code [--target pasta]
 `;
 
 async function main(argv: string[]): Promise<number> {
@@ -346,10 +372,15 @@ async function main(argv: string[]): Promise<number> {
     case 'tasks': {
       const handled = sub ? tasksProtocol(team, sub, a, rest) : null;
       if (handled !== null) return handled;
+      const handledOps = sub ? tasksOps(team, sub, a, rest) : null;
+      if (handledOps !== null) return handledOps;
+      const approvers = config.limits.approval.approvers;
       const q = queue();
       try {
         switch (sub) {
           case 'add': {
+            const by = flag(a, 'by') ?? 'luis';
+            requireHuman(by, approvers, 'Criar tarefa');
             const t = q.submit(
               {
                 agent: need(a, 'agent'),
@@ -371,7 +402,7 @@ async function main(argv: string[]): Promise<number> {
                   ),
                 },
               },
-              flag(a, 'by') ?? 'luis',
+              by,
             );
             out(`${t.id} ${t.status}${t.approvalReason ? ` (aprovação: ${t.approvalReason})` : ''}`);
             return 0;
@@ -388,21 +419,18 @@ async function main(argv: string[]): Promise<number> {
               out(`${t.id}  ${t.status.padEnd(17)} ${t.priority.padEnd(6)} ${t.agent.padEnd(18)} ${t.title}`);
             return 0;
           }
-          case 'show': {
-            const id = rest[0] ?? '';
-            const t = q.get(id);
-            if (a.flags.json) return json({ task: t, events: q.events(id) });
-            json(t);
-            out('Histórico:');
-            for (const e of q.events(id)) out(`  ${e.at} ${e.kind.padEnd(16)} ${e.actor}: ${e.message}`);
+          case 'cancel': {
+            const by = need(a, 'by');
+            requireHuman(by, approvers, 'Cancelar tarefa');
+            out(q.cancel(rest[0] ?? '', by, need(a, 'reason')).status);
             return 0;
           }
-          case 'cancel':
-            out(q.cancel(rest[0] ?? '', flag(a, 'by') ?? 'luis', need(a, 'reason')).status);
+          case 'requeue': {
+            const by = need(a, 'by');
+            requireHuman(by, approvers, 'Reenfileirar tarefa');
+            out(q.requeue(rest[0] ?? '', by, need(a, 'reason')).status);
             return 0;
-          case 'requeue':
-            out(q.requeue(rest[0] ?? '', need(a, 'by'), need(a, 'reason')).status);
-            return 0;
+          }
           case 'recover': {
             const r = q.recoverExpiredLeases();
             out(`${r.length} tarefa(s) recuperada(s)`);
@@ -428,8 +456,11 @@ async function main(argv: string[]): Promise<number> {
           return 0;
         }
         const id = rest[0] ?? '';
-        if (sub === 'approve') return out(q.approve(id, need(a, 'by'), flag(a, 'note')).status);
-        if (sub === 'reject') return out(q.reject(id, need(a, 'by'), flag(a, 'note')).status);
+        const by = need(a, 'by');
+        if (sub === 'approve' || sub === 'reject')
+          requireHuman(by, config.limits.approval.approvers, sub === 'approve' ? 'Aprovar' : 'Rejeitar');
+        if (sub === 'approve') return out(q.approve(id, by, flag(a, 'note')).status);
+        if (sub === 'reject') return out(q.reject(id, by, flag(a, 'note')).status);
       } finally {
         q.close();
       }
@@ -440,8 +471,10 @@ async function main(argv: string[]): Promise<number> {
       const q = queue();
       try {
         if (sub === 'pause') q.pause(need(a, 'by'), need(a, 'reason'));
-        else if (sub === 'resume') q.resume(need(a, 'by'));
-        else if (sub && sub !== 'status') break;
+        else if (sub === 'resume') {
+          requireHuman(need(a, 'by'), config.limits.approval.approvers, 'Retomar a operação');
+          q.resume(need(a, 'by'));
+        } else if (sub && sub !== 'status') break;
         const p = q.pauseState();
         out(p.paused ? `PAUSADA por ${p.by} em ${p.at}: ${p.reason}` : 'Operação ativa');
         return 0;
@@ -452,6 +485,29 @@ async function main(argv: string[]): Promise<number> {
 
     case 'report':
       return report(team, a);
+    case 'central':
+      return central(team, a);
+    case 'logs':
+      return logs(team, a);
+    case 'routines':
+      return routines(team, sub, a, rest);
+    case 'tick':
+      return tick(team, a);
+    case 'improve':
+      return improve(team, sub, a);
+    case 'commerce':
+      return commerce(team, sub, a);
+
+    case 'research':
+      return research(team, sub, a, rest);
+    case 'browse':
+      return browse(team, a, [sub ?? '', ...rest].filter(Boolean));
+    case 'creative':
+      return creative(team, sub, a);
+    case 'audit':
+      return audit(team, sub, a, rest);
+    case 'tools':
+      return tools(team, sub, a, rest);
 
     case 'run':
       return run(team, a);
@@ -460,12 +516,15 @@ async function main(argv: string[]): Promise<number> {
       return openbot(team, sub, a);
 
     case 'workflows': {
+      const wfOps = sub ? await workflowsOps(team, sub, a, rest) : null;
+      if (wfOps !== null) return wfOps;
       const r = agents();
       const wfs = loadWorkflows(config.rootDir, r);
       if (sub === 'plan') {
         const wf = wfs.find((w) => w.id === rest[0]);
         if (!wf)
           throw new ValidationError(`Workflow desconhecido: ${rest[0]} (${wfs.map((w) => w.id).join(', ')})`);
+        requireHuman('luis', config.limits.approval.approvers, 'Iniciar workflow');
         const q = queue();
         try {
           const params = Object.fromEntries(
@@ -534,6 +593,9 @@ async function main(argv: string[]): Promise<number> {
     }
 
     case 'finance': {
+      const extra = financeExtra(team, sub, a);
+      if (extra !== null) return extra;
+      if (sub === 'recommend') return financeRecommend(team, a);
       if (sub !== 'summary') {
         const handled = finance(team, sub, a, rest);
         if (handled !== null) return handled;
@@ -553,8 +615,22 @@ async function main(argv: string[]): Promise<number> {
           `Receita bruta ${m(s.grossRevenue)} | Receita líquida ${m(s.netRevenue)} | Margem de contribuição ${m(s.contributionMargin)}`,
         );
         out(
-          `Custos fixos ${m(s.fixedCosts)} | Lucro operacional ${m(s.operatingProfit)} | Fluxo de caixa ${m(s.netCashFlow)}`,
+          `Taxas ${m(s.platformFees)} | Impostos ${m(s.taxes)} | Reembolsos ${m(s.refunds)} | Chargebacks ${m(s.chargebacks)}`,
         );
+        out(
+          `Publicidade ${m(s.adSpend)} | IA ${m(s.aiCosts)} | Suporte ${m(s.supportCosts)} | Custos fixos (infraestrutura e outros) ${m(s.fixedCosts)}`,
+        );
+        out(
+          `Lucro operacional ${m(s.operatingProfit)} | Margem de contribuição ${s.contributionMarginBps === null ? '-' : `${s.contributionMarginBps / 100}%`} | Recebido no caixa ${m(s.cashIn)} | Fluxo de caixa ${m(s.netCashFlow)}`,
+        );
+        const r = roas(s.grossRevenue, s.adSpend);
+        out(
+          `ROAS ${r ?? '-'} (indicador; lucro é o número acima). CAC, LTV e recomendação: me finance recommend --product P --from --to`,
+        );
+        if (flag(a, 'current-assets') && flag(a, 'current-liabilities'))
+          out(
+            `Capital de giro ${m(Number(flag(a, 'current-assets')) - Number(flag(a, 'current-liabilities')))}`,
+          );
       } finally {
         store.close();
       }

@@ -35,13 +35,10 @@
   "tools": {
     "required": [
       "MoneyEngine Brain (leitura/escrita via packages/memory)",
-      "fila de tarefas (packages/core)"
+      "fila de tarefas (packages/core)",
+      "me finance summary | max-cac | unit | ads | check-spend | reconcile"
     ],
-    "future": [
-      "Plataforma de pagamentos e checkout (pendente)",
-      "Contabilidade e emissão fiscal (pendente)",
-      "Painel de custos de IA e infraestrutura (pendente)"
-    ]
+    "future": ["Relatórios da Hotmart e do gateway (conta, Etapa 05)"]
   },
   "dependencies": ["traffic-manager"],
   "permissions": {
@@ -104,7 +101,7 @@
       "target": null
     }
   ],
-  "skills": ["moneyengine-brain", "moneyengine-tasks"],
+  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-unit-economics"],
   "qualityCriteria": [
     "Todo número tem fonte; projeções marcadas como hipótese e fora do ledger.",
     "Moedas nunca somadas entre si.",
@@ -125,8 +122,10 @@
     "model": "sonnet",
     "effort": "high",
     "maxTurns": 25,
-    "tools": ["Read", "Grep", "Glob", "Bash"],
+    "tools": ["Read", "Grep", "Glob", "Bash", "Skill"],
     "bash": ["npm run me -- ", "node packages/cli/src/main.ts "],
-    "openbotName": "MoneyEngine Financial Analyst"
-  }
+    "openbotName": "MoneyEngine Financial Analyst",
+    "mcpServers": []
+  },
+  "skillLibrary": ["pricing"]
 }

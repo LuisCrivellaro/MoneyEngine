@@ -1,7 +1,7 @@
 {
   "id": "offer-mining",
-  "name": "Mineração de ofertas",
-  "description": "Encontrar e triar ofertas digitais com sinais de demanda em um nicho e mercado.",
+  "name": "Workflow 01: mineração de ofertas",
+  "description": "Offer Hunter pesquisa, Market Researcher valida demanda, Financial Analyst analisa viabilidade, Auditor verifica evidências, Orchestrator consolida e o Luis escolhe.",
   "status": "defined",
   "params": ["nicho", "mercado"],
   "steps": [
@@ -9,30 +9,89 @@
       "key": "mine",
       "agent": "offer-hunter",
       "type": "offer.mine",
-      "title": "Minerar ofertas em {{nicho}} ({{mercado}})",
+      "title": "Minerar oportunidades em {{nicho}} ({{mercado}})",
+      "objective": "Pesquisar oportunidades em fontes públicas oficiais (me research, me browse), com fonte e data, e pontuar de 0 a 30.",
       "dependsOn": [],
-      "expectedResult": "Notas de oferta no cofre com fonte, data e sinais de escala",
+      "expectedResult": "Lista de oportunidades com problema, público, concorrentes, fonte, data e pontuação",
       "acceptanceCriteria": [
-        "Cada oferta tem fonte e data de captura",
-        "Duplicatas verificadas no cofre antes de registrar",
-        "Nenhuma afirmação de lucro sem evidência"
+        "Toda oportunidade tem URL de fonte e data de coleta",
+        "Pontuação justificada critério a critério",
+        "Duplicatas verificadas no cofre (me brain recall)"
       ],
       "sensitiveActions": [],
       "priority": "normal"
     },
     {
-      "key": "triage",
-      "agent": "offer-hunter",
-      "type": "offer.triage",
-      "title": "Triar ofertas mineradas em {{nicho}}",
+      "key": "demand",
+      "agent": "market-researcher",
+      "type": "offer.validate",
+      "title": "Validar sinais de demanda em {{nicho}}",
+      "objective": "Triangular a demanda das melhores oportunidades em pelo menos duas fontes independentes e mapear concorrentes e preços.",
       "dependsOn": ["mine"],
-      "expectedResult": "Ofertas classificadas (descartar, observar, validar) e handoff ao Market Researcher",
+      "expectedResult": "Sinais de demanda triangulados, concorrentes e preços com fonte",
       "acceptanceCriteria": [
-        "Classificação justificada por oferta",
-        "Handoff criado para as ofertas enviadas à validação"
+        "Cada sinal tem duas fontes ou é marcado como hipótese",
+        "Concorrentes com preço e fonte",
+        "FATO, HIPÓTESE e PREFERÊNCIA separados"
       ],
       "sensitiveActions": [],
       "priority": "normal"
+    },
+    {
+      "key": "viability",
+      "agent": "financial-analyst",
+      "type": "finance.viability",
+      "title": "Analisar viabilidade em {{nicho}}",
+      "objective": "Calcular economia unitária hipotética (me finance unit, max-cac) com custos completos: taxas, impostos, reembolso, IA, infraestrutura e suporte.",
+      "dependsOn": ["demand"],
+      "expectedResult": "Potencial de monetização, custos estimados, CAC máximo e riscos",
+      "acceptanceCriteria": [
+        "Todos os números marcados como hipótese com premissa explícita",
+        "CAC máximo inclui custos variáveis",
+        "Cenários pessimista, base e otimista"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "evidence",
+      "agent": "auditor",
+      "type": "audit.data",
+      "title": "Verificar evidências da mineração em {{nicho}}",
+      "objective": "Conferir se as fontes existem, se os números batem e se nenhuma hipótese foi apresentada como fato.",
+      "dependsOn": ["viability"],
+      "expectedResult": "Parecer de evidências: aprovado, aprovado com ressalvas ou reprovado",
+      "acceptanceCriteria": ["Amostra das fontes conferida", "Divergências listadas", "Parecer explícito"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "consolidate",
+      "agent": "orchestrator",
+      "type": "ops.recommend",
+      "title": "Consolidar oportunidades de {{nicho}} para o Luis",
+      "objective": "Juntar os resultados num relatório curto com pontuação comercial, riscos e recomendação.",
+      "dependsOn": ["evidence"],
+      "expectedResult": "Relatório para decisão com as 3 melhores oportunidades",
+      "acceptanceCriteria": [
+        "Inclui ofertas, fontes, problemas, público, concorrentes, monetização, custos, riscos, pontuação e recomendação",
+        "Ressalvas do Auditor visíveis"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "ceo-choice",
+      "agent": "orchestrator",
+      "type": "ops.approval_request",
+      "title": "Escolha do Luis: oportunidade de {{nicho}}",
+      "objective": "Registrar a escolha do Luis (ou nenhuma). Esta tarefa só roda depois da aprovação dele.",
+      "dependsOn": ["consolidate"],
+      "expectedResult": "Decisão do Luis registrada no cofre",
+      "acceptanceCriteria": ["Decisão registrada com data e motivo"],
+      "sensitiveActions": [],
+      "priority": "normal",
+      "requiresApproval": true
     }
   ]
 }

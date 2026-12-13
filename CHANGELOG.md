@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 (2026-12-13, não publicado)
+
+Etapa 04: ferramentas, skills e MCPs ([ETAPA_04_REPORT.md](ETAPA_04_REPORT.md)).
+
+- `packages/toolkit`: navegação segura (Edge, bloqueio de captcha e de rede interna), fontes de pesquisa oficiais, estúdio de criativos (formatos, HTML → PNG, FFmpeg, voz pt-BR, SRT), auditoria (axe-core, npm audit, Semgrep + regra local) e catálogo de ferramentas.
+- CLI: `me research`, `me browse`, `me creative`, `me audit`, `me tools`, `me finance unit|ads|utm`.
+- `packages/finance/src/metrics.ts`: economia unitária, cenários, payback, métricas de mídia, leitura de conjunto contra o CAC máximo, UTM.
+- 11 skills próprias e 32 de terceiros (commit fixo, licença, `SOURCE.md`); `.mcp.json` (Playwright, Context7).
+- Agentes: `skillLibrary`, ferramenta `Skill`, `runtime.mcpServers`; OpenBot recebe as skills em `.claude/skills` e `.agents/skills` e um guia de MCPs.
+- `configs/tools.json` (55 ferramentas) e notas geradas no cofre (`Vault.writeGeneratedNote`).
+- Teste de segredos cobre skills de terceiros com exceções exatas.
+
 ## 0.3.0 (2026-12-13, não publicado)
 
 Etapa 03: equipe de agentes.

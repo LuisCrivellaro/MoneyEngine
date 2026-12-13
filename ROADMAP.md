@@ -39,11 +39,24 @@ Relatório: [ETAPA_02_REPORT.md](ETAPA_02_REPORT.md).
 
 Relatório: [ETAPA_03_REPORT.md](ETAPA_03_REPORT.md).
 
-## Etapa 04: ferramentas e primeiro ciclo real
+## Etapa 04: ferramentas, skills e MCPs (concluída, com pendências do Luis)
 
-1. Instalar as ferramentas de prioridade alta da [matriz](docs/skills-mcp-matrix.md), com aprovação para o que tiver custo.
-2. Rotina diária do Orchestrator no OpenBot.
-3. Primeiro ciclo real: `offer-mining` → `market-validation` com decisão do Luis registrada.
+- [x] Auditoria do ambiente, do OpenBot e das fontes oficiais de skills e MCPs
+- [x] 11 skills próprias e 32 de terceiros (commit fixo, licença, regras do MoneyEngine acima)
+- [x] MCPs Playwright e Context7 testados; guia de MCP no OpenBot
+- [x] Pesquisa (`me research`, `me browse`), criativos (`me creative`), auditoria (`me audit`), finanças (`unit`, `ads`, `utm`)
+- [x] Catálogo `configs/tools.json` com evidência obrigatória e matriz de capacidades no cofre
+- [x] 12 testes práticos com os agentes reais; defeitos corrigidos
+- [ ] OpenBot: conferir os 12 agentes, `install --apply`, ligar os MCPs (Luis)
+- [ ] Decisões sobre ferramentas com conta ou pagamento (Luis)
+
+Relatório: [ETAPA_04_REPORT.md](ETAPA_04_REPORT.md).
+
+## Etapa 05: primeiro ciclo real
+
+1. Rotina diária do Orchestrator no OpenBot.
+2. Primeiro ciclo real: `offer-mining` → `market-validation` com decisão do Luis registrada.
+3. Hotmart (webhooks de compra, reembolso, chargeback) quando houver produto aprovado.
 
 ## Depois
 
@@ -56,7 +69,7 @@ Relatório: [ETAPA_03_REPORT.md](ETAPA_03_REPORT.md).
 
 ## Próximas ações
 
-1. Luis revisar as Etapas 02 e 03 e autorizar commit/push.
+1. Luis revisar a Etapa 04 e autorizar commit/push.
 2. Abrir o OpenBot, criar os 12 agentes conforme `data/openbot/CRIAR-AGENTES.md` e rodar `npm run me -- openbot install --apply`.
 3. Decidir a conta de provedor de cada agente no OpenBot (ver termos de uso em docs/openbot.md).
 4. Adicionar `CLAUDE_CLI_PATH` ao `.env` se quiser o executor Claude Code.

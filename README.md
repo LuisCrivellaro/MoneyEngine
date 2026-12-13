@@ -148,6 +148,11 @@ npm run me -- ops pause --by luis --reason "revisão"
 npm run me -- products new <slug> --name "Nome"
 npm run me -- integrations status --probe
 npm run me -- finance summary --from 2026-12-01 --to 2026-12-31
+npm run me -- tools matrix                         # o que cada agente pode usar (Etapa 04)
+npm run me -- research appstore "termo" --json     # pesquisa em API pública, com fonte e data
+npm run me -- browse <url> --screenshot data/evidence/x.png
+npm run me -- creative render --template assets/creative-templates/oferta-simples.html --formats meta-feed-square --out data/creative/teste
+npm run me -- audit code --target packages         # Semgrep sem telemetria
 ```
 
 ## Configuração do ambiente
@@ -183,7 +188,8 @@ Resumo; política completa em [SECURITY.md](SECURITY.md).
 | Memória Obsidian (ler, buscar, lembrar, registrar, checkpoint, locks)                 | **Implementada e testada**                                                      |
 | Fila de tarefas, aprovação humana, pausa, recuperação, anti-loop                      | **Implementada e testada**                                                      |
 | Runner e despacho (`me run`) com teto de custo, limite por agente e devolução no limite de uso | **Implementado e testado**; chamada real ao Claude Code feita, conta estava no limite |
-| 12 agentes (prompts, skills, guarda, subagentes do Claude Code)                      | **Definidos e testados**; nenhum executou trabalho real                         |
+| 12 agentes (prompts, skills, guarda, subagentes do Claude Code)                      | **Definidos e testados**; 12 testes práticos como subagentes (Etapa 04); nenhuma execução pela fila ainda |
+| Ferramentas da Etapa 04 (`me research`, `browse`, `creative`, `audit`, `tools`; MCPs Playwright e Context7; 46 skills) | **Implementadas e testadas** com evidência; catálogo em `configs/tools.json` |
 | Protocolo de comunicação (delegar, mensagem, resultado padronizado, duplicidade)     | **Implementado e testado**                                                      |
 | 11 workflows (incluindo o ciclo comercial de 16 etapas)                              | **Definidos e testados** com dados de teste; nunca executados por agentes reais |
 | Política financeira, CAC máximo, checagem de gasto, reconciliação                    | **Implementados e testados**; política em rascunho (nenhum gasto autorizado)    |
@@ -199,7 +205,9 @@ Resumo; política completa em [SECURITY.md](SECURITY.md).
 
 ## Limitações conhecidas
 
-- Nenhum agente executou trabalho real: falta criar os agentes no OpenBot (só pelo app) ou rodar o executor Claude Code fora do limite de uso da conta.
+- Nenhum agente executou trabalho real pela fila: falta conferir os agentes no OpenBot (só pelo app) ou configurar `CLAUDE_CLI_PATH` para o executor Claude Code.
+- O feed de avaliações da App Store é intermitente; o fallback é ler a página pública (`me browse`).
+- Ferramentas com conta ou pagamento (APIs de anúncios, Firecrawl, ElevenLabs, IA de imagem/vídeo) estão pendentes: veja `npm run me -- tools list`.
 - O OpenBot não informa custo por execução; esse custo aparece como "não informado" no relatório.
 - Banco local SQLite serve para uma máquina; operação em várias máquinas exige o Postgres planejado.
 - Valores em moedas diferentes não são convertidos (cada moeda tem seu resumo).
@@ -213,11 +221,11 @@ Resumo; versão completa em [ROADMAP.md](ROADMAP.md).
 1. **Etapa 01** (concluída): MoneyEngine Brain.
 2. **Etapa 02** (concluída): fundação e arquitetura.
 3. **Etapa 03** (concluída, com pendências do Luis): equipe de 12 agentes, protocolos, OpenBot e controles financeiros.
-4. **Etapa 04**: instalação de skills e ferramentas por agente e primeiro ciclo real de mineração e validação.
-4. Primeiras ofertas mineradas e validadas, com decisão do Luis.
-5. Primeiro produto, funil e conexão Hotmart (com aprovação).
-6. Tráfego com orçamento e limite de prejuízo aprovados; análise de lucro real.
-7. Central de comando web e migração para Postgres quando o volume pedir.
+4. **Etapa 04** (concluída, com pendências do Luis): skills, MCPs e ferramentas por agente ([relatório](ETAPA_04_REPORT.md)).
+5. **Etapa 05**: primeiro ciclo real de mineração e validação, com decisão do Luis.
+6. Primeiro produto, funil e conexão Hotmart (com aprovação).
+7. Tráfego com orçamento e limite de prejuízo aprovados; análise de lucro real.
+8. Central de comando web e migração para Postgres quando o volume pedir.
 
 ## Licença
 

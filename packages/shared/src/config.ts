@@ -18,7 +18,10 @@ export interface OperationLimits {
     maxGlobalConcurrency: number;
   };
   approval: {
+    /** Nível 2: ações que só acontecem com aprovação do Luis. */
     sensitiveActions: string[];
+    /** Nível 3: ações que nenhum agente executa, nem com aprovação (o Luis faz fora do sistema). */
+    restrictedActions: string[];
     costApprovalThresholdCents: number;
     approvers: string[];
     /** Agentes que podem pausar a operação em emergência (retomar é só humano). */
@@ -113,6 +116,7 @@ export function parseLimits(raw: unknown): OperationLimits {
     },
     approval: {
       sensitiveActions: strArray(a.sensitiveActions, 'approval.sensitiveActions', { min: 1 }),
+      restrictedActions: strArray(a.restrictedActions ?? [], 'approval.restrictedActions'),
       costApprovalThresholdCents: num(a, 'costApprovalThresholdCents', 'approval'),
       approvers: strArray(a.approvers, 'approval.approvers', { min: 1 }),
       emergencyPausers: strArray(a.emergencyPausers ?? [], 'approval.emergencyPausers'),
@@ -129,6 +133,8 @@ export function parseLimits(raw: unknown): OperationLimits {
       defaultMaxCacCents: num(f, 'defaultMaxCacCents', 'finance'),
     },
   };
+  const both = limits.approval.sensitiveActions.filter((s) => limits.approval.restrictedActions.includes(s));
+  if (both.length) throw new ConfigError(`approval: ações em nível 2 e 3 ao mesmo tempo: ${both.join(', ')}`);
   if (limits.tasks.defaultMaxAttempts > limits.tasks.maxAttemptsCap)
     throw new ConfigError('tasks.defaultMaxAttempts não pode passar de tasks.maxAttemptsCap');
   return limits;

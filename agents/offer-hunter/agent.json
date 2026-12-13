@@ -33,12 +33,16 @@
     "required": [
       "MoneyEngine Brain (leitura/escrita via packages/memory)",
       "fila de tarefas (packages/core)",
-      "pesquisa web"
+      "pesquisa web",
+      "me research (HN, App Store, avaliações)",
+      "me browse (Edge local)",
+      "MCP playwright"
     ],
     "future": [
-      "Meta Ad Library (pendente)",
-      "Ferramenta de espionagem de anúncios (pendente)",
-      "Marketplaces de infoprodutos (pendente)"
+      "Meta Ad Library API (conta Meta + verificação, pendente)",
+      "TikTok Commercial Content API (pendente)",
+      "Product Hunt API (token, pendente)",
+      "Reddit Data API (pendente)"
     ]
   },
   "dependencies": [],
@@ -54,7 +58,7 @@
     "Faz apenas triagem; nunca compra produtos ou assinaturas de concorrentes.",
     "Nunca registra oferta sem fonte e data de captura.",
     "Não afirma que uma oferta é lucrativa sem evidência; sinais de escala são indício, não prova.",
-    "Definido e testado na Etapa 03; só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
+    "Equipado na Etapa 04 (ferramentas em `me tools list --agent offer-hunter`); só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
   ],
   "completionCriteria": [
     "Cada oferta registrada tem fonte, data e sinais observados.",
@@ -85,7 +89,7 @@
       "target": null
     }
   ],
-  "skills": ["moneyengine-brain", "moneyengine-tasks"],
+  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-research"],
   "qualityCriteria": [
     "Toda oportunidade tem URL, data de captura e o sinal observado; sem fonte, não entra.",
     "Anúncio antigo é registrado como sinal de interesse, nunca como prova de lucro.",
@@ -106,8 +110,10 @@
     "model": "sonnet",
     "effort": "medium",
     "maxTurns": 40,
-    "tools": ["Read", "Grep", "Glob", "Bash", "WebSearch", "WebFetch"],
+    "tools": ["Read", "Grep", "Glob", "Bash", "WebSearch", "WebFetch", "Skill"],
     "bash": ["npm run me -- ", "node packages/cli/src/main.ts "],
-    "openbotName": "MoneyEngine Offer Hunter"
-  }
+    "openbotName": "MoneyEngine Offer Hunter",
+    "mcpServers": ["playwright"]
+  },
+  "skillLibrary": ["customer-research", "competitor-profiling", "offers", "pricing"]
 }

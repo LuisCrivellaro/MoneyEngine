@@ -20,7 +20,9 @@ Fontes: CLI instalado (`resources/cli/openbot-cli.mjs`), código do app e docume
 |---|---|---|
 | Criar os 12 agentes | Só pelo app (sem rota de criação na API local) | `me openbot setup` gera instruções e guia; o Luis cria no app |
 | Instruções por agente | `AGENTS.md` na raiz do workspace do agente | `me openbot install --apply` copia o AGENTS.md gerado (nunca sobrescreve um feito à mão) |
-| Skills | `<workspace>/.claude/skills` e `.agents/skills` | as três skills `moneyengine-*` vão junto na instalação |
+| Skills | Pasta lida depende do provedor: ChatGPT/Codex e Grok leem `.agents/skills`; Claude lê `.claude/skills`; Gemini lê `.gemini/skills` + `.agents/skills` | a instalação copia as skills do agente (comuns + papel + biblioteca) para `.claude/skills` **e** `.agents/skills`, então funciona com ChatGPT e Claude |
+| MCP | Só pela interface: catálogo de plugins ou "Connect to a custom MCP" (STDIO/HTTP), liberado por agente. Não lê `.mcp.json` | o Luis liga context7 (catálogo) e playwright (STDIO) para os agentes da tabela em `CRIAR-AGENTES.md`; sem MCP, os agentes usam `me browse`/`me research` |
+| Navegador e Computer Use | Navegador próprio dos agentes e Computer Use por agente | não habilitados pelo MoneyEngine; ligar só com decisão do Luis |
 | Execução por script | API local `127.0.0.1` com token, por agente, desligada por padrão ("Local scripts") | `OpenBotExecutor` usa a CLI oficial; o token nunca é lido pelo MoneyEngine |
 | Idempotência | `clientMessageId` por 24 h | chave `<tarefa>:<tentativa>` |
 | Comunicação entre agentes | `send_message`, canais com dono e delegação | **não usado para delegar**: delegação passa pela fila (limites e aprovações) |
@@ -39,6 +41,7 @@ Limitações confirmadas: não há criação de agente por API; rotinas não tê
 1. `npm run me -- openbot setup` gera `data/openbot/` (ignorado pelo git) com `CRIAR-AGENTES.md`, um `AGENTS.md` e as skills por agente.
 2. No app, crie os 12 agentes com os nomes da tabela de `CRIAR-AGENTES.md` (ex.: "MoneyEngine Offer Hunter"). Modo **Ask first**. Ligue **Local scripts** em cada um.
 3. `npm run me -- openbot install` (simulação) e `npm run me -- openbot install --apply`.
+3a. MCPs (opcional, recomendado): siga a seção "MCPs no OpenBot" de `CRIAR-AGENTES.md`. Rejeitado: o plugin Obsidian do catálogo (contornaria o lock e a guarda de segredos do `me brain`).
 4. `npm run me -- openbot status` confirma os 12.
 5. Teste com uma tarefa simples: `npm run me -- tasks add --agent customer-success --type support.answer_kb --title "..." --objective "..."` e `npm run me -- run --executor openbot --agent customer-success`.
 6. Rotina recorrente (opcional, decisão do Luis): no agente "MoneyEngine Orchestrator", rotina diária que executa `npm run me -- run --executor openbot --limit 3` e depois `npm run me -- report --save`. Use `checkScript` com `npm run me -- tasks list --status ready --json` para não acordar o modelo quando a fila estiver vazia.

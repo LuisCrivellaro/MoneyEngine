@@ -1,0 +1,1566 @@
+{
+  "version": 1,
+  "updatedOn": "2026-12-13",
+  "tools": [
+    {
+      "version": null,
+      "features": ["Busca por termo", "Filtro show_hn/ask_hn/story", "Saída JSON com fonte e data"],
+      "dependencies": [],
+      "alternatives": ["WebSearch site:news.ycombinator.com"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "me-research-hn",
+      "name": "me research hn (Hacker News)",
+      "kind": "comando_me",
+      "category": "Pesquisa",
+      "url": "https://hn.algolia.com/api",
+      "agents": ["offer-hunter", "market-researcher", "organic-growth"],
+      "usage": "npm run me -- research hn \"termo\" --tags show_hn --json",
+      "license": "Código próprio; API pública do Algolia/HN",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Bash",
+        "openbot": "Terminal (Local scripts)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "`research hn \"notion template\" --tags show_hn --limit 5` devolveu 5 resultados reais"
+      }
+    },
+    {
+      "version": null,
+      "features": ["Apps por termo e país", "Preço, nota, nº de avaliações, desenvolvedor"],
+      "dependencies": [],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "me-research-appstore",
+      "name": "me research appstore (iTunes Search API)",
+      "kind": "comando_me",
+      "category": "Pesquisa",
+      "url": "https://performance-partners.apple.com/search-api",
+      "agents": ["offer-hunter", "market-researcher"],
+      "usage": "npm run me -- research appstore \"termo\" --country br --json",
+      "license": "Código próprio; API pública da Apple",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Bash",
+        "openbot": "Terminal (Local scripts)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "`research appstore \"planner financeiro\"` devolveu Fleur, Mobills, Ser Planner, MoneyNote, Organizze"
+      },
+      "notes": "Limite aproximado de 20 chamadas por minuto."
+    },
+    {
+      "version": null,
+      "features": ["Distribuição de notas", "Avaliações 1–2★"],
+      "dependencies": [],
+      "alternatives": ["me browse https://apps.apple.com/br/app/id<id> (testado com Organizze, funcionou)"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "me-research-reviews",
+      "name": "me research reviews (RSS de avaliações da Apple)",
+      "kind": "comando_me",
+      "category": "Pesquisa",
+      "url": "https://itunes.apple.com/br/rss/customerreviews/id=<id>/json",
+      "agents": ["offer-hunter", "market-researcher", "customer-success"],
+      "usage": "npm run me -- research reviews <idApp> --country br --json (campo sourceUnavailable)",
+      "license": "Código próprio; feed público da Apple",
+      "status": "gratuita_limitada",
+      "environments": {
+        "claudeCode": "Bash",
+        "openbot": "Terminal (Local scripts)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "Organizze (677699286, br): 50 avaliações (46% negativas) em duas execuções; Mobills (921838244) e um app dos EUA vieram vazios. Feed intermitente; vazio é sinalizado com sourceUnavailable"
+      },
+      "notes": "Feed da Apple intermitente por app/país. Vazio ≠ \"sem reclamações\": usar me browse na página pública do app."
+    },
+    {
+      "version": null,
+      "features": [
+        "Texto e links da página",
+        "Captura de tela (inteira ou visível)",
+        "Detecta captcha/bloqueio e para",
+        "Contexto temporário sem login"
+      ],
+      "dependencies": ["playwright-core 1.66.0", "Microsoft Edge"],
+      "alternatives": ["MCP playwright", "WebFetch"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente páginas públicas; sem login, sem downloads; caminhos de saída restritos ao repositório",
+      "cost": "Gratuito",
+      "id": "me-browse",
+      "name": "me browse (leitura de página com Edge)",
+      "kind": "comando_me",
+      "category": "Navegação",
+      "url": "https://playwright.dev/",
+      "agents": ["todos"],
+      "usage": "npm run me -- browse <url> [--screenshot data/evidence/<tarefa>/x.png --full] [--json]",
+      "license": "Código próprio; playwright-core Apache-2.0",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Bash",
+        "openbot": "Terminal (Local scripts)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "Leu news.ycombinator.com/show (data/evidence/etapa04/hn-show.png) e a página do Organizze na App Store (appstore-organizze.png)"
+      }
+    },
+    {
+      "version": null,
+      "features": [
+        "10 formatos com zona segura",
+        "Template HTML → PNG em vários formatos",
+        "Vídeo de slides com fade, áudio e SRT",
+        "Narração pt-BR local"
+      ],
+      "dependencies": ["playwright-core + Edge", "FFmpeg 9.0.2", "Windows SAPI (voz Microsoft Maria)"],
+      "alternatives": ["Remotion (pendente)", "Canva (conta)"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Escreve só dentro do repositório (data/creative, data/evidence)",
+      "cost": "Gratuito",
+      "id": "me-creative",
+      "name": "me creative (estúdio local de criativos)",
+      "kind": "comando_me",
+      "category": "Criativos",
+      "url": "https://ffmpeg.org/",
+      "agents": ["creative-producer", "designer", "organic-growth"],
+      "usage": "npm run me -- creative formats | render | narrate | video",
+      "license": "Código próprio",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Bash",
+        "openbot": "Terminal (Local scripts)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "data/evidence/etapa04/criativo: 3 PNG (1080x1080, 1080x1920, 1280x720), voz.wav 12,6 s, demo.mp4 1080x1920 h264+aac 12,6 s, demo.srt. Teste prático do Creative Producer: 4 PNG (2 ângulos), voz.wav 21 s, teste.mp4 1080x1920 21 s + SRT em data/creative/etapa04-teste"
+      }
+    },
+    {
+      "version": "4.14.1",
+      "features": ["WCAG 2.x A/AA", "URL ou HTML local"],
+      "dependencies": ["axe-core 4.14.1", "playwright-core + Edge"],
+      "alternatives": ["Lighthouse (pendente)"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "me-audit-a11y",
+      "name": "me audit a11y (axe-core)",
+      "kind": "comando_me",
+      "category": "Auditoria",
+      "url": "https://github.com/dequelabs/axe-core",
+      "agents": ["auditor", "designer", "product-developer"],
+      "usage": "npm run me -- audit a11y <url> | --html <arquivo>",
+      "license": "MPL-2.0 (axe-core)",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Bash",
+        "openbot": "Terminal (Local scripts)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "example.com: 3 violações moderadas (landmark-one-main, page-has-heading-one, region), 10 regras ok"
+      }
+    },
+    {
+      "version": null,
+      "features": ["Vulnerabilidades por severidade"],
+      "dependencies": [],
+      "alternatives": ["Dependabot (pendente)"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "me-audit-deps",
+      "name": "me audit deps (npm audit)",
+      "kind": "comando_me",
+      "category": "Auditoria",
+      "url": "https://docs.npmjs.com/cli/commands/npm-audit",
+      "agents": ["auditor", "product-developer"],
+      "usage": "npm run me -- audit deps",
+      "license": "Artistic-2.0 (npm)",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Bash",
+        "openbot": "Terminal (Local scripts)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "Repositório: 0 vulnerabilidades (info/low/moderate/high/critical = 0)"
+      }
+    },
+    {
+      "version": "1.189.0",
+      "features": [
+        "OWASP Top 10",
+        "Segredos",
+        "TypeScript",
+        "nodejsscan",
+        "Regras locais (configs/semgrep/moneyengine.yml): injeção de comando via child_process",
+        "--metrics off (sem telemetria)"
+      ],
+      "dependencies": ["uv/uvx 0.11.9", "Python 3.12"],
+      "alternatives": ["security-audit (skill, revisão manual)", "Gitleaks (pendente)"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "me-audit-code",
+      "name": "me audit code (Semgrep via uvx)",
+      "kind": "comando_me",
+      "category": "Auditoria",
+      "url": "https://semgrep.dev/",
+      "agents": ["auditor", "product-developer"],
+      "usage": "npm run me -- audit code --target <pasta> [--include-ignored]",
+      "license": "LGPL-2.1-or-later (motor); regras do registro sob a Semgrep Rules License",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Bash",
+        "openbot": "Terminal (Local scripts)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "Controle positivo data/evidence/etapa04/semgrep-fixture: 9 achados (2 injeções de comando, eval, XSS). packages/: 44 arquivos, 0 achados após revisar 3 falsos positivos (nosemgrep com justificativa). Pastas test/ ficam fora por padrão do Semgrep"
+      },
+      "notes": "Os conjuntos públicos não pegavam exec com template string (achado do Auditor no teste prático); por isso a regra local. Primeira execução baixa o Semgrep (~25 s)."
+    },
+    {
+      "version": null,
+      "features": [
+        "Lucro por venda e ROAS de equilíbrio",
+        "CPM/CTR/CPC/CPA/ROAS e leitura do conjunto",
+        "UTM padronizada",
+        "CAC máximo",
+        "Checagem de gasto contra a política"
+      ],
+      "dependencies": [],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "me-finance",
+      "name": "me finance (unit, ads, utm, max-cac, check-spend)",
+      "kind": "comando_me",
+      "category": "Finanças",
+      "url": "packages/finance",
+      "agents": ["financial-analyst", "traffic-manager", "market-researcher", "orchestrator", "auditor"],
+      "usage": "npm run me -- finance unit | ads | utm | max-cac | check-spend | summary | reconcile",
+      "license": "Código próprio",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Bash",
+        "openbot": "Terminal (Local scripts)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "10 testes de packages/finance/test/metrics.test.ts com valores calculados à mão (lucro 4364, ROAS de equilíbrio 1,32, CPA 2500)"
+      },
+      "notes": "Bid Cap não impede prejuízo: a leitura usa gasto acumulado contra CAC máximo."
+    },
+    {
+      "version": null,
+      "features": ["Lista por agente", "Matriz de capacidades", "Publicação no cofre"],
+      "dependencies": [],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "me-tools",
+      "name": "me tools (catálogo e matriz de capacidades)",
+      "kind": "comando_me",
+      "category": "Operação",
+      "url": "configs/tools.json",
+      "agents": ["todos"],
+      "usage": "npm run me -- tools list [--agent id] | show <id> | matrix | publish",
+      "license": "Código próprio",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Bash",
+        "openbot": "Terminal (Local scripts)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "`tools matrix` e `tools publish` gravaram Biblioteca de Ferramentas e Matriz de Capacidades no cofre"
+      }
+    },
+    {
+      "version": "0.0.87",
+      "features": [
+        "25 ferramentas: navegar, clicar, digitar, rolar, capturar, ler acessibilidade",
+        "Edge headless isolado"
+      ],
+      "dependencies": ["Node 24", "Microsoft Edge"],
+      "alternatives": ["me browse"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Perfil isolado e temporário (--isolated); sem login; saída em data/playwright",
+      "cost": "Gratuito",
+      "id": "mcp-playwright",
+      "name": "MCP Playwright (@playwright/mcp)",
+      "kind": "mcp",
+      "category": "Navegação",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "agents": [
+        "offer-hunter",
+        "market-researcher",
+        "designer",
+        "product-developer",
+        "creative-producer",
+        "auditor"
+      ],
+      "usage": "Ferramentas mcp__playwright__* (ex.: browser_navigate, browser_snapshot)",
+      "license": "Apache-2.0",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": ".mcp.json do projeto (aprovar na 1ª sessão interativa)",
+        "openbot": "Pendente: Luis cadastra como MCP customizado STDIO (guia CRIAR-AGENTES.md)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "Handshake MCP real: servidor Playwright 1.66.0, 25 ferramentas; browser_navigate em example.com leu o título"
+      }
+    },
+    {
+      "version": "4.9.9",
+      "features": ["resolve-library-id", "query-docs com versão atual"],
+      "dependencies": [],
+      "alternatives": ["WebFetch na documentação oficial"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Envia o nome da biblioteca e a pergunta ao serviço Context7 (não enviar código privado nem dados)",
+      "cost": "Gratuito sem chave, com limite de taxa",
+      "id": "mcp-context7",
+      "name": "MCP Context7 (documentação atualizada)",
+      "kind": "mcp",
+      "category": "Desenvolvimento",
+      "url": "https://github.com/upstash/context7",
+      "agents": ["product-developer", "designer", "auditor"],
+      "usage": "Ferramentas mcp__context7__* (\"use context7\")",
+      "license": "MIT (servidor)",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": ".mcp.json do projeto (HTTP)",
+        "openbot": "Pendente: ativar o plugin Context7 no catálogo do OpenBot"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "HTTP 200, servidor Context7 4.9.9; resolve-library-id(\"next.js\") devolveu /vercel/next.js"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["gh CLI (funcional)"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Exigiria token pessoal (PAT) com escopo mínimo",
+      "cost": "Gratuito",
+      "id": "mcp-github",
+      "name": "GitHub MCP Server",
+      "kind": "mcp",
+      "category": "Desenvolvimento",
+      "url": "https://github.com/github/github-mcp-server",
+      "agents": ["product-developer", "auditor"],
+      "usage": "Não configurado",
+      "license": "MIT",
+      "status": "depende_autenticacao",
+      "environments": {
+        "claudeCode": "Não configurado",
+        "openbot": "Não configurado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: exige PAT; gh CLI já cobre a leitura necessária"
+      }
+    },
+    {
+      "version": "3.43.1",
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["me browse", "MCP playwright", "WebFetch"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Exigiria chave de API (FIRECRAWL_API_KEY)",
+      "cost": "Plano gratuito com créditos limitados; depois pago",
+      "id": "mcp-firecrawl",
+      "name": "Firecrawl MCP",
+      "kind": "mcp",
+      "category": "Pesquisa",
+      "url": "https://github.com/firecrawl/firecrawl-mcp-server",
+      "agents": ["offer-hunter", "market-researcher"],
+      "usage": "Não configurado",
+      "license": "MIT",
+      "status": "depende_api",
+      "environments": {
+        "claudeCode": "Não configurado",
+        "openbot": "Não configurado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: exige conta e chave"
+      }
+    },
+    {
+      "version": "3.7.2",
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["npm run me -- brain ..."],
+      "updatedOn": "2026-12-13",
+      "permissions": "Escrita direta no cofre via Local REST API",
+      "cost": "Gratuito",
+      "id": "mcp-obsidian",
+      "name": "Obsidian MCP (catálogo do OpenBot)",
+      "kind": "mcp",
+      "category": "Memória",
+      "url": "https://www.npmjs.com/package/obsidian-mcp-server",
+      "agents": ["orchestrator"],
+      "usage": "Não usar",
+      "license": "Apache-2.0",
+      "status": "rejeitada",
+      "environments": {
+        "claudeCode": "Não usar",
+        "openbot": "Não ativar"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Rejeitado sem teste"
+      },
+      "notes": "Contornaria o lock, a escrita atômica, a checagem de segredos e os escopos de escrita do `me brain`."
+    },
+    {
+      "version": "1.66.0",
+      "features": [],
+      "dependencies": ["Microsoft Edge (já instalado)"],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "playwright-core",
+      "name": "playwright-core + Microsoft Edge",
+      "kind": "biblioteca",
+      "category": "Navegação",
+      "url": "https://playwright.dev/",
+      "agents": ["todos"],
+      "usage": "Base de me browse, me creative render e me audit a11y",
+      "license": "Apache-2.0",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "devDependency",
+        "openbot": "devDependency (via comandos me)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "Usado nos testes de me browse, me creative render e me audit a11y"
+      },
+      "notes": "Sem download de navegador: usa o Edge do sistema (channel msedge)."
+    },
+    {
+      "version": "9.0.2",
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["Remotion (pendente)"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "kind": "cli",
+      "category": "Criativos",
+      "url": "https://ffmpeg.org/",
+      "agents": ["creative-producer", "organic-growth"],
+      "usage": "Via me creative video (MONEYENGINE_FFMPEG_PATH opcional)",
+      "license": "GPL (build gyan.dev full)",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "PATH do sistema",
+        "openbot": "PATH do sistema"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "demo.mp4 1080x1920, h264 + aac, 12,6 s"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["ElevenLabs (pago, pendente)"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "windows-sapi",
+      "name": "Voz do Windows (Microsoft Maria, pt-BR)",
+      "kind": "nativa",
+      "category": "Criativos",
+      "url": "https://learn.microsoft.com/dotnet/api/system.speech.synthesis",
+      "agents": ["creative-producer"],
+      "usage": "npm run me -- creative narrate --text-file roteiro.txt --out voz.wav",
+      "license": "Componente do Windows",
+      "status": "gratuita_limitada",
+      "environments": {
+        "claudeCode": "Bash/PowerShell",
+        "openbot": "Terminal (Local scripts)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "voz.wav de 12,6 s gerado a partir de roteiro em pt-BR"
+      },
+      "notes": "Soa robótica: serve para rascunho e demonstração."
+    },
+    {
+      "version": "2.103.3",
+      "features": [],
+      "dependencies": [],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Conta do Luis já autenticada; agentes só leem. Push, PR e issues só com autorização",
+      "cost": "Gratuito",
+      "id": "gh-cli",
+      "name": "GitHub CLI (gh)",
+      "kind": "cli",
+      "category": "Desenvolvimento",
+      "url": "https://cli.github.com/",
+      "agents": ["product-developer", "auditor"],
+      "usage": "gh repo view, gh issue list, gh pr view (leitura)",
+      "license": "MIT",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Bash (pede aprovação)",
+        "openbot": "Terminal (Ask first)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "`gh repo view LuisCrivellaro/MoneyEngine` devolveu nome, visibilidade e branch padrão"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": ["Python 3.12"],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "ui-ux-pro-max-search",
+      "name": "Busca do ui-ux-pro-max (Python local)",
+      "kind": "cli",
+      "category": "Design",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "agents": ["designer"],
+      "usage": "python .claude/skills/ui-ux-pro-max/scripts/search.py \"consulta\" --domain style|color|typography|ux",
+      "license": "MIT",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Bash",
+        "openbot": "Terminal (Local scripts)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "search.py \"fintech dashboard\" --domain color devolveu 3 paletas com contraste"
+      }
+    },
+    {
+      "version": "13.8.0",
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["me audit a11y"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "lighthouse",
+      "name": "Lighthouse",
+      "kind": "cli",
+      "category": "Auditoria",
+      "url": "https://github.com/GoogleChrome/lighthouse",
+      "agents": ["auditor", "product-developer"],
+      "usage": "Ainda sem comando me",
+      "license": "Apache-2.0",
+      "status": "pendente",
+      "environments": {
+        "claudeCode": "Não instalado",
+        "openbot": "Não instalado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: entra quando houver página publicada para medir"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["me audit code (Semgrep p/secrets)", "guarda de segredos do me brain"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "kind": "cli",
+      "category": "Auditoria",
+      "url": "https://github.com/gitleaks/gitleaks",
+      "agents": ["auditor"],
+      "usage": "Não instalado",
+      "license": "MIT",
+      "status": "pendente",
+      "environments": {
+        "claudeCode": "Não instalado",
+        "openbot": "Não instalado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: exige instalação global (winget); aguardando aprovação do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["me audit deps"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "dependabot",
+      "name": "Dependabot",
+      "kind": "referencia",
+      "category": "Auditoria",
+      "url": "https://docs.github.com/code-security/dependabot",
+      "agents": ["auditor"],
+      "usage": "Arquivo .github/dependabot.yml",
+      "license": "Serviço do GitHub",
+      "status": "pendente",
+      "environments": {
+        "claudeCode": "n/a",
+        "openbot": "n/a"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Só funciona depois do push autorizado"
+      }
+    },
+    {
+      "version": "4.0.549",
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["me creative video"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "remotion",
+      "name": "Remotion",
+      "kind": "biblioteca",
+      "category": "Criativos",
+      "url": "https://www.remotion.dev/",
+      "agents": ["creative-producer"],
+      "usage": "Não instalado",
+      "license": "Remotion License (gratuita para pessoa física e empresas de até 3 pessoas)",
+      "status": "pendente",
+      "environments": {
+        "claudeCode": "Não instalado",
+        "openbot": "Não instalado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não instalado: slides com FFmpeg cobrem a necessidade atual"
+      },
+      "notes": "Skill remotion-license rejeitada (direciona compra). Reavaliar se a empresa crescer além de 3 pessoas."
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "websearch-webfetch",
+      "name": "WebSearch / WebFetch (conforme as ferramentas do agente)",
+      "kind": "nativa",
+      "category": "Pesquisa",
+      "url": "https://docs.anthropic.com/claude-code",
+      "agents": [
+        "offer-hunter",
+        "market-researcher",
+        "organic-growth",
+        "traffic-manager",
+        "designer",
+        "product-developer",
+        "auditor"
+      ],
+      "usage": "Ferramentas nativas do Claude Code",
+      "license": "Incluída no Claude Code",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Nativa",
+        "openbot": "Equivalente: navegador próprio do OpenBot e busca do provedor (ChatGPT)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "Usadas na pesquisa da Etapa 04 (fontes, licenças, versões)"
+      }
+    },
+    {
+      "version": null,
+      "features": [
+        "brain, tasks, compliance",
+        "research, creative-studio, paid-traffic, unit-economics, support, organic",
+        "quality-audit, orchestration, product-stack, design-system, offer-copy"
+      ],
+      "dependencies": [],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "skills-moneyengine",
+      "name": "Skills próprias do MoneyEngine (14)",
+      "kind": "skill",
+      "category": "Método",
+      "url": ".claude/skills/moneyengine-*",
+      "agents": ["todos"],
+      "usage": "Pré-carregadas no papel do agente (skills) ou sob demanda (skillLibrary)",
+      "license": "Própria",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Disponível (.claude/skills, sob demanda pela ferramenta Skill)",
+        "openbot": "Copiada para .claude/skills e .agents/skills do workspace (após `me openbot install --apply`)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "Reconhecidas pelo Claude Code (aparecem na lista de skills da sessão); AgentRegistry valida que cada skill citada existe"
+      }
+    },
+    {
+      "version": null,
+      "features": [
+        "copywriting, copy-editing, cro, offers, pricing, emails",
+        "ads, ad-creative, conversion-tracking, analytics, attribution, ab-testing",
+        "seo-audit, ai-seo, schema, content-strategy, social, launch, lead-magnets",
+        "customer-research, competitor-profiling, onboarding, churn-prevention, product-marketing, marketing-psychology"
+      ],
+      "dependencies": [],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "skills-marketingskills",
+      "name": "Marketing Skills (coreyhaines31, 25 skills)",
+      "kind": "skill",
+      "category": "Marketing",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "agents": [
+        "copywriter",
+        "traffic-manager",
+        "organic-growth",
+        "customer-success",
+        "market-researcher",
+        "offer-hunter",
+        "designer",
+        "financial-analyst"
+      ],
+      "usage": "Sob demanda; regras do MoneyEngine prevalecem",
+      "license": "MIT",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Disponível (.claude/skills, sob demanda pela ferramenta Skill)",
+        "openbot": "Copiada para .claude/skills e .agents/skills do workspace (após `me openbot install --apply`)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "Reconhecidas pelo Claude Code; linhas de parceiros pagos (◆) removidas e registradas em SOURCE.md"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["impeccable (rejeitada)", "taste-skill (rejeitada)"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "skills-design",
+      "name": "Skills de design (frontend-design, web-design-guidelines, ui-ux-pro-max)",
+      "kind": "skill",
+      "category": "Design",
+      "url": "https://github.com/anthropics/skills",
+      "agents": ["designer", "product-developer", "creative-producer", "auditor"],
+      "usage": "Sob demanda",
+      "license": "Apache-2.0 (Anthropic) / MIT (Vercel, ui-ux-pro-max)",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Disponível (.claude/skills, sob demanda pela ferramenta Skill)",
+        "openbot": "Copiada para .claude/skills e .agents/skills do workspace (após `me openbot install --apply`)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "Reconhecidas pelo Claude Code; busca local do ui-ux-pro-max executada"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "skills-engineering",
+      "name": "Skills de engenharia (react-best-practices, composition-patterns, supabase-postgres, security-audit)",
+      "kind": "skill",
+      "category": "Desenvolvimento",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "agents": ["product-developer", "auditor"],
+      "usage": "Sob demanda; security-audit só no modo revisão de diff (auditoria completa = aprovação de custo)",
+      "license": "MIT (Vercel, Supabase, Cloudflare)",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Disponível (.claude/skills, sob demanda pela ferramenta Skill)",
+        "openbot": "Copiada para .claude/skills e .agents/skills do workspace (após `me openbot install --apply`)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-13",
+        "evidence": "Reconhecidas pelo Claude Code"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["Consulta assistida na página pública da biblioteca"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Conta Meta com verificação de identidade",
+      "cost": "Gratuito ou com plano gratuito, exige conta",
+      "id": "meta-ad-library-api",
+      "name": "Meta Ad Library API",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://www.facebook.com/ads/library/api",
+      "agents": ["offer-hunter", "market-researcher"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_autenticacao",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Conta Meta com verificação de identidade. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["Creative Center assistido"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Conta de desenvolvedor e aprovação",
+      "cost": "Gratuito ou com plano gratuito, exige conta",
+      "id": "tiktok-commercial-api",
+      "name": "TikTok Commercial Content API / Creative Center",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://developers.tiktok.com/products/commercial-content-api",
+      "agents": ["offer-hunter", "creative-producer"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_autenticacao",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Conta de desenvolvedor e aprovação. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["me browse na página pública"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Token de desenvolvedor",
+      "cost": "Gratuito ou com plano gratuito, exige conta",
+      "id": "product-hunt-api",
+      "name": "Product Hunt API",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://api.producthunt.com/v2/docs",
+      "agents": ["offer-hunter"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_autenticacao",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Token de desenvolvedor. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["WebSearch site:reddit.com"],
+      "updatedOn": "2026-12-13",
+      "permissions": "App registrado e aceite dos termos",
+      "cost": "Gratuito ou com plano gratuito, exige conta",
+      "id": "reddit-api",
+      "name": "Reddit Data API",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://www.reddit.com/dev/api",
+      "agents": ["offer-hunter", "market-researcher"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_autenticacao",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: App registrado e aceite dos termos. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["Google Trends assistido (pytrends rejeitado)"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Acesso alfa por inscrição",
+      "cost": "Gratuito ou com plano gratuito, exige conta",
+      "id": "google-trends-api",
+      "name": "Google Trends API (alfa)",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://developers.google.com/search/apis/trends",
+      "agents": ["market-researcher", "organic-growth"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_autenticacao",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Acesso alfa por inscrição. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["Exportação manual de relatórios"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Conta de anúncios e app; só leitura na 1ª fase",
+      "cost": "Gratuito ou com plano gratuito, exige conta",
+      "id": "meta-marketing-api",
+      "name": "Meta Marketing API",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://developers.facebook.com/docs/marketing-apis",
+      "agents": ["traffic-manager"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_autenticacao",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Conta de anúncios e app; só leitura na 1ª fase. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["Exportação manual"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Conta e developer token",
+      "cost": "Gratuito ou com plano gratuito, exige conta",
+      "id": "google-ads-api",
+      "name": "Google Ads API",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://developers.google.com/google-ads/api",
+      "agents": ["traffic-manager"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_autenticacao",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Conta e developer token. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["Exportação manual"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Conta de anúncios",
+      "cost": "Gratuito ou com plano gratuito, exige conta",
+      "id": "tiktok-marketing-api",
+      "name": "TikTok Marketing API",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://business-api.tiktok.com/portal/docs",
+      "agents": ["traffic-manager"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_autenticacao",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Conta de anúncios. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["E-mail"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Conta Meta e número verificado; mensagens pagas por conversa",
+      "cost": "Gratuito ou com plano gratuito, exige conta",
+      "id": "whatsapp-business",
+      "name": "WhatsApp Business Platform",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://developers.facebook.com/docs/whatsapp",
+      "agents": ["customer-success"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_autenticacao",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Conta Meta e número verificado; mensagens pagas por conversa. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["E-mail da plataforma de venda"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Conta e domínio verificado; plano gratuito limitado",
+      "cost": "Gratuito ou com plano gratuito, exige conta",
+      "id": "email-transacional",
+      "name": "E-mail transacional (Resend ou Brevo)",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://resend.com/docs",
+      "agents": ["customer-success", "copywriter"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_autenticacao",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Conta e domínio verificado; plano gratuito limitado. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["Postgres local"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Conta (plano gratuito)",
+      "cost": "Gratuito ou com plano gratuito, exige conta",
+      "id": "supabase",
+      "name": "Supabase",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://supabase.com/docs",
+      "agents": ["product-developer"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_autenticacao",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Conta (plano gratuito). Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["Arquivo estático entregue pela plataforma"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Conta (plano gratuito); deploy = aprovação",
+      "cost": "Gratuito ou com plano gratuito, exige conta",
+      "id": "hospedagem",
+      "name": "Cloudflare Pages/Workers ou Vercel",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://developers.cloudflare.com/pages/",
+      "agents": ["product-developer"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_autenticacao",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Conta (plano gratuito); deploy = aprovação. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["Publicação manual pelo Luis"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Conta e conexão das redes",
+      "cost": "Gratuito ou com plano gratuito, exige conta",
+      "id": "agendador-social",
+      "name": "Agendador de redes (Buffer, Metricool ou Postiz)",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://buffer.com/developers",
+      "agents": ["organic-growth"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_autenticacao",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Conta e conexão das redes. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["seo-audit manual"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Site publicado e verificado",
+      "cost": "Gratuito ou com plano gratuito, exige conta",
+      "id": "search-console",
+      "name": "Google Search Console",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://search.google.com/search-console",
+      "agents": ["organic-growth", "auditor"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_autenticacao",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Site publicado e verificado. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["me creative render (HTML → PNG)"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Conta",
+      "cost": "Gratuito ou com plano gratuito, exige conta",
+      "id": "figma-canva",
+      "name": "Figma / Canva",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://www.figma.com/developers",
+      "agents": ["designer", "creative-producer"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_autenticacao",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Conta. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["Voz do Windows (rascunho)"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Plano pago para uso comercial",
+      "cost": "Pago",
+      "id": "elevenlabs",
+      "name": "ElevenLabs (narração)",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://elevenlabs.io/docs",
+      "agents": ["creative-producer"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_pagamento",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Plano pago para uso comercial. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["Templates HTML + FFmpeg"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Créditos pagos",
+      "cost": "Pago",
+      "id": "ia-imagem-video",
+      "name": "Geração de imagem/vídeo por IA (fal, Runway, Higgsfield)",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://fal.ai/docs",
+      "agents": ["creative-producer"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_pagamento",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Créditos pagos. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": ["Estimativa marcada como hipótese"],
+      "updatedOn": "2026-12-13",
+      "permissions": "Assinatura ou créditos",
+      "cost": "Pago",
+      "id": "seo-volume",
+      "name": "Volume de busca (Semrush, Ahrefs, DataForSEO)",
+      "kind": "referencia",
+      "category": "Integração futura",
+      "url": "https://dataforseo.com/apis",
+      "agents": ["organic-growth", "market-researcher"],
+      "usage": "Contrato preparado; não conectado",
+      "license": "Termos do serviço",
+      "status": "depende_pagamento",
+      "environments": {
+        "claudeCode": "Não conectado",
+        "openbot": "Não conectado"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Não testado: Assinatura ou créditos. Decisão do Luis"
+      }
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "pytrends",
+      "name": "pytrends",
+      "kind": "referencia",
+      "category": "Rejeitada",
+      "url": "https://github.com/GeneralMills/pytrends",
+      "agents": ["auditor"],
+      "usage": "Não usar",
+      "license": "n/a",
+      "status": "rejeitada",
+      "environments": {
+        "claudeCode": "Não instalada",
+        "openbot": "Não instalada"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Rejeitada na avaliação"
+      },
+      "notes": "Biblioteca não oficial e sem manutenção; raspa o Google Trends contra os termos"
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "impeccable",
+      "name": "impeccable (skill)",
+      "kind": "referencia",
+      "category": "Rejeitada",
+      "url": "https://github.com/pbakaus/impeccable",
+      "agents": ["auditor"],
+      "usage": "Não usar",
+      "license": "n/a",
+      "status": "rejeitada",
+      "environments": {
+        "claudeCode": "Não instalada",
+        "openbot": "Não instalada"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Rejeitada na avaliação"
+      },
+      "notes": "Baixa binário, envia telemetria e instala hooks"
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "taste-skill",
+      "name": "taste-skill",
+      "kind": "referencia",
+      "category": "Rejeitada",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "agents": ["auditor"],
+      "usage": "Não usar",
+      "license": "n/a",
+      "status": "rejeitada",
+      "environments": {
+        "claudeCode": "Não instalada",
+        "openbot": "Não instalada"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Rejeitada na avaliação"
+      },
+      "notes": "Hook Stop roda script a cada resposta; já existe como plugin global do Luis"
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "playwright-cli",
+      "name": "playwright-cli (skill + CLI)",
+      "kind": "referencia",
+      "category": "Rejeitada",
+      "url": "https://github.com/microsoft/playwright-cli",
+      "agents": ["auditor"],
+      "usage": "Não usar",
+      "license": "n/a",
+      "status": "rejeitada",
+      "environments": {
+        "claudeCode": "Não instalada",
+        "openbot": "Não instalada"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Rejeitada na avaliação"
+      },
+      "notes": "Redundante com o MCP playwright e o me browse; exigiria mais um pacote"
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "espelhos-surge",
+      "name": "Espelhos de skills em *.surge.sh e forks \"superpowers\"",
+      "kind": "referencia",
+      "category": "Rejeitada",
+      "url": "https://skills.sh/",
+      "agents": ["auditor"],
+      "usage": "Não usar",
+      "license": "n/a",
+      "status": "rejeitada",
+      "environments": {
+        "claudeCode": "Não instalada",
+        "openbot": "Não instalada"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Rejeitada na avaliação"
+      },
+      "notes": "Origem não verificável"
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "stealth-browser",
+      "name": "Navegadores anti-detecção / playwright-stealth",
+      "kind": "referencia",
+      "category": "Rejeitada",
+      "url": "https://skills.sh/",
+      "agents": ["auditor"],
+      "usage": "Não usar",
+      "license": "n/a",
+      "status": "rejeitada",
+      "environments": {
+        "claudeCode": "Não instalada",
+        "openbot": "Não instalada"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Rejeitada na avaliação"
+      },
+      "notes": "Servem para burlar detecção de robôs: proibido"
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "eslint-vitest",
+      "name": "ESLint / Vitest",
+      "kind": "referencia",
+      "category": "Rejeitada",
+      "url": "https://eslint.org/",
+      "agents": ["auditor"],
+      "usage": "Não usar",
+      "license": "n/a",
+      "status": "rejeitada",
+      "environments": {
+        "claudeCode": "Não instalada",
+        "openbot": "Não instalada"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Rejeitada na avaliação"
+      },
+      "notes": "Redundantes com biome e node:test"
+    },
+    {
+      "version": null,
+      "features": [],
+      "dependencies": [],
+      "alternatives": [],
+      "updatedOn": "2026-12-13",
+      "permissions": "Somente leitura; sem login; sem gasto",
+      "cost": "Gratuito",
+      "id": "imagemagick-pillow",
+      "name": "ImageMagick / Pillow",
+      "kind": "referencia",
+      "category": "Rejeitada",
+      "url": "https://imagemagick.org/",
+      "agents": ["auditor"],
+      "usage": "Não usar",
+      "license": "n/a",
+      "status": "rejeitada",
+      "environments": {
+        "claudeCode": "Não instalada",
+        "openbot": "Não instalada"
+      },
+      "test": {
+        "result": "nao_testado",
+        "on": null,
+        "evidence": "Rejeitada na avaliação"
+      },
+      "notes": "Redundantes com Playwright (HTML → PNG) + FFmpeg"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "note": "Skills de terceiros copiadas para .claude/skills/<nome> com commit fixo. Atualizar só depois de revisar o diff. Verificação de procedência em 2026-12-13 (ETAPA_04_REPORT.md).",
+  "sources": [
+    {
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0 (LICENSE.txt na pasta de cada skill)",
+      "skills": { "frontend-design": "skills/frontend-design" }
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "license": "MIT (declarada no README e no frontmatter)",
+      "skills": {
+        "web-design-guidelines": "skills/web-design-guidelines",
+        "react-best-practices": "skills/react-best-practices",
+        "composition-patterns": "skills/composition-patterns"
+      }
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "a1f412b4217817b7a6425351b3e8611aa1c4489e",
+      "license": "MIT",
+      "skills": { "ui-ux-pro-max": ".claude/skills/ui-ux-pro-max" }
+    },
+    {
+      "repo": "supabase/agent-skills",
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "license": "MIT",
+      "skills": { "supabase-postgres-best-practices": "skills/supabase-postgres-best-practices" }
+    },
+    {
+      "repo": "cloudflare/security-audit-skill",
+      "commit": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
+      "license": "MIT",
+      "skills": { "security-audit": "skills/security-audit" }
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "license": "MIT",
+      "stripLinesContaining": "◆",
+      "skills": {
+        "product-marketing": "skills/product-marketing",
+        "copywriting": "skills/copywriting",
+        "copy-editing": "skills/copy-editing",
+        "cro": "skills/cro",
+        "marketing-psychology": "skills/marketing-psychology",
+        "offers": "skills/offers",
+        "emails": "skills/emails",
+        "customer-research": "skills/customer-research",
+        "competitor-profiling": "skills/competitor-profiling",
+        "pricing": "skills/pricing",
+        "ads": "skills/ads",
+        "ad-creative": "skills/ad-creative",
+        "conversion-tracking": "skills/conversion-tracking",
+        "analytics": "skills/analytics",
+        "attribution": "skills/attribution",
+        "ab-testing": "skills/ab-testing",
+        "seo-audit": "skills/seo-audit",
+        "ai-seo": "skills/ai-seo",
+        "schema": "skills/schema",
+        "content-strategy": "skills/content-strategy",
+        "social": "skills/social",
+        "launch": "skills/launch",
+        "lead-magnets": "skills/lead-magnets",
+        "churn-prevention": "skills/churn-prevention",
+        "onboarding": "skills/onboarding"
+      }
+    }
+  ]
+}

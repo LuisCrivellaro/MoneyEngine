@@ -23,13 +23,14 @@ import {
   type NewTaskInput,
   PRIORITIES,
   PRIORITY_RANK,
+  TASK_STATUSES,
   type Task,
   type TaskEvent,
   type TaskStatus,
   TERMINAL_STATUSES,
 } from './types.ts';
 
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 const HUMANS = new Set(['luis', 'system']);
 
 const MIGRATIONS: Record<number, string> = {
@@ -99,6 +100,12 @@ const MIGRATIONS: Record<number, string> = {
       value TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
+  `,
+  // Etapa 05: revisão por outro agente e pausa individual de tarefa.
+  2: `
+    ALTER TABLE tasks ADD COLUMN reviewer TEXT;
+    ALTER TABLE tasks ADD COLUMN paused_from TEXT;
+    CREATE INDEX idx_tasks_run ON tasks(json_extract(inputs, '$.runId'));
   `,
 };
 
@@ -254,6 +261,17 @@ export class TaskQueue {
     for (const s of sensitive)
       if (!(SENSITIVE_ACTIONS as readonly string[]).includes(s))
         throw new ValidationError(`Ação sensível desconhecida: ${s}`);
+    const restricted = sensitive.filter((s) => this.limits.approval.restrictedActions.includes(s));
+    if (restricted.length)
+      throw new PermissionDeniedError(
+        `Ação de nível 3 (acesso restrito): ${restricted.join(', ')}. Nenhum agente executa, nem com aprovação; o Luis faz manualmente fora do sistema.`,
+      );
+    const reviewer = input.reviewer ? str(input.reviewer, 'reviewer') : null;
+    if (reviewer) {
+      if (!HUMANS.has(reviewer) && !this.agents.has(reviewer))
+        throw new ValidationError(`Revisor desconhecido: ${reviewer}`);
+      if (reviewer === agentId) throw new ValidationError('Um agente não revisa a própria tarefa');
+    }
     const cost = int(input.estimatedCostCents ?? 0, 'estimatedCostCents', { min: 0 }) as number;
     const maxAttempts = int(input.maxAttempts ?? this.limits.tasks.defaultMaxAttempts, 'maxAttempts', {
       min: 1,
@@ -353,8 +371,8 @@ export class TaskQueue {
           `INSERT INTO tasks (id, product_id, agent, type, title, priority, priority_rank, status, inputs, expected_result,
             acceptance_criteria, result, sensitive_actions, approval, approval_reason, estimated_cost_cents, currency,
             attempts, max_attempts, last_error, parent_id, depth, created_by, idempotency_key, lease_owner,
-            lease_expires_at, run_after, created_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, 0, ?, NULL, ?, ?, ?, ?, NULL, NULL, NULL, ?, ?)`,
+            lease_expires_at, run_after, created_at, updated_at, reviewer)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, 0, ?, NULL, ?, ?, ?, ?, NULL, NULL, NULL, ?, ?, ?)`,
         )
         .run(
           id,
@@ -380,6 +398,7 @@ export class TaskQueue {
           idem,
           at,
           at,
+          reviewer,
         );
       for (const d of dependsOn)
         this.db.prepare('INSERT INTO task_deps (task_id, depends_on) VALUES (?, ?)').run(id, d);
@@ -534,6 +553,8 @@ export class TaskQueue {
       leaseOwner: (r.lease_owner as string | null) ?? null,
       leaseExpiresAt: (r.lease_expires_at as string | null) ?? null,
       runAfter: (r.run_after as string | null) ?? null,
+      reviewer: (r.reviewer as string | null) ?? null,
+      pausedFrom: (r.paused_from as TaskStatus | null) ?? null,
       createdAt: String(r.created_at),
       updatedAt: String(r.updated_at),
     };
@@ -564,6 +585,35 @@ export class TaskQueue {
     return (this.db.prepare(sql).all(...args) as Row[]).map((r) => this.toTask(r));
   }
 
+  /** Tarefas de uma execução de workflow, na ordem de criação. */
+  listByRun(runId: string): Task[] {
+    return (
+      this.db
+        .prepare("SELECT * FROM tasks WHERE json_extract(inputs, '$.runId') = ? ORDER BY created_at, rowid")
+        .all(runId) as Row[]
+    ).map((r) => this.toTask(r));
+  }
+
+  /** Eventos recentes de todas as tarefas (logs da central de comando). */
+  recentEvents(limit = 30, since?: string): TaskEvent[] {
+    const rows = (
+      since
+        ? this.db
+            .prepare('SELECT * FROM task_events WHERE at >= ? ORDER BY id DESC LIMIT ?')
+            .all(since, limit)
+        : this.db.prepare('SELECT * FROM task_events ORDER BY id DESC LIMIT ?').all(limit)
+    ) as Row[];
+    return rows.reverse().map((r) => ({
+      id: Number(r.id),
+      taskId: String(r.task_id),
+      at: String(r.at),
+      kind: String(r.kind),
+      actor: String(r.actor),
+      message: String(r.message),
+      data: r.data ? JSON.parse(String(r.data)) : null,
+    }));
+  }
+
   events(taskId: string): TaskEvent[] {
     return (
       this.db.prepare('SELECT * FROM task_events WHERE task_id = ? ORDER BY id').all(taskId) as Row[]
@@ -579,11 +629,7 @@ export class TaskQueue {
   }
 
   stats(): Record<TaskStatus, number> {
-    const out = Object.fromEntries(
-      ['awaiting_approval', 'pending', 'ready', 'running', 'succeeded', 'failed', 'cancelled', 'blocked'].map(
-        (s) => [s, 0],
-      ),
-    ) as Record<TaskStatus, number>;
+    const out = Object.fromEntries(TASK_STATUSES.map((s) => [s, 0])) as Record<TaskStatus, number>;
     for (const r of this.db.prepare('SELECT status, COUNT(*) n FROM tasks GROUP BY status').all() as Row[])
       out[r.status as TaskStatus] = Number(r.n);
     return out;
@@ -756,6 +802,16 @@ export class TaskQueue {
     return this.tx(() => {
       const t = this.get(taskId);
       this.assertLease(t, workerId);
+      if (t.reviewer) {
+        // Resultado entregue, mas só conta como concluído depois da revisão.
+        this.db
+          .prepare(
+            "UPDATE tasks SET status = 'in_review', result = ?, lease_owner = NULL, lease_expires_at = NULL, last_error = NULL, updated_at = ? WHERE id = ?",
+          )
+          .run(JSON.stringify(redact(result)), this.iso(), taskId);
+        this.event(taskId, 'review_requested', workerId, `Resultado entregue; revisão de ${t.reviewer}`);
+        return this.get(taskId);
+      }
       this.db
         .prepare(
           "UPDATE tasks SET status = 'succeeded', result = ?, lease_owner = NULL, lease_expires_at = NULL, last_error = NULL, updated_at = ? WHERE id = ?",
@@ -802,6 +858,87 @@ export class TaskQueue {
         );
         this.cascadeBlocked(taskId, workerId ?? 'system');
       }
+      return this.get(taskId);
+    });
+  }
+
+  /**
+   * Revisão do resultado de uma tarefa "Em revisão". Aceita: conclui e libera as dependentes.
+   * Recusa: volta para a fila com o motivo (conta tentativa) ou falha de vez se as tentativas acabaram.
+   * Revisa: o revisor designado, quem criou a tarefa ou o Luis. O executor nunca revisa a si mesmo.
+   */
+  review(taskId: string, by: string, decision: 'accept' | 'reject', note: string): Task {
+    const why = str(note, 'note', { min: 5, max: 2000 });
+    return this.tx(() => {
+      const t = this.get(taskId);
+      if (t.status !== 'in_review')
+        throw new ConflictError(`Tarefa ${taskId} não está em revisão (${t.status})`);
+      if (by === t.agent) throw new PermissionDeniedError('Um agente não revisa a própria tarefa');
+      const human = this.limits.approval.approvers.includes(by);
+      if (!human && by !== t.reviewer && by !== t.createdBy)
+        throw new PermissionDeniedError(`${by} não revisa a tarefa ${taskId} (revisor: ${t.reviewer})`);
+      if (decision === 'accept') {
+        this.db
+          .prepare("UPDATE tasks SET status = 'succeeded', updated_at = ? WHERE id = ?")
+          .run(this.iso(), taskId);
+        this.event(taskId, 'review_accepted', by, `Revisão aprovada: ${why}`);
+        this.event(taskId, 'succeeded', by, 'Concluída após revisão');
+        this.promoteDependents(taskId);
+      } else if (t.attempts < t.maxAttempts) {
+        this.db
+          .prepare(
+            "UPDATE tasks SET status = 'ready', last_error = ?, run_after = NULL, updated_at = ? WHERE id = ?",
+          )
+          .run(`Revisão recusada por ${by}: ${redactText(why)}`, this.iso(), taskId);
+        this.event(taskId, 'review_rejected', by, `Revisão recusada; volta para a fila: ${why}`);
+      } else {
+        this.db
+          .prepare("UPDATE tasks SET status = 'failed', last_error = ?, updated_at = ? WHERE id = ?")
+          .run(`Revisão recusada por ${by}: ${redactText(why)}`, this.iso(), taskId);
+        this.event(taskId, 'failed', by, `Revisão recusada e tentativas esgotadas: ${why}`);
+        this.cascadeBlocked(taskId, by);
+      }
+      return this.get(taskId);
+    });
+  }
+
+  /** Pausa uma tarefa que ainda não começou (Luis, Orchestrator, Auditor ou quem a criou). */
+  pauseTask(taskId: string, by: string, reason: string): Task {
+    const why = str(reason, 'reason', { min: 5 });
+    return this.tx(() => {
+      const t = this.get(taskId);
+      const allowed =
+        this.limits.approval.approvers.includes(by) ||
+        this.limits.approval.emergencyPausers.includes(by) ||
+        by === t.createdBy;
+      if (!allowed) throw new PermissionDeniedError(`${by} não pode pausar a tarefa ${taskId}`);
+      if (!['ready', 'pending', 'awaiting_approval'].includes(t.status))
+        throw new ConflictError(
+          `Só tarefas pendentes, aguardando dependência ou aprovação podem ser pausadas (${t.status})`,
+        );
+      this.db
+        .prepare("UPDATE tasks SET status = 'paused', paused_from = ?, updated_at = ? WHERE id = ?")
+        .run(t.status, this.iso(), taskId);
+      this.event(taskId, 'paused', by, `Pausada: ${why}`);
+      return this.get(taskId);
+    });
+  }
+
+  /** Retoma uma tarefa pausada, recalculando o estado pelas dependências e pela aprovação. */
+  resumeTask(taskId: string, by: string): Task {
+    return this.tx(() => {
+      const t = this.get(taskId);
+      if (t.status !== 'paused') throw new ConflictError(`Tarefa ${taskId} não está pausada (${t.status})`);
+      const allowed =
+        this.limits.approval.approvers.includes(by) || by === 'orchestrator' || by === t.createdBy;
+      if (!allowed) throw new PermissionDeniedError(`${by} não pode retomar a tarefa ${taskId}`);
+      let next = this.statusFromDeps(t.dependsOn);
+      if (next === 'ready' && t.approval === 'pending') next = 'awaiting_approval';
+      this.db
+        .prepare('UPDATE tasks SET status = ?, paused_from = NULL, updated_at = ? WHERE id = ?')
+        .run(next, this.iso(), taskId);
+      this.event(taskId, 'resumed', by, `Retomada (${next})`);
+      if (next === 'blocked') this.cascadeBlocked(taskId, by);
       return this.get(taskId);
     });
   }

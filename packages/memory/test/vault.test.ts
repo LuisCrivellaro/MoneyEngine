@@ -149,3 +149,23 @@ describe('Vault: escrita segura', () => {
     assert.ok(!fs.readdirSync(dir).some((f) => f.endsWith('.tmp')), 'nenhum temporário');
   });
 });
+
+describe('Vault: notas geradas (bibliotecas da Etapa 04)', () => {
+  test('cria, mantém sem mudança, atualiza e nunca sobrescreve nota humana', async () => {
+    const root = makeVault();
+    const v = new Vault({ root });
+    const rel = '12 - AI Library/Biblioteca Teste';
+    const opts = { title: 'Biblioteca Teste', source: 'configs/tools.json', body: '| a | b |' };
+    assert.equal((await v.writeGeneratedNote(rel, opts)).action, 'criada');
+    const note = parseNote(fs.readFileSync(path.join(root, `${rel}.md`), 'utf8'));
+    assert.equal(note.frontmatter?.gerado, true);
+    assert.equal((await v.writeGeneratedNote(rel, opts)).action, 'sem_mudanca');
+    assert.equal((await v.writeGeneratedNote(rel, { ...opts, body: 'novo' })).action, 'atualizada');
+    fs.writeFileSync(path.join(root, '12 - AI Library', 'Humana.md'), '---\ntipo: nota\n---\n# Humana\n');
+    await assert.rejects(v.writeGeneratedNote('12 - AI Library/Humana', opts), ConflictError);
+    await assert.rejects(
+      v.writeGeneratedNote(rel, { ...opts, body: `api_key = "${'k'.repeat(24)}"` }),
+      SecretDetectedError,
+    );
+  });
+});

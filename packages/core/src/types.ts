@@ -7,9 +7,25 @@ export const TASK_STATUSES = [
   'failed', // tentativas esgotadas
   'cancelled',
   'blocked', // dependência falhou/foi cancelada ou aprovação rejeitada
+  'in_review', // resultado entregue, aguardando revisão de outro agente ou do Luis
+  'paused', // pausada individualmente (não é reservada até ser retomada)
 ] as const;
 export type TaskStatus = (typeof TASK_STATUSES)[number];
 export const TERMINAL_STATUSES: readonly TaskStatus[] = ['succeeded', 'failed', 'cancelled', 'blocked'];
+
+/** Nomes em português dos estados (central de comando e relatórios). */
+export const STATUS_LABELS: Record<TaskStatus, string> = {
+  ready: 'Pendente',
+  pending: 'Aguardando dependência',
+  running: 'Em execução',
+  awaiting_approval: 'Aguardando aprovação',
+  in_review: 'Em revisão',
+  succeeded: 'Concluída',
+  failed: 'Falhou',
+  paused: 'Pausada',
+  cancelled: 'Cancelada',
+  blocked: 'Bloqueada (dependência falhou ou aprovação recusada)',
+};
 
 export const PRIORITIES = ['low', 'normal', 'high', 'urgent'] as const;
 export type Priority = (typeof PRIORITIES)[number];
@@ -46,6 +62,10 @@ export interface Task {
   leaseOwner: string | null;
   leaseExpiresAt: string | null;
   runAfter: string | null;
+  /** Quem revisa o resultado antes de a tarefa contar como concluída (null = sem revisão). */
+  reviewer: string | null;
+  /** Estado anterior de uma tarefa pausada (para retomar). */
+  pausedFrom: TaskStatus | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -77,4 +97,6 @@ export interface NewTaskInput {
   maxAttempts?: number;
   parentId?: string | null;
   idempotencyKey?: string | null;
+  /** Agente (ou "luis") que revisa o resultado; a tarefa passa por "Em revisão" antes de concluir. */
+  reviewer?: string | null;
 }

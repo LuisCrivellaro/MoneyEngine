@@ -1,0 +1,112 @@
+# AI_HANDOFF: continuidade do MoneyEngine
+
+> Atualizado em 2026-12-13 durante a **Etapa 05 (orquestração, comunicação e automação multiagentes)**.
+> Este arquivo é a fonte de continuidade para qualquer IA (Claude, ChatGPT, Codex). Leia-o inteiro antes de agir.
+> Seção "Estado atual" e "Próximos passos" refletem o último ponto salvo; confira `git log -5` para ver o commit mais recente.
+
+## 1. Projeto
+
+- **O que é:** operação de produtos digitais executada por 12 agentes de IA e supervisionada pelo Luis (CEO). Lema: Discover. Build. Sell. Scale.
+- **Repositório:** https://github.com/LuisCrivellaro/MoneyEngine (branch `main`). Clone local na máquina do Luis (pasta do projeto).
+- **Memória operacional:** cofre Obsidian **MoneyEngine Brain** (caminho em `MONEYENGINE_BRAIN_PATH` no `.env` local). **Nunca** usar o cofre pessoal "AI Brain" neste projeto (decisão do Luis).
+- **Stack:** TypeScript estrito rodando direto no Node 24 (imports `.ts`), testes `node:test`, biome, tsc. Sem dependências de produção. Fila e ledger em SQLite embutido (`data/moneyengine.db`, fora do git).
+- **Leitura obrigatória:** `CLAUDE.md` (regras), `README.md`, `AGENTS.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `CHECKPOINT.md`, `ROADMAP.md`, relatórios `ETAPA_02/03/04_REPORT.md` e, ao concluir, `ETAPA_05_REPORT.md`.
+
+## 2. Etapas
+
+| Etapa | Situação |
+|---|---|
+| 01 Brain (Obsidian) | concluída |
+| 02 Fundação (fila, memória, CLI `me`, finanças) | concluída |
+| 03 Equipe de 12 agentes, protocolo, OpenBot, executores | concluída |
+| 04 Skills, MCPs e ferramentas | concluída (`ETAPA_04_REPORT.md`) |
+| **05 Orquestração multiagentes** | **em andamento** (ver seção 6) |
+| 06 Mineração real de oportunidades para o 1º produto | próxima |
+
+## 3. Prompt original da tarefa em execução (Etapa 05, resumo fiel)
+
+Missão: transformar Brain + 12 agentes + skills/MCPs numa operação integrada, coordenada e automatizada, maximizando lucro real e reduzindo intervenção do Luis. Requisitos:
+1. Recuperar contexto (repositório, docs, relatórios, Brain, agentes, skills, MCPs, OpenBot, integrações). Não reiniciar, não duplicar, corrigir bloqueios.
+2. **OpenBot como executor operacional prioritário** (Claude Code = desenvolvimento). Configurar só o que o OpenBot realmente suporta; não inventar APIs; alternativa segura quando não suportar; sem orquestrador redundante.
+3. Cadeia de comando: CEO (Luis) → Orchestrator → departamentos (Inteligência comercial: Offer Hunter, Market Researcher; Desenvolvimento: Product Developer, Designer; Marketing: Copywriter, Creative Producer; Aquisição: Traffic Manager, Organic Growth; Operações: Customer Success, Financial Analyst; Qualidade: Auditor).
+4. Protocolo de comunicação com 18 campos (ID, solicitante, responsável, produto, objetivo, prioridade, contexto, arquivos, dependências, resultado esperado, critérios, status, histórico, custo estimado, custo realizado, aprovação, bloqueios, próxima ação), formatos validados, pouco consumo de tokens.
+5. Fila persistente com estados Pendente, Aguardando dependência, Em execução, Aguardando aprovação, Em revisão, Concluída, Falhou, Pausada, Cancelada; prioridade, dependências, paralelismo controlado, histórico, tentativas, erros, recuperação após interrupção, anti-duplicidade, cancelamento, pausa, retomada, aprovação humana.
+6. Workflows 01 a 09: mineração de ofertas; fábrica de produtos; funil de vendas; fábrica de criativos; tráfego pago; crescimento orgânico; vendas e atendimento (anti-duplicidade de pagamentos/eventos, integrações desligadas); inteligência financeira (escalar/manter/otimizar/pausar/descontinuar); melhoria contínua (agentes não mudam as próprias permissões/limites).
+7. Memória coletiva no Obsidian com escrita segura; Obsidian não é banco de pagamentos.
+8. Rotinas diárias/semanais/mensais configuráveis, sem habilitar nada recorrente sem limites e autorização; documentar dependência de computador ligado.
+9. Central de comando simples (iniciar workflows, consultar agentes/tarefas/resultados/bloqueios, aprovar, pausar, cancelar, logs, custos, erros, retomar).
+10. Autonomia em 3 níveis (1 autorizado, 2 aprovação, 3 restrito) **aplicada tecnicamente**, não só em prompt.
+11. Controle de custos (chamadas, tentativas, execução, concorrência, loops, reuso de pesquisa, contexto seletivo, cache, modelo por complexidade, registro de consumo); agentes acionados por evento.
+12. **Teste integrado de 17 passos** (Orchestrator cria tarefa → Offer Hunter acha oportunidade real → Market Researcher → Financial Analyst → Auditor → aprovação de teste → Product Developer funcionalidade isolada → Designer interface → Copywriter proposta → Creative Producer criativo → Traffic Manager campanha desativada → Organic Growth conteúdo → Customer Success atendimento simulado → Financial Analyst dados de teste → Auditor revisa → Orchestrator consolida → aprendizados no Obsidian), separando real de simulado; e testes de interrupção/retomada, falha de agente, dependência indisponível, tarefa duplicada, gasto não autorizado, publicação não autorizada, limite de execução, recuperação de memória.
+13. Entregar `ETAPA_05_REPORT.md` e atualizar README, CLAUDE.md, AGENTS.md, ARCHITECTURE.md, ROADMAP.md, CHECKPOINT.md. Não declarar pronto para produção comercial.
+14. Regras: não interferir em mouse/teclado; não modificar outros projetos nem o cofre pessoal; sem compras, publicações, contas, gastos. (Commit e push **autorizados** pelo Luis em 2026-12-13, com handoff periódico.)
+
+## 4. Regras inegociáveis (de CLAUDE.md e do Luis)
+
+- Português do Brasil. Separar FATO, HIPÓTESE, PREFERÊNCIA. Sem depoimento/prova falsa.
+- Nada de gasto, publicação, conta, mensagem a cliente, movimentação financeira sem aprovação explícita do Luis.
+- Nunca ler/gravar `.env`, tokens, chaves. Nunca abrir `AppData\Roaming\OpenBot` (tokens).
+- `agents/<id>/agent.json` + `prompt.md` é a fonte única; depois de mudar: `npm run me -- agents sync`. Nunca editar `.claude/agents/*.md` à mão.
+- Código novo com teste; `npm run check` deve passar.
+- Registrar no MoneyEngine Brain: `npm run me -- brain checkpoint --summary "..."` e notas `me brain new aprendizado|erro ...`.
+- Editar arquivos UTF-8 só com ferramentas de edição ou Node (nunca `Set-Content` do PowerShell 5.1: corrompe acentos).
+
+## 5. Arquitetura escolhida para a orquestração (Etapa 05)
+
+- **Fonte da verdade = fila SQLite do MoneyEngine** (`packages/core/src/queue.ts`): estado, dependências, aprovações, revisão, pausa, custo, histórico. Sobrevive a reinício (WAL, leases com recuperação).
+- **OpenBot = executor e agendador** (não um segundo orquestrador): `me run/tick --executor openbot` entrega cada tarefa ao agente do app via `openbot-cli run <agente> - --wait --id <chave>`; a rotina do Orchestrator no OpenBot (`openbot.create_routine`, mínimo 3 min) chama `npm run me -- tick`. Verificado no OpenBot 0.72 instalado: CLI `list|run|status|agent set-model|set-account|new-chat`; ferramentas internas de agente `create_routine`, `update_routine`, webhook routines, `connect_routine_agents` (routine flows), `edit_workflow`/`run_workflow`, `send_message`. Rotinas do OpenBot só rodam com o app aberto (ou servidor em nuvem do OpenBot, não configurado).
+- **Claude Code** = desenvolvimento + executor alternativo (`--executor claude-code`, precisa de `CLAUDE_CLI_PATH`).
+- **Comunicação** = tarefa filha (`me tasks delegate`), mensagem no histórico (`me tasks message`), resultado validado (`parseTaskResult`), envelope de 18 campos (`taskEnvelope`, `me tasks show`).
+- **Autonomia técnica:** nível 2 (`approval.sensitiveActions` em `configs/operation.json`) → aprovação; nível 3 (`approval.restrictedActions`: move_money, refund, change_credentials, change_permissions, delete_data, hire_service, change_finance_rules, disable_security) → recusado na fila mesmo com aprovação; `PROTECTED_PATHS` na guarda impede qualquer agente de escrever em configs/, agents/, .claude/, núcleo em packages/, tests/, workflows/, package.json; `requireHuman` (packages/cli/src/human.ts) recusa ações "como Luis" fora de terminal interativo ou dentro de executor de agente.
+
+## 6. Implementado na Etapa 05 (até este ponto)
+
+**Código novo**
+- `packages/core/src/types.ts`: estados `in_review` e `paused`, `STATUS_LABELS` (PT), campos `reviewer`, `pausedFrom`.
+- `packages/core/src/queue.ts`: migração 2 (colunas `reviewer`, `paused_from`, índice por runId); `review()` (aceita/recusa; executor não revisa a si mesmo); `pauseTask()/resumeTask()`; nível 3 recusado no `submit`; `listByRun()`, `recentEvents()`; `complete()` manda para revisão quando há revisor.
+- `packages/core/src/protocol.ts`: `taskEnvelope()` (18 campos, custo realizado somado dos eventos de uso, nunca zero inventado).
+- `packages/core/src/workflows.ts`: `reviewer` e `objective` por etapa; `workflowRunStatus()`.
+- `packages/core/src/routines.ts`: rotinas (`configs/routines.json`), fuso America/Sao_Paulo, períodos dia/semana ISO/mês, idempotência `routine:<id>:<período>`, pula integração não conectada.
+- `packages/core/src/improve.ts`: `scanImprovements()` (falhas, novas tentativas, revisões recusadas, erros recorrentes, tarefas paradas, custo; hipóteses marcadas).
+- `packages/core/src/agent-files.ts`: `PROTECTED_PATHS` na guarda.
+- `packages/commerce/src/index.ts` (novo pacote): `parseCommerceEvent` (recusa e-mail em claro), `planCommerceEvent` (ações + ledger por tipo), `CommerceEventStore` (dedupe por id e por pedido+tipo; conteúdo divergente = conflito; evento real recusado sem integração), `verifyWebhookToken` (tempo constante).
+- `packages/finance/src/recommend.ts`: `recommendProduct()` (escalar/manter/otimizar/pausar/descontinuar; ROAS só informativo).
+- `packages/shared/src/config.ts`: `approval.restrictedActions` com validação de sobreposição.
+- `packages/cli/src/human.ts` (canal humano) e `packages/cli/src/ops.ts` (comandos novos); `main.ts`/`team.ts` ligados.
+- **Comandos novos:** `me tasks show|review|pause|resume`, `me workflows status|report [--save]`, `me central`, `me logs`, `me routines list|due|run`, `me tick [--executor]`, `me improve scan [--save]`, `me commerce events|ingest --sandbox`, `me finance recommend`, `me finance summary` completo.
+
+**Configuração e workflows**
+- `configs/operation.json`: nível 2 ampliado (change_price, activate_integration, deploy); nível 3 novo.
+- `configs/routines.json`: 11 rotinas (5 diárias, 4 semanais, 2 mensais), **todas desligadas**.
+- `workflows/`: offer-mining, product-development, funnel-creation, creative-production, campaign-management, organic-growth, sales, financial-analysis, continuous-improvement reescritos conforme os fluxos 01-09; novo `e2e-drill` (17 etapas, 12 agentes, sem ação sensível). Mantidos: commercial-cycle, market-validation, customer-support.
+- Agentes: `design.review` (designer) e `copy.organic` (copywriter); `agents sync` rodado.
+
+**Testes novos:** `packages/core/test/orchestration.test.ts`, `packages/commerce/test/commerce.test.ts`, `packages/finance/test/recommend.test.ts`, bloco "Etapa 05" em `packages/cli/test/cli.test.ts` (31 testes novos passaram isolados).
+
+**Bug encontrado e corrigido:** Product Developer tinha escopo de escrita em `packages/` inteiro e podia alterar guarda, fila e limites → `PROTECTED_PATHS`. `tasks cancel/add` assumiam `--by luis` por padrão → agora exigem `--by` e canal humano.
+
+## 7. Pendente (ordem de execução)
+
+1. Confirmar `npm run check` verde e commitar (ver `git log`).
+2. **Teste integrado real:** `npm run me -- workflows plan e2e-drill --param tema="..."` (exige terminal do Luis por causa do canal humano; em sessão de IA sem TTY, planejar pela API `planWorkflow` num script ou com `MONEYENGINE_...` não existe bypass: usar Node script de teste que chama a biblioteca, registrando `createdBy: 'luis'` só em teste, ou pedir ao Luis). Executar cada etapa com agentes reais (subagentes do Claude Code ou `me run --executor claude-code` com `CLAUDE_CLI_PATH`; OpenBot quando aberto), registrar resultados com `me tasks complete`, revisões com `me tasks review`.
+3. Testes de falha: interrupção/retomada, falha de agente, dependência indisponível, duplicada, gasto e publicação não autorizados, limite de execução, recuperação de memória (`me brain recall`). Vários já cobertos por testes automatizados; documentar evidência real.
+4. `docs/autonomy.md`, `docs/routines.md`, atualizar `docs/agent-protocol.md`, `docs/openbot.md` (rotinas e routine flows), README, CLAUDE.md, AGENTS.md, ARCHITECTURE.md, ROADMAP.md, CHECKPOINT.md, DECISIONS.md (D-027+), CHANGELOG (0.5.0).
+5. `ETAPA_05_REPORT.md` com evidências; checkpoint e aprendizados no MoneyEngine Brain.
+6. Commit + push finais; atualizar este arquivo e `CONTINUATION_PROMPT.md`.
+
+## 8. Pendências que dependem do Luis
+
+- Abrir o OpenBot, conferir os 12 agentes, `npm run me -- openbot install --apply`, ligar MCPs, criar a rotina do Orchestrator (instruções no relatório da Etapa 05).
+- `CLAUDE_CLI_PATH` no `.env` (executor Claude Code).
+- Aprovar `configs/finance-policy.json`; ligar rotinas em `configs/routines.json`.
+- Contas/integrações (Hotmart, anúncios, e-mail): só com aprovação.
+
+## 9. Como validar
+
+```bash
+npm run check                 # lint, tipos, testes, build
+npm run me -- doctor --strict
+npm run me -- central
+npm run me -- workflows list
+npm run me -- routines list
+```

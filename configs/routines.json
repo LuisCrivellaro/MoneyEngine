@@ -1,0 +1,172 @@
+{
+  "$comment": "Rotinas recorrentes (docs/routines.md). Todas nascem desligadas: ligar uma rotina é decisão do Luis (nível 2). Uma rotina vencida vira tarefas na fila pelo `me tick`; a execução respeita os tetos de configs/operation.json. Rodam só com o computador ligado e o OpenBot aberto (rotina do Orchestrator) ou com o agendador do Windows.",
+  "timezone": "America/Sao_Paulo",
+  "routines": [
+    {
+      "id": "daily-opportunities",
+      "name": "Pesquisa diária de oportunidades",
+      "cadence": "daily",
+      "at": "08:00",
+      "enabled": false,
+      "workflow": "offer-mining",
+      "params": { "nicho": "produtos digitais para pequenos negócios", "mercado": "BR" },
+      "description": "Workflow 01 com uma pesquisa pequena em fontes públicas oficiais; reaproveita o cache de pesquisa do dia."
+    },
+    {
+      "id": "daily-campaigns",
+      "name": "Análise diária de campanhas",
+      "cadence": "daily",
+      "at": "09:00",
+      "enabled": false,
+      "requires": ["meta-ads"],
+      "task": {
+        "agent": "traffic-manager",
+        "type": "ads.analyze",
+        "title": "Análise de campanhas de {{previousPeriod}}",
+        "objective": "Ler os resultados de {{previousPeriod}} e aplicar as regras de pausa e corte (me finance ads) contra o CAC máximo; propor ajustes sem executar.",
+        "acceptanceCriteria": [
+          "Cada conjunto com decisão manter, observar ou cortar",
+          "Nenhuma alteração feita na plataforma"
+        ]
+      },
+      "description": "Só vence com a integração de anúncios conectada; até lá é pulada com motivo."
+    },
+    {
+      "id": "daily-sales",
+      "name": "Monitoramento diário de vendas",
+      "cadence": "daily",
+      "at": "09:00",
+      "enabled": false,
+      "requires": ["hotmart"],
+      "task": {
+        "agent": "financial-analyst",
+        "type": "finance.reconcile",
+        "title": "Vendas e reconciliação de {{previousPeriod}}",
+        "objective": "Conferir vendas, reembolsos e chargebacks de {{previousPeriod}} contra o ledger e apontar divergências.",
+        "acceptanceCriteria": ["Divergências listadas com valor", "Chargeback gera alerta ao Luis"]
+      },
+      "description": "Só vence com a Hotmart conectada."
+    },
+    {
+      "id": "daily-problems",
+      "name": "Identificação diária de problemas",
+      "cadence": "daily",
+      "at": "18:00",
+      "enabled": false,
+      "task": {
+        "agent": "orchestrator",
+        "type": "ops.triage",
+        "title": "Problemas da operação em {{period}}",
+        "objective": "Rodar me central e me improve scan; listar falhas, bloqueios, aprovações paradas e tarefas em revisão há mais de um dia, com a próxima ação de cada uma.",
+        "acceptanceCriteria": [
+          "Cada problema tem tarefa, dono e próxima ação",
+          "Nada aprovado ou retomado em nome do Luis"
+        ]
+      },
+      "description": "Triagem dos problemas do dia. A atualização de tarefas (leases vencidos, dependências) é feita pelo próprio tick."
+    },
+    {
+      "id": "daily-report",
+      "name": "Relatório operacional diário",
+      "cadence": "daily",
+      "at": "18:30",
+      "enabled": false,
+      "task": {
+        "agent": "orchestrator",
+        "type": "ops.report",
+        "title": "Relatório operacional de {{period}}",
+        "objective": "Gerar o relatório do dia (me report --save) com fila, aprovações, custos de IA e decisões pendentes do Luis.",
+        "acceptanceCriteria": ["Relatório salvo no cofre", "Decisões pendentes no topo"]
+      },
+      "description": "Relatório curto no cofre para o Luis ler ao fim do dia."
+    },
+    {
+      "id": "weekly-finance",
+      "name": "Análise financeira semanal",
+      "cadence": "weekly",
+      "weekday": 1,
+      "at": "09:00",
+      "enabled": false,
+      "workflow": "financial-analysis",
+      "params": { "periodo": "{{previousPeriod}}" },
+      "description": "Workflow 08 sobre a semana que fechou."
+    },
+    {
+      "id": "weekly-improvement",
+      "name": "Revisão semanal de produtos, estratégias e melhorias",
+      "cadence": "weekly",
+      "weekday": 1,
+      "at": "10:00",
+      "enabled": false,
+      "workflow": "continuous-improvement",
+      "params": { "periodo": "{{previousPeriod}}" },
+      "description": "Workflow 09: resultados, hipóteses e experimentos para aprovação."
+    },
+    {
+      "id": "weekly-competitors",
+      "name": "Análise semanal de concorrentes",
+      "cadence": "weekly",
+      "weekday": 3,
+      "at": "09:00",
+      "enabled": false,
+      "task": {
+        "agent": "market-researcher",
+        "type": "competitor.analyze",
+        "title": "Concorrentes na semana {{period}}",
+        "objective": "Atualizar preços, ofertas e reclamações públicas dos concorrentes dos produtos ativos, com fonte e data.",
+        "acceptanceCriteria": ["Cada mudança tem fonte e data", "Sem acesso a área logada"]
+      },
+      "description": "Só fontes públicas; reutiliza o cache de pesquisa."
+    },
+    {
+      "id": "weekly-agents-review",
+      "name": "Revisão semanal dos resultados dos agentes",
+      "cadence": "weekly",
+      "weekday": 5,
+      "at": "16:00",
+      "enabled": false,
+      "task": {
+        "agent": "auditor",
+        "type": "audit.quality",
+        "title": "Resultados dos agentes na semana {{period}}",
+        "objective": "Revisar amostra das entregas da semana, taxa de falha e de revisão recusada por agente (me improve scan) e apontar ajustes de skill ou de processo.",
+        "acceptanceCriteria": [
+          "Amostra de entregas conferida",
+          "Nenhuma mudança de permissão proposta como automática"
+        ]
+      },
+      "description": "Qualidade do trabalho da equipe."
+    },
+    {
+      "id": "monthly-finance",
+      "name": "Consolidação financeira mensal",
+      "cadence": "monthly",
+      "day": 1,
+      "at": "10:00",
+      "enabled": false,
+      "workflow": "financial-analysis",
+      "params": { "periodo": "{{previousPeriod}}" },
+      "description": "Workflow 08 sobre o mês que fechou: lucratividade e recomendação por produto."
+    },
+    {
+      "id": "monthly-portfolio",
+      "name": "Portfólio, expansão e planejamento estratégico",
+      "cadence": "monthly",
+      "day": 2,
+      "at": "10:00",
+      "enabled": false,
+      "task": {
+        "agent": "orchestrator",
+        "type": "ops.recommend",
+        "title": "Portfólio e plano estratégico de {{period}}",
+        "objective": "A partir da consolidação mensal, avaliar lucratividade, revisar o portfólio, analisar expansão e propor o plano do mês para decisão do Luis.",
+        "acceptanceCriteria": [
+          "Uma recomendação por produto",
+          "Plano com custo e risco",
+          "Nada executado sem aprovação"
+        ]
+      },
+      "description": "Planejamento do mês para o Luis decidir."
+    }
+  ]
+}

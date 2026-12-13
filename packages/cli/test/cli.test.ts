@@ -72,7 +72,7 @@ describe('CLI me', () => {
   test('workflows e erros de uso', () => {
     assert.match(
       me('workflows', 'plan', 'offer-mining', '--param', 'nicho=financas', '--param', 'mercado=BR').out,
-      /2 tarefa\(s\)/,
+      /6 tarefa\(s\)/,
     );
     assert.equal(me('workflows', 'plan', 'offer-mining').code, 2, 'parâmetros obrigatórios');
     assert.equal(me('comando-inexistente').code, 2);
@@ -264,5 +264,98 @@ describe('CLI: equipe e ciclo comercial controlado (dados de TESTE)', () => {
     assert.match(ex.err, /Nada foi executado/);
     assert.equal(run('agents', 'sync', '--check').code, 0);
     assert.match(run('agents', 'list').out, /customer-success\s+haiku/);
+  });
+});
+
+describe('Etapa 05: canal humano, central, rotinas e comércio', () => {
+  test('canal humano: executor de agente e processo sem terminal não agem como Luis', async () => {
+    const { humanChannel } = await import('../src/human.ts');
+    assert.equal(humanChannel({}, true).ok, true);
+    assert.equal(humanChannel({ MONEYENGINE_EXECUTOR: 'claude-code' }, true).ok, false);
+    assert.equal(humanChannel({}, false).ok, false);
+    assert.equal(humanChannel({ NODE_TEST_CONTEXT: 'child-v8' }, false).ok, true);
+  });
+
+  test('dentro de um executor de agente a CLI recusa aprovar, retomar, cancelar e iniciar workflow como Luis', () => {
+    const agentEnv = { ...env, MONEYENGINE_EXECUTOR: 'claude-code' };
+    const run = (...args: string[]) =>
+      spawnSync(process.execPath, [main, ...args], { env: agentEnv, encoding: 'utf8' });
+    const add = me(
+      'tasks',
+      'add',
+      '--agent',
+      'market-researcher',
+      '--type',
+      'market.research',
+      '--title',
+      'Pesquisa canal humano',
+      '--sensitive',
+      'publish',
+    );
+    const id = add.out.split(' ')[0] ?? '';
+    for (const args of [
+      ['approvals', 'approve', id, '--by', 'luis'],
+      ['ops', 'resume', '--by', 'luis'],
+      ['tasks', 'cancel', id, '--by', 'luis', '--reason', 'agente tentando'],
+      ['workflows', 'plan', 'offer-mining', '--param', 'nicho=x', '--param', 'mercado=BR'],
+      [
+        'tasks',
+        'add',
+        '--agent',
+        'market-researcher',
+        '--type',
+        'market.research',
+        '--title',
+        'Agente como Luis',
+      ],
+    ]) {
+      const r = run(...args);
+      assert.equal(r.status, 2, `${args.join(' ')}: ${r.stdout}${r.stderr}`);
+      assert.match(r.stderr, /terminal interativo do Luis/);
+    }
+    assert.match(me('tasks', 'show', id).out, /Aguardando aprovação/);
+  });
+
+  test('central, logs, envelope, rotinas e eventos de pagamento de sandbox', () => {
+    const c = me('central');
+    assert.equal(c.code, 0, c.err);
+    assert.match(c.out, /Decisões do Luis/);
+    assert.equal(me('logs', '--limit', '5').code, 0);
+    const r = me('routines', 'list');
+    assert.match(r.out, /daily-opportunities .*desligada/);
+    const file = path.join(dataDir, 'eventos.json');
+    const buyer = 'a'.repeat(64);
+    const evt = (id: string, type: string) => ({
+      provider: 'hotmart',
+      providerEventId: id,
+      type,
+      occurredAt: '2026-12-14T10:00:00Z',
+      productId: 'p',
+      offerCode: null,
+      orderId: 'HP-9',
+      buyerRef: buyer,
+      grossCents: 4700,
+      platformFeeCents: 470,
+      currency: 'BRL',
+      paymentMethod: 'pix',
+    });
+    fs.writeFileSync(
+      file,
+      JSON.stringify([
+        evt('e1', 'purchase.approved'),
+        evt('e1', 'purchase.approved'),
+        evt('e2', 'purchase.refunded'),
+      ]),
+    );
+    const real = me('commerce', 'ingest', '--file', file);
+    assert.equal(real.code, 2, 'evento real recusado sem integração');
+    const sb = me('commerce', 'ingest', '--file', file, '--sandbox');
+    assert.equal(sb.code, 0, sb.err);
+    assert.match(sb.out, /\[SANDBOX\] purchase\.approved HP-9: 3 ação/);
+    assert.match(sb.out, /DUPLICADO/);
+    assert.match(me('commerce', 'events').out, /SANDBOX/);
+    const tick = me('tick');
+    assert.equal(tick.code, 0, tick.err);
+    assert.match(tick.out, /Rotinas: nenhuma vencida/);
   });
 });

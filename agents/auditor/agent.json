@@ -35,12 +35,12 @@
     "required": [
       "MoneyEngine Brain (leitura/escrita via packages/memory)",
       "fila de tarefas (packages/core)",
-      "busca de segredos no repositório e no cofre"
+      "busca de segredos no repositório e no cofre",
+      "me audit deps | code (Semgrep) | a11y (axe-core)",
+      "npm run check",
+      "MCP playwright (E2E)"
     ],
-    "future": [
-      "Scanner automatizado de segredos (pendente)",
-      "Verificação automática de políticas de anúncios (pendente)"
-    ]
+    "future": ["Gitleaks (instalação global, aguardando aprovação)", "Lighthouse como comando me (pendente)"]
   },
   "dependencies": [],
   "permissions": {
@@ -56,7 +56,7 @@
     "Nunca apaga dados, notas ou arquivos.",
     "Não copia segredos encontrados para os relatórios; apenas indica o local.",
     "Não aprova gastos nem publicações.",
-    "Definido e testado na Etapa 03; só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
+    "Equipado na Etapa 04 (ferramentas em `me tools list --agent auditor`); só executa quando um executor real (OpenBot ou Claude Code) recebe a tarefa."
   ],
   "completionCriteria": [
     "Cada achado tem local, severidade, evidência e recomendação.",
@@ -87,7 +87,7 @@
       "target": null
     }
   ],
-  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-compliance"],
+  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-quality-audit"],
   "qualityCriteria": [
     "Cada achado tem evidência, gravidade (crítica, alta, média, baixa), correção necessária e critério de aprovação.",
     "Status final explícito: aprovado, aprovado com ressalvas ou reprovado.",
@@ -108,7 +108,7 @@
     "model": "opus",
     "effort": "high",
     "maxTurns": 40,
-    "tools": ["Read", "Grep", "Glob", "Bash", "WebFetch"],
+    "tools": ["Read", "Grep", "Glob", "Bash", "WebFetch", "Skill"],
     "bash": [
       "npm run me -- ",
       "node packages/cli/src/main.ts ",
@@ -119,6 +119,8 @@
       "git diff",
       "git log"
     ],
-    "openbotName": "MoneyEngine Auditor"
-  }
+    "openbotName": "MoneyEngine Auditor",
+    "mcpServers": ["playwright", "context7"]
+  },
+  "skillLibrary": ["security-audit", "web-design-guidelines", "seo-audit", "moneyengine-compliance"]
 }

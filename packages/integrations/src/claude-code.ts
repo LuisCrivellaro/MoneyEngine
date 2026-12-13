@@ -95,6 +95,7 @@ export class ClaudeCodeExecutor implements AgentExecutor {
   }
 
   async run(agent: string, prompt: string, opts: AgentRunOptions): Promise<AgentRunResult> {
+    // nosemgrep: ajinabraham.njsscan.dos.regex_dos.regex_dos -- regex ancorada de classe simples, sem retrocesso exponencial
     if (!/^[a-z0-9-]+$/.test(agent)) throw new ValidationError(`agente inválido: ${agent}`);
     const { code, out, err } = await this.exec(ClaudeCodeExecutor.args(agent, opts), prompt, opts.timeoutMs);
     return ClaudeCodeExecutor.parse(code, out, err);

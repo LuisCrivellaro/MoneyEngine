@@ -1,0 +1,36 @@
+# Regras locais do MoneyEngine para o Semgrep (`me audit code`).
+# Criadas na Etapa 04: os conjuntos públicos (p/owasp-top-ten, p/javascript, p/nodejsscan, p/command-injection)
+# não acusaram `exec` com texto montado a partir de entrada do usuário.
+rules:
+  - id: moneyengine-child-process-shell-interpolado
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      Comando de shell montado com interpolação ou concatenação (injeção de comando).
+      Use execFile/spawn com lista de argumentos e sem shell, e valide a entrada.
+    metadata:
+      cwe: "CWE-78: OS Command Injection"
+      owasp: "A03:2021 - Injection"
+    pattern-either:
+      - patterns:
+          - pattern-either:
+              - pattern: "$CP.exec(`...${...}...`, ...)"
+              - pattern: "$CP.execSync(`...${...}...`, ...)"
+              - pattern: '$CP.exec("..." + $X, ...)'
+              - pattern: '$CP.execSync("..." + $X, ...)'
+          # Só o módulo child_process (db.exec do SQLite, por exemplo, não é shell).
+          - metavariable-regex:
+              metavariable: $CP
+              regex: ^(cp|child_process|childProcess|childproc)$
+      - pattern: "exec(`...${...}...`, ...)"
+      - pattern: "execSync(`...${...}...`, ...)"
+      - pattern: 'exec("..." + $X, ...)'
+      - pattern: 'execSync("..." + $X, ...)'
+  - id: moneyengine-spawn-shell-true-com-variavel
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: >-
+      spawn/execFile com shell: true e comando ou argumentos variáveis: o shell concatena os argumentos sem escapar.
+    pattern-either:
+      - pattern: "spawn($CMD, $ARGS, {..., shell: true, ...})"
+      - pattern: "execFile($CMD, $ARGS, {..., shell: true, ...})"

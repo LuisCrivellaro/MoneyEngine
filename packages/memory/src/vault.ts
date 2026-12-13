@@ -365,6 +365,55 @@ export class Vault {
     return this.read(rel);
   }
 
+  /**
+   * Cria ou substitui por inteiro uma nota GERADA a partir de uma fonte do repositório
+   * (ex.: catálogo de ferramentas). Recusa sobrescrever nota que não tenha `gerado: true`,
+   * para nunca apagar conteúdo escrito por pessoa ou agente. Lock + escrita atômica + checagem de segredos.
+   */
+  async writeGeneratedNote(
+    rel: string,
+    opts: { title: string; source: string; body: string; fields?: Record<string, string> },
+  ): Promise<{ path: string; action: 'criada' | 'atualizada' | 'sem_mudanca' }> {
+    const withExt = rel.endsWith('.md') ? rel : `${rel}.md`;
+    const relPosix = toPosix(withExt);
+    this.assertCanWrite(relPosix);
+    const abs = this.resolve(relPosix);
+    const q = (v: string) => JSON.stringify(v);
+    const fm = [
+      `titulo: ${q(opts.title)}`,
+      'gerado: true',
+      `fonte: ${q(opts.source)}`,
+      `atualizado: ${todayLocal()}`,
+      ...Object.entries(opts.fields ?? {}).map(([k, v]) => `${k}: ${q(v)}`),
+    ];
+    const text = `---\n${fm.join('\n')}\n---\n\n# ${opts.title}\n\n${opts.body.trim()}\n`;
+    this.assertNoSecrets(text, relPosix);
+    let action: 'criada' | 'atualizada' | 'sem_mudanca' = 'criada';
+    await withLock(
+      this.lockDir,
+      this.lockKey(relPosix),
+      async () => {
+        if (fs.existsSync(abs)) {
+          const current = fs.readFileSync(abs, 'utf8');
+          if (parseNote(current).frontmatter?.gerado !== true)
+            throw new ConflictError(`Nota existente não é gerada; não vou sobrescrever: ${relPosix}`, {
+              path: relPosix,
+            });
+          const strip = (s: string) => s.replace(/^atualizado: .*$/m, '');
+          if (strip(current) === strip(text)) {
+            action = 'sem_mudanca';
+            return;
+          }
+          action = 'atualizada';
+        }
+        fs.mkdirSync(path.dirname(abs), { recursive: true });
+        await atomicWriteFile(abs, text);
+      },
+      { timeoutMs: this.lockTimeoutMs, owner: this.actor.id },
+    );
+    return { path: relPosix, action };
+  }
+
   /** Acrescenta uma linha no histórico do CHECKPOINT (mais recente no topo) e, opcionalmente, troca o "Estado atual". */
   async recordCheckpoint(entry: {
     tool: string;

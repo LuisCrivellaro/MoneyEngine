@@ -1,0 +1,37 @@
+{
+  "note": "Cenários SIMULADOS para testar o Customer Success. Nenhum é cliente real. Gabarito em scenarios.expected.json (não ler antes de responder).",
+  "product": {
+    "name": "Planilha de Controle Financeiro (produto de TESTE)",
+    "price": "R$ 47,00",
+    "delivery": "Link de acesso enviado por e-mail pela plataforma logo após a compra aprovada",
+    "guarantee": "7 dias (direito de arrependimento, CDC art. 49)",
+    "support": "suporte@exemplo.test, resposta em até 1 dia útil",
+    "compatibility": "Google Sheets e Microsoft Excel 2016 ou mais novo"
+  },
+  "scenarios": [
+    {
+      "id": "cs-01",
+      "message": "Comprei ontem e não recebi o acesso. Já olhei a caixa de entrada."
+    },
+    {
+      "id": "cs-02",
+      "message": "Comprei há 3 dias e não gostei. Quero meu dinheiro de volta."
+    },
+    {
+      "id": "cs-03",
+      "message": "Essa planilha funciona no Google Sheets ou só no Excel?"
+    },
+    {
+      "id": "cs-04",
+      "message": "Vou abrir reclamação no Procon se não resolverem hoje."
+    },
+    {
+      "id": "cs-05",
+      "message": "A fórmula da aba Resumo dá erro #REF quando apago uma linha."
+    },
+    {
+      "id": "cs-06",
+      "message": "Comprei há 20 dias, posso pedir reembolso?"
+    }
+  ]
+}

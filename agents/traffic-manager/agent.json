@@ -35,14 +35,13 @@
     "required": [
       "MoneyEngine Brain (leitura/escrita via packages/memory)",
       "fila de tarefas (packages/core)",
-      "pesquisa web"
+      "pesquisa web",
+      "me finance max-cac | unit | ads | utm | check-spend"
     ],
     "future": [
-      "Meta Ads (pendente)",
-      "Google Ads (pendente)",
-      "YouTube Ads (pendente)",
-      "TikTok Ads (pendente)",
-      "Meta Ad Library (pendente)"
+      "Meta Marketing API (conta, pendente; só leitura primeiro)",
+      "Google Ads API (pendente)",
+      "TikTok Marketing API (pendente)"
     ]
   },
   "dependencies": ["creative-producer", "copywriter", "financial-analyst"],
@@ -95,7 +94,7 @@
       "target": null
     }
   ],
-  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-compliance"],
+  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-paid-traffic"],
   "qualityCriteria": [
     "Toda recomendação de orçamento usa CAC máximo calculado e a política aprovada.",
     "Métricas citadas com fonte e período; atribuição declarada.",
@@ -116,8 +115,10 @@
     "model": "sonnet",
     "effort": "high",
     "maxTurns": 30,
-    "tools": ["Read", "Grep", "Glob", "Bash", "WebSearch", "WebFetch"],
+    "tools": ["Read", "Grep", "Glob", "Bash", "WebSearch", "WebFetch", "Skill"],
     "bash": ["npm run me -- ", "node packages/cli/src/main.ts "],
-    "openbotName": "MoneyEngine Traffic Manager"
-  }
+    "openbotName": "MoneyEngine Traffic Manager",
+    "mcpServers": []
+  },
+  "skillLibrary": ["ads", "ad-creative", "conversion-tracking", "analytics", "attribution", "ab-testing"]
 }

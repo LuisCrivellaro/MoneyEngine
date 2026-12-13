@@ -1,0 +1,87 @@
+{
+  "id": "continuous-improvement",
+  "name": "Workflow 09: melhoria contínua",
+  "description": "Resultados, análise, problemas, hipóteses de melhoria, experimentos, auditoria, implementação aprovada e registro de aprendizados.",
+  "status": "defined",
+  "params": ["periodo"],
+  "steps": [
+    {
+      "key": "results",
+      "agent": "orchestrator",
+      "type": "ops.report",
+      "title": "Resultados da operação em {{periodo}}",
+      "objective": "Rodar me improve scan e me report e reunir resultados, custos, falhas e gargalos.",
+      "dependsOn": [],
+      "expectedResult": "Resultados com números da fila e do ledger",
+      "acceptanceCriteria": ["Fonte de cada número"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "analysis",
+      "agent": "financial-analyst",
+      "type": "finance.profitability",
+      "title": "Análise de lucro e custos em {{periodo}}",
+      "objective": "Identificar produtos mais lucrativos, criativos vencedores, estratégias ineficientes e custos excessivos.",
+      "dependsOn": ["results"],
+      "expectedResult": "Análise com evidências",
+      "acceptanceCriteria": ["Comparação com o período anterior"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "hypotheses",
+      "agent": "orchestrator",
+      "type": "ops.recommend",
+      "title": "Problemas e hipóteses de melhoria em {{periodo}}",
+      "objective": "Listar problemas e hipóteses de melhoria, consultando o cofre antes (me brain recall) para não repetir estratégia que já falhou.",
+      "dependsOn": ["analysis"],
+      "expectedResult": "Hipóteses priorizadas com experimento proposto",
+      "acceptanceCriteria": [
+        "Cada hipótese tem métrica e critério de sucesso",
+        "Aprendizados anteriores citados"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "audit",
+      "agent": "auditor",
+      "type": "audit.quality",
+      "title": "Auditoria das propostas de melhoria de {{periodo}}",
+      "objective": "Verificar que nenhuma proposta altera permissões, regras de segurança ou limites financeiros.",
+      "dependsOn": ["hypotheses"],
+      "expectedResult": "Parecer sobre as propostas",
+      "acceptanceCriteria": [
+        "Propostas que mexem em permissão, segurança ou finanças marcadas como decisão do Luis"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "approval",
+      "agent": "orchestrator",
+      "type": "ops.approval_request",
+      "title": "Aprovação das melhorias de {{periodo}}",
+      "objective": "Registrar a decisão do Luis sobre os experimentos. Só roda depois da aprovação.",
+      "dependsOn": ["audit"],
+      "expectedResult": "Decisão do Luis",
+      "acceptanceCriteria": ["Pedido com custo e risco"],
+      "sensitiveActions": [],
+      "priority": "normal",
+      "requiresApproval": true
+    },
+    {
+      "key": "record",
+      "agent": "orchestrator",
+      "type": "ops.report",
+      "title": "Registro de aprendizados de {{periodo}}",
+      "objective": "Registrar aprendizados, erros e decisões no cofre.",
+      "dependsOn": ["approval"],
+      "expectedResult": "Notas no cofre",
+      "acceptanceCriteria": ["Notas com evidência"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    }
+  ]
+}

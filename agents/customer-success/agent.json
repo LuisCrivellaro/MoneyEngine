@@ -34,12 +34,14 @@
   "tools": {
     "required": [
       "MoneyEngine Brain (leitura/escrita via packages/memory)",
-      "fila de tarefas (packages/core)"
+      "fila de tarefas (packages/core)",
+      "base de conhecimento no cofre",
+      "cenários de teste (agents/customer-success/scenarios.json)"
     ],
     "future": [
-      "Helpdesk ou caixa de suporte (pendente)",
-      "Plataforma de pagamentos para consulta de pedidos (pendente)",
-      "Ferramenta de recuperação de carrinho (pendente)"
+      "E-mail transacional (Resend/Brevo, pendente)",
+      "WhatsApp Business Platform (API oficial, pendente)",
+      "Webhooks da Hotmart (Etapa 05)"
     ]
   },
   "dependencies": ["product-developer", "financial-analyst"],
@@ -93,7 +95,7 @@
       "target": null
     }
   ],
-  "skills": ["moneyengine-brain", "moneyengine-tasks"],
+  "skills": ["moneyengine-brain", "moneyengine-tasks", "moneyengine-support"],
   "qualityCriteria": [
     "Nenhuma funcionalidade, condição comercial ou informação de pagamento inventada.",
     "Resposta cita a fonte (base de respostas, página do produto, termos).",
@@ -114,8 +116,10 @@
     "model": "haiku",
     "effort": "low",
     "maxTurns": 15,
-    "tools": ["Read", "Grep", "Glob", "Bash"],
+    "tools": ["Read", "Grep", "Glob", "Bash", "Skill"],
     "bash": ["npm run me -- ", "node packages/cli/src/main.ts "],
-    "openbotName": "MoneyEngine Customer Success"
-  }
+    "openbotName": "MoneyEngine Customer Success",
+    "mcpServers": []
+  },
+  "skillLibrary": ["onboarding", "churn-prevention", "emails", "customer-research"]
 }
