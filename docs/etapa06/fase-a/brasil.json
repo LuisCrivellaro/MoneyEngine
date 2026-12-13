@@ -1,0 +1,506 @@
+{
+  "source": "Offer Hunter (dores e demanda BR: App Store BR, Google Play BR, Hotmart, páginas públicas; Reclame Aqui 403, Google Trends 429, Reddit bloqueado, feed de avaliações Apple indisponível)",
+  "capturedAt": "2026-12-13",
+  "notes": "Achado transversal: App Store BR inundada de micro-apps de 2026 com 0-5 avaliações; app genérico novo não diferencia. Melhores chances onde regra/taxa muda, documentos regulatórios, ou concorrentes caros/instáveis. Trechos do Reclame Aqui vieram de resultados de busca.",
+  "opportunities": [
+    {
+      "id": "br-precificacao-marketplace",
+      "name": "Calculadora de preço para marketplaces com tabela de taxas sempre atualizada",
+      "category": "micro-SaaS e planilha premium",
+      "markets": ["BR", "LatAm"],
+      "model": "assinatura barata ou único com atualizações",
+      "problem": "taxas do Mercado Livre, Shopee e TikTok Shop mudam e o vendedor não sabe o lucro real por item",
+      "audience": "vendedores de marketplace e pequenos e-commerces",
+      "competitors": ["TagPrice", "Precifiquei (Tributei)", "calculadoras oficiais", "UpSeller", "Bling"],
+      "prices": [
+        {
+          "product": "TagPrice",
+          "url": "https://www.jivochat.com.br/blog/ecommerce/calculadoras-de-lucro-e-de-taxas-para-shopee-e-mercado-livre.html",
+          "amountCents": 4900,
+          "currency": "BRL",
+          "period": "mensal (citado, não conferido)",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://gosmarter.com.br/estudo-precificacao-marketplace-2026-impacto-seller/",
+          "kind": "demanda_observada",
+          "note": "mudança de tarifas 2026 (fonte vende consultoria)"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-de-precificacao-nove-regra-mercado-livre-e-shopee/E104388950I",
+          "kind": "interesse_presumido",
+          "note": "planilhas pagas de precificação 2026"
+        },
+        {
+          "url": "https://tributei.net/?p=20008",
+          "kind": "demanda_observada",
+          "note": "planilha grátis exige digitar taxas; versão paga para Regime Normal"
+        }
+      ],
+      "differentiation": "tabela de taxas versionada com data, alerta de mudança, preço mínimo por canal, ferramenta isolada sem ERP",
+      "score": 70,
+      "scoreParts": {
+        "demanda": 13,
+        "margem": 15,
+        "desenvolvimento": 8,
+        "primeiraVenda": 7,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "media"
+    },
+    {
+      "id": "br-carne-leao-saude",
+      "name": "Assistente de Carnê-Leão e Receita Saúde para autônomos da saúde",
+      "category": "calculadora e livro-caixa",
+      "markets": ["BR"],
+      "model": "anual baixa",
+      "problem": "profissional de saúde PF precisa emitir recibo no Receita Saúde e apurar carnê-leão todo mês",
+      "audience": "psicólogos, dentistas, fisioterapeutas",
+      "competitors": ["Carnê-Leão Web (grátis)", "Receita Saúde (grátis)"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://agilize.com.br/artigos/psicologo-autonomo-obrigado-receita-saude",
+          "kind": "demanda_observada",
+          "note": "obrigatoriedade desde jan/2025; acesso trava"
+        },
+        {
+          "url": "https://documentacao.senior.com.br/exigenciaslegais/destaques/imposto-de-renda-2026",
+          "kind": "demanda_observada",
+          "note": "Lei 15.270/2025 (redutor) vigente em 2026"
+        }
+      ],
+      "risks": "erro tributário; pode ser visto como aconselhamento fiscal",
+      "score": 67,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 16,
+        "desenvolvimento": 7,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 4,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 1
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "br-anamnese-termos-estetica",
+      "name": "Anamnese e termos de consentimento digitais por link (estética, tatuagem, massoterapia)",
+      "category": "gerador de documentos / micro-SaaS",
+      "markets": ["BR", "LatAm"],
+      "model": "único ou assinatura baixa",
+      "problem": "ficha em papel ou PDF, sem assinatura nem guarda organizada",
+      "audience": "esteticistas, designers de sobrancelha, micropigmentadoras, tatuadores",
+      "competitors": ["Gera Contratos", "kits Hotmart", "Base Portal", "myAnamnese", "Ficha Prime"],
+      "prices": [
+        {
+          "product": "Gera Contratos - ficha de estética",
+          "url": "https://geracontratos.com.br/ficha-de-anamnese/estetica",
+          "amountCents": 2990,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://geracontratos.com.br/ficha-de-anamnese/estetica",
+          "kind": "demanda_observada",
+          "note": "'mais de 27 mil documentos criados' (afirmação do site)"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/pack-de-documentos-clinica-de-estetica/A82547446J",
+          "kind": "interesse_presumido",
+          "note": "dezenas de kits de fichas e termos"
+        },
+        {
+          "url": "https://apps.apple.com/br/app/myanamnese/id0",
+          "source": "apps.apple.com",
+          "kind": "demanda_observada",
+          "note": "myAnamnese 4,83★ (6), Ficha Prime 4,09★ (23) via research appstore"
+        }
+      ],
+      "differentiation": "link para a cliente preencher e assinar no celular, PDF final, termos por procedimento, uso de imagem",
+      "risks": "dado de saúde sensível (LGPD)",
+      "score": 68,
+      "scoreParts": {
+        "demanda": 12,
+        "margem": 14,
+        "desenvolvimento": 8,
+        "primeiraVenda": 7,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "media"
+    },
+    {
+      "id": "br-lucro-motorista-app",
+      "name": "Lucro real do motorista de aplicativo",
+      "category": "app/PWA",
+      "markets": ["BR"],
+      "model": "freemium",
+      "competitors": ["calculadoras grátis", "Rydex", "Gero", "Moval"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.freelasemcrise.com.br/calculadoras/quanto-sobra/motorista-app",
+          "kind": "demanda_observada",
+          "note": "muitas calculadoras grátis; 6+ apps novos 2026"
+        }
+      ],
+      "rejectionReason": "saturado de grátis; público paga pouco",
+      "score": 57,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 8,
+        "desenvolvimento": 9,
+        "primeiraVenda": 4,
+        "aquisicao": 5,
+        "investimento": 9,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "br-agenda-solo",
+      "name": "Agenda e cobrança com preço fixo para profissional solo",
+      "category": "micro-SaaS",
+      "markets": ["BR"],
+      "model": "assinatura baixa",
+      "competitors": ["Trinks", "Minha Agenda", "Tua Agenda", "Cash Barber"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.reclameaqui.com.br/cash-barber/sistema_DLKUjaYQHwaSelT2/",
+          "kind": "demanda_observada",
+          "note": "reajuste de 100% (trecho de busca)"
+        },
+        {
+          "url": "https://apps.apple.com/br/app/trinks/id0",
+          "source": "apps.apple.com",
+          "kind": "demanda_observada",
+          "note": "Trinks 48.641 avaliações 4,92★"
+        }
+      ],
+      "rejectionReason": "incumbentes com base enorme e nota alta; diferenciação quase nula",
+      "score": 53,
+      "scoreParts": {
+        "demanda": 12,
+        "margem": 10,
+        "desenvolvimento": 6,
+        "primeiraVenda": 4,
+        "aquisicao": 4,
+        "investimento": 8,
+        "diferenciacao": 1,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "br-orcamento-obra",
+      "name": "Orçamento de reforma e obra para pequeno empreiteiro",
+      "category": "app/planilha",
+      "markets": ["BR"],
+      "model": "assinatura baixa",
+      "competitors": [],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://apps.apple.com/br/",
+          "source": "apps.apple.com",
+          "kind": "hipotese",
+          "note": "~20 apps de orçamento de obra sem tração"
+        }
+      ],
+      "rejectionReason": "sem sinal de demanda, só de oferta",
+      "score": 49,
+      "scoreParts": {
+        "demanda": 6,
+        "margem": 9,
+        "desenvolvimento": 7,
+        "primeiraVenda": 4,
+        "aquisicao": 4,
+        "investimento": 8,
+        "diferenciacao": 2,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "br-tesouraria-igreja",
+      "name": "Tesouraria simples para igrejas pequenas",
+      "category": "planilha premium e micro-SaaS",
+      "markets": ["BR", "LatAm"],
+      "model": "assinatura",
+      "competitors": ["Igrejanize", "SIGE", "Planilha de Fluxo (grátis)"],
+      "prices": [
+        {
+          "product": "Igrejanize (150 membros)",
+          "url": "https://hackceleration.com/pt/labs/melhor/sistema-de-gestao-de-igreja",
+          "amountCents": 9500,
+          "currency": "BRL",
+          "period": "mensal (comparativo, não conferido)",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.asaas.com/tesouraria-da-igreja/",
+          "kind": "demanda_observada",
+          "note": "prestação de contas mensal recomendada"
+        },
+        {
+          "url": "https://www.planilhadefluxo.com.br/baixar/livro-caixa-para-igrejas-gratuito",
+          "kind": "interesse_presumido",
+          "note": "livro-caixa grátis"
+        }
+      ],
+      "score": 59,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 13,
+        "desenvolvimento": 7,
+        "primeiraVenda": 5,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "br-pops-sanitarios-estetica",
+      "name": "Kit/gerador de documentos e POPs para regularização sanitária de estética",
+      "category": "templates",
+      "markets": ["BR"],
+      "model": "único",
+      "competitors": ["kits Hotmart"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/pasta-de-documentos-para-regularizacao-sanitaria/C94908672D",
+          "kind": "interesse_presumido",
+          "note": "vários packs de POPs, sem preço/volume"
+        }
+      ],
+      "risks": "regras sanitárias variam por município; revisão profissional",
+      "score": 64,
+      "scoreParts": {
+        "demanda": 9,
+        "margem": 16,
+        "desenvolvimento": 9,
+        "primeiraVenda": 7,
+        "aquisicao": 5,
+        "investimento": 9,
+        "diferenciacao": 2,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 1
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "br-precificacao-confeitaria",
+      "name": "Precificação e ficha técnica para confeitaria e artesanato",
+      "category": "planilha e web app",
+      "markets": ["BR"],
+      "model": "assinatura ou único",
+      "competitors": ["Apreço Pro", "Lucro na Confeitaria", "Recibos e Orçamentos"],
+      "prices": [
+        {
+          "product": "Apreço Pro",
+          "url": "https://apps.apple.com/br/app/apre%C3%A7o/id1511299559",
+          "amountCents": 3990,
+          "currency": "BRL",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        },
+        {
+          "product": "Lucro na Confeitaria Premium",
+          "url": "https://apps.apple.com/br/app/lucro-na-confeitaria/id1571185374",
+          "amountCents": 2090,
+          "currency": "BRL",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://apps.apple.com/br/app/apre%C3%A7o/id1511299559",
+          "kind": "intencao_de_compra",
+          "note": "R$39,90/mês e R$299,90/ano, 3,92★ (143)"
+        },
+        {
+          "url": "https://apps.apple.com/br/app/lucro-na-confeitaria/id1571185374",
+          "kind": "demanda_observada",
+          "note": "3,88★ (57); reclamações: fecha, não salva, perde valores"
+        }
+      ],
+      "differentiation": "ficha técnica com rendimento e perda, exportação livre, compra única",
+      "score": 66,
+      "scoreParts": {
+        "demanda": 14,
+        "margem": 13,
+        "desenvolvimento": 7,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "media"
+    },
+    {
+      "id": "br-recibo-orcamento-os",
+      "name": "Recibo, orçamento e OS sem bloquear os dados do cliente",
+      "category": "app/PWA",
+      "markets": ["BR"],
+      "model": "assinatura ou único",
+      "competitors": ["Recibo de Pagamento Orçamento", "Vendas e Serviços Infor+", "Recibos e Orçamentos"],
+      "prices": [
+        {
+          "product": "Recibos e Orçamentos",
+          "url": "https://apps.apple.com/br/app/recibos-e-or%C3%A7amentos/id1582985932",
+          "amountCents": 2490,
+          "currency": "BRL",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://apps.apple.com/br/app/recibos-e-or%C3%A7amentos/id1582985932",
+          "kind": "demanda_observada",
+          "note": "conta expirada bloqueou registros salvos"
+        },
+        {
+          "url": "https://play.google.com/store/search?q=ordem%20de%20servi%C3%A7o&c=apps&hl=pt_BR&gl=BR",
+          "kind": "demanda_observada",
+          "note": "50+ apps de OS; 2,4 a 5,0★"
+        }
+      ],
+      "rejectionReason": "mercado muito saturado; diferenciação baixa",
+      "score": 59,
+      "scoreParts": {
+        "demanda": 15,
+        "margem": 8,
+        "desenvolvimento": 8,
+        "primeiraVenda": 4,
+        "aquisicao": 4,
+        "investimento": 9,
+        "diferenciacao": 1,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "media"
+    },
+    {
+      "id": "br-pmoc-ar-condicionado",
+      "name": "Relatório fotográfico e PMOC para técnicos de ar-condicionado",
+      "category": "PWA de documentos",
+      "markets": ["BR"],
+      "model": "assinatura baixa",
+      "competitors": ["Produttivo", "app PMOC", "UpKeep", "PraticOS"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://apps.apple.com/br/app/produttivo-ordem-de-servi%C3%A7o/id690303347",
+          "kind": "demanda_observada",
+          "note": "2,54★ (54): fecha sozinho, câmera, sincronização"
+        },
+        {
+          "url": "https://www.produttivo.com.br/modelo/pmoc/",
+          "kind": "interesse_presumido",
+          "note": "modelo de PMOC vendido"
+        }
+      ],
+      "risks": "requisito técnico do PMOC não verificado",
+      "score": 58,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 14,
+        "desenvolvimento": 6,
+        "primeiraVenda": 5,
+        "aquisicao": 6,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "br-gestao-psicologo",
+      "name": "Gestão leve para psicólogo autônomo",
+      "category": "micro-SaaS",
+      "markets": ["BR"],
+      "model": "assinatura",
+      "competitors": ["PsicoManager", "Sinappsy", "Psicodoc", "iClinic", "Consultório.me"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.capterra.com/p/217178/Saude-Vianet/reviews/?page=3",
+          "kind": "demanda_observada",
+          "note": "crítica ao custo por usuário"
+        },
+        {
+          "url": "https://www.reclameaqui.com.br/iclinic/sistema-iclinic-instavel-e-com-suporte-ineficiente-prejudica-atendimento-medico_4_AXnT-P8Yu--uSw/",
+          "kind": "demanda_observada",
+          "note": "instável, suporte ineficiente (trecho)"
+        }
+      ],
+      "rejectionReason": "dado psicológico sensível, risco jurídico e suporte pesado",
+      "score": 56,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 14,
+        "desenvolvimento": 5,
+        "primeiraVenda": 4,
+        "aquisicao": 5,
+        "investimento": 7,
+        "diferenciacao": 3,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 1
+      },
+      "confidence": "baixa"
+    }
+  ],
+  "meiEvidence": {
+    "summary": "Oferta farta e grátis de planilha financeira MEI; gargalo do MEI parece estar em emitir nota (NFS-e nacional desde set/2023) e orientação, não em planilha de caixa.",
+    "urls": [
+      "https://nfe.io/blog/financeiro/controle-financeiro-autonomos/",
+      "https://www.planilhadefluxo.com.br/para/freelancers",
+      "https://www.workana.com/pt/job/criacao-de-planilha-de-receitas-e-despesas-para-mei-com-design-profissional-e-usabilidade-otimizada",
+      "https://www.infomoney.com.br/?p=2234057",
+      "https://apps.apple.com/br/app/caderno-do-mei/id6837509240"
+    ]
+  }
+}

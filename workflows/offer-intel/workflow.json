@@ -1,0 +1,67 @@
+{
+  "id": "offer-intel",
+  "name": "Workflow 01b: inteligência comercial recorrente",
+  "description": "Rodada recorrente de mineração: descobre ofertas novas, compara com o registro (me intel), elimina duplicatas, atualiza preços e concorrentes, reavalia oportunidades antigas e avisa o Orchestrator. Frequência definida em configs/routines.json (rotina offer-intel-weekly, desligada).",
+  "status": "defined",
+  "params": ["foco", "mercados"],
+  "steps": [
+    {
+      "key": "discover",
+      "agent": "offer-hunter",
+      "type": "offer.mine",
+      "title": "Descobrir ofertas novas em {{foco}} ({{mercados}})",
+      "objective": "Varredura curta em fontes públicas (anúncios, marketplaces, descoberta, reclamações) com cache de pesquisa; antes de registrar, comparar com o registro (me intel dedupe) e com o cofre (brain recall). Pontuação 0-100 (packages/intel) com confiança separada.",
+      "dependsOn": [],
+      "expectedResult": "Ofertas novas com fonte, data, preço observado e pontuação 0-100; duplicatas marcadas",
+      "acceptanceCriteria": [
+        "Toda oferta tem URL e data de coleta",
+        "Duplicatas do registro e do cofre apontadas",
+        "Nenhuma estimativa de venda de concorrente apresentada como fato"
+      ],
+      "sensitiveActions": [],
+      "priority": "low"
+    },
+    {
+      "key": "refresh",
+      "agent": "market-researcher",
+      "type": "market.pricing",
+      "title": "Atualizar preços, concorrentes e tendências de {{foco}}",
+      "objective": "Rever as oportunidades do registro que pedem reavaliação (me intel review): preços atuais, concorrentes novos, tendência de busca e reclamações recentes.",
+      "dependsOn": ["discover"],
+      "expectedResult": "Mudanças de preço, concorrentes novos e tendências com fonte",
+      "acceptanceCriteria": [
+        "Cada mudança com fonte e data",
+        "Mudança de preço medida contra a coleta anterior"
+      ],
+      "sensitiveActions": [],
+      "priority": "low"
+    },
+    {
+      "key": "audit",
+      "agent": "auditor",
+      "type": "audit.data",
+      "title": "Conferir a rodada de inteligência de {{foco}}",
+      "objective": "Amostra de links e números da rodada; procurar dado inventado ou hipótese apresentada como fato.",
+      "dependsOn": ["refresh"],
+      "expectedResult": "Parecer aprovado, aprovado com ressalvas ou reprovado",
+      "acceptanceCriteria": ["Amostra de fontes conferida", "Divergências listadas"],
+      "sensitiveActions": [],
+      "priority": "low"
+    },
+    {
+      "key": "report",
+      "agent": "orchestrator",
+      "type": "ops.report",
+      "title": "Relatório comercial da rodada: {{foco}}",
+      "objective": "Resumo curto para o Luis: novas oportunidades relevantes (nota >= 60 e 3 fontes), mudanças de preço acima de 10%, concorrentes novos e oportunidades que caíram. Só notifica quando houver algo relevante.",
+      "dependsOn": ["audit"],
+      "expectedResult": "Relatório no cofre (15 - Reports) e destaque no me central quando houver oportunidade relevante",
+      "acceptanceCriteria": [
+        "Relevância pela regra de passagem do packages/intel",
+        "Ressalvas do Auditor visíveis"
+      ],
+      "sensitiveActions": [],
+      "priority": "low"
+    }
+  ]
+}

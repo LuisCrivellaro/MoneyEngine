@@ -1,0 +1,656 @@
+{
+  "source": "Offer Hunter (marketplaces: Hotmart, Gumroad, AppSumo; Etsy e Creative Fabrica bloqueados com 403; Creative Market não consultado)",
+  "capturedAt": "2026-12-13",
+  "notes": "Preços do Gumroad em R$ por conversão automática da plataforma. Contagens são as exibidas pela plataforma; nenhuma extrapolação de vendas. Notas de pontuação são estimativas do agente.",
+  "opportunities": [
+    {
+      "id": "mk-precificacao-confeitaria",
+      "name": "Precificação web para confeiteiras e vendedores de comida",
+      "category": "micro-SaaS (calculadora/ficha técnica)",
+      "markets": ["BR", "LatAm"],
+      "model": "assinatura baixa ou pagamento único",
+      "problem": "confeiteiras vendem e ficam no vermelho por não saber o custo real",
+      "audience": "confeiteiras e micro-vendedores de comida",
+      "competitors": [
+        "Planilha PreçoFácil (Hotmart)",
+        "Planilha Automática de Precificação (Simone Mello)",
+        "Precificação Inteligente e Automatizada (WJR Consulting)"
+      ],
+      "prices": [
+        {
+          "product": "Planilha PreçoFácil 4.5",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-precofacil-4-0-para-confeiteiras/D34442437V",
+          "amountCents": 9700,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        },
+        {
+          "product": "Precificação Inteligente e Automatizada",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos?q=planilha",
+          "amountCents": 12990,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-precofacil-4-0-para-confeiteiras/D34442437V",
+          "kind": "demanda_observada",
+          "note": "146 avaliações, 3,9★, R$ 97"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos?q=planilha",
+          "kind": "demanda_observada",
+          "note": "Simone Mello R$ 97 12 aval. 4,5★; Talitha Paranhos 8 aval.; 4 planilhas de precificação de doces no topo da busca"
+        }
+      ],
+      "weaknesses": "nota 3,9 (mais baixa do grupo), Excel, versões confusas (hipótese)",
+      "differentiation": "app web/celular com insumos, margem e preço por canal (iFood, WhatsApp), PDF de orçamento",
+      "score": 71,
+      "scoreParts": {
+        "demanda": 14,
+        "margem": 15,
+        "desenvolvimento": 8,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "media"
+    },
+    {
+      "id": "mk-ir-renda-variavel",
+      "name": "Apuração de IR de renda variável com importação de nota de corretagem",
+      "category": "micro-SaaS fintech pessoal",
+      "markets": ["BR"],
+      "model": "assinatura anual ou único",
+      "problem": "calcular IR, DARF e prejuízo acumulado de ações e FIIs a partir de notas de corretagem",
+      "audience": "investidores pessoa física",
+      "competitors": ["Planilha Renda Variável e Calculadora IR (Guilherme Boari)", "Planilhas Dan Latin"],
+      "prices": [
+        {
+          "product": "Planilha Renda Variável e Calculadora IR com Importador PDF",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/tradersplan/W24735944X",
+          "amountCents": 14700,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/tradersplan/W24735944X",
+          "kind": "demanda_observada",
+          "note": "217 avaliações 4,7★; vendedor alega grupo com +1.600 usuários"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos?q=planilha",
+          "kind": "demanda_observada",
+          "note": "Dan Latin: Ações Mais Baratas 155 aval. 4,8★; FIIs e Fiagros 7.0 40 aval."
+        }
+      ],
+      "weaknesses": "exige Excel e atualização anual do vendedor",
+      "differentiation": "app web local no navegador (privacidade), PDF/CSV da B3, relatório para a declaração",
+      "risks": "cálculo fiscal errado; legislação não conferida",
+      "score": 65,
+      "scoreParts": {
+        "demanda": 15,
+        "margem": 14,
+        "desenvolvimento": 5,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 1
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "mk-docs-prestador",
+      "name": "Gerador de orçamento, contrato e recibo para prestadores de serviço",
+      "category": "micro-SaaS de documentos",
+      "markets": ["BR"],
+      "model": "assinatura ou único",
+      "problem": "autônomos fecham serviço sem contrato e orçamento padronizados",
+      "audience": "freelancers, pedreiros, eletricistas, designers",
+      "competitors": [
+        "FreelaDoc (Hotmart)",
+        "Gerador de Contrato Automático AutoDocs (Hotmart)",
+        "Kit do Prestador (Hotmart)"
+      ],
+      "prices": [
+        {
+          "product": "FreelaDoc",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/freeladoc-modelos-de-contrato-briefing-e-utilitarios/L53608165T",
+          "amountCents": 2590,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        },
+        {
+          "product": "Gerador de Contrato Automático (AutoDocs)",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/geradordecontrato/S82785349K",
+          "amountCents": 28970,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/freeladoc-modelos-de-contrato-briefing-e-utilitarios/L53608165T",
+          "kind": "demanda_observada",
+          "note": "19 avaliações 4,6★"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/geradordecontrato/S82785349K",
+          "kind": "demanda_observada",
+          "note": "13 avaliações 5,0★, R$ 289,70, Google Apps Script"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos?q=modelos+contratos+orcamento+prestador",
+          "kind": "interesse_presumido",
+          "note": "vários kits do prestador; Máquina de Orçamentos 3,0★ (2)"
+        }
+      ],
+      "weaknesses": "modelo Word estático ou automação que exige configurar Apps Script",
+      "differentiation": "web app com formulário, PDF, WhatsApp e modelos por profissão, sem configuração; aviso de que não é assessoria jurídica",
+      "score": 70,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 15,
+        "desenvolvimento": 8,
+        "primeiraVenda": 7,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 3,
+        "automacao": 5,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "mk-docs-profissoes-regulamentadas",
+      "name": "Modelos/gerador de documentos para profissões regulamentadas (psicologia, enfermagem, laudos)",
+      "category": "templates e gerador",
+      "markets": ["BR"],
+      "model": "único",
+      "problem": "laudos, atestados e evoluções padronizados",
+      "audience": "psicólogos, enfermeiros, avaliadores imobiliários",
+      "competitors": [
+        "Modelo de documentos psicológicos (Adriana Brixner)",
+        "Modelos de Evoluções de Enfermagem",
+        "Pacote 15 laudos imobiliários"
+      ],
+      "prices": [
+        {
+          "product": "Modelo de documentos psicológicos",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/modelo-de-documentos-psicologicos-2/Y22824902B",
+          "amountCents": 7700,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        },
+        {
+          "product": "Pacote 15 modelos de laudos imobiliários",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/laudos/G17579366C",
+          "amountCents": 59700,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/modelo-de-documentos-psicologicos-2/Y22824902B",
+          "kind": "demanda_observada",
+          "note": "85 avaliações 4,5★"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/modelos-de-evolucoes-de-enfermagem-na-aps/V87498638O",
+          "kind": "demanda_observada",
+          "note": "100 avaliações 4,3★"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/laudos/G17579366C",
+          "kind": "demanda_observada",
+          "note": "9 avaliações 5,0★, R$ 597"
+        }
+      ],
+      "weaknesses": "Word estático",
+      "differentiation": "gerador guiado atualizado quando a norma mudar",
+      "risks": "conteúdo exige revisor da área; conformidade não verificada",
+      "score": 64,
+      "scoreParts": {
+        "demanda": 12,
+        "margem": 14,
+        "desenvolvimento": 7,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 1
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "mk-avaliacao-fisica-personal",
+      "name": "App de avaliação física para personal trainers",
+      "category": "micro-SaaS vertical",
+      "markets": ["BR"],
+      "model": "assinatura",
+      "problem": "calcular composição corporal e comparar avaliações do aluno",
+      "audience": "profissionais de educação física e nutricionistas",
+      "competitors": [
+        "Planilha Avaliação Antropométrica (Fabio Ceschini)",
+        "Planilha de Avaliação Física (Excel Easy)"
+      ],
+      "prices": [
+        {
+          "product": "Planilha para Avaliação Antropométrica",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-para-avaliacao-antropometrica-e-de-composicao-corporal/J15760010S",
+          "amountCents": 6700,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        },
+        {
+          "product": "Planilha de Avaliação Física (Excel Easy)",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos?q=planilha",
+          "amountCents": 4990,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-para-avaliacao-antropometrica-e-de-composicao-corporal/J15760010S",
+          "kind": "demanda_observada",
+          "note": "51 avaliações 4,5★"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos?q=planilha",
+          "kind": "demanda_observada",
+          "note": "planilhas de treino 36 e 67 avaliações"
+        }
+      ],
+      "differentiation": "PWA com gráfico de evolução e PDF com a marca do profissional",
+      "score": 65,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 14,
+        "desenvolvimento": 7,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "mk-calculos-eletricos",
+      "name": "Calculadoras elétricas web (quadro de cargas)",
+      "category": "micro-SaaS técnico",
+      "markets": ["BR"],
+      "model": "assinatura ou único",
+      "problem": "dimensionar circuitos e quadros",
+      "audience": "eletricistas, técnicos e engenheiros",
+      "competitors": ["Planilha de Quadro de Cargas 2.0 (Gooru)"],
+      "prices": [
+        {
+          "product": "Planilha de Quadro de Cargas 2.0",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-de-quadro-de-cargas-2-0/I22801105P",
+          "amountCents": 9700,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-de-quadro-de-cargas-2-0/I22801105P",
+          "kind": "demanda_observada",
+          "note": "55 avaliações 4,2★; mesmo vendedor com outras 2 planilhas (14 e 17 aval.)"
+        }
+      ],
+      "risks": "erro de cálculo técnico (NBR 5410 não verificada)",
+      "score": 60,
+      "scoreParts": {
+        "demanda": 9,
+        "margem": 14,
+        "desenvolvimento": 6,
+        "primeiraVenda": 5,
+        "aquisicao": 6,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "mk-calculos-agronomicos",
+      "name": "Calculadoras agronômicas para celular",
+      "category": "app vertical",
+      "markets": ["BR"],
+      "model": "anual",
+      "problem": "semeadura, calagem, calibração de pulverizador",
+      "audience": "agrônomos e produtores",
+      "competitors": ["Planilha Agronômica 2024 (combo)"],
+      "prices": [
+        {
+          "product": "Planilha Agronômica 2024",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/combo-de-planilhas-agronomicas-black-november/G61992513X",
+          "amountCents": 9700,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/combo-de-planilhas-agronomicas-black-november/G61992513X",
+          "kind": "demanda_observada",
+          "note": "62 avaliações 4,4★"
+        }
+      ],
+      "risks": "exige validação técnica por agrônomo",
+      "score": 57,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 13,
+        "desenvolvimento": 6,
+        "primeiraVenda": 5,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "mk-agendamento-whatsapp-latam",
+      "name": "Agendamento com lembrete por WhatsApp para LatAm",
+      "category": "micro-SaaS de agendamento",
+      "markets": ["BR", "LatAm"],
+      "model": "assinatura",
+      "problem": "agenda sem troca de mensagens; lembrete por SMS de ferramentas globais só EUA/Canadá",
+      "audience": "autônomos e pequenos negócios de serviço",
+      "competitors": ["TidyCal"],
+      "prices": [
+        {
+          "product": "TidyCal (AppSumo)",
+          "url": "https://appsumo.com/products/tidycal/",
+          "amountCents": 2900,
+          "currency": "USD",
+          "period": "vitalício",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://appsumo.com/products/tidycal/",
+          "kind": "demanda_observada",
+          "note": "940 avaliações 4,33★; FAQ: SMS só EUA e Canadá"
+        }
+      ],
+      "risks": "custo de API do WhatsApp, risco de plataforma, mercado saturado",
+      "score": 62,
+      "scoreParts": {
+        "demanda": 15,
+        "margem": 11,
+        "desenvolvimento": 5,
+        "primeiraVenda": 4,
+        "aquisicao": 5,
+        "investimento": 7,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 4,
+        "internacional": 4
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "mk-organizador-pod",
+      "name": "Organizador para vendedores de print-on-demand",
+      "category": "ferramenta para seller",
+      "markets": ["US", "global"],
+      "model": "assinatura",
+      "problem": "organizar uploads e listagens de merch",
+      "audience": "vendedores de Merch by Amazon, Etsy, Redbubble, KDP",
+      "competitors": ["Merch Wizard (Gumroad)"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://amazonmerchtools.gumroad.com/l/MerchWizard",
+          "kind": "demanda_observada",
+          "note": "166 avaliações 4,8★ na listagem do Gumroad; página não abriu"
+        },
+        {
+          "url": "https://gumroad.com/discover?query=inventory+tracker+google+sheets+small+business",
+          "kind": "interesse_presumido",
+          "note": "Etsy Seller Dashboard em Notion"
+        }
+      ],
+      "risks": "dependência de políticas da Amazon",
+      "score": 62,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 13,
+        "desenvolvimento": 6,
+        "primeiraVenda": 5,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 5
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "mk-portal-cliente-freelancer",
+      "name": "Portal de cliente para freelancers (Notion e versão web)",
+      "category": "templates + micro-SaaS",
+      "markets": ["global"],
+      "model": "único ou assinatura",
+      "problem": "onboarding, briefing e entrega com cliente",
+      "audience": "freelancers, social media, designers",
+      "competitors": ["Freelance Dashboard (Anna Hickman)", "Temply Notion Freelancer Bundle"],
+      "prices": [
+        {
+          "product": "Freelance Dashboard",
+          "url": "https://cedabranding.gumroad.com/l/pro-dashboard",
+          "amountCents": 55726,
+          "currency": "BRL",
+          "period": "único (conversão Gumroad)",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://cedabranding.gumroad.com/l/pro-dashboard",
+          "kind": "demanda_observada",
+          "note": "69 avaliações 4,9★"
+        },
+        {
+          "url": "https://gumroad.com/discover?query=notion+freelancer+client+portal&sort=best_sellers",
+          "kind": "interesse_presumido",
+          "note": "41 produtos; preços R$ 14 a R$ 595; saturação"
+        }
+      ],
+      "risks": "Notion de terceiros, fácil de copiar, preço comprimido",
+      "score": 67,
+      "scoreParts": {
+        "demanda": 13,
+        "margem": 12,
+        "desenvolvimento": 8,
+        "primeiraVenda": 6,
+        "aquisicao": 5,
+        "investimento": 9,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 5
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "mk-kits-planilhas-pequeno-negocio",
+      "name": "Planilhas e kits de pequeno negócio (estoque, contabilidade)",
+      "category": "templates",
+      "markets": ["global"],
+      "model": "único",
+      "problem": "controle de estoque, pedidos e contabilidade",
+      "audience": "microvendedores",
+      "competitors": ["5500+ Excel Templates Bundle", "Bookkeeping Google Sheets (Charles Forster)"],
+      "prices": [
+        {
+          "product": "Bookkeeping Google Sheets",
+          "url": "https://gumroad.com/discover?query=inventory+tracker+google+sheets+small+business",
+          "amountCents": 38491,
+          "currency": "BRL",
+          "period": "único (conversão Gumroad)",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://gumroad.com/discover?query=inventory+tracker+google+sheets+small+business",
+          "kind": "interesse_presumido",
+          "note": "27 produtos, quase todos sem avaliações; bundles gigantes a R$ 57"
+        }
+      ],
+      "rejectionReason": "preço despencando com bundles gigantes; pouca prova de compra; sem nicho",
+      "score": 59,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 12,
+        "desenvolvimento": 9,
+        "primeiraVenda": 5,
+        "aquisicao": 4,
+        "investimento": 10,
+        "diferenciacao": 1,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "mk-modelo-financeiro-plano-negocios",
+      "name": "Gerador de modelo financeiro e plano de negócios",
+      "category": "template/SaaS",
+      "markets": ["global", "BR"],
+      "model": "único ou assinatura",
+      "problem": "previsão de caixa e plano de negócios",
+      "audience": "fundadores e pequenos empresários",
+      "competitors": ["Standard Financial Model (Hemrock)", "DCB Cash Flow Forecasting"],
+      "prices": [
+        {
+          "product": "DCB Cash Flow Forecasting v2.0",
+          "url": "https://dbarnett.gumroad.com/l/smallbizforecasting",
+          "amountCents": 430293,
+          "currency": "BRL",
+          "period": "único (conversão Gumroad)",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://tdavidson.gumroad.com/l/standard",
+          "kind": "demanda_observada",
+          "note": "54 avaliações 5,0★, pague quanto quiser"
+        },
+        {
+          "url": "https://dbarnett.gumroad.com/l/smallbizforecasting",
+          "kind": "demanda_observada",
+          "note": "17 avaliações 5,0★"
+        }
+      ],
+      "score": 63,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 15,
+        "desenvolvimento": 5,
+        "primeiraVenda": 5,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 5
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "mk-prospeccao-ads-tools",
+      "name": "Ferramentas de prospecção e anúncios (observação; não priorizar)",
+      "category": "SaaS de outreach/ads",
+      "markets": ["global"],
+      "model": "assinatura",
+      "problem": "prospecção e análise de anúncios",
+      "audience": "agências e vendedores B2B",
+      "competitors": ["LeadOcean", "A-Leads", "Rival Ads", "DM Champ", "Press Ranger"],
+      "prices": [
+        {
+          "product": "LeadOcean (AppSumo)",
+          "url": "https://appsumo.com/software/",
+          "amountCents": 4900,
+          "currency": "USD",
+          "period": "vitalício",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://appsumo.com/software/",
+          "kind": "demanda_observada",
+          "note": "LeadOcean 636 aval.; A-Leads 143; Rival Ads 156; DM Champ 199"
+        }
+      ],
+      "rejectionReason": "depende de dados/canais de terceiros; risco de plataforma e conformidade; preço vitalício comprime margem",
+      "score": 57,
+      "scoreParts": {
+        "demanda": 16,
+        "margem": 10,
+        "desenvolvimento": 3,
+        "primeiraVenda": 4,
+        "aquisicao": 4,
+        "investimento": 5,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 4,
+        "internacional": 5
+      },
+      "confidence": "baixa"
+    }
+  ],
+  "meiCompetitors": [
+    {
+      "product": "Planilha de Controle Financeiro Empresarial (WJR Consulting)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-de-controle-financeiro-empresarial/T39224016T",
+      "price": "R$ 129,90"
+    },
+    { "product": "Planilha financeira (Nicolly de Oliveira Mello)", "note": "3,9★ (161)" },
+    { "product": "Planilha Financeira Básica (Fabi Planilhas)", "note": "4,0★ (26)" },
+    { "product": "Planilha de Imposto de Renda do MEI (ODAIR Bergamo)", "price": "R$ 14,90" }
+  ]
+}

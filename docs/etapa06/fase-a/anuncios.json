@@ -1,0 +1,448 @@
+{
+  "source": "Offer Hunter (bibliotecas de anúncios: Meta Ad Library BR/US com 25 buscas via me browse e Playwright; TikTok Creative Center bloqueado; TikTok Commercial Content Library e Google Ads Transparency só buscam por anunciante)",
+  "capturedAt": "2026-12-13",
+  "notes": "Datas de início vêm da Meta Ad Library; tempo ativo e variações são sinal de continuidade, não prova de faturamento. Lidos 5-8 primeiros resultados de cada busca (ordenados por impressões). Algumas somas do agente estavam aproximadas; os totais aqui foram recalculados a partir das notas por critério.",
+  "opportunities": [
+    {
+      "id": "ad-precificacao-food",
+      "name": "Planilha/calculadora de precificação por nicho de food e serviço",
+      "category": "template/planilha premium",
+      "markets": ["BR"],
+      "model": "pagamento único",
+      "problem": "dono de pequeno negócio precifica no chute e perde margem",
+      "audience": "confeiteiras, hamburguerias, revendedores, MEI",
+      "competitors": ["Minhas Finanças Organizadas (Precificação Lucrativa)", "Viniexcel/Academia Excel"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=precifica%C3%A7%C3%A3o%20planilha&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "~1.300 anúncios ativos; Minhas Finanças Organizadas com criativos desde 29/05/2026 (~198 dias), um por vertical (IDs 1301825345411865, 1716226842760558, 1077222831595210)"
+        },
+        {
+          "url": "https://www.facebook.com/ads/library/?id=4526391127602119",
+          "source": "facebook.com/ads/library#viniexcel",
+          "kind": "interesse_presumido",
+          "note": "Viniexcel: planilha de precificação com taxas do iFood, desde 28/10/2026"
+        }
+      ],
+      "differentiation": "calculadora web com taxas de iFood, Pix e cartão embutidas e template por vertical",
+      "score": 71,
+      "scoreParts": {
+        "demanda": 15,
+        "margem": 17,
+        "desenvolvimento": 9,
+        "primeiraVenda": 8,
+        "aquisicao": 7,
+        "investimento": 9,
+        "diferenciacao": 2,
+        "automacao": 2,
+        "escalabilidade": 2,
+        "internacional": 0
+      },
+      "confidence": "media"
+    },
+    {
+      "id": "ad-reforma-tributaria",
+      "name": "Calculadora de impacto da Reforma Tributária (IBS/CBS) para MEI e pequenas empresas",
+      "category": "planilha ou micro-SaaS",
+      "markets": ["BR"],
+      "model": "único com atualizações ou assinatura",
+      "problem": "reforma (EC 132/2023, LC 214/2025) começa a valer na prática em jan/2027",
+      "audience": "MEI, pequenos empresários, autônomos",
+      "competitors": ["VGL Treinamento Digital (Planilha IBS e CBS)", "Meiday", "Asaas (planilha grátis)"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=planilha%20mei&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "VGL Planilha IBS e CBS desde 21/10/2026 (ID 1097158519617056); Meiday desde 11/11/2026"
+        }
+      ],
+      "risks": "erro de cálculo tributário; prazo curto; revisão contábil obrigatória",
+      "score": 66,
+      "scoreParts": {
+        "demanda": 14,
+        "margem": 15,
+        "desenvolvimento": 7,
+        "primeiraVenda": 8,
+        "aquisicao": 7,
+        "investimento": 8,
+        "diferenciacao": 2,
+        "automacao": 2,
+        "escalabilidade": 3,
+        "internacional": 0
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "ad-notion-planner-us",
+      "name": "Template Notion/planner de pagamento único barato (EUA)",
+      "category": "template premium",
+      "markets": ["US"],
+      "model": "único US$9",
+      "competitors": ["Her Notion Planner", "Cosmo Studio Ultimate Life Organizer"],
+      "prices": [
+        {
+          "product": "Her Notion Planner",
+          "url": "https://hernotionplanner.site/",
+          "amountCents": 900,
+          "currency": "USD",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=notion%20template&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "dois anunciantes a US$9 'sem assinatura' desde out/2026"
+        }
+      ],
+      "rejectionReason": "saturado, diferenciação baixa, tíquete muito baixo",
+      "score": 66,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 17,
+        "desenvolvimento": 9,
+        "primeiraVenda": 6,
+        "aquisicao": 5,
+        "investimento": 9,
+        "diferenciacao": 1,
+        "automacao": 2,
+        "escalabilidade": 2,
+        "internacional": 4
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "ad-agenda-barbearia",
+      "name": "Agendamento por WhatsApp para barbearia/salão",
+      "category": "micro-SaaS",
+      "markets": ["BR"],
+      "model": "assinatura R$39-109",
+      "competitors": ["Navalhe", "Belloop", "Barbeiro Agenda", "Cash Barber/Podium", "Trinks"],
+      "prices": [
+        {
+          "product": "Barbeiro Agenda",
+          "url": "https://barbeiroagenda.com.br/",
+          "amountCents": 3900,
+          "currency": "BRL",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=sistema%20para%20barbearia&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "4+ anunciantes, um há ~211 dias"
+        }
+      ],
+      "rejectionReason": "saturado; WhatsApp API e suporte pesados",
+      "score": 55,
+      "scoreParts": {
+        "demanda": 15,
+        "margem": 12,
+        "desenvolvimento": 4,
+        "primeiraVenda": 4,
+        "aquisicao": 5,
+        "investimento": 6,
+        "diferenciacao": 1,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "media"
+    },
+    {
+      "id": "ad-etsy-listings-ia",
+      "name": "Gerenciador de listagens Etsy com IA",
+      "category": "micro-SaaS",
+      "markets": ["US"],
+      "model": "assinatura US$10-20",
+      "competitors": ["Listadum", "Marketsy", "eRank", "EverBee"],
+      "prices": [
+        {
+          "product": "Listadum",
+          "url": "https://www.listadum.com/",
+          "amountCents": 1000,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=etsy%20seller%20tool&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "Listadum desde 02/06/2026 (~194 dias)"
+        }
+      ],
+      "rejectionReason": "depende de API do Etsy e custo de IA",
+      "score": 52,
+      "scoreParts": {
+        "demanda": 13,
+        "margem": 13,
+        "desenvolvimento": 3,
+        "primeiraVenda": 4,
+        "aquisicao": 4,
+        "investimento": 5,
+        "diferenciacao": 1,
+        "automacao": 3,
+        "escalabilidade": 2,
+        "internacional": 4
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "ad-conteudo-redes-ia",
+      "name": "Gerador de conteúdo de redes sociais para pequenos negócios",
+      "category": "ferramenta de IA",
+      "markets": ["BR"],
+      "model": "assinatura/pacote",
+      "competitors": ["BestContent", "Canva", "ChatGPT"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=gerador%20de%20legenda%20ia&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "BestContent com 6+ anúncios de parceiros desde 28/04/2026"
+        }
+      ],
+      "rejectionReason": "custo de IA e concorrência gratuita forte",
+      "score": 49,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 11,
+        "desenvolvimento": 5,
+        "primeiraVenda": 5,
+        "aquisicao": 4,
+        "investimento": 5,
+        "diferenciacao": 1,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 1
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "ad-financas-conversacional",
+      "name": "Controle financeiro conversacional via WhatsApp (contexto competitivo)",
+      "category": "app/IA",
+      "markets": ["BR"],
+      "model": "freemium",
+      "competitors": ["Pierre Finance", "CashMe", "Asaas"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=planilha&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "~24.000 anúncios para 'planilha'; Pierre com criativos reutilizados em 11-24 anúncios"
+        }
+      ],
+      "rejectionReason": "Open Finance exige autorização regulatória; incumbentes grandes",
+      "score": 38,
+      "scoreParts": {
+        "demanda": 12,
+        "margem": 8,
+        "desenvolvimento": 2,
+        "primeiraVenda": 3,
+        "aquisicao": 3,
+        "investimento": 3,
+        "diferenciacao": 2,
+        "automacao": 2,
+        "escalabilidade": 3,
+        "internacional": 0
+      },
+      "confidence": "media"
+    },
+    {
+      "id": "ad-dashboards-cfo-us",
+      "name": "Pacote de dashboards Excel para CFO/financeiro (EUA)",
+      "category": "template premium",
+      "markets": ["US"],
+      "model": "único",
+      "competitors": ["Your CFO Guy"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=excel%20template%20bundle&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "4 anúncios em ~5 semanas"
+        }
+      ],
+      "score": 62,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 17,
+        "desenvolvimento": 8,
+        "primeiraVenda": 4,
+        "aquisicao": 4,
+        "investimento": 9,
+        "diferenciacao": 1,
+        "automacao": 2,
+        "escalabilidade": 2,
+        "internacional": 5
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "ad-catalogo-colecao",
+      "name": "App de catálogo de coleção com valor estimado (hobbies)",
+      "category": "micro-SaaS freemium",
+      "markets": ["BR"],
+      "model": "freemium",
+      "competitors": ["Mini164"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.mini164.com/",
+          "kind": "interesse_presumido",
+          "note": "anúncio 'chega de planilha bagunçada' desde 12/11/2026"
+        }
+      ],
+      "score": 52,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 12,
+        "desenvolvimento": 5,
+        "primeiraVenda": 3,
+        "aquisicao": 6,
+        "investimento": 7,
+        "diferenciacao": 3,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "ad-estoque-planilha",
+      "name": "Controle de estoque/almoxarifado simples por nicho",
+      "category": "planilha/app web",
+      "markets": ["BR"],
+      "model": "pagamento único",
+      "competitors": ["Ganhe Tempo com Excel", "Planilhas Premium (15.000 planilhas)"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=controle%20de%20estoque%20planilha&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "~550 anúncios; dois anunciantes há 6+ meses"
+        }
+      ],
+      "score": 62,
+      "scoreParts": {
+        "demanda": 12,
+        "margem": 17,
+        "desenvolvimento": 9,
+        "primeiraVenda": 7,
+        "aquisicao": 4,
+        "investimento": 9,
+        "diferenciacao": 1,
+        "automacao": 2,
+        "escalabilidade": 1,
+        "internacional": 0
+      },
+      "confidence": "media"
+    },
+    {
+      "id": "ad-curriculo-ia-br",
+      "name": "Gerador/analisador de currículo (BR)",
+      "category": "micro-SaaS",
+      "markets": ["BR"],
+      "model": "freemium",
+      "competitors": ["Gradus", "Quero Bolsa", "Ricarreira", "CV Fala"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=gerador%20de%20curr%C3%ADculo&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "vários anunciantes; Gradus desde 03/09/2026"
+        }
+      ],
+      "score": 55,
+      "scoreParts": {
+        "demanda": 13,
+        "margem": 11,
+        "desenvolvimento": 6,
+        "primeiraVenda": 5,
+        "aquisicao": 3,
+        "investimento": 6,
+        "diferenciacao": 2,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "ad-rotulo-nutricional",
+      "name": "Calculadora de rótulo nutricional para marcas próprias",
+      "category": "planilha/micro-SaaS vertical",
+      "markets": ["BR"],
+      "model": "único ou assinatura",
+      "competitors": ["Hidrolabor"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=planilha%20pronta&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "Hidrolabor ativo desde 09/12/2025 (~369 dias)"
+        }
+      ],
+      "risks": "rotulagem ANVISA: erro de regra gera problema legal",
+      "score": 55,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 15,
+        "desenvolvimento": 5,
+        "primeiraVenda": 4,
+        "aquisicao": 5,
+        "investimento": 7,
+        "diferenciacao": 3,
+        "automacao": 2,
+        "escalabilidade": 2,
+        "internacional": 1
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "ad-proposta-orcamento-oficios",
+      "name": "Proposta comercial e orçamento por ofício (pintor, construtora)",
+      "category": "gerador de documentos",
+      "markets": ["BR", "US"],
+      "model": "assinatura leve",
+      "competitors": ["Coat & Quote", "PayControl"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=excel%20template%20bundle&search_type=keyword_unordered",
+          "kind": "interesse_presumido",
+          "note": "kit de estimates para pintores (EUA) desde 05/10/2026"
+        }
+      ],
+      "score": 50,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 14,
+        "desenvolvimento": 8,
+        "primeiraVenda": 5,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 1,
+        "automacao": 1,
+        "escalabilidade": 0,
+        "internacional": 0
+      },
+      "confidence": "baixa"
+    }
+  ],
+  "observedModels": [
+    {
+      "name": "Planilhas grátis como isca de captação",
+      "note": "Sólides (escalas de trabalho, desde 08/07/2025), CashMe (dívidas): empresas pagam anúncio para dar planilha e capturar lead"
+    }
+  ]
+}

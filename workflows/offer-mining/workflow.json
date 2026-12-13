@@ -10,7 +10,7 @@
       "agent": "offer-hunter",
       "type": "offer.mine",
       "title": "Minerar oportunidades em {{nicho}} ({{mercado}})",
-      "objective": "Pesquisar oportunidades em fontes públicas oficiais (me research, me browse), com fonte e data, e pontuar de 0 a 30.",
+      "objective": "Pesquisar oportunidades em fontes públicas oficiais (me research, me browse), com fonte e data, e pontuar de 0 a 100 com confiança separada (packages/intel, me intel score).",
       "dependsOn": [],
       "expectedResult": "Lista de oportunidades com problema, público, concorrentes, fonte, data e pontuação",
       "acceptanceCriteria": [

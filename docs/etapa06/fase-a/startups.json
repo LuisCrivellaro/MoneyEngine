@@ -1,0 +1,524 @@
+{
+  "source": "Offer Hunter (descoberta: TrustMRR com receita verificada por API do processador, HN, Product Hunt, GitHub API, AppSumo; Indie Hackers e Acquire.com bloqueados/sem dados)",
+  "capturedAt": "2026-12-13",
+  "notes": "Receita verificada (TrustMRR via Stripe/Lemon Squeezy/RevenueCat) é compra comprovada de terceiros, não prova lucro nem demanda no Brasil.",
+  "opportunities": [
+    {
+      "id": "st-conversor-extratos",
+      "name": "Conversor de extratos bancários (PDF) para Excel/CSV/OFX, versão PT-BR",
+      "category": "documentos/finanças",
+      "markets": ["global", "BR"],
+      "model": "assinatura",
+      "problem": "contadores e autônomos digitam extratos em PDF em sistemas contábeis",
+      "audience": "contadores, bookkeepers, MEIs",
+      "competitors": ["BankStatementConverters.ai"],
+      "prices": [
+        {
+          "product": "BankStatementConverters.ai Starter",
+          "url": "https://trustmrr.com/startup/bankstatementconvertersai",
+          "amountCents": 1500,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://trustmrr.com/startup/bankstatementconvertersai",
+          "kind": "compra_comprovada",
+          "note": "MRR US$1.108, 73 assinaturas ativas, US$12.361 acumulados desde set/2025 (Lemon Squeezy); SEO"
+        }
+      ],
+      "differentiation": "bancos brasileiros (Itaú, Nubank, Inter, Bradesco), OFX/CSV, conciliação para contadores",
+      "risks": "precisão de OCR/LLM; demanda no Brasil é hipótese",
+      "score": 74,
+      "scoreParts": {
+        "demanda": 13,
+        "margem": 15,
+        "desenvolvimento": 7,
+        "primeiraVenda": 7,
+        "aquisicao": 8,
+        "investimento": 8,
+        "diferenciacao": 4,
+        "automacao": 4,
+        "escalabilidade": 4,
+        "internacional": 4
+      },
+      "confidence": "media"
+    },
+    {
+      "id": "st-crm-corretor-seguros",
+      "name": "CRM e cotação para corretores de seguros",
+      "category": "SaaS vertical",
+      "markets": ["US"],
+      "model": "assinatura US$60-140/mês",
+      "competitors": ["QuoteDeck"],
+      "prices": [
+        {
+          "product": "QuoteDeck Pro",
+          "url": "https://trustmrr.com/startup/quotedeck-llc-1",
+          "amountCents": 5999,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://trustmrr.com/startup/quotedeck-llc-1",
+          "kind": "compra_comprovada",
+          "note": "MRR US$989, 12 assinaturas (Stripe, conta compartilhada antes de out/2026)"
+        }
+      ],
+      "rejectionReason": "integrações com operadoras e venda outbound; amostra pequena",
+      "score": 58,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 15,
+        "desenvolvimento": 5,
+        "primeiraVenda": 4,
+        "aquisicao": 5,
+        "investimento": 7,
+        "diferenciacao": 4,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "st-automacao-dm-instagram",
+      "name": "Automação de DM no Instagram (referência, não recomendada)",
+      "category": "marketing",
+      "markets": ["global"],
+      "model": "assinatura",
+      "competitors": ["InstaDM"],
+      "prices": [
+        {
+          "product": "InstaDM Starter",
+          "url": "https://trustmrr.com/startup/instadm",
+          "amountCents": 2900,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://trustmrr.com/startup/instadm",
+          "kind": "compra_comprovada",
+          "note": "US$59.451 acumulados, MRR caiu para US$550"
+        }
+      ],
+      "rejectionReason": "viola termos do Instagram; risco de banimento e spam",
+      "score": 61,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 14,
+        "desenvolvimento": 6,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 8,
+        "diferenciacao": 1,
+        "automacao": 4,
+        "escalabilidade": 2,
+        "internacional": 3
+      },
+      "confidence": "media"
+    },
+    {
+      "id": "st-preparacao-provas",
+      "name": "Preparação adaptativa para provas (versão ENEM/concursos)",
+      "category": "educação",
+      "markets": ["US", "BR"],
+      "model": "mensal, trimestral ou vitalício",
+      "competitors": ["StudyType"],
+      "prices": [
+        {
+          "product": "StudyType",
+          "url": "https://trustmrr.com/startup/studytype",
+          "amountCents": 2900,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://trustmrr.com/startup/studytype",
+          "kind": "compra_comprovada",
+          "note": "40 assinaturas, MRR US$894, ~15 mil usuários (Stripe)"
+        }
+      ],
+      "risks": "banco de questões e direitos autorais; projeção EUA→BR é hipótese",
+      "score": 61,
+      "scoreParts": {
+        "demanda": 9,
+        "margem": 15,
+        "desenvolvimento": 6,
+        "primeiraVenda": 6,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 4,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "st-app-largar-vicios",
+      "name": "App iOS para largar vícios (assinatura semanal)",
+      "category": "saúde/app móvel",
+      "markets": ["global"],
+      "model": "US$7,99/semana",
+      "competitors": ["iOS wellness app (TrustMRR)"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://trustmrr.com/startup/ios-wellness-app",
+          "kind": "compra_comprovada",
+          "note": "101 assinaturas, MRR US$981 (RevenueCat), via Meta Ads"
+        }
+      ],
+      "rejectionReason": "depende de mídia paga e tema de saúde sensível",
+      "score": 54,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 12,
+        "desenvolvimento": 6,
+        "primeiraVenda": 5,
+        "aquisicao": 4,
+        "investimento": 5,
+        "diferenciacao": 2,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "st-gravador-tela-unico",
+      "name": "Gravador/editor de tela com zoom automático, pagamento único",
+      "category": "criação de vídeo",
+      "markets": ["global"],
+      "model": "US$29 único",
+      "competitors": ["AfterCut", "Screen Studio"],
+      "prices": [
+        {
+          "product": "AfterCut",
+          "url": "https://aftercut.studio/",
+          "amountCents": 2900,
+          "currency": "USD",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://news.ycombinator.com/item?id=46995331",
+          "kind": "intencao_de_compra",
+          "note": "incômodo com troca para assinatura"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=43816419",
+          "kind": "demanda_observada",
+          "note": "alternativa grátis: 462 pontos"
+        }
+      ],
+      "risks": "app nativo de vídeo difícil; espaço ocupado",
+      "score": 59,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 14,
+        "desenvolvimento": 4,
+        "primeiraVenda": 5,
+        "aquisicao": 5,
+        "investimento": 7,
+        "diferenciacao": 3,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "st-faturamento-unico-pix",
+      "name": "Faturamento de pagamento único para autônomos (PT-BR com Pix e NFS-e)",
+      "category": "ferramentas para autônomos",
+      "markets": ["global", "BR"],
+      "model": "pagamento único",
+      "competitors": ["Chargd", "InvoiceOS", "AllMy Ledger", "Invoice Dragon"],
+      "prices": [
+        {
+          "product": "Chargd (AppSumo)",
+          "url": "https://appsumo.com/products/chargd/",
+          "amountCents": 1425,
+          "currency": "USD",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://appsumo.com/products/chargd/",
+          "kind": "compra_comprovada",
+          "note": "24 compras exibidas pela plataforma"
+        },
+        {
+          "url": "https://www.producthunt.com/products/invoiceos-no-subscription-invoicing",
+          "kind": "interesse_presumido",
+          "note": "cluster de lançamentos 'sem assinatura' com 1-2 upvotes"
+        }
+      ],
+      "risks": "nicho lotado de lançamentos que quase não vendem",
+      "score": 65,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 15,
+        "desenvolvimento": 7,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 8,
+        "diferenciacao": 4,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "st-ditado-offline",
+      "name": "Ditado offline de pagamento único (com português)",
+      "category": "produtividade",
+      "markets": ["global"],
+      "model": "US$29 único",
+      "competitors": ["Yapper", "Otter"],
+      "prices": [
+        {
+          "product": "Yapper",
+          "url": "https://yapper.to/",
+          "amountCents": 2900,
+          "currency": "USD",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://news.ycombinator.com/item?id=46614469",
+          "kind": "interesse_presumido",
+          "note": "Show HN com 1 ponto"
+        }
+      ],
+      "rejectionReason": "demanda fraca observada",
+      "score": 56,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 14,
+        "desenvolvimento": 5,
+        "primeiraVenda": 5,
+        "aquisicao": 4,
+        "investimento": 7,
+        "diferenciacao": 3,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "st-agendador-posts-vertical",
+      "name": "Agendador de posts para nichos (clínicas, imobiliárias)",
+      "category": "marketing/redes sociais",
+      "markets": ["global", "BR"],
+      "model": "assinatura",
+      "competitors": ["Postiz"],
+      "prices": [
+        {
+          "product": "Postiz",
+          "url": "https://trustmrr.com/startup/postiz",
+          "amountCents": 2900,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://trustmrr.com/startup/postiz",
+          "kind": "compra_comprovada",
+          "note": "15.921 assinaturas, MRR US$543.846 (Stripe)"
+        },
+        {
+          "url": "https://github.com/gitroomhq/postiz-app",
+          "kind": "interesse_presumido",
+          "note": "43.672 estrelas, AGPL-3.0"
+        }
+      ],
+      "rejectionReason": "concorrência fortíssima; integrações com redes sociais pesadas",
+      "score": 60,
+      "scoreParts": {
+        "demanda": 16,
+        "margem": 14,
+        "desenvolvimento": 3,
+        "primeiraVenda": 4,
+        "aquisicao": 4,
+        "investimento": 6,
+        "diferenciacao": 2,
+        "automacao": 3,
+        "escalabilidade": 4,
+        "internacional": 4
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "st-assinatura-eletronica-br",
+      "name": "Assinatura eletrônica de documentos para o Brasil",
+      "category": "documentos/contratos",
+      "markets": ["BR"],
+      "model": "assinatura ou por documento",
+      "competitors": ["DocuSign", "ClickSign", "OpenSign"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://github.com/OpenSignLabs/OpenSign",
+          "kind": "interesse_presumido",
+          "note": "7.425 estrelas"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=38052344",
+          "kind": "demanda_observada",
+          "note": "545 pontos"
+        }
+      ],
+      "risks": "validade jurídica, LGPD; concorrência estabelecida",
+      "score": 63,
+      "scoreParts": {
+        "demanda": 14,
+        "margem": 15,
+        "desenvolvimento": 5,
+        "primeiraVenda": 4,
+        "aquisicao": 5,
+        "investimento": 7,
+        "diferenciacao": 4,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "st-faturamento-oss-hospedado",
+      "name": "Faturamento open source em versão hospedada simples (InvoiceShelf)",
+      "category": "ferramentas para autônomos",
+      "markets": ["global"],
+      "model": "assinatura ou único",
+      "competitors": ["InvoiceShelf"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://github.com/InvoiceShelf/InvoiceShelf",
+          "kind": "interesse_presumido",
+          "note": "2.133 estrelas, AGPL-3.0"
+        }
+      ],
+      "rejectionReason": "sobrepõe st-faturamento-unico-pix; AGPL; demanda de hospedagem não comprovada",
+      "score": 59,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 14,
+        "desenvolvimento": 7,
+        "primeiraVenda": 5,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "st-pdf-privacidade",
+      "name": "Kit de PDF que roda no navegador (privacidade), com PWA pago único",
+      "category": "utilitários",
+      "markets": ["global", "BR"],
+      "model": "freemium e pagamento único",
+      "competitors": ["BreezePDF", "Smallpdf", "iLovePDF", "Stirling PDF", "Adobe Acrobat"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://news.ycombinator.com/item?id=43880962",
+          "kind": "demanda_observada",
+          "note": "791 pontos, 182 comentários; pedidos de taxa única"
+        },
+        {
+          "url": "https://breezepdf.com",
+          "kind": "interesse_presumido",
+          "note": "grátis, ainda sem monetização"
+        }
+      ],
+      "risks": "concorrência gratuita forte; pouca disposição a pagar",
+      "score": 69,
+      "scoreParts": {
+        "demanda": 14,
+        "margem": 13,
+        "desenvolvimento": 8,
+        "primeiraVenda": 5,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "st-kits-criadores",
+      "name": "Kits e bancos de ideias para criadores (calibragem, não recomendado)",
+      "category": "infoproduto/dev tools",
+      "markets": ["global"],
+      "model": "pagamento único",
+      "competitors": ["ProvenTools", "ExtensionFast"],
+      "prices": [
+        {
+          "product": "ProvenTools",
+          "url": "https://trustmrr.com/startup/proventools",
+          "amountCents": 9900,
+          "currency": "USD",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://trustmrr.com/startup/proventools",
+          "kind": "compra_comprovada",
+          "note": "US$2.601 acumulados"
+        },
+        {
+          "url": "https://trustmrr.com/startup/extensionfast",
+          "kind": "compra_comprovada",
+          "note": "US$618 acumulados"
+        }
+      ],
+      "rejectionReason": "vendas mínimas; mercado de vendedores para vendedores",
+      "score": 55,
+      "scoreParts": {
+        "demanda": 4,
+        "margem": 14,
+        "desenvolvimento": 8,
+        "primeiraVenda": 4,
+        "aquisicao": 3,
+        "investimento": 9,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "media"
+    }
+  ]
+}

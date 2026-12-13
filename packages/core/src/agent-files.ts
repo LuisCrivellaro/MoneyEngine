@@ -38,7 +38,7 @@ export const PROTECTED_PATHS: { re: RegExp; why: string }[] = [
   { re: /^\.claude(\/|$)/, why: 'configuração e guarda do Claude Code (nível 3)' },
   { re: /^\.mcp\.json$/, why: 'servidores MCP (nível 3)' },
   {
-    re: /^packages\/(core|cli|shared|integrations|memory|finance|commerce|toolkit)(\/|$)/,
+    re: /^packages\/(core|cli|shared|integrations|memory|finance|commerce|toolkit|intel)(\/|$)/,
     why: 'núcleo da operação: fila, guarda, limites e integrações (nível 3)',
   },
   { re: /^(tests|workflows)(\/|$)/, why: 'testes e workflows oficiais (mudança revisada)' },

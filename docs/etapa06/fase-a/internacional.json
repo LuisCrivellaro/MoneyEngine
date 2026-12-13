@@ -1,0 +1,534 @@
+{
+  "source": "Offer Hunter (demanda internacional: App Store US/GB/ES/MX/AR/CL/PT, páginas de preço, gov.uk; Reddit, G2, Capterra, Indie Hackers e Google Trends bloqueados)",
+  "capturedAt": "2026-12-13",
+  "notes": "Sinais fracos a moderados; nenhuma venda ou intenção de compra comprovada. Feed de avaliações da Apple indisponível (sem texto de reclamações).",
+  "opportunities": [
+    {
+      "id": "in-mtd-uk",
+      "name": "Ponte de planilha para Making Tax Digital (Income Tax, Reino Unido)",
+      "category": "micro-SaaS fiscal",
+      "markets": ["UK"],
+      "model": "assinatura £4-8/mês",
+      "problem": "sole traders e senhorios acima de £50k (6/4/2026) e £30k (6/4/2027) precisam de registros digitais e envio trimestral",
+      "competitors": ["Sage Sole Trader", "Coconut", "MTD Companion", "FreeAgent", "Xero"],
+      "prices": [
+        {
+          "product": "Sage Sole Trader",
+          "url": "https://www.sage.com/en-gb/making-tax-digital/sole-trader/",
+          "amountCents": 700,
+          "currency": "GBP",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.gov.uk/guidance/sign-up-your-business-for-making-tax-digital-for-income-tax",
+          "kind": "demanda_observada",
+          "note": "fato regulatório: limites e datas"
+        },
+        {
+          "url": "https://www.gov.uk/guidance/find-software-thats-compatible-with-making-tax-digital-for-income-tax",
+          "kind": "interesse_presumido",
+          "note": "software ponte para planilha é aceito"
+        },
+        {
+          "url": "https://apps.apple.com/gb/app/mtd-companion/id6752574003",
+          "kind": "demanda_observada",
+          "note": "MTD Companion 4,55★ (69); Coconut 4,72★ (3.018); Sage 4,73★ (797)"
+        }
+      ],
+      "risks": "credenciamento HMRC, sazonalidade, incumbentes",
+      "score": 57,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 13,
+        "desenvolvimento": 4,
+        "primeiraVenda": 5,
+        "aquisicao": 6,
+        "investimento": 6,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "in-verifactu-es",
+      "name": "Faturação simples compatível com Verifactu para autónomos (Espanha)",
+      "category": "micro-SaaS fiscal",
+      "markets": ["ES"],
+      "model": "assinatura €5-12/mês",
+      "problem": "software de faturação precisa se adaptar ao Verifactu; prazo com adiamentos e fontes conflitantes",
+      "competitors": ["Easor", "Invoice Simple ES", "Holded"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.vodafone.es/c/empresas/autonomos/es/blog/verifactu-autonomos-que-es-plazos/",
+          "kind": "interesse_presumido",
+          "note": "prazos (fonte secundária)"
+        },
+        {
+          "url": "https://www.diariodeleon.es/economia/261006/2099460/hacienda-retrasa-verifactu-octubre-2027-hacerlo-coincidir-factura-electronica.html",
+          "kind": "interesse_presumido",
+          "note": "adiamento para out/2027"
+        },
+        {
+          "url": "https://apps.apple.com/es/app/easor-facturas-y-contabilidad/id1394614667",
+          "kind": "demanda_observada",
+          "note": "Easor 4,37★ (741); Invoice Simple ES 4,73★ (2.578)"
+        }
+      ],
+      "risks": "regulatório alto; prazo incerto; declaração responsável do produtor",
+      "score": 55,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 13,
+        "desenvolvimento": 4,
+        "primeiraVenda": 4,
+        "aquisicao": 6,
+        "investimento": 6,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "in-cfdi-mx",
+      "name": "Facturação CFDI 4.0 para freelancers (México)",
+      "category": "micro-SaaS fiscal",
+      "markets": ["MX"],
+      "model": "pacote de folios",
+      "problem": "app oficial do SAT mal avaliado",
+      "competitors": ["Facturama", "Facturo Por Ti", "Factura.com"],
+      "prices": [
+        {
+          "product": "Facturama Básico (25 facturas)",
+          "url": "https://facturama.mx/planes-facturacion",
+          "amountCents": 11000,
+          "currency": "MXN",
+          "period": "pacote",
+          "capturedAt": "2026-12-13"
+        },
+        {
+          "product": "Facturo Por Ti (50 folios)",
+          "url": "https://facturoporti.com.mx/sistema-de-facturacion-electronica-4/",
+          "amountCents": 42900,
+          "currency": "MXN",
+          "period": "pacote",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://apps.apple.com/mx/app/sat-factura-m%C3%B3vil/id6445901882",
+          "kind": "demanda_observada",
+          "note": "SAT Factura Móvil 1,72★ (178)"
+        }
+      ],
+      "rejectionReason": "preço por folio já muito baixo; exige PAC com custo por timbre",
+      "score": 51,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 10,
+        "desenvolvimento": 5,
+        "primeiraVenda": 5,
+        "aquisicao": 5,
+        "investimento": 6,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 1
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "in-gov-latam",
+      "name": "Ajudante de obrigações para monotributistas (AR) e honorários (CL), sem credenciais",
+      "category": "calculadora + lembretes",
+      "markets": ["AR", "CL"],
+      "model": "assinatura baixa ou único",
+      "problem": "apps oficiais mal avaliados (ARCA Móvil 2,44★ com 2.089; e-Honorarios 1,58★ com 498)",
+      "competitors": ["ARCA Móvil", "e-Honorarios", "Calim"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://apps.apple.com/ar/app/arca-m%C3%B3vil/id1237748064",
+          "kind": "demanda_observada",
+          "note": "2,44★ (2.089)"
+        },
+        {
+          "url": "https://apps.apple.com/cl/app/e-honorarios/id1180423199",
+          "kind": "demanda_observada",
+          "note": "1,58★ (498)"
+        }
+      ],
+      "rejectionReason": "nota baixa do app oficial não prova mercado pagante; câmbio e regras locais",
+      "score": 55,
+      "scoreParts": {
+        "demanda": 7,
+        "margem": 11,
+        "desenvolvimento": 6,
+        "primeiraVenda": 5,
+        "aquisicao": 6,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "in-mileage-1x",
+      "name": "Registro de quilometragem sem assinatura (EUA, Reino Unido)",
+      "category": "app/web",
+      "markets": ["US", "UK"],
+      "model": "pagamento único ou assinatura baixa",
+      "problem": "líder cobra mensalidade e limita plano grátis; aumento de preço anunciado",
+      "competitors": ["MileIQ", "Stride", "Everlance", "Driversnote"],
+      "prices": [
+        {
+          "product": "MileIQ Unlimited",
+          "url": "https://www.mileiq.com/pricing",
+          "amountCents": 1399,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.mileiq.com/pricing",
+          "kind": "intencao_de_compra",
+          "note": "plano pago público; grátis até 40 viagens"
+        },
+        {
+          "url": "https://support.mileiq.com/hc/en-us/articles/48521755984788-Update-MileIQ-subscription-price-increase",
+          "kind": "demanda_observada",
+          "note": "aviso de aumento de preço"
+        },
+        {
+          "url": "https://apps.apple.com/us/app/mileiq-mileage-tracker-log/id376429618",
+          "kind": "demanda_observada",
+          "note": "MileIQ 4,76★ (117.427); Stride 100.952; Everlance 54.151 (App Store US)"
+        }
+      ],
+      "risks": "app com GPS em background; concorrentes grátis (Stride)",
+      "score": 63,
+      "scoreParts": {
+        "demanda": 14,
+        "margem": 13,
+        "desenvolvimento": 6,
+        "primeiraVenda": 6,
+        "aquisicao": 5,
+        "investimento": 7,
+        "diferenciacao": 2,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "in-testimonial-lite",
+      "name": "Coletor de depoimentos barato",
+      "category": "micro-SaaS",
+      "markets": ["global"],
+      "model": "único ou assinatura baixa",
+      "problem": "ferramentas cobram US$25-29/mês",
+      "competitors": ["Testimonial.to", "Senja"],
+      "prices": [
+        {
+          "product": "Testimonial.to Starter",
+          "url": "https://www.testimonial.to/pricing",
+          "amountCents": 2500,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        },
+        {
+          "product": "Senja Starter",
+          "url": "https://senja.io/pricing",
+          "amountCents": 2900,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.testimonial.to/pricing",
+          "kind": "intencao_de_compra",
+          "note": "planos pagos públicos"
+        },
+        { "url": "https://senja.io/pricing", "kind": "intencao_de_compra", "note": "planos pagos públicos" }
+      ],
+      "rejectionReason": "diferenciação só por preço; planos grátis já existem",
+      "score": 61,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 12,
+        "desenvolvimento": 8,
+        "primeiraVenda": 6,
+        "aquisicao": 5,
+        "investimento": 9,
+        "diferenciacao": 1,
+        "automacao": 4,
+        "escalabilidade": 4,
+        "internacional": 4
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "in-freelancer-lite",
+      "name": "Proposta, contrato e fatura para freela solo com pagamento único",
+      "category": "micro-SaaS",
+      "markets": ["US", "UK", "ES", "MX", "BR"],
+      "model": "único US$49-99 ou US$5-9/mês",
+      "problem": "suítes caras (Bonsai US$15-59, HoneyBook US$29-109/mês) para quem só emite proposta e fatura",
+      "competitors": ["Bonsai", "HoneyBook", "Indy", "Wave"],
+      "prices": [
+        {
+          "product": "Bonsai Essentials",
+          "url": "https://www.hellobonsai.com/pricing",
+          "amountCents": 2500,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        },
+        {
+          "product": "HoneyBook Starter",
+          "url": "https://www.honeybook.com/pricing",
+          "amountCents": 2900,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.hellobonsai.com/pricing",
+          "kind": "intencao_de_compra",
+          "note": "planos pagos públicos"
+        },
+        {
+          "url": "https://www.honeybook.com/pricing",
+          "kind": "intencao_de_compra",
+          "note": "planos pagos públicos"
+        },
+        {
+          "url": "https://www.indiehackers.com/product/workey",
+          "kind": "interesse_presumido",
+          "note": "maker diz pagar US$25/mês no Bonsai só para faturar (post não aberto)"
+        }
+      ],
+      "risks": "mercado muito disputado",
+      "score": 62,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 14,
+        "desenvolvimento": 6,
+        "primeiraVenda": 6,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 2,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "in-reviews-local",
+      "name": "Pedidos de avaliação no Google para negócios locais, sem SMS em massa",
+      "category": "micro-SaaS",
+      "markets": ["US", "UK", "ES", "MX", "CO", "BR"],
+      "model": "US$10-19/mês",
+      "problem": "ferramentas de reputação cobram de US$75 a centenas por mês",
+      "competitors": ["NiceJob", "Podium", "Birdeye", "Reviews.io"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.g2.com/compare/nicejob-vs-podium",
+          "kind": "interesse_presumido",
+          "note": "preços via resultado de busca (NiceJob US$75/mês; Podium US$249-399)"
+        }
+      ],
+      "risks": "aquisição de pequenos negócios sem rosto é difícil",
+      "score": 66,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 14,
+        "desenvolvimento": 7,
+        "primeiraVenda": 6,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 4,
+        "internacional": 4
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "in-resume-1x",
+      "name": "Gerador de currículo com pagamento único sem armadilha de renovação",
+      "category": "web app / SEO",
+      "markets": ["US", "UK", "ES", "MX", "BR"],
+      "model": "único US$5-15",
+      "problem": "reclamações de trial que vira assinatura em construtores de currículo",
+      "competitors": ["Resume.io", "Resume Now", "Career.io"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.trustpilot.com/review/resume.io?page=6",
+          "kind": "demanda_observada",
+          "note": "reclamações de 'subscription trap' (via busca; proporção não medida)"
+        }
+      ],
+      "risks": "concorrência enorme; aquisição depende de SEO lento",
+      "score": 64,
+      "scoreParts": {
+        "demanda": 13,
+        "margem": 13,
+        "desenvolvimento": 6,
+        "primeiraVenda": 5,
+        "aquisicao": 4,
+        "investimento": 8,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 4,
+        "internacional": 5
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "in-upwork-ext",
+      "name": "Extensão de propostas para freelancers (Upwork)",
+      "category": "extensão de navegador",
+      "markets": ["global"],
+      "model": "US$5-20/mês",
+      "problem": "escrever propostas rápido",
+      "competitors": ["UpwexIo", "Propelo", "AI Proposal Pro", "ProposaFast"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://gigradar.io/blog/upwork-proposal-generator-tools-2026",
+          "kind": "interesse_presumido",
+          "note": "várias extensões pagas US$5-32/mês"
+        }
+      ],
+      "rejectionReason": "mercado cheio de extensões baratas; risco de termos da plataforma",
+      "score": 62,
+      "scoreParts": {
+        "demanda": 9,
+        "margem": 12,
+        "desenvolvimento": 8,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 1,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "in-whatsapp-lat",
+      "name": "Mini-CRM e orçamentos via WhatsApp para pequenos negócios hispanos",
+      "category": "micro-SaaS",
+      "markets": ["MX", "CO", "AR", "CL", "BR"],
+      "model": "US$9-19/mês",
+      "problem": "ferramentas via API oficial são caras (Wati R$269/mês + mensagens)",
+      "competitors": ["Wati"],
+      "prices": [
+        {
+          "product": "Wati Growth",
+          "url": "https://www.wati.io/pricing/",
+          "amountCents": 26900,
+          "currency": "BRL",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        { "url": "https://www.wati.io/pricing/", "kind": "hipotese", "note": "preço é fato; dor é hipótese" }
+      ],
+      "risks": "política da Meta",
+      "score": 52,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 12,
+        "desenvolvimento": 4,
+        "primeiraVenda": 4,
+        "aquisicao": 5,
+        "investimento": 5,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 4,
+        "internacional": 4
+      },
+      "confidence": "baixa"
+    },
+    {
+      "id": "in-templates-autonomos",
+      "name": "Kit de planilhas/Notion para autónomos e sole traders (UK/ES/MX)",
+      "category": "template premium",
+      "markets": ["UK", "ES", "MX"],
+      "model": "único US$9-49",
+      "problem": "regras fiscais locais (trimestres MTD, modelos 303/130)",
+      "competitors": [],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://payhip.com/blog/how-to-sell-notion-templates/",
+          "kind": "hipotese",
+          "note": "guia de terceiros"
+        },
+        {
+          "url": "https://kupkaike.com/blog/best-selling-notion-templates-etsy-gumroad-2026",
+          "kind": "hipotese",
+          "note": "números autodeclarados, não usados"
+        }
+      ],
+      "risks": "desatualização fiscal; nenhuma venda observada",
+      "score": 66,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 14,
+        "desenvolvimento": 9,
+        "primeiraVenda": 8,
+        "aquisicao": 5,
+        "investimento": 10,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa"
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Formulários (Typeform/Tally/Fillout)",
+      "reason": "saturado; Tally grátis",
+      "url": "https://community.typeform.com/suggestions-feedback-34/outrageously-expensive-12750"
+    },
+    {
+      "name": "Gravação de tela (Loom)",
+      "reason": "alternativas grátis; sem diferencial",
+      "url": "https://www.loom.com/pricing"
+    },
+    {
+      "name": "Geradores de fatura (apps)",
+      "reason": "dezenas de apps com 12k-123k avaliações, grátis; saturado"
+    },
+    { "name": "Scanner de recibos UK", "reason": "saturado" },
+    { "name": "Ferramentas de SEO para Etsy", "reason": "dependem de dados que um operador solo não tem" }
+  ]
+}

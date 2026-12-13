@@ -1,0 +1,2818 @@
+{
+  "capturedAt": "2026-12-13",
+  "sources": [
+    {
+      "file": "anuncios.json",
+      "source": "Offer Hunter (bibliotecas de anúncios: Meta Ad Library BR/US com 25 buscas via me browse e Playwright; TikTok Creative Center bloqueado; TikTok Commercial Content Library e Google Ads Transparency só buscam por anunciante)",
+      "count": 13
+    },
+    {
+      "file": "brasil.json",
+      "source": "Offer Hunter (dores e demanda BR: App Store BR, Google Play BR, Hotmart, páginas públicas; Reclame Aqui 403, Google Trends 429, Reddit bloqueado, feed de avaliações Apple indisponível)",
+      "count": 12
+    },
+    {
+      "file": "internacional.json",
+      "source": "Offer Hunter (demanda internacional: App Store US/GB/ES/MX/AR/CL/PT, páginas de preço, gov.uk; Reddit, G2, Capterra, Indie Hackers e Google Trends bloqueados)",
+      "count": 12
+    },
+    {
+      "file": "marketplaces.json",
+      "source": "Offer Hunter (marketplaces: Hotmart, Gumroad, AppSumo; Etsy e Creative Fabrica bloqueados com 403; Creative Market não consultado)",
+      "count": 13
+    },
+    {
+      "file": "startups.json",
+      "source": "Offer Hunter (descoberta: TrustMRR com receita verificada por API do processador, HN, Product Hunt, GitHub API, AppSumo; Indie Hackers e Acquire.com bloqueados/sem dados)",
+      "count": 13
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "ad-precificacao-food",
+      "name": "Planilha/calculadora de precificação por nicho de food e serviço",
+      "category": "template/planilha premium",
+      "markets": ["BR"],
+      "model": "pagamento único",
+      "problem": "dono de pequeno negócio precifica no chute e perde margem",
+      "audience": "confeiteiras, hamburguerias, revendedores, MEI",
+      "competitors": ["Minhas Finanças Organizadas (Precificação Lucrativa)", "Viniexcel/Academia Excel"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=precifica%C3%A7%C3%A3o%20planilha&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "~1.300 anúncios ativos; Minhas Finanças Organizadas com criativos desde 29/05/2026 (~198 dias), um por vertical (IDs 1301825345411865, 1716226842760558, 1077222831595210)"
+        },
+        {
+          "url": "https://www.facebook.com/ads/library/?id=4526391127602119",
+          "source": "facebook.com/ads/library#viniexcel",
+          "kind": "interesse_presumido",
+          "note": "Viniexcel: planilha de precificação com taxas do iFood, desde 28/10/2026"
+        }
+      ],
+      "differentiation": "calculadora web com taxas de iFood, Pix e cartão embutidas e template por vertical",
+      "score": 71,
+      "scoreParts": {
+        "demanda": 15,
+        "margem": 17,
+        "desenvolvimento": 9,
+        "primeiraVenda": 8,
+        "aquisicao": 7,
+        "investimento": 9,
+        "diferenciacao": 2,
+        "automacao": 2,
+        "escalabilidade": 2,
+        "internacional": 0
+      },
+      "confidence": "media",
+      "status": "minerada",
+      "batch": "anuncios",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "ad-reforma-tributaria",
+      "name": "Calculadora de impacto da Reforma Tributária (IBS/CBS) para MEI e pequenas empresas",
+      "category": "planilha ou micro-SaaS",
+      "markets": ["BR"],
+      "model": "único com atualizações ou assinatura",
+      "problem": "reforma (EC 132/2023, LC 214/2025) começa a valer na prática em jan/2027",
+      "audience": "MEI, pequenos empresários, autônomos",
+      "competitors": ["VGL Treinamento Digital (Planilha IBS e CBS)", "Meiday", "Asaas (planilha grátis)"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=planilha%20mei&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "VGL Planilha IBS e CBS desde 21/10/2026 (ID 1097158519617056); Meiday desde 11/11/2026"
+        }
+      ],
+      "risks": "erro de cálculo tributário; prazo curto; revisão contábil obrigatória",
+      "score": 66,
+      "scoreParts": {
+        "demanda": 14,
+        "margem": 15,
+        "desenvolvimento": 7,
+        "primeiraVenda": 8,
+        "aquisicao": 7,
+        "investimento": 8,
+        "diferenciacao": 2,
+        "automacao": 2,
+        "escalabilidade": 3,
+        "internacional": 0
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "anuncios",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "ad-notion-planner-us",
+      "name": "Template Notion/planner de pagamento único barato (EUA)",
+      "category": "template premium",
+      "markets": ["US"],
+      "model": "único US$9",
+      "competitors": ["Her Notion Planner", "Cosmo Studio Ultimate Life Organizer"],
+      "prices": [
+        {
+          "product": "Her Notion Planner",
+          "url": "https://hernotionplanner.site/",
+          "amountCents": 900,
+          "currency": "USD",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=notion%20template&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "dois anunciantes a US$9 'sem assinatura' desde out/2026"
+        }
+      ],
+      "rejectionReason": "saturado, diferenciação baixa, tíquete muito baixo",
+      "score": 66,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 17,
+        "desenvolvimento": 9,
+        "primeiraVenda": 6,
+        "aquisicao": 5,
+        "investimento": 9,
+        "diferenciacao": 1,
+        "automacao": 2,
+        "escalabilidade": 2,
+        "internacional": 4
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "anuncios",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "ad-agenda-barbearia",
+      "name": "Agendamento por WhatsApp para barbearia/salão",
+      "category": "micro-SaaS",
+      "markets": ["BR"],
+      "model": "assinatura R$39-109",
+      "competitors": ["Navalhe", "Belloop", "Barbeiro Agenda", "Cash Barber/Podium", "Trinks"],
+      "prices": [
+        {
+          "product": "Barbeiro Agenda",
+          "url": "https://barbeiroagenda.com.br/",
+          "amountCents": 3900,
+          "currency": "BRL",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=sistema%20para%20barbearia&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "4+ anunciantes, um há ~211 dias"
+        }
+      ],
+      "rejectionReason": "saturado; WhatsApp API e suporte pesados",
+      "score": 55,
+      "scoreParts": {
+        "demanda": 15,
+        "margem": 12,
+        "desenvolvimento": 4,
+        "primeiraVenda": 4,
+        "aquisicao": 5,
+        "investimento": 6,
+        "diferenciacao": 1,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "media",
+      "status": "rejeitada",
+      "batch": "anuncios",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "ad-etsy-listings-ia",
+      "name": "Gerenciador de listagens Etsy com IA",
+      "category": "micro-SaaS",
+      "markets": ["US"],
+      "model": "assinatura US$10-20",
+      "competitors": ["Listadum", "Marketsy", "eRank", "EverBee"],
+      "prices": [
+        {
+          "product": "Listadum",
+          "url": "https://www.listadum.com/",
+          "amountCents": 1000,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=etsy%20seller%20tool&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "Listadum desde 02/06/2026 (~194 dias)"
+        }
+      ],
+      "rejectionReason": "depende de API do Etsy e custo de IA",
+      "score": 52,
+      "scoreParts": {
+        "demanda": 13,
+        "margem": 13,
+        "desenvolvimento": 3,
+        "primeiraVenda": 4,
+        "aquisicao": 4,
+        "investimento": 5,
+        "diferenciacao": 1,
+        "automacao": 3,
+        "escalabilidade": 2,
+        "internacional": 4
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "anuncios",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "ad-conteudo-redes-ia",
+      "name": "Gerador de conteúdo de redes sociais para pequenos negócios",
+      "category": "ferramenta de IA",
+      "markets": ["BR"],
+      "model": "assinatura/pacote",
+      "competitors": ["BestContent", "Canva", "ChatGPT"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=gerador%20de%20legenda%20ia&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "BestContent com 6+ anúncios de parceiros desde 28/04/2026"
+        }
+      ],
+      "rejectionReason": "custo de IA e concorrência gratuita forte",
+      "score": 49,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 11,
+        "desenvolvimento": 5,
+        "primeiraVenda": 5,
+        "aquisicao": 4,
+        "investimento": 5,
+        "diferenciacao": 1,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 1
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "anuncios",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "ad-financas-conversacional",
+      "name": "Controle financeiro conversacional via WhatsApp (contexto competitivo)",
+      "category": "app/IA",
+      "markets": ["BR"],
+      "model": "freemium",
+      "competitors": ["Pierre Finance", "CashMe", "Asaas"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=planilha&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "~24.000 anúncios para 'planilha'; Pierre com criativos reutilizados em 11-24 anúncios"
+        }
+      ],
+      "rejectionReason": "Open Finance exige autorização regulatória; incumbentes grandes",
+      "score": 38,
+      "scoreParts": {
+        "demanda": 12,
+        "margem": 8,
+        "desenvolvimento": 2,
+        "primeiraVenda": 3,
+        "aquisicao": 3,
+        "investimento": 3,
+        "diferenciacao": 2,
+        "automacao": 2,
+        "escalabilidade": 3,
+        "internacional": 0
+      },
+      "confidence": "media",
+      "status": "rejeitada",
+      "batch": "anuncios",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "ad-dashboards-cfo-us",
+      "name": "Pacote de dashboards Excel para CFO/financeiro (EUA)",
+      "category": "template premium",
+      "markets": ["US"],
+      "model": "único",
+      "competitors": ["Your CFO Guy"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=excel%20template%20bundle&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "4 anúncios em ~5 semanas"
+        }
+      ],
+      "score": 62,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 17,
+        "desenvolvimento": 8,
+        "primeiraVenda": 4,
+        "aquisicao": 4,
+        "investimento": 9,
+        "diferenciacao": 1,
+        "automacao": 2,
+        "escalabilidade": 2,
+        "internacional": 5
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "anuncios",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "ad-catalogo-colecao",
+      "name": "App de catálogo de coleção com valor estimado (hobbies)",
+      "category": "micro-SaaS freemium",
+      "markets": ["BR"],
+      "model": "freemium",
+      "competitors": ["Mini164"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.mini164.com/",
+          "kind": "interesse_presumido",
+          "note": "anúncio 'chega de planilha bagunçada' desde 12/11/2026"
+        }
+      ],
+      "score": 52,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 12,
+        "desenvolvimento": 5,
+        "primeiraVenda": 3,
+        "aquisicao": 6,
+        "investimento": 7,
+        "diferenciacao": 3,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "anuncios",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "ad-estoque-planilha",
+      "name": "Controle de estoque/almoxarifado simples por nicho",
+      "category": "planilha/app web",
+      "markets": ["BR"],
+      "model": "pagamento único",
+      "competitors": ["Ganhe Tempo com Excel", "Planilhas Premium (15.000 planilhas)"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=controle%20de%20estoque%20planilha&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "~550 anúncios; dois anunciantes há 6+ meses"
+        }
+      ],
+      "score": 62,
+      "scoreParts": {
+        "demanda": 12,
+        "margem": 17,
+        "desenvolvimento": 9,
+        "primeiraVenda": 7,
+        "aquisicao": 4,
+        "investimento": 9,
+        "diferenciacao": 1,
+        "automacao": 2,
+        "escalabilidade": 1,
+        "internacional": 0
+      },
+      "confidence": "media",
+      "status": "minerada",
+      "batch": "anuncios",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "ad-curriculo-ia-br",
+      "name": "Gerador/analisador de currículo (BR)",
+      "category": "micro-SaaS",
+      "markets": ["BR"],
+      "model": "freemium",
+      "competitors": ["Gradus", "Quero Bolsa", "Ricarreira", "CV Fala"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=gerador%20de%20curr%C3%ADculo&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "vários anunciantes; Gradus desde 03/09/2026"
+        }
+      ],
+      "score": 55,
+      "scoreParts": {
+        "demanda": 13,
+        "margem": 11,
+        "desenvolvimento": 6,
+        "primeiraVenda": 5,
+        "aquisicao": 3,
+        "investimento": 6,
+        "diferenciacao": 2,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "anuncios",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "ad-rotulo-nutricional",
+      "name": "Calculadora de rótulo nutricional para marcas próprias",
+      "category": "planilha/micro-SaaS vertical",
+      "markets": ["BR"],
+      "model": "único ou assinatura",
+      "competitors": ["Hidrolabor"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=planilha%20pronta&search_type=keyword_unordered",
+          "kind": "demanda_observada",
+          "note": "Hidrolabor ativo desde 09/12/2025 (~369 dias)"
+        }
+      ],
+      "risks": "rotulagem ANVISA: erro de regra gera problema legal",
+      "score": 55,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 15,
+        "desenvolvimento": 5,
+        "primeiraVenda": 4,
+        "aquisicao": 5,
+        "investimento": 7,
+        "diferenciacao": 3,
+        "automacao": 2,
+        "escalabilidade": 2,
+        "internacional": 1
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "anuncios",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "ad-proposta-orcamento-oficios",
+      "name": "Proposta comercial e orçamento por ofício (pintor, construtora)",
+      "category": "gerador de documentos",
+      "markets": ["BR", "US"],
+      "model": "assinatura leve",
+      "competitors": ["Coat & Quote", "PayControl"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=excel%20template%20bundle&search_type=keyword_unordered",
+          "kind": "interesse_presumido",
+          "note": "kit de estimates para pintores (EUA) desde 05/10/2026"
+        }
+      ],
+      "score": 50,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 14,
+        "desenvolvimento": 8,
+        "primeiraVenda": 5,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 1,
+        "automacao": 1,
+        "escalabilidade": 0,
+        "internacional": 0
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "anuncios",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "br-precificacao-marketplace",
+      "name": "Calculadora de preço para marketplaces com tabela de taxas sempre atualizada",
+      "category": "micro-SaaS e planilha premium",
+      "markets": ["BR", "LatAm"],
+      "model": "assinatura barata ou único com atualizações",
+      "problem": "taxas do Mercado Livre, Shopee e TikTok Shop mudam e o vendedor não sabe o lucro real por item",
+      "audience": "vendedores de marketplace e pequenos e-commerces",
+      "competitors": ["TagPrice", "Precifiquei (Tributei)", "calculadoras oficiais", "UpSeller", "Bling"],
+      "prices": [
+        {
+          "product": "TagPrice",
+          "url": "https://www.jivochat.com.br/blog/ecommerce/calculadoras-de-lucro-e-de-taxas-para-shopee-e-mercado-livre.html",
+          "amountCents": 4900,
+          "currency": "BRL",
+          "period": "mensal (citado, não conferido)",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://gosmarter.com.br/estudo-precificacao-marketplace-2026-impacto-seller/",
+          "kind": "demanda_observada",
+          "note": "mudança de tarifas 2026 (fonte vende consultoria)"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-de-precificacao-nove-regra-mercado-livre-e-shopee/E104388950I",
+          "kind": "interesse_presumido",
+          "note": "planilhas pagas de precificação 2026"
+        },
+        {
+          "url": "https://tributei.net/?p=20008",
+          "kind": "demanda_observada",
+          "note": "planilha grátis exige digitar taxas; versão paga para Regime Normal"
+        }
+      ],
+      "differentiation": "tabela de taxas versionada com data, alerta de mudança, preço mínimo por canal, ferramenta isolada sem ERP",
+      "score": 70,
+      "scoreParts": {
+        "demanda": 13,
+        "margem": 15,
+        "desenvolvimento": 8,
+        "primeiraVenda": 7,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "media",
+      "status": "minerada",
+      "batch": "brasil",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "br-carne-leao-saude",
+      "name": "Assistente de Carnê-Leão e Receita Saúde para autônomos da saúde",
+      "category": "calculadora e livro-caixa",
+      "markets": ["BR"],
+      "model": "anual baixa",
+      "problem": "profissional de saúde PF precisa emitir recibo no Receita Saúde e apurar carnê-leão todo mês",
+      "audience": "psicólogos, dentistas, fisioterapeutas",
+      "competitors": ["Carnê-Leão Web (grátis)", "Receita Saúde (grátis)"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://agilize.com.br/artigos/psicologo-autonomo-obrigado-receita-saude",
+          "kind": "demanda_observada",
+          "note": "obrigatoriedade desde jan/2025; acesso trava"
+        },
+        {
+          "url": "https://documentacao.senior.com.br/exigenciaslegais/destaques/imposto-de-renda-2026",
+          "kind": "demanda_observada",
+          "note": "Lei 15.270/2025 (redutor) vigente em 2026"
+        }
+      ],
+      "risks": "erro tributário; pode ser visto como aconselhamento fiscal",
+      "score": 67,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 16,
+        "desenvolvimento": 7,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 4,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 1
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "brasil",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "br-anamnese-termos-estetica",
+      "name": "Anamnese e termos de consentimento digitais por link (estética, tatuagem, massoterapia)",
+      "category": "gerador de documentos / micro-SaaS",
+      "markets": ["BR", "LatAm"],
+      "model": "único ou assinatura baixa",
+      "problem": "ficha em papel ou PDF, sem assinatura nem guarda organizada",
+      "audience": "esteticistas, designers de sobrancelha, micropigmentadoras, tatuadores",
+      "competitors": ["Gera Contratos", "kits Hotmart", "Base Portal", "myAnamnese", "Ficha Prime"],
+      "prices": [
+        {
+          "product": "Gera Contratos - ficha de estética",
+          "url": "https://geracontratos.com.br/ficha-de-anamnese/estetica",
+          "amountCents": 2990,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://geracontratos.com.br/ficha-de-anamnese/estetica",
+          "kind": "demanda_observada",
+          "note": "'mais de 27 mil documentos criados' (afirmação do site)"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/pack-de-documentos-clinica-de-estetica/A82547446J",
+          "kind": "interesse_presumido",
+          "note": "dezenas de kits de fichas e termos"
+        },
+        {
+          "url": "https://apps.apple.com/br/app/myanamnese/id0",
+          "source": "apps.apple.com",
+          "kind": "demanda_observada",
+          "note": "myAnamnese 4,83★ (6), Ficha Prime 4,09★ (23) via research appstore"
+        }
+      ],
+      "differentiation": "link para a cliente preencher e assinar no celular, PDF final, termos por procedimento, uso de imagem",
+      "risks": "dado de saúde sensível (LGPD)",
+      "score": 68,
+      "scoreParts": {
+        "demanda": 12,
+        "margem": 14,
+        "desenvolvimento": 8,
+        "primeiraVenda": 7,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "media",
+      "status": "minerada",
+      "batch": "brasil",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "br-lucro-motorista-app",
+      "name": "Lucro real do motorista de aplicativo",
+      "category": "app/PWA",
+      "markets": ["BR"],
+      "model": "freemium",
+      "competitors": ["calculadoras grátis", "Rydex", "Gero", "Moval"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.freelasemcrise.com.br/calculadoras/quanto-sobra/motorista-app",
+          "kind": "demanda_observada",
+          "note": "muitas calculadoras grátis; 6+ apps novos 2026"
+        }
+      ],
+      "rejectionReason": "saturado de grátis; público paga pouco",
+      "score": 57,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 8,
+        "desenvolvimento": 9,
+        "primeiraVenda": 4,
+        "aquisicao": 5,
+        "investimento": 9,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "brasil",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "br-agenda-solo",
+      "name": "Agenda e cobrança com preço fixo para profissional solo",
+      "category": "micro-SaaS",
+      "markets": ["BR"],
+      "model": "assinatura baixa",
+      "competitors": ["Trinks", "Minha Agenda", "Tua Agenda", "Cash Barber"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.reclameaqui.com.br/cash-barber/sistema_DLKUjaYQHwaSelT2/",
+          "kind": "demanda_observada",
+          "note": "reajuste de 100% (trecho de busca)"
+        },
+        {
+          "url": "https://apps.apple.com/br/app/trinks/id0",
+          "source": "apps.apple.com",
+          "kind": "demanda_observada",
+          "note": "Trinks 48.641 avaliações 4,92★"
+        }
+      ],
+      "rejectionReason": "incumbentes com base enorme e nota alta; diferenciação quase nula",
+      "score": 53,
+      "scoreParts": {
+        "demanda": 12,
+        "margem": 10,
+        "desenvolvimento": 6,
+        "primeiraVenda": 4,
+        "aquisicao": 4,
+        "investimento": 8,
+        "diferenciacao": 1,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "brasil",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "br-orcamento-obra",
+      "name": "Orçamento de reforma e obra para pequeno empreiteiro",
+      "category": "app/planilha",
+      "markets": ["BR"],
+      "model": "assinatura baixa",
+      "competitors": [],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://apps.apple.com/br/",
+          "source": "apps.apple.com",
+          "kind": "hipotese",
+          "note": "~20 apps de orçamento de obra sem tração"
+        }
+      ],
+      "rejectionReason": "sem sinal de demanda, só de oferta",
+      "score": 49,
+      "scoreParts": {
+        "demanda": 6,
+        "margem": 9,
+        "desenvolvimento": 7,
+        "primeiraVenda": 4,
+        "aquisicao": 4,
+        "investimento": 8,
+        "diferenciacao": 2,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "brasil",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "br-tesouraria-igreja",
+      "name": "Tesouraria simples para igrejas pequenas",
+      "category": "planilha premium e micro-SaaS",
+      "markets": ["BR", "LatAm"],
+      "model": "assinatura",
+      "competitors": ["Igrejanize", "SIGE", "Planilha de Fluxo (grátis)"],
+      "prices": [
+        {
+          "product": "Igrejanize (150 membros)",
+          "url": "https://hackceleration.com/pt/labs/melhor/sistema-de-gestao-de-igreja",
+          "amountCents": 9500,
+          "currency": "BRL",
+          "period": "mensal (comparativo, não conferido)",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://blog.asaas.com/tesouraria-da-igreja/",
+          "kind": "demanda_observada",
+          "note": "prestação de contas mensal recomendada"
+        },
+        {
+          "url": "https://www.planilhadefluxo.com.br/baixar/livro-caixa-para-igrejas-gratuito",
+          "kind": "interesse_presumido",
+          "note": "livro-caixa grátis"
+        }
+      ],
+      "score": 59,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 13,
+        "desenvolvimento": 7,
+        "primeiraVenda": 5,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "brasil",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "br-pops-sanitarios-estetica",
+      "name": "Kit/gerador de documentos e POPs para regularização sanitária de estética",
+      "category": "templates",
+      "markets": ["BR"],
+      "model": "único",
+      "competitors": ["kits Hotmart"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/pasta-de-documentos-para-regularizacao-sanitaria/C94908672D",
+          "kind": "interesse_presumido",
+          "note": "vários packs de POPs, sem preço/volume"
+        }
+      ],
+      "risks": "regras sanitárias variam por município; revisão profissional",
+      "score": 64,
+      "scoreParts": {
+        "demanda": 9,
+        "margem": 16,
+        "desenvolvimento": 9,
+        "primeiraVenda": 7,
+        "aquisicao": 5,
+        "investimento": 9,
+        "diferenciacao": 2,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 1
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "brasil",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "br-precificacao-confeitaria",
+      "name": "Precificação e ficha técnica para confeitaria e artesanato",
+      "category": "planilha e web app",
+      "markets": ["BR"],
+      "model": "assinatura ou único",
+      "competitors": ["Apreço Pro", "Lucro na Confeitaria", "Recibos e Orçamentos"],
+      "prices": [
+        {
+          "product": "Apreço Pro",
+          "url": "https://apps.apple.com/br/app/apre%C3%A7o/id1511299559",
+          "amountCents": 3990,
+          "currency": "BRL",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        },
+        {
+          "product": "Lucro na Confeitaria Premium",
+          "url": "https://apps.apple.com/br/app/lucro-na-confeitaria/id1571185374",
+          "amountCents": 2090,
+          "currency": "BRL",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://apps.apple.com/br/app/apre%C3%A7o/id1511299559",
+          "kind": "intencao_de_compra",
+          "note": "R$39,90/mês e R$299,90/ano, 3,92★ (143)"
+        },
+        {
+          "url": "https://apps.apple.com/br/app/lucro-na-confeitaria/id1571185374",
+          "kind": "demanda_observada",
+          "note": "3,88★ (57); reclamações: fecha, não salva, perde valores"
+        }
+      ],
+      "differentiation": "ficha técnica com rendimento e perda, exportação livre, compra única",
+      "score": 66,
+      "scoreParts": {
+        "demanda": 14,
+        "margem": 13,
+        "desenvolvimento": 7,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "media",
+      "status": "minerada",
+      "batch": "brasil",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "br-recibo-orcamento-os",
+      "name": "Recibo, orçamento e OS sem bloquear os dados do cliente",
+      "category": "app/PWA",
+      "markets": ["BR"],
+      "model": "assinatura ou único",
+      "competitors": ["Recibo de Pagamento Orçamento", "Vendas e Serviços Infor+", "Recibos e Orçamentos"],
+      "prices": [
+        {
+          "product": "Recibos e Orçamentos",
+          "url": "https://apps.apple.com/br/app/recibos-e-or%C3%A7amentos/id1582985932",
+          "amountCents": 2490,
+          "currency": "BRL",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://apps.apple.com/br/app/recibos-e-or%C3%A7amentos/id1582985932",
+          "kind": "demanda_observada",
+          "note": "conta expirada bloqueou registros salvos"
+        },
+        {
+          "url": "https://play.google.com/store/search?q=ordem%20de%20servi%C3%A7o&c=apps&hl=pt_BR&gl=BR",
+          "kind": "demanda_observada",
+          "note": "50+ apps de OS; 2,4 a 5,0★"
+        }
+      ],
+      "rejectionReason": "mercado muito saturado; diferenciação baixa",
+      "score": 59,
+      "scoreParts": {
+        "demanda": 15,
+        "margem": 8,
+        "desenvolvimento": 8,
+        "primeiraVenda": 4,
+        "aquisicao": 4,
+        "investimento": 9,
+        "diferenciacao": 1,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "media",
+      "status": "rejeitada",
+      "batch": "brasil",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "br-pmoc-ar-condicionado",
+      "name": "Relatório fotográfico e PMOC para técnicos de ar-condicionado",
+      "category": "PWA de documentos",
+      "markets": ["BR"],
+      "model": "assinatura baixa",
+      "competitors": ["Produttivo", "app PMOC", "UpKeep", "PraticOS"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://apps.apple.com/br/app/produttivo-ordem-de-servi%C3%A7o/id690303347",
+          "kind": "demanda_observada",
+          "note": "2,54★ (54): fecha sozinho, câmera, sincronização"
+        },
+        {
+          "url": "https://www.produttivo.com.br/modelo/pmoc/",
+          "kind": "interesse_presumido",
+          "note": "modelo de PMOC vendido"
+        }
+      ],
+      "risks": "requisito técnico do PMOC não verificado",
+      "score": 58,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 14,
+        "desenvolvimento": 6,
+        "primeiraVenda": 5,
+        "aquisicao": 6,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "brasil",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "br-gestao-psicologo",
+      "name": "Gestão leve para psicólogo autônomo",
+      "category": "micro-SaaS",
+      "markets": ["BR"],
+      "model": "assinatura",
+      "competitors": ["PsicoManager", "Sinappsy", "Psicodoc", "iClinic", "Consultório.me"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.capterra.com/p/217178/Saude-Vianet/reviews/?page=3",
+          "kind": "demanda_observada",
+          "note": "crítica ao custo por usuário"
+        },
+        {
+          "url": "https://www.reclameaqui.com.br/iclinic/sistema-iclinic-instavel-e-com-suporte-ineficiente-prejudica-atendimento-medico_4_AXnT-P8Yu--uSw/",
+          "kind": "demanda_observada",
+          "note": "instável, suporte ineficiente (trecho)"
+        }
+      ],
+      "rejectionReason": "dado psicológico sensível, risco jurídico e suporte pesado",
+      "score": 56,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 14,
+        "desenvolvimento": 5,
+        "primeiraVenda": 4,
+        "aquisicao": 5,
+        "investimento": 7,
+        "diferenciacao": 3,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 1
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "brasil",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "in-mtd-uk",
+      "name": "Ponte de planilha para Making Tax Digital (Income Tax, Reino Unido)",
+      "category": "micro-SaaS fiscal",
+      "markets": ["UK"],
+      "model": "assinatura £4-8/mês",
+      "problem": "sole traders e senhorios acima de £50k (6/4/2026) e £30k (6/4/2027) precisam de registros digitais e envio trimestral",
+      "competitors": ["Sage Sole Trader", "Coconut", "MTD Companion", "FreeAgent", "Xero"],
+      "prices": [
+        {
+          "product": "Sage Sole Trader",
+          "url": "https://www.sage.com/en-gb/making-tax-digital/sole-trader/",
+          "amountCents": 700,
+          "currency": "GBP",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.gov.uk/guidance/sign-up-your-business-for-making-tax-digital-for-income-tax",
+          "kind": "demanda_observada",
+          "note": "fato regulatório: limites e datas"
+        },
+        {
+          "url": "https://www.gov.uk/guidance/find-software-thats-compatible-with-making-tax-digital-for-income-tax",
+          "kind": "interesse_presumido",
+          "note": "software ponte para planilha é aceito"
+        },
+        {
+          "url": "https://apps.apple.com/gb/app/mtd-companion/id6752574003",
+          "kind": "demanda_observada",
+          "note": "MTD Companion 4,55★ (69); Coconut 4,72★ (3.018); Sage 4,73★ (797)"
+        }
+      ],
+      "risks": "credenciamento HMRC, sazonalidade, incumbentes",
+      "score": 57,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 13,
+        "desenvolvimento": 4,
+        "primeiraVenda": 5,
+        "aquisicao": 6,
+        "investimento": 6,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "internacional",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "in-verifactu-es",
+      "name": "Faturação simples compatível com Verifactu para autónomos (Espanha)",
+      "category": "micro-SaaS fiscal",
+      "markets": ["ES"],
+      "model": "assinatura €5-12/mês",
+      "problem": "software de faturação precisa se adaptar ao Verifactu; prazo com adiamentos e fontes conflitantes",
+      "competitors": ["Easor", "Invoice Simple ES", "Holded"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.vodafone.es/c/empresas/autonomos/es/blog/verifactu-autonomos-que-es-plazos/",
+          "kind": "interesse_presumido",
+          "note": "prazos (fonte secundária)"
+        },
+        {
+          "url": "https://www.diariodeleon.es/economia/261006/2099460/hacienda-retrasa-verifactu-octubre-2027-hacerlo-coincidir-factura-electronica.html",
+          "kind": "interesse_presumido",
+          "note": "adiamento para out/2027"
+        },
+        {
+          "url": "https://apps.apple.com/es/app/easor-facturas-y-contabilidad/id1394614667",
+          "kind": "demanda_observada",
+          "note": "Easor 4,37★ (741); Invoice Simple ES 4,73★ (2.578)"
+        }
+      ],
+      "risks": "regulatório alto; prazo incerto; declaração responsável do produtor",
+      "score": 55,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 13,
+        "desenvolvimento": 4,
+        "primeiraVenda": 4,
+        "aquisicao": 6,
+        "investimento": 6,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "internacional",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "in-cfdi-mx",
+      "name": "Facturação CFDI 4.0 para freelancers (México)",
+      "category": "micro-SaaS fiscal",
+      "markets": ["MX"],
+      "model": "pacote de folios",
+      "problem": "app oficial do SAT mal avaliado",
+      "competitors": ["Facturama", "Facturo Por Ti", "Factura.com"],
+      "prices": [
+        {
+          "product": "Facturama Básico (25 facturas)",
+          "url": "https://facturama.mx/planes-facturacion",
+          "amountCents": 11000,
+          "currency": "MXN",
+          "period": "pacote",
+          "capturedAt": "2026-12-13"
+        },
+        {
+          "product": "Facturo Por Ti (50 folios)",
+          "url": "https://facturoporti.com.mx/sistema-de-facturacion-electronica-4/",
+          "amountCents": 42900,
+          "currency": "MXN",
+          "period": "pacote",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://apps.apple.com/mx/app/sat-factura-m%C3%B3vil/id6445901882",
+          "kind": "demanda_observada",
+          "note": "SAT Factura Móvil 1,72★ (178)"
+        }
+      ],
+      "rejectionReason": "preço por folio já muito baixo; exige PAC com custo por timbre",
+      "score": 51,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 10,
+        "desenvolvimento": 5,
+        "primeiraVenda": 5,
+        "aquisicao": 5,
+        "investimento": 6,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 1
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "internacional",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "in-gov-latam",
+      "name": "Ajudante de obrigações para monotributistas (AR) e honorários (CL), sem credenciais",
+      "category": "calculadora + lembretes",
+      "markets": ["AR", "CL"],
+      "model": "assinatura baixa ou único",
+      "problem": "apps oficiais mal avaliados (ARCA Móvil 2,44★ com 2.089; e-Honorarios 1,58★ com 498)",
+      "competitors": ["ARCA Móvil", "e-Honorarios", "Calim"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://apps.apple.com/ar/app/arca-m%C3%B3vil/id1237748064",
+          "kind": "demanda_observada",
+          "note": "2,44★ (2.089)"
+        },
+        {
+          "url": "https://apps.apple.com/cl/app/e-honorarios/id1180423199",
+          "kind": "demanda_observada",
+          "note": "1,58★ (498)"
+        }
+      ],
+      "rejectionReason": "nota baixa do app oficial não prova mercado pagante; câmbio e regras locais",
+      "score": 55,
+      "scoreParts": {
+        "demanda": 7,
+        "margem": 11,
+        "desenvolvimento": 6,
+        "primeiraVenda": 5,
+        "aquisicao": 6,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "internacional",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "in-mileage-1x",
+      "name": "Registro de quilometragem sem assinatura (EUA, Reino Unido)",
+      "category": "app/web",
+      "markets": ["US", "UK"],
+      "model": "pagamento único ou assinatura baixa",
+      "problem": "líder cobra mensalidade e limita plano grátis; aumento de preço anunciado",
+      "competitors": ["MileIQ", "Stride", "Everlance", "Driversnote"],
+      "prices": [
+        {
+          "product": "MileIQ Unlimited",
+          "url": "https://www.mileiq.com/pricing",
+          "amountCents": 1399,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.mileiq.com/pricing",
+          "kind": "intencao_de_compra",
+          "note": "plano pago público; grátis até 40 viagens"
+        },
+        {
+          "url": "https://support.mileiq.com/hc/en-us/articles/48521755984788-Update-MileIQ-subscription-price-increase",
+          "kind": "demanda_observada",
+          "note": "aviso de aumento de preço"
+        },
+        {
+          "url": "https://apps.apple.com/us/app/mileiq-mileage-tracker-log/id376429618",
+          "kind": "demanda_observada",
+          "note": "MileIQ 4,76★ (117.427); Stride 100.952; Everlance 54.151 (App Store US)"
+        }
+      ],
+      "risks": "app com GPS em background; concorrentes grátis (Stride)",
+      "score": 63,
+      "scoreParts": {
+        "demanda": 14,
+        "margem": 13,
+        "desenvolvimento": 6,
+        "primeiraVenda": 6,
+        "aquisicao": 5,
+        "investimento": 7,
+        "diferenciacao": 2,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "internacional",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "in-testimonial-lite",
+      "name": "Coletor de depoimentos barato",
+      "category": "micro-SaaS",
+      "markets": ["global"],
+      "model": "único ou assinatura baixa",
+      "problem": "ferramentas cobram US$25-29/mês",
+      "competitors": ["Testimonial.to", "Senja"],
+      "prices": [
+        {
+          "product": "Testimonial.to Starter",
+          "url": "https://www.testimonial.to/pricing",
+          "amountCents": 2500,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        },
+        {
+          "product": "Senja Starter",
+          "url": "https://senja.io/pricing",
+          "amountCents": 2900,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.testimonial.to/pricing",
+          "kind": "intencao_de_compra",
+          "note": "planos pagos públicos"
+        },
+        {
+          "url": "https://senja.io/pricing",
+          "kind": "intencao_de_compra",
+          "note": "planos pagos públicos"
+        }
+      ],
+      "rejectionReason": "diferenciação só por preço; planos grátis já existem",
+      "score": 61,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 12,
+        "desenvolvimento": 8,
+        "primeiraVenda": 6,
+        "aquisicao": 5,
+        "investimento": 9,
+        "diferenciacao": 1,
+        "automacao": 4,
+        "escalabilidade": 4,
+        "internacional": 4
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "internacional",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "in-freelancer-lite",
+      "name": "Proposta, contrato e fatura para freela solo com pagamento único",
+      "category": "micro-SaaS",
+      "markets": ["US", "UK", "ES", "MX", "BR"],
+      "model": "único US$49-99 ou US$5-9/mês",
+      "problem": "suítes caras (Bonsai US$15-59, HoneyBook US$29-109/mês) para quem só emite proposta e fatura",
+      "competitors": ["Bonsai", "HoneyBook", "Indy", "Wave"],
+      "prices": [
+        {
+          "product": "Bonsai Essentials",
+          "url": "https://www.hellobonsai.com/pricing",
+          "amountCents": 2500,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        },
+        {
+          "product": "HoneyBook Starter",
+          "url": "https://www.honeybook.com/pricing",
+          "amountCents": 2900,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.hellobonsai.com/pricing",
+          "kind": "intencao_de_compra",
+          "note": "planos pagos públicos"
+        },
+        {
+          "url": "https://www.honeybook.com/pricing",
+          "kind": "intencao_de_compra",
+          "note": "planos pagos públicos"
+        },
+        {
+          "url": "https://www.indiehackers.com/product/workey",
+          "kind": "interesse_presumido",
+          "note": "maker diz pagar US$25/mês no Bonsai só para faturar (post não aberto)"
+        }
+      ],
+      "risks": "mercado muito disputado",
+      "score": 62,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 14,
+        "desenvolvimento": 6,
+        "primeiraVenda": 6,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 2,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "internacional",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "in-reviews-local",
+      "name": "Pedidos de avaliação no Google para negócios locais, sem SMS em massa",
+      "category": "micro-SaaS",
+      "markets": ["US", "UK", "ES", "MX", "CO", "BR"],
+      "model": "US$10-19/mês",
+      "problem": "ferramentas de reputação cobram de US$75 a centenas por mês",
+      "competitors": ["NiceJob", "Podium", "Birdeye", "Reviews.io"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.g2.com/compare/nicejob-vs-podium",
+          "kind": "interesse_presumido",
+          "note": "preços via resultado de busca (NiceJob US$75/mês; Podium US$249-399)"
+        }
+      ],
+      "risks": "aquisição de pequenos negócios sem rosto é difícil",
+      "score": 66,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 14,
+        "desenvolvimento": 7,
+        "primeiraVenda": 6,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 4,
+        "internacional": 4
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "internacional",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "in-resume-1x",
+      "name": "Gerador de currículo com pagamento único sem armadilha de renovação",
+      "category": "web app / SEO",
+      "markets": ["US", "UK", "ES", "MX", "BR"],
+      "model": "único US$5-15",
+      "problem": "reclamações de trial que vira assinatura em construtores de currículo",
+      "competitors": ["Resume.io", "Resume Now", "Career.io"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://www.trustpilot.com/review/resume.io?page=6",
+          "kind": "demanda_observada",
+          "note": "reclamações de 'subscription trap' (via busca; proporção não medida)"
+        }
+      ],
+      "risks": "concorrência enorme; aquisição depende de SEO lento",
+      "score": 64,
+      "scoreParts": {
+        "demanda": 13,
+        "margem": 13,
+        "desenvolvimento": 6,
+        "primeiraVenda": 5,
+        "aquisicao": 4,
+        "investimento": 8,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 4,
+        "internacional": 5
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "internacional",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "in-upwork-ext",
+      "name": "Extensão de propostas para freelancers (Upwork)",
+      "category": "extensão de navegador",
+      "markets": ["global"],
+      "model": "US$5-20/mês",
+      "problem": "escrever propostas rápido",
+      "competitors": ["UpwexIo", "Propelo", "AI Proposal Pro", "ProposaFast"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://gigradar.io/blog/upwork-proposal-generator-tools-2026",
+          "kind": "interesse_presumido",
+          "note": "várias extensões pagas US$5-32/mês"
+        }
+      ],
+      "rejectionReason": "mercado cheio de extensões baratas; risco de termos da plataforma",
+      "score": 62,
+      "scoreParts": {
+        "demanda": 9,
+        "margem": 12,
+        "desenvolvimento": 8,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 1,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "internacional",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "in-whatsapp-lat",
+      "name": "Mini-CRM e orçamentos via WhatsApp para pequenos negócios hispanos",
+      "category": "micro-SaaS",
+      "markets": ["MX", "CO", "AR", "CL", "BR"],
+      "model": "US$9-19/mês",
+      "problem": "ferramentas via API oficial são caras (Wati R$269/mês + mensagens)",
+      "competitors": ["Wati"],
+      "prices": [
+        {
+          "product": "Wati Growth",
+          "url": "https://www.wati.io/pricing/",
+          "amountCents": 26900,
+          "currency": "BRL",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.wati.io/pricing/",
+          "kind": "hipotese",
+          "note": "preço é fato; dor é hipótese"
+        }
+      ],
+      "risks": "política da Meta",
+      "score": 52,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 12,
+        "desenvolvimento": 4,
+        "primeiraVenda": 4,
+        "aquisicao": 5,
+        "investimento": 5,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 4,
+        "internacional": 4
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "internacional",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "in-templates-autonomos",
+      "name": "Kit de planilhas/Notion para autónomos e sole traders (UK/ES/MX)",
+      "category": "template premium",
+      "markets": ["UK", "ES", "MX"],
+      "model": "único US$9-49",
+      "problem": "regras fiscais locais (trimestres MTD, modelos 303/130)",
+      "competitors": [],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://payhip.com/blog/how-to-sell-notion-templates/",
+          "kind": "hipotese",
+          "note": "guia de terceiros"
+        },
+        {
+          "url": "https://kupkaike.com/blog/best-selling-notion-templates-etsy-gumroad-2026",
+          "kind": "hipotese",
+          "note": "números autodeclarados, não usados"
+        }
+      ],
+      "risks": "desatualização fiscal; nenhuma venda observada",
+      "score": 66,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 14,
+        "desenvolvimento": 9,
+        "primeiraVenda": 8,
+        "aquisicao": 5,
+        "investimento": 10,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "internacional",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "mk-precificacao-confeitaria",
+      "name": "Precificação web para confeiteiras e vendedores de comida",
+      "category": "micro-SaaS (calculadora/ficha técnica)",
+      "markets": ["BR", "LatAm"],
+      "model": "assinatura baixa ou pagamento único",
+      "problem": "confeiteiras vendem e ficam no vermelho por não saber o custo real",
+      "audience": "confeiteiras e micro-vendedores de comida",
+      "competitors": [
+        "Planilha PreçoFácil (Hotmart)",
+        "Planilha Automática de Precificação (Simone Mello)",
+        "Precificação Inteligente e Automatizada (WJR Consulting)"
+      ],
+      "prices": [
+        {
+          "product": "Planilha PreçoFácil 4.5",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-precofacil-4-0-para-confeiteiras/D34442437V",
+          "amountCents": 9700,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        },
+        {
+          "product": "Precificação Inteligente e Automatizada",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos?q=planilha",
+          "amountCents": 12990,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-precofacil-4-0-para-confeiteiras/D34442437V",
+          "kind": "demanda_observada",
+          "note": "146 avaliações, 3,9★, R$ 97"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos?q=planilha",
+          "kind": "demanda_observada",
+          "note": "Simone Mello R$ 97 12 aval. 4,5★; Talitha Paranhos 8 aval.; 4 planilhas de precificação de doces no topo da busca"
+        }
+      ],
+      "weaknesses": "nota 3,9 (mais baixa do grupo), Excel, versões confusas (hipótese)",
+      "differentiation": "app web/celular com insumos, margem e preço por canal (iFood, WhatsApp), PDF de orçamento",
+      "score": 71,
+      "scoreParts": {
+        "demanda": 14,
+        "margem": 15,
+        "desenvolvimento": 8,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "media",
+      "status": "minerada",
+      "batch": "marketplaces",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "mk-ir-renda-variavel",
+      "name": "Apuração de IR de renda variável com importação de nota de corretagem",
+      "category": "micro-SaaS fintech pessoal",
+      "markets": ["BR"],
+      "model": "assinatura anual ou único",
+      "problem": "calcular IR, DARF e prejuízo acumulado de ações e FIIs a partir de notas de corretagem",
+      "audience": "investidores pessoa física",
+      "competitors": ["Planilha Renda Variável e Calculadora IR (Guilherme Boari)", "Planilhas Dan Latin"],
+      "prices": [
+        {
+          "product": "Planilha Renda Variável e Calculadora IR com Importador PDF",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/tradersplan/W24735944X",
+          "amountCents": 14700,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/tradersplan/W24735944X",
+          "kind": "demanda_observada",
+          "note": "217 avaliações 4,7★; vendedor alega grupo com +1.600 usuários"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos?q=planilha",
+          "kind": "demanda_observada",
+          "note": "Dan Latin: Ações Mais Baratas 155 aval. 4,8★; FIIs e Fiagros 7.0 40 aval."
+        }
+      ],
+      "weaknesses": "exige Excel e atualização anual do vendedor",
+      "differentiation": "app web local no navegador (privacidade), PDF/CSV da B3, relatório para a declaração",
+      "risks": "cálculo fiscal errado; legislação não conferida",
+      "score": 65,
+      "scoreParts": {
+        "demanda": 15,
+        "margem": 14,
+        "desenvolvimento": 5,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 1
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "marketplaces",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "mk-docs-prestador",
+      "name": "Gerador de orçamento, contrato e recibo para prestadores de serviço",
+      "category": "micro-SaaS de documentos",
+      "markets": ["BR"],
+      "model": "assinatura ou único",
+      "problem": "autônomos fecham serviço sem contrato e orçamento padronizados",
+      "audience": "freelancers, pedreiros, eletricistas, designers",
+      "competitors": [
+        "FreelaDoc (Hotmart)",
+        "Gerador de Contrato Automático AutoDocs (Hotmart)",
+        "Kit do Prestador (Hotmart)"
+      ],
+      "prices": [
+        {
+          "product": "FreelaDoc",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/freeladoc-modelos-de-contrato-briefing-e-utilitarios/L53608165T",
+          "amountCents": 2590,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        },
+        {
+          "product": "Gerador de Contrato Automático (AutoDocs)",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/geradordecontrato/S82785349K",
+          "amountCents": 28970,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/freeladoc-modelos-de-contrato-briefing-e-utilitarios/L53608165T",
+          "kind": "demanda_observada",
+          "note": "19 avaliações 4,6★"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/geradordecontrato/S82785349K",
+          "kind": "demanda_observada",
+          "note": "13 avaliações 5,0★, R$ 289,70, Google Apps Script"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos?q=modelos+contratos+orcamento+prestador",
+          "kind": "interesse_presumido",
+          "note": "vários kits do prestador; Máquina de Orçamentos 3,0★ (2)"
+        }
+      ],
+      "weaknesses": "modelo Word estático ou automação que exige configurar Apps Script",
+      "differentiation": "web app com formulário, PDF, WhatsApp e modelos por profissão, sem configuração; aviso de que não é assessoria jurídica",
+      "score": 70,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 15,
+        "desenvolvimento": 8,
+        "primeiraVenda": 7,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 3,
+        "automacao": 5,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "marketplaces",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "mk-docs-profissoes-regulamentadas",
+      "name": "Modelos/gerador de documentos para profissões regulamentadas (psicologia, enfermagem, laudos)",
+      "category": "templates e gerador",
+      "markets": ["BR"],
+      "model": "único",
+      "problem": "laudos, atestados e evoluções padronizados",
+      "audience": "psicólogos, enfermeiros, avaliadores imobiliários",
+      "competitors": [
+        "Modelo de documentos psicológicos (Adriana Brixner)",
+        "Modelos de Evoluções de Enfermagem",
+        "Pacote 15 laudos imobiliários"
+      ],
+      "prices": [
+        {
+          "product": "Modelo de documentos psicológicos",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/modelo-de-documentos-psicologicos-2/Y22824902B",
+          "amountCents": 7700,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        },
+        {
+          "product": "Pacote 15 modelos de laudos imobiliários",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/laudos/G17579366C",
+          "amountCents": 59700,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/modelo-de-documentos-psicologicos-2/Y22824902B",
+          "kind": "demanda_observada",
+          "note": "85 avaliações 4,5★"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/modelos-de-evolucoes-de-enfermagem-na-aps/V87498638O",
+          "kind": "demanda_observada",
+          "note": "100 avaliações 4,3★"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/laudos/G17579366C",
+          "kind": "demanda_observada",
+          "note": "9 avaliações 5,0★, R$ 597"
+        }
+      ],
+      "weaknesses": "Word estático",
+      "differentiation": "gerador guiado atualizado quando a norma mudar",
+      "risks": "conteúdo exige revisor da área; conformidade não verificada",
+      "score": 64,
+      "scoreParts": {
+        "demanda": 12,
+        "margem": 14,
+        "desenvolvimento": 7,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 1
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "marketplaces",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "mk-avaliacao-fisica-personal",
+      "name": "App de avaliação física para personal trainers",
+      "category": "micro-SaaS vertical",
+      "markets": ["BR"],
+      "model": "assinatura",
+      "problem": "calcular composição corporal e comparar avaliações do aluno",
+      "audience": "profissionais de educação física e nutricionistas",
+      "competitors": [
+        "Planilha Avaliação Antropométrica (Fabio Ceschini)",
+        "Planilha de Avaliação Física (Excel Easy)"
+      ],
+      "prices": [
+        {
+          "product": "Planilha para Avaliação Antropométrica",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-para-avaliacao-antropometrica-e-de-composicao-corporal/J15760010S",
+          "amountCents": 6700,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        },
+        {
+          "product": "Planilha de Avaliação Física (Excel Easy)",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos?q=planilha",
+          "amountCents": 4990,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-para-avaliacao-antropometrica-e-de-composicao-corporal/J15760010S",
+          "kind": "demanda_observada",
+          "note": "51 avaliações 4,5★"
+        },
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos?q=planilha",
+          "kind": "demanda_observada",
+          "note": "planilhas de treino 36 e 67 avaliações"
+        }
+      ],
+      "differentiation": "PWA com gráfico de evolução e PDF com a marca do profissional",
+      "score": 65,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 14,
+        "desenvolvimento": 7,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "marketplaces",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "mk-calculos-eletricos",
+      "name": "Calculadoras elétricas web (quadro de cargas)",
+      "category": "micro-SaaS técnico",
+      "markets": ["BR"],
+      "model": "assinatura ou único",
+      "problem": "dimensionar circuitos e quadros",
+      "audience": "eletricistas, técnicos e engenheiros",
+      "competitors": ["Planilha de Quadro de Cargas 2.0 (Gooru)"],
+      "prices": [
+        {
+          "product": "Planilha de Quadro de Cargas 2.0",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-de-quadro-de-cargas-2-0/I22801105P",
+          "amountCents": 9700,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-de-quadro-de-cargas-2-0/I22801105P",
+          "kind": "demanda_observada",
+          "note": "55 avaliações 4,2★; mesmo vendedor com outras 2 planilhas (14 e 17 aval.)"
+        }
+      ],
+      "risks": "erro de cálculo técnico (NBR 5410 não verificada)",
+      "score": 60,
+      "scoreParts": {
+        "demanda": 9,
+        "margem": 14,
+        "desenvolvimento": 6,
+        "primeiraVenda": 5,
+        "aquisicao": 6,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "marketplaces",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "mk-calculos-agronomicos",
+      "name": "Calculadoras agronômicas para celular",
+      "category": "app vertical",
+      "markets": ["BR"],
+      "model": "anual",
+      "problem": "semeadura, calagem, calibração de pulverizador",
+      "audience": "agrônomos e produtores",
+      "competitors": ["Planilha Agronômica 2024 (combo)"],
+      "prices": [
+        {
+          "product": "Planilha Agronômica 2024",
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/combo-de-planilhas-agronomicas-black-november/G61992513X",
+          "amountCents": 9700,
+          "currency": "BRL",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hotmart.com/pt-br/marketplace/produtos/combo-de-planilhas-agronomicas-black-november/G61992513X",
+          "kind": "demanda_observada",
+          "note": "62 avaliações 4,4★"
+        }
+      ],
+      "risks": "exige validação técnica por agrônomo",
+      "score": 57,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 13,
+        "desenvolvimento": 6,
+        "primeiraVenda": 5,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "marketplaces",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "mk-agendamento-whatsapp-latam",
+      "name": "Agendamento com lembrete por WhatsApp para LatAm",
+      "category": "micro-SaaS de agendamento",
+      "markets": ["BR", "LatAm"],
+      "model": "assinatura",
+      "problem": "agenda sem troca de mensagens; lembrete por SMS de ferramentas globais só EUA/Canadá",
+      "audience": "autônomos e pequenos negócios de serviço",
+      "competitors": ["TidyCal"],
+      "prices": [
+        {
+          "product": "TidyCal (AppSumo)",
+          "url": "https://appsumo.com/products/tidycal/",
+          "amountCents": 2900,
+          "currency": "USD",
+          "period": "vitalício",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://appsumo.com/products/tidycal/",
+          "kind": "demanda_observada",
+          "note": "940 avaliações 4,33★; FAQ: SMS só EUA e Canadá"
+        }
+      ],
+      "risks": "custo de API do WhatsApp, risco de plataforma, mercado saturado",
+      "score": 62,
+      "scoreParts": {
+        "demanda": 15,
+        "margem": 11,
+        "desenvolvimento": 5,
+        "primeiraVenda": 4,
+        "aquisicao": 5,
+        "investimento": 7,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 4,
+        "internacional": 4
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "marketplaces",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "mk-organizador-pod",
+      "name": "Organizador para vendedores de print-on-demand",
+      "category": "ferramenta para seller",
+      "markets": ["US", "global"],
+      "model": "assinatura",
+      "problem": "organizar uploads e listagens de merch",
+      "audience": "vendedores de Merch by Amazon, Etsy, Redbubble, KDP",
+      "competitors": ["Merch Wizard (Gumroad)"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://amazonmerchtools.gumroad.com/l/MerchWizard",
+          "kind": "demanda_observada",
+          "note": "166 avaliações 4,8★ na listagem do Gumroad; página não abriu"
+        },
+        {
+          "url": "https://gumroad.com/discover?query=inventory+tracker+google+sheets+small+business",
+          "kind": "interesse_presumido",
+          "note": "Etsy Seller Dashboard em Notion"
+        }
+      ],
+      "risks": "dependência de políticas da Amazon",
+      "score": 62,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 13,
+        "desenvolvimento": 6,
+        "primeiraVenda": 5,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 5
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "marketplaces",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "mk-portal-cliente-freelancer",
+      "name": "Portal de cliente para freelancers (Notion e versão web)",
+      "category": "templates + micro-SaaS",
+      "markets": ["global"],
+      "model": "único ou assinatura",
+      "problem": "onboarding, briefing e entrega com cliente",
+      "audience": "freelancers, social media, designers",
+      "competitors": ["Freelance Dashboard (Anna Hickman)", "Temply Notion Freelancer Bundle"],
+      "prices": [
+        {
+          "product": "Freelance Dashboard",
+          "url": "https://cedabranding.gumroad.com/l/pro-dashboard",
+          "amountCents": 55726,
+          "currency": "BRL",
+          "period": "único (conversão Gumroad)",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://cedabranding.gumroad.com/l/pro-dashboard",
+          "kind": "demanda_observada",
+          "note": "69 avaliações 4,9★"
+        },
+        {
+          "url": "https://gumroad.com/discover?query=notion+freelancer+client+portal&sort=best_sellers",
+          "kind": "interesse_presumido",
+          "note": "41 produtos; preços R$ 14 a R$ 595; saturação"
+        }
+      ],
+      "risks": "Notion de terceiros, fácil de copiar, preço comprimido",
+      "score": 67,
+      "scoreParts": {
+        "demanda": 13,
+        "margem": 12,
+        "desenvolvimento": 8,
+        "primeiraVenda": 6,
+        "aquisicao": 5,
+        "investimento": 9,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 5
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "marketplaces",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "mk-kits-planilhas-pequeno-negocio",
+      "name": "Planilhas e kits de pequeno negócio (estoque, contabilidade)",
+      "category": "templates",
+      "markets": ["global"],
+      "model": "único",
+      "problem": "controle de estoque, pedidos e contabilidade",
+      "audience": "microvendedores",
+      "competitors": ["5500+ Excel Templates Bundle", "Bookkeeping Google Sheets (Charles Forster)"],
+      "prices": [
+        {
+          "product": "Bookkeeping Google Sheets",
+          "url": "https://gumroad.com/discover?query=inventory+tracker+google+sheets+small+business",
+          "amountCents": 38491,
+          "currency": "BRL",
+          "period": "único (conversão Gumroad)",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://gumroad.com/discover?query=inventory+tracker+google+sheets+small+business",
+          "kind": "interesse_presumido",
+          "note": "27 produtos, quase todos sem avaliações; bundles gigantes a R$ 57"
+        }
+      ],
+      "rejectionReason": "preço despencando com bundles gigantes; pouca prova de compra; sem nicho",
+      "score": 59,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 12,
+        "desenvolvimento": 9,
+        "primeiraVenda": 5,
+        "aquisicao": 4,
+        "investimento": 10,
+        "diferenciacao": 1,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "marketplaces",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "mk-modelo-financeiro-plano-negocios",
+      "name": "Gerador de modelo financeiro e plano de negócios",
+      "category": "template/SaaS",
+      "markets": ["global", "BR"],
+      "model": "único ou assinatura",
+      "problem": "previsão de caixa e plano de negócios",
+      "audience": "fundadores e pequenos empresários",
+      "competitors": ["Standard Financial Model (Hemrock)", "DCB Cash Flow Forecasting"],
+      "prices": [
+        {
+          "product": "DCB Cash Flow Forecasting v2.0",
+          "url": "https://dbarnett.gumroad.com/l/smallbizforecasting",
+          "amountCents": 430293,
+          "currency": "BRL",
+          "period": "único (conversão Gumroad)",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://tdavidson.gumroad.com/l/standard",
+          "kind": "demanda_observada",
+          "note": "54 avaliações 5,0★, pague quanto quiser"
+        },
+        {
+          "url": "https://dbarnett.gumroad.com/l/smallbizforecasting",
+          "kind": "demanda_observada",
+          "note": "17 avaliações 5,0★"
+        }
+      ],
+      "score": 63,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 15,
+        "desenvolvimento": 5,
+        "primeiraVenda": 5,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 5
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "marketplaces",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "mk-prospeccao-ads-tools",
+      "name": "Ferramentas de prospecção e anúncios (observação; não priorizar)",
+      "category": "SaaS de outreach/ads",
+      "markets": ["global"],
+      "model": "assinatura",
+      "problem": "prospecção e análise de anúncios",
+      "audience": "agências e vendedores B2B",
+      "competitors": ["LeadOcean", "A-Leads", "Rival Ads", "DM Champ", "Press Ranger"],
+      "prices": [
+        {
+          "product": "LeadOcean (AppSumo)",
+          "url": "https://appsumo.com/software/",
+          "amountCents": 4900,
+          "currency": "USD",
+          "period": "vitalício",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://appsumo.com/software/",
+          "kind": "demanda_observada",
+          "note": "LeadOcean 636 aval.; A-Leads 143; Rival Ads 156; DM Champ 199"
+        }
+      ],
+      "rejectionReason": "depende de dados/canais de terceiros; risco de plataforma e conformidade; preço vitalício comprime margem",
+      "score": 57,
+      "scoreParts": {
+        "demanda": 16,
+        "margem": 10,
+        "desenvolvimento": 3,
+        "primeiraVenda": 4,
+        "aquisicao": 4,
+        "investimento": 5,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 4,
+        "internacional": 5
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "marketplaces",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "st-conversor-extratos",
+      "name": "Conversor de extratos bancários (PDF) para Excel/CSV/OFX, versão PT-BR",
+      "category": "documentos/finanças",
+      "markets": ["global", "BR"],
+      "model": "assinatura",
+      "problem": "contadores e autônomos digitam extratos em PDF em sistemas contábeis",
+      "audience": "contadores, bookkeepers, MEIs",
+      "competitors": ["BankStatementConverters.ai"],
+      "prices": [
+        {
+          "product": "BankStatementConverters.ai Starter",
+          "url": "https://trustmrr.com/startup/bankstatementconvertersai",
+          "amountCents": 1500,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://trustmrr.com/startup/bankstatementconvertersai",
+          "kind": "compra_comprovada",
+          "note": "MRR US$1.108, 73 assinaturas ativas, US$12.361 acumulados desde set/2025 (Lemon Squeezy); SEO"
+        }
+      ],
+      "differentiation": "bancos brasileiros (Itaú, Nubank, Inter, Bradesco), OFX/CSV, conciliação para contadores",
+      "risks": "precisão de OCR/LLM; demanda no Brasil é hipótese",
+      "score": 74,
+      "scoreParts": {
+        "demanda": 13,
+        "margem": 15,
+        "desenvolvimento": 7,
+        "primeiraVenda": 7,
+        "aquisicao": 8,
+        "investimento": 8,
+        "diferenciacao": 4,
+        "automacao": 4,
+        "escalabilidade": 4,
+        "internacional": 4
+      },
+      "confidence": "media",
+      "status": "minerada",
+      "batch": "startups",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "st-crm-corretor-seguros",
+      "name": "CRM e cotação para corretores de seguros",
+      "category": "SaaS vertical",
+      "markets": ["US"],
+      "model": "assinatura US$60-140/mês",
+      "competitors": ["QuoteDeck"],
+      "prices": [
+        {
+          "product": "QuoteDeck Pro",
+          "url": "https://trustmrr.com/startup/quotedeck-llc-1",
+          "amountCents": 5999,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://trustmrr.com/startup/quotedeck-llc-1",
+          "kind": "compra_comprovada",
+          "note": "MRR US$989, 12 assinaturas (Stripe, conta compartilhada antes de out/2026)"
+        }
+      ],
+      "rejectionReason": "integrações com operadoras e venda outbound; amostra pequena",
+      "score": 58,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 15,
+        "desenvolvimento": 5,
+        "primeiraVenda": 4,
+        "aquisicao": 5,
+        "investimento": 7,
+        "diferenciacao": 4,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "startups",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "st-automacao-dm-instagram",
+      "name": "Automação de DM no Instagram (referência, não recomendada)",
+      "category": "marketing",
+      "markets": ["global"],
+      "model": "assinatura",
+      "competitors": ["InstaDM"],
+      "prices": [
+        {
+          "product": "InstaDM Starter",
+          "url": "https://trustmrr.com/startup/instadm",
+          "amountCents": 2900,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://trustmrr.com/startup/instadm",
+          "kind": "compra_comprovada",
+          "note": "US$59.451 acumulados, MRR caiu para US$550"
+        }
+      ],
+      "rejectionReason": "viola termos do Instagram; risco de banimento e spam",
+      "score": 61,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 14,
+        "desenvolvimento": 6,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 8,
+        "diferenciacao": 1,
+        "automacao": 4,
+        "escalabilidade": 2,
+        "internacional": 3
+      },
+      "confidence": "media",
+      "status": "rejeitada",
+      "batch": "startups",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "st-preparacao-provas",
+      "name": "Preparação adaptativa para provas (versão ENEM/concursos)",
+      "category": "educação",
+      "markets": ["US", "BR"],
+      "model": "mensal, trimestral ou vitalício",
+      "competitors": ["StudyType"],
+      "prices": [
+        {
+          "product": "StudyType",
+          "url": "https://trustmrr.com/startup/studytype",
+          "amountCents": 2900,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://trustmrr.com/startup/studytype",
+          "kind": "compra_comprovada",
+          "note": "40 assinaturas, MRR US$894, ~15 mil usuários (Stripe)"
+        }
+      ],
+      "risks": "banco de questões e direitos autorais; projeção EUA→BR é hipótese",
+      "score": 61,
+      "scoreParts": {
+        "demanda": 9,
+        "margem": 15,
+        "desenvolvimento": 6,
+        "primeiraVenda": 6,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 4,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 2
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "startups",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "st-app-largar-vicios",
+      "name": "App iOS para largar vícios (assinatura semanal)",
+      "category": "saúde/app móvel",
+      "markets": ["global"],
+      "model": "US$7,99/semana",
+      "competitors": ["iOS wellness app (TrustMRR)"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://trustmrr.com/startup/ios-wellness-app",
+          "kind": "compra_comprovada",
+          "note": "101 assinaturas, MRR US$981 (RevenueCat), via Meta Ads"
+        }
+      ],
+      "rejectionReason": "depende de mídia paga e tema de saúde sensível",
+      "score": 54,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 12,
+        "desenvolvimento": 6,
+        "primeiraVenda": 5,
+        "aquisicao": 4,
+        "investimento": 5,
+        "diferenciacao": 2,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "startups",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "st-gravador-tela-unico",
+      "name": "Gravador/editor de tela com zoom automático, pagamento único",
+      "category": "criação de vídeo",
+      "markets": ["global"],
+      "model": "US$29 único",
+      "competitors": ["AfterCut", "Screen Studio"],
+      "prices": [
+        {
+          "product": "AfterCut",
+          "url": "https://aftercut.studio/",
+          "amountCents": 2900,
+          "currency": "USD",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://news.ycombinator.com/item?id=46995331",
+          "kind": "intencao_de_compra",
+          "note": "incômodo com troca para assinatura"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=43816419",
+          "kind": "demanda_observada",
+          "note": "alternativa grátis: 462 pontos"
+        }
+      ],
+      "risks": "app nativo de vídeo difícil; espaço ocupado",
+      "score": 59,
+      "scoreParts": {
+        "demanda": 11,
+        "margem": 14,
+        "desenvolvimento": 4,
+        "primeiraVenda": 5,
+        "aquisicao": 5,
+        "investimento": 7,
+        "diferenciacao": 3,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "startups",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "st-faturamento-unico-pix",
+      "name": "Faturamento de pagamento único para autônomos (PT-BR com Pix e NFS-e)",
+      "category": "ferramentas para autônomos",
+      "markets": ["global", "BR"],
+      "model": "pagamento único",
+      "competitors": ["Chargd", "InvoiceOS", "AllMy Ledger", "Invoice Dragon"],
+      "prices": [
+        {
+          "product": "Chargd (AppSumo)",
+          "url": "https://appsumo.com/products/chargd/",
+          "amountCents": 1425,
+          "currency": "USD",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://appsumo.com/products/chargd/",
+          "kind": "compra_comprovada",
+          "note": "24 compras exibidas pela plataforma"
+        },
+        {
+          "url": "https://www.producthunt.com/products/invoiceos-no-subscription-invoicing",
+          "kind": "interesse_presumido",
+          "note": "cluster de lançamentos 'sem assinatura' com 1-2 upvotes"
+        }
+      ],
+      "risks": "nicho lotado de lançamentos que quase não vendem",
+      "score": 65,
+      "scoreParts": {
+        "demanda": 10,
+        "margem": 15,
+        "desenvolvimento": 7,
+        "primeiraVenda": 6,
+        "aquisicao": 6,
+        "investimento": 8,
+        "diferenciacao": 4,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "startups",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "st-ditado-offline",
+      "name": "Ditado offline de pagamento único (com português)",
+      "category": "produtividade",
+      "markets": ["global"],
+      "model": "US$29 único",
+      "competitors": ["Yapper", "Otter"],
+      "prices": [
+        {
+          "product": "Yapper",
+          "url": "https://yapper.to/",
+          "amountCents": 2900,
+          "currency": "USD",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://news.ycombinator.com/item?id=46614469",
+          "kind": "interesse_presumido",
+          "note": "Show HN com 1 ponto"
+        }
+      ],
+      "rejectionReason": "demanda fraca observada",
+      "score": 56,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 14,
+        "desenvolvimento": 5,
+        "primeiraVenda": 5,
+        "aquisicao": 4,
+        "investimento": 7,
+        "diferenciacao": 3,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "startups",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "st-agendador-posts-vertical",
+      "name": "Agendador de posts para nichos (clínicas, imobiliárias)",
+      "category": "marketing/redes sociais",
+      "markets": ["global", "BR"],
+      "model": "assinatura",
+      "competitors": ["Postiz"],
+      "prices": [
+        {
+          "product": "Postiz",
+          "url": "https://trustmrr.com/startup/postiz",
+          "amountCents": 2900,
+          "currency": "USD",
+          "period": "mensal",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://trustmrr.com/startup/postiz",
+          "kind": "compra_comprovada",
+          "note": "15.921 assinaturas, MRR US$543.846 (Stripe)"
+        },
+        {
+          "url": "https://github.com/gitroomhq/postiz-app",
+          "kind": "interesse_presumido",
+          "note": "43.672 estrelas, AGPL-3.0"
+        }
+      ],
+      "rejectionReason": "concorrência fortíssima; integrações com redes sociais pesadas",
+      "score": 60,
+      "scoreParts": {
+        "demanda": 16,
+        "margem": 14,
+        "desenvolvimento": 3,
+        "primeiraVenda": 4,
+        "aquisicao": 4,
+        "investimento": 6,
+        "diferenciacao": 2,
+        "automacao": 3,
+        "escalabilidade": 4,
+        "internacional": 4
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "startups",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "st-assinatura-eletronica-br",
+      "name": "Assinatura eletrônica de documentos para o Brasil",
+      "category": "documentos/contratos",
+      "markets": ["BR"],
+      "model": "assinatura ou por documento",
+      "competitors": ["DocuSign", "ClickSign", "OpenSign"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://github.com/OpenSignLabs/OpenSign",
+          "kind": "interesse_presumido",
+          "note": "7.425 estrelas"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=38052344",
+          "kind": "demanda_observada",
+          "note": "545 pontos"
+        }
+      ],
+      "risks": "validade jurídica, LGPD; concorrência estabelecida",
+      "score": 63,
+      "scoreParts": {
+        "demanda": 14,
+        "margem": 15,
+        "desenvolvimento": 5,
+        "primeiraVenda": 4,
+        "aquisicao": 5,
+        "investimento": 7,
+        "diferenciacao": 4,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "startups",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "st-faturamento-oss-hospedado",
+      "name": "Faturamento open source em versão hospedada simples (InvoiceShelf)",
+      "category": "ferramentas para autônomos",
+      "markets": ["global"],
+      "model": "assinatura ou único",
+      "competitors": ["InvoiceShelf"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://github.com/InvoiceShelf/InvoiceShelf",
+          "kind": "interesse_presumido",
+          "note": "2.133 estrelas, AGPL-3.0"
+        }
+      ],
+      "rejectionReason": "sobrepõe st-faturamento-unico-pix; AGPL; demanda de hospedagem não comprovada",
+      "score": 59,
+      "scoreParts": {
+        "demanda": 8,
+        "margem": 14,
+        "desenvolvimento": 7,
+        "primeiraVenda": 5,
+        "aquisicao": 5,
+        "investimento": 8,
+        "diferenciacao": 3,
+        "automacao": 3,
+        "escalabilidade": 3,
+        "internacional": 3
+      },
+      "confidence": "baixa",
+      "status": "rejeitada",
+      "batch": "startups",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "st-pdf-privacidade",
+      "name": "Kit de PDF que roda no navegador (privacidade), com PWA pago único",
+      "category": "utilitários",
+      "markets": ["global", "BR"],
+      "model": "freemium e pagamento único",
+      "competitors": ["BreezePDF", "Smallpdf", "iLovePDF", "Stirling PDF", "Adobe Acrobat"],
+      "prices": [],
+      "evidence": [
+        {
+          "url": "https://news.ycombinator.com/item?id=43880962",
+          "kind": "demanda_observada",
+          "note": "791 pontos, 182 comentários; pedidos de taxa única"
+        },
+        {
+          "url": "https://breezepdf.com",
+          "kind": "interesse_presumido",
+          "note": "grátis, ainda sem monetização"
+        }
+      ],
+      "risks": "concorrência gratuita forte; pouca disposição a pagar",
+      "score": 69,
+      "scoreParts": {
+        "demanda": 14,
+        "margem": 13,
+        "desenvolvimento": 8,
+        "primeiraVenda": 5,
+        "aquisicao": 6,
+        "investimento": 9,
+        "diferenciacao": 3,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "baixa",
+      "status": "minerada",
+      "batch": "startups",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "st-kits-criadores",
+      "name": "Kits e bancos de ideias para criadores (calibragem, não recomendado)",
+      "category": "infoproduto/dev tools",
+      "markets": ["global"],
+      "model": "pagamento único",
+      "competitors": ["ProvenTools", "ExtensionFast"],
+      "prices": [
+        {
+          "product": "ProvenTools",
+          "url": "https://trustmrr.com/startup/proventools",
+          "amountCents": 9900,
+          "currency": "USD",
+          "period": "único",
+          "capturedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://trustmrr.com/startup/proventools",
+          "kind": "compra_comprovada",
+          "note": "US$2.601 acumulados"
+        },
+        {
+          "url": "https://trustmrr.com/startup/extensionfast",
+          "kind": "compra_comprovada",
+          "note": "US$618 acumulados"
+        }
+      ],
+      "rejectionReason": "vendas mínimas; mercado de vendedores para vendedores",
+      "score": 55,
+      "scoreParts": {
+        "demanda": 4,
+        "margem": 14,
+        "desenvolvimento": 8,
+        "primeiraVenda": 4,
+        "aquisicao": 3,
+        "investimento": 9,
+        "diferenciacao": 2,
+        "automacao": 4,
+        "escalabilidade": 3,
+        "internacional": 4
+      },
+      "confidence": "media",
+      "status": "rejeitada",
+      "batch": "startups",
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    }
+  ]
+}

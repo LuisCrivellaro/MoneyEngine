@@ -25,7 +25,7 @@
       "objective": "Encontrar UMA oportunidade em fonte pública oficial (me research hn/appstore ou me browse), com URL e data.",
       "dependsOn": ["plan"],
       "expectedResult": "Uma oportunidade com fonte, problema, público e pontuação",
-      "acceptanceCriteria": ["URL e data de coleta", "Pontuação de 0 a 30 justificada"],
+      "acceptanceCriteria": ["URL e data de coleta", "Pontuação de 0 a 100 justificada (packages/intel)"],
       "sensitiveActions": [],
       "priority": "normal"
     },

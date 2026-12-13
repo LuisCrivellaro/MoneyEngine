@@ -9,8 +9,25 @@
       "at": "08:00",
       "enabled": false,
       "workflow": "offer-mining",
-      "params": { "nicho": "produtos digitais para pequenos negócios", "mercado": "BR" },
+      "params": {
+        "nicho": "produtos digitais para pequenos negócios",
+        "mercado": "BR"
+      },
       "description": "Workflow 01 com uma pesquisa pequena em fontes públicas oficiais; reaproveita o cache de pesquisa do dia."
+    },
+    {
+      "id": "offer-intel-weekly",
+      "name": "Inteligência comercial semanal",
+      "cadence": "weekly",
+      "weekday": 1,
+      "at": "07:00",
+      "enabled": false,
+      "workflow": "offer-intel",
+      "params": {
+        "foco": "produtos digitais para autônomos e pequenos negócios",
+        "mercados": "BR, EUA, LatAm"
+      },
+      "description": "Workflow offer-intel (Etapa 06): novas ofertas, duplicatas, preços, concorrentes e reavaliação pelo registro (me intel). Frequência configurável aqui (daily, weekly ou monthly). Desligada: ligar é decisão do Luis; custo limitado pelos tetos de configs/operation.json."
     },
     {
       "id": "daily-campaigns",
@@ -88,7 +105,9 @@
       "at": "09:00",
       "enabled": false,
       "workflow": "financial-analysis",
-      "params": { "periodo": "{{previousPeriod}}" },
+      "params": {
+        "periodo": "{{previousPeriod}}"
+      },
       "description": "Workflow 08 sobre a semana que fechou."
     },
     {
@@ -99,7 +118,9 @@
       "at": "10:00",
       "enabled": false,
       "workflow": "continuous-improvement",
-      "params": { "periodo": "{{previousPeriod}}" },
+      "params": {
+        "periodo": "{{previousPeriod}}"
+      },
       "description": "Workflow 09: resultados, hipóteses e experimentos para aprovação."
     },
     {
@@ -145,7 +166,9 @@
       "at": "10:00",
       "enabled": false,
       "workflow": "financial-analysis",
-      "params": { "periodo": "{{previousPeriod}}" },
+      "params": {
+        "periodo": "{{previousPeriod}}"
+      },
       "description": "Workflow 08 sobre o mês que fechou: lucratividade e recomendação por produto."
     },
     {

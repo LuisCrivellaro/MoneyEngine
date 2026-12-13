@@ -430,3 +430,93 @@ describe('Etapa 05: dados financeiros de sandbox', () => {
     assert.doesNotMatch(real.out, /SANDBOX/);
   });
 });
+
+describe('Etapa 06: me intel', () => {
+  test('score ordena, aplica a regra de evidência; diff e dedupe entre rodadas', () => {
+    const just = Object.fromEntries(
+      [
+        'demanda',
+        'margem',
+        'desenvolvimento',
+        'primeiraVenda',
+        'aquisicao',
+        'investimento',
+        'diferenciacao',
+        'automacao',
+        'escalabilidade',
+        'internacional',
+      ].map((k) => [k, 'motivo']),
+    );
+    const parts = {
+      demanda: 16,
+      margem: 16,
+      desenvolvimento: 8,
+      primeiraVenda: 8,
+      aquisicao: 6,
+      investimento: 9,
+      diferenciacao: 3,
+      automacao: 4,
+      escalabilidade: 4,
+      internacional: 3,
+    };
+    const file = path.join(dataDir, 'scores.json');
+    fs.writeFileSync(
+      file,
+      JSON.stringify([
+        {
+          id: 'forte',
+          score: { parts, justifications: just, confidence: 'media' },
+          evidence: [
+            { url: 'https://a.com/1', kind: 'demanda_observada' },
+            { url: 'https://b.com/1', kind: 'intencao_de_compra' },
+            { url: 'https://c.com/1', kind: 'compra_comprovada' },
+          ],
+        },
+        { id: 'fraca', score: { parts, justifications: just, confidence: 'baixa' }, evidence: [] },
+      ]),
+    );
+    const r = me('intel', 'score', '--file', file);
+    assert.equal(r.code, 0, r.err);
+    assert.match(r.out, / 77 +media +finalista +forte/);
+    assert.match(r.out, /investigar +fraca .*confiança baixa/);
+    const prev = path.join(dataDir, 'reg-a.json');
+    const next = path.join(dataDir, 'reg-b.json');
+    const p = (amountCents: number, capturedAt: string) => ({
+      product: 'X',
+      url: 'u',
+      amountCents,
+      currency: 'BRL',
+      capturedAt,
+    });
+    fs.writeFileSync(
+      prev,
+      JSON.stringify([
+        { id: 'a', name: 'Gerador de recibos', updatedAt: '2026-12-01', prices: [p(1000, '2026-12-01')] },
+      ]),
+    );
+    fs.writeFileSync(
+      next,
+      JSON.stringify({
+        opportunities: [
+          { id: 'a', name: 'Gerador de recibos', updatedAt: '2026-12-13', prices: [p(1500, '2026-12-13')] },
+          { id: 'b', name: 'Gerador recibos', updatedAt: '2026-12-13' },
+        ],
+      }),
+    );
+    const d = me('intel', 'diff', '--prev', prev, '--next', next);
+    assert.equal(d.code, 0, d.err);
+    assert.match(d.out, /Novas: b/);
+    assert.match(d.out, /Preço a \/ X: 10\.00 -> 15\.00 BRL \(50%\)/);
+    assert.match(me('intel', 'review', '--prev', prev, '--next', next).out, /Reavaliar: a/);
+    assert.match(me('intel', 'dedupe', '--file', next).out, /Possível duplicata: a, b/);
+    assert.equal(me('intel', 'score', '--file', path.join(dataDir, 'nao-existe.json')).code, 2);
+    // caminho relativo à raiz do repositório (arquivo versionado) também é aceito
+    assert.equal(
+      me('intel', 'dedupe', '--file', 'package.json').code,
+      2,
+      'package.json não é registro: erro de validação, não de caminho',
+    );
+    assert.match(me('intel', 'dedupe', '--file', 'package.json').err, /Esperado um array/);
+    assert.match(me('intel', 'dedupe', '--file', '../fora.json').err, /fora do MoneyEngine|não encontrado/);
+  });
+});
