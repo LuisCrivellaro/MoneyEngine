@@ -1,0 +1,11 @@
+{
+  "$comment": "Marcas comerciais. Fornecedor null = PENDENTE (decisão do Luis: razão social, documento, e-mail de suporte, endereço). A página e os e-mails mostram PENDENTE até lá; nada é publicado assim.",
+  "brands": [
+    {
+      "id": "calda",
+      "name": "Calda",
+      "supplier": { "legalName": null, "document": null, "supportEmail": null, "address": null },
+      "locales": ["pt-BR"]
+    }
+  ]
+}

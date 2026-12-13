@@ -1,0 +1,107 @@
+{
+  "$comment": "Conteúdo da página de vendas da Calda. Fonte: comercial.md (seções 2 a 7). HIPÓTESE de copy; nada publicado. Capturas e vídeo são do teste E2E com dados de exemplo.",
+  "title": "Calda: preço por canal e ficha técnica para quem vende comida",
+  "description": "Calcule o custo de cada receita e o preço que cobre a taxa de cada canal. Pagamento único, dados no seu aparelho.",
+  "headline": "Preço certo por canal: a taxa se divide, não se soma.",
+  "subheadline": "Cadastre insumos, monte a ficha técnica e veja o preço mínimo para balcão, WhatsApp, iFood, cartão e Pix. Seus dados ficam no seu aparelho. Não afiliado ao iFood.",
+  "cta": "Quero o Calda",
+  "problem": {
+    "title": "Somar a taxa ao custo deixa dinheiro na mesa",
+    "paragraphs": [
+      "Quem soma 20% de taxa ao custo cobra menos do que precisa: a taxa é cobrada sobre o preço final, não sobre o custo.",
+      "Exemplo com números de exemplo: custo de R$ 10,00 e 40% entre taxa e margem. Somando, o preço fica em R$ 14,00 e sobram 8,6%. Dividindo, R$ 10,00 ÷ (1 − 20% − 20%) = R$ 16,67, e sobram os 20%.",
+      "O Calda faz essa conta para cada canal, com a fórmula à vista."
+    ]
+  },
+  "benefits": [
+    {
+      "title": "Custo por porção",
+      "text": "Ficha técnica com perda e rendimento: você sabe quanto custa uma fatia."
+    },
+    {
+      "title": "Sem conta de unidade",
+      "text": "Digita 200 g de um insumo cadastrado em kg e o app converte."
+    },
+    { "title": "Custo fixo dividido", "text": "Rateia gás, luz e embalagem entre os produtos." },
+    {
+      "title": "Preço por canal",
+      "text": "Preço mínimo de balcão, WhatsApp, delivery, cartão e Pix, com a fórmula visível."
+    },
+    { "title": "Taxa com data e fonte", "text": "Quando a taxa muda, você atualiza e vê de quando ela é." },
+    {
+      "title": "Orçamento em PDF",
+      "text": "Envia orçamento e cardápio com o nome do seu negócio e o seu contato."
+    }
+  ],
+  "features": [
+    "Funciona no navegador do celular e do computador, instalável na tela inicial",
+    "Funciona sem internet depois de instalado",
+    "Backup cifrado com senha, para levar os dados para outro aparelho",
+    "Sem cadastro e sem login: os dados ficam no seu aparelho",
+    "Pagamento único, sem mensalidade"
+  ],
+  "audience": {
+    "for": [
+      "Você vende em mais de um canal (balcão, WhatsApp, delivery)",
+      "Você quer saber o custo de cada porção sem montar planilha",
+      "Você precisa mandar orçamento em PDF"
+    ],
+    "notFor": [
+      "Você vende só no iFood e a planilha grátis do iFood resolve",
+      "Você precisa de estoque, nota fiscal ou sincronização entre aparelhos",
+      "Você quer que o app venda por você: ele calcula o preço, não traz cliente"
+    ]
+  },
+  "screens": [
+    {
+      "src": "demo/02-insumos.png",
+      "alt": "Tela de insumos do Calda com farinha, açúcar e ovos cadastrados",
+      "caption": "Insumos (captura real do app, dados de exemplo)"
+    },
+    {
+      "src": "demo/03-ficha-tecnica.png",
+      "alt": "Ficha técnica de um bolo com custo por porção",
+      "caption": "Ficha técnica (dados de exemplo)"
+    },
+    {
+      "src": "demo/04-precos.png",
+      "alt": "Preços por canal com a fórmula de divisão da taxa",
+      "caption": "Preço por canal (dados de exemplo)"
+    }
+  ],
+  "video": {
+    "src": "demo/calda-demo.webm",
+    "caption": "Gravação da tela do app no celular, com dados de exemplo e sem som."
+  },
+  "faq": [
+    {
+      "q": "O iFood dá planilha grátis. Por que pagar?",
+      "a": "Se a planilha do iFood resolve o seu caso, use. O Calda serve a quem quer, num lugar só, o custo por porção e o preço de balcão, WhatsApp, iFood, cartão e Pix, com PDF de orçamento e dados no aparelho. Não é afiliado ao iFood."
+    },
+    {
+      "q": "E se eu perder meus dados?",
+      "a": "Os dados ficam só no seu aparelho, sem servidor. O app lembra de fazer backup e exporta um arquivo cifrado que você guarda onde quiser. Sem o arquivo de backup não há como recuperar. No iPhone, instale na tela inicial para o navegador não apagar os dados."
+    },
+    {
+      "q": "As taxas mudam. O app atualiza?",
+      "a": "A taxa é editável, mostra data e fonte, e a conta usa a taxa que você informar para o seu plano."
+    },
+    {
+      "q": "Vou vender mais com o app?",
+      "a": "O app não vende por você. Ele mostra o preço mínimo que cobre custo, taxa e a sua hora. Não prometemos lucro."
+    },
+    {
+      "q": "Emite nota fiscal?",
+      "a": "Não. Não emite nota fiscal nem calcula imposto."
+    },
+    {
+      "q": "Como recebo o acesso?",
+      "a": "Depois que a plataforma de pagamento confirma a compra, você recebe por e-mail o código de ativação e o link da área do cliente."
+    }
+  ],
+  "notices": [
+    "Não afiliado ao iFood. iFood é marca de seus donos, citada só como canal de venda.",
+    "Todos os números das telas são exemplos."
+  ],
+  "theme": { "tokens": "design/tokens.css", "logo": "design/logo.svg", "css": null }
+}

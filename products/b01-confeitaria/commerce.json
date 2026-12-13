@@ -1,0 +1,48 @@
+{
+  "productId": "b01-confeitaria",
+  "name": "Calda",
+  "brandId": "calda",
+  "status": "draft",
+  "environment": "teste",
+  "locale": "pt-BR",
+  "markets": ["BR"],
+  "monetization": "one_time",
+  "funnel": "demo-landing",
+  "delivery": {
+    "kind": "license",
+    "appId": "b01-confeitaria",
+    "plan": "vitalicia",
+    "days": null,
+    "docsPath": "products/b01-confeitaria/suporte/guia-do-cliente.md"
+  },
+  "checkout": { "provider": "hotmart", "productUcode": null, "productNumericId": null, "liveUrl": null },
+  "offers": [
+    {
+      "id": "principal",
+      "kind": "main",
+      "name": "Calda: acesso ao app, pagamento único",
+      "prices": { "BRL": 4900 },
+      "providerOfferCode": null,
+      "benefit": "App de preço por canal e ficha técnica, com dados no aparelho.",
+      "audience": "Quem vende comida em mais de um canal (balcão, WhatsApp, delivery).",
+      "conditions": "Pagamento único. Direito de arrependimento de 7 dias contados do acesso.",
+      "moment": "página de vendas",
+      "operationalCostCents": 0,
+      "status": "draft",
+      "results": null
+    }
+  ],
+  "guarantee": {
+    "days": 7,
+    "text": "Direito de arrependimento de 7 dias, contados do dia em que você recebe o acesso (CDC art. 49). Prazo da pré-venda: PENDENTE (decisão do Luis)."
+  },
+  "support": {
+    "kbPath": "products/b01-confeitaria/suporte/base-de-conhecimento.md",
+    "channel": null,
+    "responseTime": null
+  },
+  "legal": {
+    "termsPath": "products/b01-confeitaria/public/termos.html",
+    "privacyPath": "products/b01-confeitaria/public/privacidade.html"
+  }
+}

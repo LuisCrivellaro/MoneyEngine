@@ -37,6 +37,7 @@ import {
   tick,
   workflowsOps,
 } from './ops.ts';
+import { salesCmd } from './sales.ts';
 import {
   createLogger,
   type FmValueLike,
@@ -201,6 +202,12 @@ const HELP = `MoneyEngine ${VERSION} — Discover. Build. Sell. Scale.
       [--plan P] [--days N] [--order ID]
   me products license revoke <slug> --lic ID   Cancela um código (lista revoked.json do app)
       [--out arquivo]
+  me sales check                              Valida catálogo, páginas de venda e bloqueios de publicação
+  me sales serve [--port 4180]                Páginas, checkout de TESTE, webhook, área do cliente e Command Center
+  me sales admin-token                        Gera token novo do Command Center (mostrado uma vez)
+  me sales simulate <EVENTO> --product P --email E [--transaction T]   Evento Hotmart simulado (teste)
+  me sales deliver | reprocess | status [--json] | report [--from --to] [--json]
+  me sales reconcile --file vendas.json | support [context <ticket>] | launch <slug> [--json]
   me integrations status [--probe]
   me finance summary --from AAAA-MM-DD --to AAAA-MM-DD [--currency BRL]
   me finance policy show
@@ -517,6 +524,8 @@ async function main(argv: string[]): Promise<number> {
       return improve(team, sub, a);
     case 'commerce':
       return commerce(team, sub, a);
+    case 'sales':
+      return salesCmd(team, sub, a, rest);
 
     case 'research':
       return research(team, sub, a, rest);

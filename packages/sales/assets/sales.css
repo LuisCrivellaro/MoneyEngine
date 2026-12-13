@@ -1,0 +1,302 @@
+/*
+  Base das páginas de vendas. A identidade vem dos tokens do produto (design/tokens.css), com
+  os mesmos nomes de variável da fábrica; os valores abaixo são só reserva neutra quando o
+  produto não define um token. Variantes de layout: .layout-<variante> (vem do funil).
+*/
+:root {
+  --sp-bg: var(--c-paper, #f7f7f5);
+  --sp-surface: var(--c-surface, #ffffff);
+  --sp-surface-2: var(--c-surface-2, #ececea);
+  --sp-ink: var(--c-ink, #1d1d1b);
+  --sp-ink-soft: var(--c-ink-soft, #4a4a46);
+  --sp-line: var(--c-line, #d4d4cf);
+  --sp-accent: var(--c-accent, #1f4f99);
+  --sp-accent-hover: var(--c-accent-hover, #173d78);
+  --sp-accent-ink: var(--c-accent-ink, #ffffff);
+  --sp-accent-soft: var(--c-accent-soft, #e3ebf7);
+  --sp-focus: var(--c-focus, #1f4f99);
+  --sp-display: var(--font-display, Georgia, serif);
+  --sp-body: var(--font-body, system-ui, sans-serif);
+  --sp-radius: var(--radius-m, 10px);
+  --sp-max: 68rem;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 1rem;
+}
+body.sales {
+  margin: 0;
+  background: var(--sp-bg);
+  color: var(--sp-ink);
+  font: 1rem / 1.55 var(--sp-body);
+  padding-bottom: 5rem;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--sp-surface);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+a {
+  color: var(--sp-accent);
+}
+:focus-visible {
+  outline: 3px solid var(--sp-focus);
+  outline-offset: 2px;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--sp-display);
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+h1 {
+  font-size: clamp(1.9rem, 6vw, 3rem);
+}
+h2 {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+}
+h3 {
+  font-size: 1.15rem;
+}
+main > * {
+  max-width: var(--sp-max);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+}
+.env-banner {
+  background: var(--c-warn-bg, #fcefc7);
+  color: var(--sp-ink);
+  border-bottom: 2px solid var(--c-warn-line, #b7791f);
+  padding: 0.6rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+.hero {
+  display: grid;
+  gap: 1rem;
+  padding-top: 2rem;
+}
+.hero__logo {
+  height: 48px;
+  width: auto;
+}
+.hero__brand {
+  font-family: var(--sp-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0;
+}
+.hero__sub {
+  font-size: 1.15rem;
+  color: var(--sp-ink-soft);
+  max-width: 40rem;
+  margin: 0;
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+.hero__price {
+  margin: 0;
+  color: var(--sp-ink-soft);
+}
+.hero__shot {
+  margin: 0;
+}
+.hero__shot img,
+.shots img {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: var(--sp-radius);
+  border: 1px solid var(--sp-line);
+  box-shadow: var(--shadow-2, 0 4px 12px rgb(0 0 0 / 0.12));
+}
+figcaption,
+.caption,
+.small {
+  font-size: 0.875rem;
+  color: var(--sp-ink-soft);
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--sp-radius);
+  background: var(--sp-accent);
+  color: var(--sp-accent-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.cta:hover {
+  background: var(--sp-accent-hover);
+}
+.cta--big {
+  font-size: 1.15rem;
+  width: 100%;
+  max-width: 24rem;
+}
+.cards,
+.checks,
+.shots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.cards {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+.cards li {
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line);
+  border-radius: var(--sp-radius);
+  padding: 1.25rem;
+}
+.cards p {
+  margin: 0;
+  color: var(--sp-ink-soft);
+}
+.checks li {
+  padding-left: 1.75rem;
+  position: relative;
+}
+.checks li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--sp-accent);
+  font-weight: 700;
+}
+.shots {
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+}
+.shots figure,
+.demo__video {
+  margin: 0;
+}
+video {
+  width: 100%;
+  max-width: 360px;
+  border-radius: var(--sp-radius);
+  border: 1px solid var(--sp-line);
+  background: #000;
+}
+.split {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+.offer__box {
+  background: var(--sp-surface);
+  border: 2px solid var(--sp-accent);
+  border-radius: var(--radius-l, 16px);
+  padding: 1.5rem;
+  max-width: 32rem;
+}
+.offer__price {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--sp-accent);
+  margin: 0.25rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.offer__note {
+  font-size: 0.875rem;
+  color: var(--sp-ink-soft);
+}
+details {
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-line);
+  border-radius: var(--sp-radius);
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+}
+.notices {
+  color: var(--sp-ink-soft);
+  font-size: 0.9rem;
+}
+.supplier {
+  font-size: 0.9rem;
+  color: var(--sp-ink-soft);
+  border-top: 1px solid var(--sp-line);
+}
+.sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  background: var(--sp-surface);
+  border-top: 1px solid var(--sp-line);
+  display: flex;
+  justify-content: center;
+}
+.sticky-cta .cta {
+  width: 100%;
+  max-width: 24rem;
+}
+@media (min-width: 900px) {
+  body.sales {
+    padding-bottom: 0;
+  }
+  .sticky-cta {
+    display: none;
+  }
+  .layout-demo-first .hero {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+  }
+  .layout-demo-first .hero__shot {
+    grid-row: 1 / span 5;
+    grid-column: 2;
+    justify-self: center;
+  }
+  .layout-video-first .video {
+    text-align: center;
+  }
+  .layout-video-first video {
+    max-width: 720px;
+  }
+}
+.layout-compact h1 {
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+}
+.layout-compact main > * {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+.layout-long main > section:nth-child(even) {
+  background: var(--sp-surface-2);
+  max-width: none;
+}
+.layout-plans .plans .cards li {
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}
