@@ -145,6 +145,7 @@ export function planWorkflow(
         idempotencyKey: `${wf.id}:${runId}:${step.key}`,
       },
       opts.createdBy,
+      { workflow: true },
     );
     ids.set(step.key, task.id);
     tasks.push(task);

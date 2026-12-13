@@ -246,7 +246,12 @@ export class TaskQueue {
 
   // ---------------- criação ----------------
 
-  submit(input: NewTaskInput, createdBy: string): Task {
+  /**
+   * `opts.workflow`: só `planWorkflow` usa. Permite ao Orchestrator abrir as etapas de um workflow
+   * oficial (roteiro fixo e idempotente por run) sem tarefa-mãe; qualquer outro agente continua
+   * precisando de parentId e do limite de delegação.
+   */
+  submit(input: NewTaskInput, createdBy: string, opts: { workflow?: boolean } = {}): Task {
     const agentId = str(input.agent, 'agent');
     const agent = this.agents.get(agentId);
     const type = str(input.type, 'type', { pattern: /^[a-z]+\.[a-z_]+$/ });
@@ -310,7 +315,7 @@ export class TaskQueue {
           throw new LimitExceededError(
             `Tarefa ${parentId} já tem ${children} subtarefas (limite ${this.limits.tasks.maxChildrenPerTask})`,
           );
-      } else if (isAgent) {
+      } else if (isAgent && !(opts.workflow && createdBy === 'orchestrator')) {
         throw new ValidationError(
           'Tarefa criada por agente precisa de parentId (rastreabilidade e limite de delegação).',
         );

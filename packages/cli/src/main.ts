@@ -16,6 +16,7 @@ import {
 import { CURRENCIES, formatMoney, LedgerStore, roas, summarize } from '../../finance/src/index.ts';
 import { INTEGRATIONS, OpenBotExecutor } from '../../integrations/src/index.ts';
 import { NOTE_TYPE_NAMES, type NoteType, Vault, type VaultActor } from '../../memory/src/index.ts';
+import { PermissionDeniedError } from '../../shared/src/index.ts';
 import { requireHuman } from './human.ts';
 import {
   central,
@@ -182,7 +183,7 @@ const HELP = `MoneyEngine ${VERSION} — Discover. Build. Sell. Scale.
   me report [--since AAAA-MM-DD] [--save]     Relatório consolidado (fila, aprovações, execuções, custo)
   me run --executor claude-code|openbot [--agent ID,ID] [--limit N] [--parallel] [--timeout-min M]
   me openbot status | setup | install [--apply]
-  me workflows list | plan <id> --param chave=valor ... [--product P]
+  me workflows list | plan <id> --param chave=valor ... [--product P] [--by orchestrator]
   me products new <slug> --name "Nome"
   me integrations status [--probe]
   me finance summary --from AAAA-MM-DD --to AAAA-MM-DD [--currency BRL]
@@ -524,7 +525,13 @@ async function main(argv: string[]): Promise<number> {
         const wf = wfs.find((w) => w.id === rest[0]);
         if (!wf)
           throw new ValidationError(`Workflow desconhecido: ${rest[0]} (${wfs.map((w) => w.id).join(', ')})`);
-        requireHuman('luis', config.limits.approval.approvers, 'Iniciar workflow');
+        // Quem inicia: o Luis (terminal dele) ou o Orchestrator (coordenação). Etapas sensíveis
+        // continuam aguardando aprovação do Luis; outros agentes não iniciam workflows.
+        const by = flag(a, 'by') ?? 'luis';
+        if (config.limits.approval.approvers.includes(by))
+          requireHuman(by, config.limits.approval.approvers, 'Iniciar workflow');
+        else if (by !== 'orchestrator')
+          throw new PermissionDeniedError(`Só o Luis ou o Orchestrator iniciam workflows (recebido: ${by}).`);
         const q = queue();
         try {
           const params = Object.fromEntries(
@@ -533,7 +540,7 @@ async function main(argv: string[]): Promise<number> {
           const plan = planWorkflow(q, wf, {
             params,
             productId: flag(a, 'product') ?? null,
-            createdBy: 'luis',
+            createdBy: by,
             runId: flag(a, 'run'),
           });
           out(`Run ${plan.runId}: ${plan.tasks.length} tarefa(s) na fila`);

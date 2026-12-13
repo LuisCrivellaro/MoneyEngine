@@ -488,3 +488,20 @@ describe('Melhoria contínua', () => {
     q.close();
   });
 });
+
+describe('Quem abre workflows', () => {
+  test('Orchestrator abre workflow oficial; outro agente não; tarefa avulsa de agente segue exigindo mãe', () => {
+    const { q } = setup();
+    const wf = workflows.find((w) => w.id === 'e2e-drill');
+    assert.ok(wf);
+    const run = planWorkflow(q, wf, { params: { tema: 't' }, createdBy: 'orchestrator', runId: 'run_orq' });
+    assert.equal(run.tasks.length, 17);
+    assert.ok(run.tasks.every((t) => t.createdBy === 'orchestrator'));
+    assert.throws(
+      () => planWorkflow(q, wf, { params: { tema: 't' }, createdBy: 'copywriter', runId: 'run_x' }),
+      (e: unknown) => e instanceof ValidationError || e instanceof PermissionDeniedError,
+    );
+    assert.throws(() => q.submit(research, 'orchestrator'), /parentId/);
+    q.close();
+  });
+});

@@ -359,3 +359,34 @@ describe('Etapa 05: canal humano, central, rotinas e comércio', () => {
     assert.match(tick.out, /Rotinas: nenhuma vencida/);
   });
 });
+
+describe('Etapa 05: quem inicia workflows', () => {
+  test('Orchestrator inicia workflow; outro agente não; etapa sensível continua esperando o Luis', () => {
+    const r = me(
+      'workflows',
+      'plan',
+      'campaign-management',
+      '--param',
+      'produto=x',
+      '--param',
+      'plataforma=meta',
+      '--by',
+      'orchestrator',
+    );
+    assert.equal(r.code, 0, r.err);
+    assert.match(r.out, /5 tarefa\(s\)/);
+    const bad = me(
+      'workflows',
+      'plan',
+      'offer-mining',
+      '--param',
+      'nicho=x',
+      '--param',
+      'mercado=BR',
+      '--by',
+      'copywriter',
+    );
+    assert.equal(bad.code, 2);
+    assert.match(bad.err, /Só o Luis ou o Orchestrator/);
+  });
+});
