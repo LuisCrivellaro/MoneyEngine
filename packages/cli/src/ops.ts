@@ -23,6 +23,7 @@ import {
   CURRENCIES,
   type Currency,
   formatMoney,
+  type LedgerEntry,
   recommendProduct,
   summarize,
 } from '../../finance/src/index.ts';
@@ -462,7 +463,11 @@ export function commerce(ctx: TeamContext, sub: string | undefined, a: CliArgs):
     if (sub === 'ingest') {
       const file = path.resolve(need(a, 'file'));
       const raw = JSON.parse(fs.readFileSync(file, 'utf8')) as unknown;
-      const events = Array.isArray(raw) ? raw : [raw];
+      const events: unknown[] = Array.isArray(raw)
+        ? raw
+        : Array.isArray((raw as { events?: unknown }).events)
+          ? (raw as { events: unknown[] }).events
+          : [raw];
       const sandbox = a.flags.sandbox === true;
       const provider = (events[0] as { provider?: string } | undefined)?.provider ?? '';
       const out = events.map((e) => store.process(e, { sandbox, connected: connected(provider) }));
@@ -492,12 +497,23 @@ export function financeRecommend(ctx: TeamContext, a: CliArgs): number {
   if (!DATE.test(from) || !DATE.test(to)) throw new ValidationError('--from e --to: AAAA-MM-DD');
   const currency = oneOf(flag(a, 'currency') ?? 'BRL', 'currency', CURRENCIES) as Currency;
   const productId = need(a, 'product');
-  const store = ctx.ledger();
-  let entries: ReturnType<typeof store.list>;
-  try {
-    entries = store.list();
-  } finally {
-    store.close();
+  // --sandbox: só os lançamentos simulados dos eventos de sandbox (nunca misturados ao ledger real).
+  const sandbox = a.flags.sandbox === true;
+  let entries: LedgerEntry[];
+  if (sandbox) {
+    const q = ctx.queue();
+    try {
+      entries = new CommerceEventStore(q.db).sandboxLedger();
+    } finally {
+      q.close();
+    }
+  } else {
+    const store = ctx.ledger();
+    try {
+      entries = store.list();
+    } finally {
+      store.close();
+    }
   }
   const days = Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000) + 1;
   const prevTo = new Date(Date.parse(from) - 86_400_000).toISOString().slice(0, 10);
@@ -520,9 +536,12 @@ export function financeRecommend(ctx: TeamContext, a: CliArgs): number {
     maxCacCents: flag(a, 'max-cac') ? Number(flag(a, 'max-cac')) : null,
     maxLossCents: Number(flag(a, 'max-loss') ?? ctx.config.limits.finance.defaultMaxLossCents),
   });
-  if (a.flags.json) return ctx.out(JSON.stringify({ productId, from, to, sales, current, ...out }, null, 2));
+  if (a.flags.json)
+    return ctx.out(JSON.stringify({ productId, from, to, sandbox, sales, current, ...out }, null, 2));
   const m = out.metrics;
-  ctx.out(`${productId} ${from} a ${to}: ${out.decision.toUpperCase()}`);
+  ctx.out(
+    `${sandbox ? '[SANDBOX: dados simulados] ' : ''}${productId} ${from} a ${to}: ${out.decision.toUpperCase()}`,
+  );
   ctx.out(
     `  Receita bruta ${formatMoney(current.grossRevenue, currency)} | recebida ${formatMoney(current.cashIn, currency)} | líquida ${formatMoney(current.netRevenue, currency)}`,
   );

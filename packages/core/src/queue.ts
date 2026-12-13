@@ -750,6 +750,26 @@ export class TaskQueue {
   }
 
   /**
+   * Desfaz o bloqueio em cascata quando a dependência volta para a fila (requeue). Só mexe em
+   * tarefas bloqueadas por dependência; bloqueio por aprovação recusada continua.
+   */
+  private cascadeUnblocked(taskId: string, actor: string): void {
+    for (const id of this.dependents(taskId)) {
+      const t = this.get(id);
+      if (t.status !== 'blocked') continue;
+      const last = this.db
+        .prepare('SELECT kind, message FROM task_events WHERE task_id = ? ORDER BY id DESC LIMIT 1')
+        .get(id) as Row | undefined;
+      if (last?.kind !== 'blocked' || !String(last.message).startsWith('Bloqueada: dependência')) continue;
+      const next = this.statusFromDeps(t.dependsOn);
+      if (next === 'blocked') continue;
+      this.db.prepare('UPDATE tasks SET status = ?, updated_at = ? WHERE id = ?').run(next, this.iso(), id);
+      this.event(id, 'unblocked', actor, `Desbloqueada: dependência ${taskId} voltou para a fila`);
+      this.cascadeUnblocked(id, actor);
+    }
+  }
+
+  /**
    * Reserva tarefas prontas para um worker. Respeita pausa, concorrência global e por agente.
    * `agents`: só tarefas de agentes que este worker sabe executar (nada é "simulado").
    */
@@ -1063,6 +1083,7 @@ export class TaskQueue {
         .prepare('UPDATE tasks SET status = ?, attempts = 0, run_after = NULL, updated_at = ? WHERE id = ?')
         .run(next, this.iso(), taskId);
       this.event(taskId, 'requeued', by, `Reenfileirada: ${reason}`);
+      this.cascadeUnblocked(taskId, by);
       return this.get(taskId);
     });
   }

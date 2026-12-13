@@ -168,7 +168,7 @@
       "agent": "financial-analyst",
       "type": "finance.report",
       "title": "Dados financeiros de teste: {{tema}}",
-      "objective": "Processar eventos de pagamento de sandbox (me commerce ingest --sandbox) e calcular a recomendação (me finance recommend) com dados de teste.",
+      "objective": "Processar os eventos FICTÍCIOS de sandbox (npm run me -- commerce ingest --file packages/commerce/fixtures/eventos-sandbox.json --sandbox), conferir que o reenvio duplicado foi ignorado e calcular a recomendação com esses dados (npm run me -- finance recommend --sandbox --product produto-teste --from 2026-12-10 --to 2026-12-12). Marcar tudo como simulado.",
       "dependsOn": ["viability"],
       "expectedResult": "Resultado financeiro de teste, marcado como simulado",
       "acceptanceCriteria": ["Dados marcados como simulados", "Duplicado não reprocessado"],

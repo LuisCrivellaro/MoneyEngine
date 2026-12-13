@@ -530,3 +530,21 @@ describe('Tarefa de revisão automática', () => {
     q.close();
   });
 });
+
+describe('Reenfileirar depois de falha', () => {
+  test('requeue pelo Luis desbloqueia a cadeia de dependentes; bloqueio por recusa continua', () => {
+    const { q } = setup();
+    const a = q.submit({ ...research, title: 'Tarefa A', maxAttempts: 1 }, 'luis');
+    const b = q.submit({ ...research, title: 'Tarefa B', dependsOn: [a.id] }, 'luis');
+    const c = q.submit({ ...research, title: 'Tarefa C', dependsOn: [b.id] }, 'luis');
+    const [t] = q.claim('w', { agents: ['market-researcher'] });
+    q.fail(t?.id ?? '', 'w', 'arquivo de entrada ausente', { retryable: false });
+    assert.equal(q.get(c.id).status, 'blocked');
+    assert.throws(() => q.requeue(a.id, 'orchestrator', 'tentar de novo'), PermissionDeniedError);
+    q.requeue(a.id, 'luis', 'entrada corrigida');
+    assert.equal(q.get(a.id).status, 'ready');
+    assert.equal(q.get(b.id).status, 'pending');
+    assert.equal(q.get(c.id).status, 'pending');
+    q.close();
+  });
+});

@@ -218,6 +218,23 @@ export class CommerceEventStore {
       actions TEXT NOT NULL
     );
     CREATE UNIQUE INDEX IF NOT EXISTS idx_commerce_order_type ON commerce_events(provider, order_id, type, sandbox);`);
+    const cols = (this.db.prepare('PRAGMA table_info(commerce_events)').all() as { name: string }[]).map(
+      (c) => c.name,
+    );
+    if (!cols.includes('ledger'))
+      this.db.exec("ALTER TABLE commerce_events ADD COLUMN ledger TEXT NOT NULL DEFAULT '[]'");
+  }
+
+  /**
+   * Lançamentos planejados pelos eventos de sandbox. Nunca entram no ledger real: servem para
+   * testar o resumo e a recomendação financeira com dados marcados como simulados.
+   */
+  sandboxLedger(): LedgerEntry[] {
+    return (
+      this.db.prepare('SELECT ledger FROM commerce_events WHERE sandbox = 1 ORDER BY received_at').all() as {
+        ledger: string;
+      }[]
+    ).flatMap((r) => JSON.parse(r.ledger) as LedgerEntry[]);
   }
 
   /**
@@ -266,7 +283,7 @@ export class CommerceEventStore {
       }
       this.db
         .prepare(
-          'INSERT INTO commerce_events (event_key, provider, provider_event_id, order_id, type, product_id, sandbox, received_at, payload_hash, actions) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+          'INSERT INTO commerce_events (event_key, provider, provider_event_id, order_id, type, product_id, sandbox, received_at, payload_hash, actions, ledger) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
         )
         .run(
           eventKey,
@@ -279,6 +296,7 @@ export class CommerceEventStore {
           (opts.now ?? new Date()).toISOString(),
           hash,
           JSON.stringify(plan.actions),
+          JSON.stringify(plan.ledger),
         );
       this.db.exec('COMMIT');
     } catch (err) {

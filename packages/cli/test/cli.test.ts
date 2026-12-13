@@ -390,3 +390,43 @@ describe('Etapa 05: quem inicia workflows', () => {
     assert.match(bad.err, /Só o Luis ou o Orchestrator/);
   });
 });
+
+describe('Etapa 05: dados financeiros de sandbox', () => {
+  test('fixture de sandbox: duplicados ignorados e recomendação marcada como simulada', () => {
+    const fixture = path.join(
+      import.meta.dirname,
+      '..',
+      '..',
+      'commerce',
+      'fixtures',
+      'eventos-sandbox.json',
+    );
+    const r = me('commerce', 'ingest', '--file', fixture, '--sandbox');
+    assert.equal(r.code, 0, r.err);
+    assert.equal((r.out.match(/DUPLICADO/g) ?? []).length, 2);
+    const rec = me(
+      'finance',
+      'recommend',
+      '--sandbox',
+      '--product',
+      'produto-teste',
+      '--from',
+      '2026-12-10',
+      '--to',
+      '2026-12-12',
+    );
+    assert.equal(rec.code, 0, rec.err);
+    assert.match(rec.out, /\[SANDBOX: dados simulados\] produto-teste/);
+    const real = me(
+      'finance',
+      'recommend',
+      '--product',
+      'produto-teste',
+      '--from',
+      '2026-12-10',
+      '--to',
+      '2026-12-12',
+    );
+    assert.doesNotMatch(real.out, /SANDBOX/);
+  });
+});

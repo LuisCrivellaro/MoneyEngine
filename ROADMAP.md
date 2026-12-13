@@ -52,10 +52,22 @@ Relatório: [ETAPA_03_REPORT.md](ETAPA_03_REPORT.md).
 
 Relatório: [ETAPA_04_REPORT.md](ETAPA_04_REPORT.md).
 
-## Etapa 05: primeiro ciclo real
+## Etapa 05: orquestração multiagentes (concluída, com pendências do Luis)
 
-1. Rotina diária do Orchestrator no OpenBot.
-2. Primeiro ciclo real: `offer-mining` → `market-validation` com decisão do Luis registrada.
+Relatório: [ETAPA_05_REPORT.md](ETAPA_05_REPORT.md). Guia: [docs/orchestration.md](docs/orchestration.md).
+
+- [x] Fila com Em revisão e Pausada, revisão cruzada automática, envelope de 18 campos.
+- [x] Autonomia em 3 níveis, canal humano, caminhos protegidos.
+- [x] Workflows 01 a 09 e roteiro `e2e-drill`; Orchestrator inicia workflows.
+- [x] Rotinas desligadas, `me tick`, central, logs, melhoria contínua.
+- [x] Eventos de pagamento com deduplicação (sandbox) e recomendação financeira.
+- [x] Teste integrado executado por agentes reais (executor Claude Code).
+- [ ] Rotina do Orchestrator no OpenBot (Luis, com o app aberto).
+
+## Etapa 06: primeiro ciclo real de mineração e validação
+
+1. Luis liga a rotina `daily-opportunities` ou inicia `offer-mining` manualmente.
+2. `offer-mining` → `market-validation` com decisão do Luis registrada.
 3. Hotmart (webhooks de compra, reembolso, chargeback) quando houver produto aprovado.
 
 ## Depois
@@ -69,7 +81,7 @@ Relatório: [ETAPA_04_REPORT.md](ETAPA_04_REPORT.md).
 
 ## Próximas ações
 
-1. Luis revisar a Etapa 04 e autorizar commit/push.
+1. Luis revisar a Etapa 05 (`ETAPA_05_REPORT.md`).
 2. Abrir o OpenBot, criar os 12 agentes conforme `data/openbot/CRIAR-AGENTES.md` e rodar `npm run me -- openbot install --apply`.
 3. Decidir a conta de provedor de cada agente no OpenBot (ver termos de uso em docs/openbot.md).
 4. Adicionar `CLAUDE_CLI_PATH` ao `.env` se quiser o executor Claude Code.

@@ -1,0 +1,103 @@
+{
+  "$comment": "Eventos FICTÍCIOS de sandbox para testes (nunca reais). Inclui reenvio duplicado (sb-1 e sb-1-reenvio) e um reembolso.",
+  "events": [
+    {
+      "provider": "hotmart",
+      "providerEventId": "sb-1",
+      "type": "purchase.approved",
+      "occurredAt": "2026-12-10T12:00:00Z",
+      "productId": "produto-teste",
+      "offerCode": "principal",
+      "orderId": "SB-001",
+      "buyerRef": "6fa94eda6bf18b6d394c26d1fd608aacae01942ab93127dfff622b3fccc48e0a",
+      "grossCents": 4700,
+      "platformFeeCents": 470,
+      "currency": "BRL",
+      "paymentMethod": "pix"
+    },
+    {
+      "provider": "hotmart",
+      "providerEventId": "sb-2",
+      "type": "purchase.approved",
+      "occurredAt": "2026-12-11T12:00:00Z",
+      "productId": "produto-teste",
+      "offerCode": "principal",
+      "orderId": "SB-002",
+      "buyerRef": "0ed6a6965bce87637ca4511777ebffa2c4a39f3bc5643e6abf0313b9d8fed54b",
+      "grossCents": 4700,
+      "platformFeeCents": 470,
+      "currency": "BRL",
+      "paymentMethod": "pix"
+    },
+    {
+      "provider": "hotmart",
+      "providerEventId": "sb-3",
+      "type": "purchase.approved",
+      "occurredAt": "2026-12-12T12:00:00Z",
+      "productId": "produto-teste",
+      "offerCode": "principal",
+      "orderId": "SB-003",
+      "buyerRef": "e5d6083449ebfba12680115880a165431eaa1c3489a59cd04884700c9d901fba",
+      "grossCents": 4700,
+      "platformFeeCents": 470,
+      "currency": "BRL",
+      "paymentMethod": "pix"
+    },
+    {
+      "provider": "hotmart",
+      "providerEventId": "sb-1",
+      "type": "purchase.approved",
+      "occurredAt": "2026-12-10T12:00:00Z",
+      "productId": "produto-teste",
+      "offerCode": "principal",
+      "orderId": "SB-001",
+      "buyerRef": "6fa94eda6bf18b6d394c26d1fd608aacae01942ab93127dfff622b3fccc48e0a",
+      "grossCents": 4700,
+      "platformFeeCents": 470,
+      "currency": "BRL",
+      "paymentMethod": "pix"
+    },
+    {
+      "provider": "hotmart",
+      "providerEventId": "sb-1-reenvio",
+      "type": "purchase.approved",
+      "occurredAt": "2026-12-10T12:00:00Z",
+      "productId": "produto-teste",
+      "offerCode": "principal",
+      "orderId": "SB-001",
+      "buyerRef": "6fa94eda6bf18b6d394c26d1fd608aacae01942ab93127dfff622b3fccc48e0a",
+      "grossCents": 4700,
+      "platformFeeCents": 470,
+      "currency": "BRL",
+      "paymentMethod": "pix"
+    },
+    {
+      "provider": "hotmart",
+      "providerEventId": "sb-4",
+      "type": "purchase.refunded",
+      "occurredAt": "2026-12-12T12:00:00Z",
+      "productId": "produto-teste",
+      "offerCode": "principal",
+      "orderId": "SB-002",
+      "buyerRef": "0ed6a6965bce87637ca4511777ebffa2c4a39f3bc5643e6abf0313b9d8fed54b",
+      "grossCents": 4700,
+      "platformFeeCents": 470,
+      "currency": "BRL",
+      "paymentMethod": "pix"
+    },
+    {
+      "provider": "hotmart",
+      "providerEventId": "sb-5",
+      "type": "cart.abandoned",
+      "occurredAt": "2026-12-12T12:00:00Z",
+      "productId": "produto-teste",
+      "offerCode": "principal",
+      "orderId": "SB-004",
+      "buyerRef": "e9a1947bf357d5045264dbf83832221235593454c57666fe6f8df651a5cf3341",
+      "grossCents": 0,
+      "platformFeeCents": 0,
+      "currency": "BRL",
+      "paymentMethod": "pix"
+    }
+  ]
+}
