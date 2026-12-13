@@ -59,7 +59,7 @@
         "agent": "financial-analyst",
         "type": "finance.reconcile",
         "title": "Vendas e reconciliação de {{previousPeriod}}",
-        "objective": "Conferir vendas, reembolsos e chargebacks de {{previousPeriod}} contra o ledger e apontar divergências.",
+        "objective": "Conferir vendas, reembolsos e chargebacks de {{previousPeriod}} (me sales report e me sales reconcile com o relatório da Hotmart), falhas abertas e tickets escalados (me sales status) e apontar divergências.",
         "acceptanceCriteria": ["Divergências listadas com valor", "Chargeback gera alerta ao Luis"]
       },
       "description": "Só vence com a Hotmart conectada."

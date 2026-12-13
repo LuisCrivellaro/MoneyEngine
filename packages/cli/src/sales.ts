@@ -5,6 +5,7 @@ import { parseFinancePolicy } from '../../finance/src/index.ts';
 import { INTEGRATIONS } from '../../integrations/src/index.ts';
 import type { OpsSnapshot } from '../../sales/src/admin.ts';
 import { rotateAdminToken } from '../../sales/src/auth.ts';
+import { cartRecovery } from '../../sales/src/cart.ts';
 import { type Catalog, findProduct, loadCatalog } from '../../sales/src/catalog.ts';
 import { type DeliveryOptions, runDeliveries, scheduleFeedback } from '../../sales/src/deliveries.ts';
 import { recommendFunnel } from '../../sales/src/funnels.ts';
@@ -293,8 +294,10 @@ export async function salesCmd(
         if (sub === 'deliver') {
           const r = await runDeliveries(ectx, deliveryOptions(rootDir, dataDir));
           const fb = scheduleFeedback(ectx);
+          const cr = cartRecovery(ectx, { rootDir });
           return ctx.out(
-            `Entregas: ${r.delivered} feitas, ${r.failed} com falha, ${r.waiting} esperando pessoa. Feedback preparado: ${fb}.`,
+            `Entregas: ${r.delivered} feitas, ${r.failed} com falha, ${r.waiting} esperando pessoa. Feedback preparado: ${fb}.\n` +
+              `Carrinhos: ${cr.prepared} mensagens preparadas, ${cr.blocked} sem consentimento, ${cr.closed} encerrados, ${cr.waiting} aguardando o prazo. Nada é enviado.`,
           );
         }
         return ctx.out(JSON.stringify(await reprocess(flag(a, 'by') ?? 'cli')));
@@ -360,6 +363,20 @@ export async function salesCmd(
         for (const t of list)
           ctx.out(`${t.id} ${t.escalate ? '[ESCALADO] ' : ''}${t.category} ${t.status}: ${t.subject}`);
         return 0;
+      } finally {
+        db.close();
+      }
+    }
+    case 'backup': {
+      const environment = env(a);
+      const db = openSalesDb(dataDir, environment);
+      try {
+        const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+        const dest = path.join(dataDir, 'backups', `sales-${environment}-${stamp}.sqlite`);
+        db.backup(dest);
+        return ctx.out(
+          `Backup gravado em ${path.relative(rootDir, dest)}. Contém dados de clientes: não copie para o Git nem para o cofre.`,
+        );
       } finally {
         db.close();
       }

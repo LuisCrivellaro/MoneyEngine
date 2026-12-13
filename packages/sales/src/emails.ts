@@ -50,6 +50,10 @@ export interface EmailVars {
   updateNote?: string;
   unsubscribeUrl?: string;
   benefits?: string[];
+  /** Recuperação de carrinho: 1 = lembrete com benefícios; 2 = resposta a uma dúvida comum e garantia. */
+  cartStep?: number;
+  question?: { q: string; a: string } | null;
+  guaranteeDays?: number;
 }
 
 const pend = (v: string | null, what: string) => v ?? `[PENDENTE: ${what}]`;
@@ -128,16 +132,32 @@ export function renderEmail(t: TemplateId, v: EmailVars): { subject: string; bod
         v.checkoutUrl ? `Se quiser tentar de novo: ${v.checkoutUrl}` : '',
       ],
     ],
-    cart_recovery: [
-      `Você deixou ${p} no checkout`,
-      [
-        hi,
-        `Você começou a compra de ${p} e não terminou.`,
-        ...(v.benefits ?? []).slice(0, 3).map((b) => `- ${b}`),
-        v.checkoutUrl ? `Para continuar: ${v.checkoutUrl}` : '',
-        'Se decidiu não comprar, tudo bem: não mandamos mais mensagens sobre este pedido.',
-      ],
-    ],
+    cart_recovery:
+      (v.cartStep ?? 1) === 1
+        ? [
+            `Você deixou ${p} no checkout`,
+            [
+              hi,
+              `Você começou a compra de ${p} e não terminou.`,
+              ...(v.benefits ?? []).slice(0, 3).map((b) => `- ${b}`),
+              v.checkoutUrl ? `Para continuar: ${v.checkoutUrl}` : '',
+              'Se decidiu não comprar, tudo bem: esta é uma sequência curta e acaba sozinha.',
+            ],
+          ]
+        : [
+            `Uma dúvida comum sobre ${p}`,
+            [
+              hi,
+              v.question
+                ? `${v.question.q}\n${v.question.a}`
+                : `Ficou alguma dúvida sobre ${p}? Responda este e-mail.`,
+              v.guaranteeDays
+                ? `Você tem ${v.guaranteeDays} dias de garantia: se não servir, pede o reembolso pela plataforma de pagamento.`
+                : '',
+              v.checkoutUrl ? `Se quiser concluir: ${v.checkoutUrl}` : '',
+              'Esta é a última mensagem sobre este pedido.',
+            ],
+          ],
     product_update: [
       `Novidade em ${p}`,
       [

@@ -1,0 +1,188 @@
+{
+  "id": "product-launch",
+  "name": "Workflow: lançamento de novo produto",
+  "description": "Os 14 passos do lançamento (Etapa 08): do produto aprovado ao monitoramento. Cada passo usa a infraestrutura comum (packages/sales) e termina em evidência verificável; publicação só com aprovação do Luis.",
+  "status": "defined",
+  "params": ["produto"],
+  "steps": [
+    {
+      "key": "intake",
+      "agent": "orchestrator",
+      "type": "ops.plan",
+      "title": "Receber produto aprovado: {{produto}}",
+      "objective": "Conferir a decisão do Luis e a nota de validação no cofre e abrir o lançamento de {{produto}}; rodar `npm run me -- sales launch {{produto}}` e registrar o ponto de partida.",
+      "dependsOn": [],
+      "expectedResult": "Checklist inicial do lançamento com fonte",
+      "acceptanceCriteria": ["Decisão do Luis citada (nota do cofre)", "Saída de me sales launch anexada"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "brand",
+      "agent": "designer",
+      "type": "design.brand",
+      "title": "Identidade comercial de {{produto}}",
+      "objective": "Definir marca, tokens de design (design/tokens.css), logo e o registro da marca em configs/brands.json, com fornecedor e suporte marcados PENDENTE quando faltarem dados.",
+      "dependsOn": ["intake"],
+      "expectedResult": "Marca e tokens versionados",
+      "acceptanceCriteria": [
+        "Contraste AA medido",
+        "Nada copiado de concorrente",
+        "Fornecedor PENDENTE em vez de inventado"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "sales-page",
+      "agent": "copywriter",
+      "type": "copy.sales_page",
+      "title": "Página de vendas de {{produto}}",
+      "objective": "Escrever products/{{produto}}/sales/page.json a partir do comercial.md, no funil recomendado por `me sales check`; capturas e vídeo reais do produto.",
+      "dependsOn": ["brand"],
+      "expectedResult": "page.json válido e renderizado",
+      "acceptanceCriteria": [
+        "Sem depoimento, número inventado ou escassez falsa (o validador recusa)",
+        "Benefício ligado a função existente"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "offer",
+      "agent": "financial-analyst",
+      "type": "finance.profitability",
+      "title": "Oferta de {{produto}}",
+      "objective": "Definir oferta principal e complementares em commerce.json (benefício, público, condições, momento, custo operacional) e conferir a margem estimada de cada uma.",
+      "dependsOn": ["sales-page"],
+      "expectedResult": "Ofertas com economia por venda",
+      "acceptanceCriteria": [
+        "Order bump desmarcado por padrão",
+        "Assinatura diz como cancelar",
+        "Margem positiva depois da taxa"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "price",
+      "agent": "market-researcher",
+      "type": "market.pricing",
+      "title": "Preço de {{produto}}",
+      "objective": "Propor o preço com referências datadas e a conta de CAC máximo; o preço final é decisão do Luis.",
+      "dependsOn": ["offer"],
+      "expectedResult": "Preço proposto com fonte",
+      "acceptanceCriteria": ["Referências com data", "HIPÓTESE marcada"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "checkout",
+      "agent": "product-developer",
+      "type": "product.integration",
+      "title": "Checkout de {{produto}}",
+      "objective": "Preparar o checkout: simulação local completa (me sales serve) e, na Etapa 09, produto e oferta na Hotmart com ucode, código da oferta e link real em commerce.json.",
+      "dependsOn": ["price"],
+      "expectedResult": "Fluxo checkout→webhook→acesso testado",
+      "acceptanceCriteria": ["Webhook autenticado e idempotente", "Página de sucesso não libera acesso"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "delivery",
+      "agent": "product-developer",
+      "type": "product.build",
+      "title": "Entrega de {{produto}}",
+      "objective": "Configurar delivery em commerce.json (licença, download, app web, Hotmart Club ou manual) e testar entrega, falha e reprocessamento.",
+      "dependsOn": ["checkout"],
+      "expectedResult": "Entrega automática testada",
+      "acceptanceCriteria": ["Falha de entrega registrada e recuperável", "Reembolso revoga o acesso"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "docs",
+      "agent": "product-developer",
+      "type": "product.maintain",
+      "title": "Documentação de {{produto}}",
+      "objective": "Escrever o guia do cliente (delivery.docsPath) e conferir termos e política de privacidade.",
+      "dependsOn": ["delivery"],
+      "expectedResult": "Guia do cliente e documentos legais",
+      "acceptanceCriteria": ["Guia cita só funções que existem", "PENDENTE jurídico listado"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "support",
+      "agent": "customer-success",
+      "type": "support.answer_kb",
+      "title": "Atendimento de {{produto}}",
+      "objective": "Base de conhecimento com perguntas e respostas no formato **Pergunta?** resposta, canal de atendimento e regras de escalonamento.",
+      "dependsOn": ["docs"],
+      "expectedResult": "Base de conhecimento pronta para tickets",
+      "acceptanceCriteria": ["Sem promessa que o produto não cumpre", "Reembolso sempre escalado ao Luis"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "tracking",
+      "agent": "traffic-manager",
+      "type": "ads.plan",
+      "title": "Tracking de {{produto}}",
+      "objective": "Definir UTMs e campanhas (sck/src no checkout) e o plano de pixels; pixels só com consentimento e conta aprovada.",
+      "dependsOn": ["sales-page"],
+      "expectedResult": "Plano de UTMs e eventos",
+      "acceptanceCriteria": ["Sem rastreamento invasivo", "Atribuição não tratada como causalidade"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "audit",
+      "agent": "auditor",
+      "type": "audit.compliance",
+      "title": "Auditoria do lançamento de {{produto}}",
+      "objective": "Auditar página, oferta, checkout, entrega, e-mails e privacidade; rodar me sales check e o E2E de vendas.",
+      "dependsOn": ["support", "tracking"],
+      "expectedResult": "Relatório de auditoria com veredito",
+      "acceptanceCriteria": ["Zero violação de acessibilidade no E2E", "Bloqueios de publicação listados"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "approval",
+      "agent": "orchestrator",
+      "type": "ops.approval_request",
+      "title": "Aprovação do lançamento de {{produto}}",
+      "objective": "Reunir checklist, auditoria, preço e custos e pedir a decisão do Luis.",
+      "dependsOn": ["audit"],
+      "expectedResult": "Pedido de aprovação com evidências",
+      "acceptanceCriteria": ["Todos os bloqueios de me sales check resolvidos ou aceitos pelo Luis"],
+      "sensitiveActions": ["publish", "deploy", "activate_integration", "create_account", "change_price"],
+      "priority": "normal"
+    },
+    {
+      "key": "publish",
+      "agent": "product-developer",
+      "type": "product.integration",
+      "title": "Publicar {{produto}} com autorização",
+      "objective": "Só depois da aprovação: mudar environment para producao, status para published e publicar a página.",
+      "dependsOn": ["approval"],
+      "expectedResult": "Produto publicado e verificado",
+      "acceptanceCriteria": ["Aprovação registrada na fila", "Teste real de compra feito pelo Luis"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "monitor",
+      "agent": "financial-analyst",
+      "type": "finance.report",
+      "title": "Monitorar resultados de {{produto}}",
+      "objective": "Acompanhar vendas, reembolsos, margem e atendimento no Command Center e registrar o aprendizado no cofre.",
+      "dependsOn": ["publish"],
+      "expectedResult": "Relatório semanal do lançamento",
+      "acceptanceCriteria": ["Números só com fonte no banco", "Hipótese não vira resultado"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    }
+  ]
+}

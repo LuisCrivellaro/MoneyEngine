@@ -1,3 +1,44 @@
+# AI_HANDOFF (atualizado em 2026-12-13, limite de uso do Claude atingido)
+
+## Etapa 08 (infraestrutura comercial): em andamento, ambiente de TESTE apenas
+Prompt: docs/prompts/ETAPA_08_PROMPT.md. Nada publicado, nenhuma conta, nenhum e-mail enviado, nenhum push de produção.
+
+### Feito (testado)
+- packages/sales:
+  - catálogo multi-marca, 11 funis, motor de pedidos idempotente, entregas e licenças, outbox de e-mail;
+  - recuperação de carrinho (cart.ts: 2 mensagens, só com consentimento);
+  - relatórios e conciliação, atendimento, tracking sem cookie;
+  - servidor local com página de vendas, checkout de teste, webhook, área do cliente e Command Center /admin;
+  - backup do banco (`me sales backup`).
+- CLI `me sales` (check, serve, admin-token, simulate, deliver, reprocess, report, reconcile, support, status, launch, backup).
+- workflows/product-launch (14 passos); prompts de customer-success, orchestrator e financial-analyst ligados ao `me sales` (agents sync feito); rotina daily-sales atualizada.
+- INTEGRATION_SETUP.md (Hotmart, hospedagem, domínio, Resend, Meta, PostHog, Supabase); registry.ts atualizado (tudo `pending`).
+- Testes: 45 unitários e de integração em packages/sales; E2E `npm run e2e:sales` 20/20 cenários, axe 0 violações em 21 telas (resultado em docs/etapa08/e2e/).
+
+### Fila pendente (nesta ordem)
+1. Auditoria de segurança com o subagente auditor (foi interrompida pelo limite; refazer, só leitura, escopo packages/sales + CLI sales) e corrigir os achados.
+2. docs/sales.md (inclui consentimento e pixel), atualizar apps/command-center/README.md (hoje diz que não há código web).
+3. ETAPA_08_REPORT.md (22 seções da seção 25 do prompt).
+4. README, ARCHITECTURE, ROADMAP, CHECKPOINT, CHANGELOG e DECISIONS (D-041: banco transacional guarda e-mail; customerRef/buyerRef em HMAC resolve A05; sales sobre commerce; produção só na Etapa 09; aprovações na CLI).
+5. Registrar checkpoint e aprendizados no MoneyEngine Brain (não no AI Brain).
+6. `npm run check`, commit; deixar `npm run me -- sales serve` rodando localmente.
+
+### Decisões do Luis (para o fim)
+- fase 0;
+- regime tributário e contador;
+- seção 14 do comercial.md;
+- PENDENTE de termos, privacidade e fornecedor;
+- A08;
+- critério de parada (A14);
+- teto diário de IA;
+- itens da Etapa 05;
+- data e garantia da pré-venda;
+- aparelhos por licença;
+- hospedagem do servidor de vendas e domínio (INTEGRATION_SETUP.md, seção 2).
+
+
+---
+
 # AI_HANDOFF: continuidade do MoneyEngine
 
 > Atualizado em 2026-12-13 (quinta sessão): **Etapas 06 e 07 concluídas; Etapa 08 (infraestrutura comercial) em andamento** (ver seção 0).

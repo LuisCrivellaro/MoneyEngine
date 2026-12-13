@@ -206,7 +206,8 @@ const HELP = `MoneyEngine ${VERSION} — Discover. Build. Sell. Scale.
   me sales serve [--port 4180]                Páginas, checkout de TESTE, webhook, área do cliente e Command Center
   me sales admin-token                        Gera token novo do Command Center (mostrado uma vez)
   me sales simulate <EVENTO> --product P --email E [--transaction T]   Evento Hotmart simulado (teste)
-  me sales deliver | reprocess | status [--json] | report [--from --to] [--json]
+  me sales deliver (entregas, feedback e recuperação de carrinho) | reprocess | status [--json] | report [--from --to] [--json]
+  me sales backup  (cópia consistente do banco em data/backups; contém dados de clientes)
   me sales reconcile --file vendas.json | support [context <ticket>] | launch <slug> [--json]
   me integrations status [--probe]
   me finance summary --from AAAA-MM-DD --to AAAA-MM-DD [--currency BRL]

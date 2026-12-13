@@ -1,0 +1,215 @@
+{
+  "data": "2026-12-13T20:49:08.836Z",
+  "ambiente": "teste (banco e chaves temporários)",
+  "navegador": "Microsoft Edge sem janela (playwright-core)",
+  "passos": [
+    {
+      "n": 1,
+      "passo": "Acesso à página de vendas",
+      "ok": true,
+      "detalhe": "headline, faixa de teste e axe 0"
+    },
+    {
+      "n": 2,
+      "passo": "Navegação mobile e desktop",
+      "ok": true,
+      "detalhe": "sem rolagem lateral, botão fixo só no celular, FAQ, axe claro e escuro"
+    },
+    {
+      "n": 3,
+      "passo": "Seleção do produto",
+      "ok": true,
+      "detalhe": "vitrine → página; visita registrada com UTM, sem cookie"
+    },
+    {
+      "n": 4,
+      "passo": "Redirecionamento para checkout de teste",
+      "ok": true,
+      "detalhe": "UTM preservada; clique e início de checkout contados"
+    },
+    {
+      "n": 5,
+      "passo": "Recebimento de evento de pagamento simulado",
+      "ok": true,
+      "detalhe": "checkout → webhook autenticado → evento aplicado"
+    },
+    {
+      "n": 6,
+      "passo": "Validação do evento",
+      "ok": true,
+      "detalhe": "token, JSON e produto conferidos; inválidos viram falha registrada"
+    },
+    {
+      "n": 7,
+      "passo": "Criação do pedido",
+      "ok": true,
+      "detalhe": "pedido HP-TESTE-D416FB17BD, origem e2e-dez"
+    },
+    {
+      "n": 8,
+      "passo": "Liberação de acesso",
+      "ok": true,
+      "detalhe": "acesso ativo e licença Ed25519 válida"
+    },
+    {
+      "n": 9,
+      "passo": "Preparação do e-mail de confirmação",
+      "ok": true,
+      "detalhe": "3 e-mails preparados, nenhum enviado"
+    },
+    {
+      "n": 10,
+      "passo": "Acesso ao produto",
+      "ok": true,
+      "detalhe": "login por link de uso único, código e guia; axe 0"
+    },
+    {
+      "n": 11,
+      "passo": "Registro financeiro",
+      "ok": true,
+      "detalhe": "receita bruta R$ 49,00 e taxa R$ 7,34 (9,9% + R$ 2,49)"
+    },
+    {
+      "n": 12,
+      "passo": "Atendimento ao cliente",
+      "ok": true,
+      "detalhe": "ticket other com sugestão da base"
+    },
+    {
+      "n": 13,
+      "passo": "Processamento duplicado",
+      "ok": true,
+      "detalhe": "mesmo evento e reenvio da plataforma não duplicam pedido, ledger nem e-mail"
+    },
+    {
+      "n": 14,
+      "passo": "Falha na entrega",
+      "ok": true,
+      "detalhe": "pagamento registrado; entrega falhou e virou falha aberta"
+    },
+    {
+      "n": 15,
+      "passo": "Recuperação de falha",
+      "ok": true,
+      "detalhe": "chave restaurada; reprocessamento pelo Command Center entregou"
+    },
+    {
+      "n": 16,
+      "passo": "Reembolso simulado",
+      "ok": true,
+      "detalhe": "reembolso aplicado, lançado e comunicado (preparado)"
+    },
+    {
+      "n": 17,
+      "passo": "Atualização do acesso",
+      "ok": true,
+      "detalhe": "acesso encerrado na área, guia fechado e licença revogada"
+    },
+    {
+      "n": 18,
+      "passo": "Atualização do dashboard",
+      "ok": true,
+      "detalhe": "dashboard, vendas, financeiro e funil refletem as 3 vendas e o reembolso; axe 0 nos 12 módulos"
+    },
+    {
+      "n": 19,
+      "passo": "Registro de logs",
+      "ok": true,
+      "detalhe": "70 linhas sem e-mail nem token; auditoria de login e reprocessamento"
+    },
+    {
+      "n": 20,
+      "passo": "Bloqueio de acesso não autorizado",
+      "ok": true,
+      "detalhe": "admin, CSRF, origem, download, travessia e webhook bloqueados"
+    }
+  ],
+  "acessibilidade": [
+    {
+      "tela": "página de vendas (celular)",
+      "violacoes": 0
+    },
+    {
+      "tela": "página de vendas (desktop)",
+      "violacoes": 0
+    },
+    {
+      "tela": "página de vendas (desktop, escuro)",
+      "violacoes": 0
+    },
+    {
+      "tela": "checkout de teste",
+      "violacoes": 0
+    },
+    {
+      "tela": "pedido recebido",
+      "violacoes": 0
+    },
+    {
+      "tela": "área do cliente: login",
+      "violacoes": 0
+    },
+    {
+      "tela": "área do cliente: produtos",
+      "violacoes": 0
+    },
+    {
+      "tela": "área do cliente: guia",
+      "violacoes": 0
+    },
+    {
+      "tela": "Command Center: login",
+      "violacoes": 0
+    },
+    {
+      "tela": "Command Center: entregas e falhas",
+      "violacoes": 0
+    },
+    {
+      "tela": "Command Center: dashboard",
+      "violacoes": 0
+    },
+    {
+      "tela": "Command Center: vendas",
+      "violacoes": 0
+    },
+    {
+      "tela": "Command Center: financeiro",
+      "violacoes": 0
+    },
+    {
+      "tela": "Command Center: produtos",
+      "violacoes": 0
+    },
+    {
+      "tela": "Command Center: clientes",
+      "violacoes": 0
+    },
+    {
+      "tela": "Command Center: marketing",
+      "violacoes": 0
+    },
+    {
+      "tela": "Command Center: emails",
+      "violacoes": 0
+    },
+    {
+      "tela": "Command Center: atendimento",
+      "violacoes": 0
+    },
+    {
+      "tela": "Command Center: agentes",
+      "violacoes": 0
+    },
+    {
+      "tela": "Command Center: configuracoes",
+      "violacoes": 0
+    },
+    {
+      "tela": "Command Center: auditoria",
+      "violacoes": 0
+    }
+  ],
+  "errosJs": [],
+  "aprovado": true
+}

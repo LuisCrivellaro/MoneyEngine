@@ -63,8 +63,10 @@ export const INTEGRATIONS: readonly IntegrationInfo[] = [
     purpose: 'Checkout, pagamentos (Pix/cartão), área de membros, assinaturas',
     status: 'pending',
     envVars: ['HOTMART_CLIENT_ID', 'HOTMART_CLIENT_SECRET', 'HOTMART_WEBHOOK_HOTTOK'],
-    contract: 'CheckoutProvider + DeliveryProvider',
-    notes: 'Sem conta/credenciais nesta etapa.',
+    contract:
+      'packages/sales (parseHotmartSale, webhook /webhooks/hotmart, checkoutRedirect) + packages/commerce',
+    notes:
+      'Sem conta/credenciais. Webhook 2.0.0 (pedido e abandono) testado só com eventos simulados (Etapa 08). Passo a passo em INTEGRATION_SETUP.md.',
   },
   {
     id: 'supabase',
@@ -73,16 +75,18 @@ export const INTEGRATIONS: readonly IntegrationInfo[] = [
     status: 'pending',
     envVars: ['SUPABASE_URL', 'SUPABASE_ANON_KEY', 'SUPABASE_SERVICE_ROLE_KEY'],
     contract: 'docs/data-model.md',
-    notes: 'Hoje: SQLite local (data/). Migração planejada.',
+    notes:
+      'Não necessário para o primeiro produto: SQLite local (data/sales-<env>.sqlite) atende o volume inicial.',
   },
   {
     id: 'cloudflare',
     name: 'Cloudflare',
-    purpose: 'Páginas de vendas (Pages) e receptor de webhooks (Workers)',
+    purpose: 'Hospedagem do servidor de vendas (Workers + D1), domínio e DNS',
     status: 'pending',
     envVars: ['CLOUDFLARE_API_TOKEN'],
-    contract: 'docs/commerce.md',
-    notes: 'Plano gratuito suficiente para começar.',
+    contract: 'INTEGRATION_SETUP.md (seção 2)',
+    notes:
+      'Opção recomendada para hospedar o servidor de vendas; exige adaptar o banco para D1. Decisão do Luis na Etapa 09.',
   },
   {
     id: 'n8n',
@@ -98,9 +102,10 @@ export const INTEGRATIONS: readonly IntegrationInfo[] = [
     name: 'Meta Ads',
     purpose: 'Anúncios Facebook/Instagram',
     status: 'pending',
-    envVars: ['META_ADS_ACCESS_TOKEN'],
-    contract: 'AdsReader + AdsWriter',
-    notes: 'Agentes só leem; gasto exige aprovação.',
+    envVars: ['META_ADS_ACCESS_TOKEN', 'META_PIXEL_ID', 'META_CAPI_ACCESS_TOKEN'],
+    contract: 'AdsReader + AdsWriter; metaPurchaseEvent (packages/sales/src/tracking.ts)',
+    notes:
+      'Agentes só leem; gasto exige aprovação. Pixel/API de conversões só com consentimento e tráfego pago aprovado.',
   },
   {
     id: 'google-ads',
@@ -126,8 +131,8 @@ export const INTEGRATIONS: readonly IntegrationInfo[] = [
     purpose: 'GA4/pixels/UTMs e rastreamento de conversões',
     status: 'pending',
     envVars: [],
-    contract: 'docs/commerce.md',
-    notes: 'Sem dados pessoais identificáveis.',
+    contract: 'tracking primário em packages/sales/src/tracking.ts (sem cookie); PostHog opcional',
+    notes: 'Tracking próprio já funciona localmente; externo não necessário para o primeiro produto.',
   },
   {
     id: 'email',
@@ -135,8 +140,9 @@ export const INTEGRATIONS: readonly IntegrationInfo[] = [
     purpose: 'E-mails transacionais e de marketing',
     status: 'pending',
     envVars: ['EMAIL_PROVIDER_API_KEY'],
-    contract: 'EmailSender',
-    notes: 'Provedor a definir; opt-in obrigatório.',
+    contract: 'outbox em packages/sales/src/emails.ts (sendPrepared desligado)',
+    notes:
+      'Recomendado: Resend (plano grátis). 14 modelos prontos, só preparados; marketing exige consentimento.',
   },
   {
     id: 'social',

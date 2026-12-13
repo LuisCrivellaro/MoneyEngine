@@ -16,6 +16,7 @@
     "format": "biome format --write .",
     "test": "node --test --test-concurrency=1 \"packages/*/test/*.test.ts\" \"tests/*.test.ts\" \"products/*/test/*.test.ts\"",
     "e2e:calda": "node products/b01-confeitaria/test/e2e/calda.e2e.ts",
+    "e2e:sales": "node packages/sales/test/e2e/sales.e2e.ts",
     "validate": "node packages/cli/src/main.ts doctor --strict",
     "check": "npm run lint && npm run typecheck && npm test && npm run build && node dist/packages/cli/src/main.js --version"
   },

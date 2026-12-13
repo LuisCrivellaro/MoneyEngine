@@ -356,6 +356,8 @@ function ingestCart(
       )
     : undefined;
   record('applied', null);
+  // Contato só fica no banco quando há como (e por que) falar com a pessoa.
+  if (status === 'open' && ev.email) upsertCustomer(ctx, ev.email, product.locale, now);
   if (open) {
     ctx.db.run('UPDATE carts SET updated_at = ? WHERE id = ?', now, open.id);
     return { outcome: 'cart', cartId: open.id, status: 'repeat' };

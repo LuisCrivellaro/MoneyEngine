@@ -141,6 +141,16 @@ export class SalesDb {
     );
   }
 
+  /**
+   * Cópia consistente do banco (VACUUM INTO) num arquivo novo. Inclui e-mails de clientes:
+   * o destino tem de ficar fora do Git e do cofre (padrão: data/backups, ignorado).
+   */
+  backup(dest: string): void {
+    if (fs.existsSync(dest)) throw new Error(`backup já existe: ${dest}`);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    this.db.exec(`VACUUM INTO '${dest.replace(/'/g, "''")}'`);
+  }
+
   close() {
     this.db.close();
   }
