@@ -200,6 +200,7 @@ const HELP = `MoneyEngine ${VERSION} — Discover. Build. Sell. Scale.
   me tools list [--agent ID] [--json] | show <id> | matrix | publish   Catálogo e matriz (configs/tools.json)
   me research sources | hn "termo" [--tags show_hn] [--recent] | appstore "termo" [--country br]
               | reviews <idApp> [--country br]     Fontes públicas oficiais ([--json] com fonte e data)
+              [--fresh] [--max-age-hours N]      Cache local de 24h em data/research-cache (0 = sem cache)
   me browse <url> [--screenshot arq.png] [--full] [--json]   Lê página pública no Edge (para em captcha)
   me creative formats | render --template F --formats a,b --out DIR [--name N] [--var k=v ...]
               | narrate --text "..." --out f.wav | video --images a,b --format ID --out f.mp4

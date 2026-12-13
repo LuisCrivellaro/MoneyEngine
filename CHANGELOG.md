@@ -10,6 +10,9 @@ Etapa 05: orquestração, comunicação e automação multiagentes ([ETAPA_05_RE
 - Rotinas (`configs/routines.json`, `me routines`, `me tick`), central (`me central`, `me logs`), melhoria contínua (`me improve scan`).
 - `packages/commerce` (eventos de pagamento com deduplicação) e `finance recommend`.
 - Teste integrado executado por agentes reais (executor Claude Code).
+- `me research hn|appstore|reviews` com cache local de 24h (`--fresh`, `--max-age-hours`), que mostra a data da coleta original.
+- `me tools matrix` mostra os tipos de tarefa de cada agente.
+- Correção: `--allowedTools` gera `Edit(caminho)` também para agentes só com `Write`; a regra `Write(caminho)` nunca casava e o Copywriter não conseguia gravar em `products/`.
 
 ## 0.4.0 (2026-12-13, não publicado)
 

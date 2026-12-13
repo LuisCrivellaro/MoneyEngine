@@ -36,7 +36,7 @@ MCP só para quem navega ou consulta documentação. Quem não tem MCP usa os co
 
 | Comando | Para quê | Dependência |
 |---|---|---|
-| `me research sources / hn / appstore / reviews` | pesquisa em APIs públicas oficiais, com fonte e data | nenhuma (fetch) |
+| `me research sources / hn / appstore / reviews` | pesquisa em APIs públicas oficiais, com fonte e data; cache local de 24h com a data da coleta original (`--fresh` para ignorar) | nenhuma (fetch) |
 | `me browse <url>` | ler página pública, capturar tela; para em captcha | playwright-core + Edge |
 | `me creative formats / render / narrate / video` | criativos sem rosto: HTML → PNG, voz pt-BR, vídeo com legendas | Edge, FFmpeg, voz do Windows |
 | `me audit a11y / deps / code` | acessibilidade (axe-core), dependências (npm audit), Semgrep sem telemetria | axe-core, uvx |

@@ -219,4 +219,14 @@ describe('Catálogo de ferramentas e matriz', () => {
     const m = capabilityMatrix(catalog, agentIds);
     for (const id of agentIds) assert.match(m, new RegExp(`^\\| ${id} \\|`, 'm'));
   });
+  test('matriz mostra os tipos de tarefa de cada agente quando informados', () => {
+    const registry = AgentRegistry.load(root);
+    const types = Object.fromEntries(registry.list().map((a) => [a.id, a.permissions.taskTypes]));
+    const m = capabilityMatrix(catalog, agentIds, types);
+    assert.match(m, /^\| Agente \| Tipos de tarefa \|/m);
+    for (const a of registry.list())
+      for (const tt of a.permissions.taskTypes)
+        assert.ok(m.includes(`\`${tt}\``), `${a.id}: tipo ${tt} na matriz`);
+    assert.doesNotMatch(capabilityMatrix(catalog, agentIds), /Tipos de tarefa/, 'sem tipos, formato antigo');
+  });
 });

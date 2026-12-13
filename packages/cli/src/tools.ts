@@ -23,8 +23,10 @@ import {
   mediaDuration,
   narrate,
   RESEARCH_SOURCES,
+  ResearchCache,
   readPage,
   renderFormats,
+  researchCacheKey,
   slideshowVideo,
   staticAnalysis,
   statusLabel,
@@ -70,8 +72,19 @@ export function insideRoot(rootDir: string, p: string): string {
 
 const printJson = (ctx: TeamContext, v: unknown) => ctx.out(JSON.stringify(v, null, 2));
 
+/** Linha que diz de onde veio o dado (fonte nova ou cache) e quando foi coletado. */
+const cacheNote = (r: { fromCache: boolean; capturedAt: string }) =>
+  r.fromCache
+    ? `(cache: coletado em ${r.capturedAt}; use --fresh para consultar a fonte de novo)`
+    : `(coletado agora: ${r.capturedAt})`;
+
 export async function research(ctx: TeamContext, sub: string | undefined, a: CliArgs, rest: string[]) {
   const asJson = Boolean(a.flags.json);
+  const cache = new ResearchCache(path.join(ctx.config.dataDir, 'research-cache'));
+  const cacheOpts = {
+    fresh: Boolean(a.flags.fresh),
+    maxAgeHours: flag(a, 'max-age-hours') === undefined ? undefined : int(a, 'max-age-hours'),
+  };
   switch (sub) {
     case 'sources': {
       if (asJson) return printJson(ctx, RESEARCH_SOURCES);
@@ -79,13 +92,26 @@ export async function research(ctx: TeamContext, sub: string | undefined, a: Cli
       return 0;
     }
     case 'hn': {
-      const hits = await hackerNewsSearch(rest.join(' '), {
+      const q = {
+        term: rest.join(' '),
         tags: flag(a, 'tags'),
         limit: int(a, 'limit', 20),
         byDate: Boolean(a.flags.recent),
-      });
+      };
+      const r = await cache.get(
+        researchCacheKey('hn', q),
+        () => hackerNewsSearch(q.term, { tags: q.tags, limit: q.limit, byDate: q.byDate }),
+        cacheOpts,
+      );
+      const hits = r.data;
       if (asJson)
-        return printJson(ctx, { source: 'hn.algolia.com', capturedAt: new Date().toISOString(), hits });
+        return printJson(ctx, {
+          source: 'hn.algolia.com',
+          capturedAt: r.capturedAt,
+          fromCache: r.fromCache,
+          hits,
+        });
+      ctx.out(cacheNote(r));
       for (const h of hits)
         ctx.out(
           `${String(h.points).padStart(5)} pts ${String(h.comments).padStart(4)} com  ${h.title}  ${h.hnUrl}`,
@@ -93,16 +119,21 @@ export async function research(ctx: TeamContext, sub: string | undefined, a: Cli
       return 0;
     }
     case 'appstore': {
-      const apps = await appStoreSearch(rest.join(' '), {
-        country: flag(a, 'country'),
-        limit: int(a, 'limit', 20),
-      });
+      const q = { term: rest.join(' '), country: flag(a, 'country'), limit: int(a, 'limit', 20) };
+      const r = await cache.get(
+        researchCacheKey('appstore', q),
+        () => appStoreSearch(q.term, { country: q.country, limit: q.limit }),
+        cacheOpts,
+      );
+      const apps = r.data;
       if (asJson)
         return printJson(ctx, {
           source: 'itunes.apple.com/search',
-          capturedAt: new Date().toISOString(),
+          capturedAt: r.capturedAt,
+          fromCache: r.fromCache,
           apps,
         });
+      ctx.out(cacheNote(r));
       for (const x of apps)
         ctx.out(
           `${x.id}  ${x.rating ?? '-'}★ (${x.ratingCount})  ${x.price} ${x.currency}  ${x.name} — ${x.seller}`,
@@ -110,14 +141,20 @@ export async function research(ctx: TeamContext, sub: string | undefined, a: Cli
       return 0;
     }
     case 'reviews': {
-      const reviews = await appStoreReviews(Number(rest[0]), flag(a, 'country') ?? 'br');
-      const summary = complaintSummary(reviews);
+      const q = { appId: Number(rest[0]), country: flag(a, 'country') ?? 'br' };
+      const r = await cache.get(
+        researchCacheKey('appstore-reviews', q),
+        () => appStoreReviews(q.appId, q.country),
+        cacheOpts,
+      );
+      const summary = complaintSummary(r.data);
       // Feed vazio não significa "sem reclamações": a Apple deixou de preencher o RSS para muitos apps.
       const unavailable = summary.total === 0;
       if (asJson)
         return printJson(ctx, {
           source: 'Apple RSS customerreviews',
-          capturedAt: new Date().toISOString(),
+          capturedAt: r.capturedAt,
+          fromCache: r.fromCache,
           sourceUnavailable: unavailable,
           ...summary,
         });
@@ -127,6 +164,7 @@ export async function research(ctx: TeamContext, sub: string | undefined, a: Cli
         );
         return 0;
       }
+      ctx.out(cacheNote(r));
       ctx.out(
         `${summary.total} avaliações recentes; negativas: ${summary.negativeShareBps === null ? '-' : `${summary.negativeShareBps / 100}%`}`,
       );
@@ -285,10 +323,9 @@ export async function audit(ctx: TeamContext, sub: string | undefined, a: CliArg
  */
 export async function publishLibraries(ctx: TeamContext) {
   const root = ctx.config.rootDir;
-  const ids = ctx
-    .agents()
-    .list()
-    .map((d) => d.id);
+  const defs = ctx.agents().list();
+  const ids = defs.map((d) => d.id);
+  const types = Object.fromEntries(defs.map((d) => [d.id, d.permissions.taskTypes]));
   const cat = loadCatalog(root, ids);
   const v = ctx.vault('luis');
   const res: { path: string; action: string }[] = [];
@@ -299,7 +336,7 @@ export async function publishLibraries(ctx: TeamContext) {
     '12 - AI Library/Biblioteca de Ferramentas',
     'Biblioteca de Ferramentas',
     'configs/tools.json',
-    catalogMarkdown(cat, ids),
+    catalogMarkdown(cat, ids, types),
   );
   const perAgent = ids
     .map((id) => {
@@ -315,7 +352,7 @@ export async function publishLibraries(ctx: TeamContext) {
     '12 - AI Library/Matriz de Capacidades',
     'Matriz de Capacidades',
     'configs/tools.json',
-    `> O Orchestrator consulta esta matriz (ou \`npm run me -- tools matrix\`) antes de delegar.\n\n${capabilityMatrix(cat, ids)}\n\n${perAgent}`,
+    `> O Orchestrator consulta esta matriz (ou \`npm run me -- tools matrix\`) antes de delegar.\n\n${capabilityMatrix(cat, ids, types)}\n\n${perAgent}`,
   );
   await put(
     '12 - AI Library/Fontes de Pesquisa',
@@ -359,10 +396,8 @@ export async function publishLibraries(ctx: TeamContext) {
 }
 
 export async function tools(ctx: TeamContext, sub: string | undefined, a: CliArgs, rest: string[]) {
-  const ids = ctx
-    .agents()
-    .list()
-    .map((d) => d.id);
+  const defs = ctx.agents().list();
+  const ids = defs.map((d) => d.id);
   const cat = loadCatalog(ctx.config.rootDir, ids);
   switch (sub) {
     case undefined:
@@ -380,7 +415,9 @@ export async function tools(ctx: TeamContext, sub: string | undefined, a: CliArg
       return printJson(ctx, t);
     }
     case 'matrix':
-      return ctx.out(capabilityMatrix(cat, ids));
+      return ctx.out(
+        capabilityMatrix(cat, ids, Object.fromEntries(defs.map((d) => [d.id, d.permissions.taskTypes]))),
+      );
     case 'publish': {
       for (const r of await publishLibraries(ctx)) ctx.out(`Cofre: ${r.path} (${r.action})`);
       return 0;

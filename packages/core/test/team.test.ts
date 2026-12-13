@@ -177,6 +177,23 @@ describe('Guarda de ferramentas', () => {
     assert.ok(rules.includes('Bash(npm run me -- *)'));
     assert.ok(rules.includes('Edit(./products/**)'));
     assert.ok(!rules.some((r) => r === 'Bash' || r === 'Edit' || r === 'Write'), 'nada irrestrito');
+    assert.equal(new Set(rules).size, rules.length, 'sem regra repetida (Edit e Write geram a mesma)');
+  });
+  test('gravação liberada por regra Edit(...), inclusive para agente só com Write (Copywriter)', () => {
+    // O Claude Code ignora regras Write(caminho): sem Edit(caminho) a gravação do Copywriter era negada.
+    for (const a of agents.list()) {
+      const rules = claudeAllowedTools(a);
+      assert.ok(!rules.some((r) => r.startsWith('Write(')), `${a.id}: regra Write(...) nunca casa`);
+      if (a.runtime.tools.includes('Write'))
+        for (const scope of a.permissions.repoWrite)
+          assert.ok(
+            rules.some((r) => r.startsWith(`Edit(./${scope}`)),
+            `${a.id}: Edit(./${scope}...) para gravar no escopo`,
+          );
+    }
+    const copy = agents.get('copywriter');
+    assert.ok(claudeAllowedTools(copy).includes('Edit(./products/**)'));
+    assert.ok(!copy.runtime.tools.includes('Edit'), 'a regra não dá a ferramenta Edit ao Copywriter');
   });
 });
 

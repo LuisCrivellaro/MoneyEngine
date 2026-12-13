@@ -35,9 +35,10 @@ Do Luis (detalhes na seção 11 do relatório):
 5. Aprovar a política financeira; decidir integrações com conta ou pagamento.
 
 Técnicas:
-- Investigar a escrita negada do Copywriter em `products/` (hipótese: caminho absoluto fora do padrão do `--allowedTools`).
-- Cache explícito de pesquisa (`me research`) não implementado; o reuso hoje é pelo cofre (`brain recall`).
-- Mostrar os tipos de tarefa por agente na matriz de capacidades (achado da Etapa 04).
+- ~~Escrita negada do Copywriter em `products/`~~ Corrigido em 2026-12-13: a causa era a regra `Write(./products/**)`, que o Claude Code nunca casa (ele confere toda gravação contra regras `Edit(caminho)`). Agentes só com `Write` (Copywriter, Creative Producer) ficavam sem permissão de gravar; `claudeAllowedTools` agora gera `Edit(...)`, com teste em `packages/core/test/team.test.ts`.
+- ~~Cache explícito de pesquisa~~ Feito: `me research hn|appstore|reviews` com cache local de 24h (`data/research-cache/`, `--fresh`, `--max-age-hours`), mostrando a data da coleta original.
+- ~~Tipos de tarefa na matriz de capacidades~~ Feito: `me tools matrix` e a nota do cofre têm a coluna "Tipos de tarefa".
+- O dia do teto de IA começa às 00:00 UTC (21h de Brasília), diferente do fuso das rotinas. Ajustar é decisão do Luis.
 
 ## Bloqueios
 
@@ -51,7 +52,7 @@ D-027 a D-034 em [DECISIONS.md](DECISIONS.md): fila como fonte da verdade (OpenB
 
 | Teste | Resultado |
 |---|---|
-| `npm run check` | passou (lint, tipos, build, testes) |
+| `npm run check` | passou (lint, tipos, build, testes); 177/177 na segunda sessão |
 | Teste integrado real (executor Claude Code) | 12 de 17 etapas + 1 revisão; parou no teto diário (US$ 5,07) |
 | Falha e recuperação (interrupção, falha de agente, dependência, duplicidade, gasto e publicação não autorizados, limite, memória) | cobertos por testes automatizados |
 | OpenBot real | não executado: app fechado |

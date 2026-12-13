@@ -1,6 +1,6 @@
 # AI_HANDOFF: continuidade do MoneyEngine
 
-> Atualizado em 2026-12-13, fim da sessão da **Etapa 05 (orquestração, comunicação e automação multiagentes)**: implementada e validada; teste integrado em 12 de 17 etapas (falta orçamento do dia seguinte e um requeue do Luis).
+> Atualizado em 2026-12-13 (segunda sessão), **Etapa 05 (orquestração, comunicação e automação multiagentes)**: implementada e validada; pendências técnicas fechadas (escrita do Copywriter, matriz com tipos de tarefa, cache de pesquisa); teste integrado continua em 12 de 17 etapas (falta o requeue do Luis e o orçamento do dia, que zera às 00:00 UTC = 21h de Brasília).
 > Este arquivo é a fonte de continuidade para qualquer IA (Claude, ChatGPT, Codex). Leia-o inteiro antes de agir.
 > Seção "Estado atual" e "Próximos passos" refletem o último ponto salvo; confira `git log -5` para ver o commit mais recente.
 
@@ -96,13 +96,19 @@ Missão: transformar Brain + 12 agentes + skills/MCPs numa operação integrada,
 - Docs: `docs/orchestration.md`, DECISIONS D-027 a D-034, CHANGELOG 0.5.0, README, ROADMAP, ARCHITECTURE, AGENTS, CLAUDE.md, CHECKPOINT.md, protocolo e skill de tarefas, `ETAPA_05_REPORT.md`.
 - `npm run check`: **170/170**, lint, tipos e build. Checkpoint e aprendizado registrados no MoneyEngine Brain.
 
+**Segunda sessão de 2026-12-13 (continuação):**
+- Escrita negada do Copywriter: causa achada e corrigida (pendência 3 abaixo).
+- `me tools matrix` e a nota "Matriz de Capacidades" do cofre mostram os tipos de tarefa de cada agente (`capabilityMatrix(..., taskTypes)`).
+- Cache de pesquisa: `packages/toolkit/src/research-cache.ts`, ligado a `me research hn|appstore|reviews`. Validade de 24h em `data/research-cache/` (fora do git), `--fresh` e `--max-age-hours N` (0 = sem cache). Guarda e mostra a data da coleta original; resultado vazio não é guardado.
+- `npm run check`: **177/177**.
+
 **Teste integrado (`run_e2e_etapa05`, fila local `data/moneyengine.db`, fora do git):** 12 de 17 etapas concluídas por agentes reais (executor Claude Code), parado no teto diário de US$ 5 (gasto US$ 5,07). Estado: etapa 7 (feature) Em revisão com tarefa do Auditor pendente; etapa 11 (campanha) pendente; etapa 14 (finance-test, `tsk_0mxliv2wd4c42c1bc882a`) Falhou; 15 a 17 bloqueadas. Detalhes e tabela na seção 9 do relatório.
 
 **Pendências, em ordem:**
 1. (Luis, terminal dele, dia seguinte) `npm run me -- tasks requeue tsk_0mxliv2wd4c42c1bc882a --by luis --reason "Fixture e finance recommend --sandbox disponíveis"`, depois repetir `npm run me -- run --executor claude-code --limit 4 --parallel` até a fila esvaziar (precisa de `CLAUDE_CLI_PATH`). Uma IA sem terminal interativo **não** consegue fazer o requeue (canal humano) e não deve contornar isso.
 2. Depois que as etapas 15 a 17 rodarem: atualizar a seção 9 do relatório com o resultado final, CHECKPOINT.md e este arquivo; commit e push.
-3. Investigar a escrita negada do Copywriter em `products/` (hipótese: caminho absoluto fora do padrão `./products/**` do `--allowedTools`; ver `claudeAllowedTools` em packages/core/src/agent-files.ts).
-4. Opcional: cache explícito de pesquisa em `me research` (hoje o reuso é pelo cofre).
+3. ~~Escrita negada do Copywriter em `products/`~~ Corrigido em 2026-12-13: a causa era a regra `Write(./products/**)`, que o Claude Code nunca casa (ele confere toda gravação contra regras `Edit(caminho)`). Agentes só com `Write` (Copywriter, Creative Producer) ficavam sem permissão de gravar; `claudeAllowedTools` agora gera `Edit(...)`, com teste em `packages/core/test/team.test.ts`. A comprovação real fica para a próxima execução do Copywriter.
+4. ~~Cache explícito de pesquisa em `me research`~~ Feito na segunda sessão de 2026-12-13 (ver acima).
 5. Etapa 06: primeiro ciclo real `offer-mining` → `market-validation` (oportunidade MEI, 22/30, "validar melhor").
 
 ## 8. Pendências que dependem do Luis
@@ -119,7 +125,7 @@ Claude Code (Opus 5.5) com Bash/PowerShell, Node 24 + TypeScript, `node:test`, b
 ## 10. Bugs conhecidos e limitações
 
 - Teto diário pode passar alguns centavos (a CLI do Claude para depois de ultrapassar o orçamento da chamada).
-- Escrita do Copywriter em `products/` negada no teste (ver pendência 3).
+- O dia do teto de IA começa às 00:00 UTC (`queue.dayStartIso`), enquanto as rotinas usam o fuso America/Sao_Paulo. Na prática o orçamento renova às 21h de Brasília. Mudar isso é decisão do Luis (limite de gasto).
 - Guarda de ferramentas só vale no Claude Code; no OpenBot a defesa é "Ask first" e ausência de credenciais.
 - Rotinas dependem do computador ligado; nenhuma ligada.
 - Nenhuma integração externa conectada: a operação **não** está pronta para produção comercial.

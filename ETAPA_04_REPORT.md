@@ -47,7 +47,7 @@ Executados como subagentes reais do Claude Code (definições geradas de `agents
 
 | Agente | Dados | Resultado | Achado |
 |---|---|---|---|
-| Orchestrator | real (matriz) | plano de delegação a partir de `tools matrix` | a matriz não mostra os tipos de tarefa de cada agente (melhoria futura) |
+| Orchestrator | real (matriz) | plano de delegação a partir de `tools matrix` | a matriz não mostrava os tipos de tarefa de cada agente (resolvido em 2026-12-13, Etapa 05) |
 | Offer Hunter | real | 3 oportunidades com fonte e nota de 0 a 30 (HN, App Store, Gumroad via busca) | Gumroad renderiza via JS e o WebFetch não lê preço; a guarda bloqueia pipe (correto) |
 | Market Researcher | real | preços de 4 concorrentes, 2 dores trianguladas, CAC máximo hipotético; recomendação "pesquisar mais" | o feed de avaliações da Apple é intermitente (Organizze trouxe 50, Mobills veio vazio) |
 | Product Developer | real | `audit deps` 0, `audit code` 0; resumo de RLS do Supabase com fonte | **4 defeitos no meu código**, corrigidos (ver abaixo) |

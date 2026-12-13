@@ -108,7 +108,13 @@ export function checkToolUse(
   return { allow: true, reason: 'ferramenta sem restrição adicional' };
 }
 
-/** Regras de --allowedTools para execução sem supervisão (`claude -p`). */
+/**
+ * Regras de --allowedTools para execução sem supervisão (`claude -p`).
+ * O Claude Code confere toda gravação de arquivo (Edit, Write, NotebookEdit) contra regras `Edit(caminho)`;
+ * uma regra `Write(caminho)` nunca casa. Por isso Edit e Write geram a mesma regra `Edit(...)`.
+ * A regra só aprova o caminho: quais ferramentas o agente tem continua vindo de `runtime.tools`
+ * (frontmatter do subagente e guarda PreToolUse).
+ */
 export function claudeAllowedTools(def: AgentDefinition): string[] {
   const rules: string[] = def.runtime.mcpServers.map((s) => `mcp__${s}__*`);
   for (const t of def.runtime.tools) {
@@ -116,10 +122,10 @@ export function claudeAllowedTools(def: AgentDefinition): string[] {
       for (const p of def.runtime.bash) rules.push(`Bash(${p.endsWith(' ') ? `${p.trimEnd()} *` : `${p}*`})`);
     else if (t === 'Edit' || t === 'Write')
       for (const scope of def.permissions.repoWrite)
-        rules.push(`${t}(./${scope}${scope.includes('.') ? '' : '/**'})`);
+        rules.push(`Edit(./${scope}${scope.includes('.') ? '' : '/**'})`);
     else rules.push(t);
   }
-  return rules;
+  return [...new Set(rules)];
 }
 
 const bullets = (xs: string[]) => xs.map((x) => `- ${x}`).join('\n');

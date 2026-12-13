@@ -120,27 +120,42 @@ export const statusLabel = (s: ToolStatus) => STATUS_LABEL[s];
 
 const cell = (s: string) => s.replace(/\|/g, '/').replace(/\n/g, ' ');
 
-/** Matriz de capacidades: uma linha por agente, com ferramentas utilizáveis e pendentes. */
-export function capabilityMatrix(c: ToolCatalog, agentIds: string[]): string {
+/**
+ * Matriz de capacidades: uma linha por agente. Com `taskTypes` (id → tipos de tarefa da definição do agente),
+ * mostra também o que cada agente executa, para o Orchestrator delegar sem abrir cada `agent.json`.
+ */
+export function capabilityMatrix(
+  c: ToolCatalog,
+  agentIds: string[],
+  taskTypes?: Record<string, string[]>,
+): string {
   const rows = agentIds.map((id) => {
     const ts = toolsForAgent(c, id);
     const ready = ts.filter((t) => t.status === 'gratuita_funcional' || t.status === 'gratuita_limitada');
     const pending = ts.filter(
       (t) => !(t.status === 'gratuita_funcional' || t.status === 'gratuita_limitada'),
     );
-    return `| ${id} | ${cell(ready.map((t) => t.name).join(', ') || '-')} | ${cell(pending.map((t) => `${t.name} (${statusLabel(t.status)})`).join(', ') || '-')} |`;
+    const types = taskTypes ? ` ${cell(taskTypes[id]?.map((t) => `\`${t}\``).join(', ') || '-')} |` : '';
+    return `| ${id} |${types} ${cell(ready.map((t) => t.name).join(', ') || '-')} | ${cell(pending.map((t) => `${t.name} (${statusLabel(t.status)})`).join(', ') || '-')} |`;
   });
-  return ['| Agente | Pronto para usar | Pendente / depende de algo |', '|---|---|---|', ...rows].join('\n');
+  const head = taskTypes
+    ? ['| Agente | Tipos de tarefa | Pronto para usar | Pendente / depende de algo |', '|---|---|---|---|']
+    : ['| Agente | Pronto para usar | Pendente / depende de algo |', '|---|---|---|'];
+  return [...head, ...rows].join('\n');
 }
 
 /** Nota do cofre com o catálogo completo (gerada; editar configs/tools.json). */
-export function catalogMarkdown(c: ToolCatalog, agentIds: string[]): string {
+export function catalogMarkdown(
+  c: ToolCatalog,
+  agentIds: string[],
+  taskTypes?: Record<string, string[]>,
+): string {
   const lines: string[] = [
     `> Gerado por \`npm run me -- tools publish\` a partir de \`configs/tools.json\` em ${c.updatedOn}. Não editar à mão.`,
     '',
     '## Matriz de capacidades',
     '',
-    capabilityMatrix(c, agentIds),
+    capabilityMatrix(c, agentIds, taskTypes),
     '',
     '## Resumo',
     '',

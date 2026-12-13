@@ -113,7 +113,9 @@ Bugs encontrados pelo teste e corrigidos (com testes):
 
 Pontos em aberto:
 - O teto diário passou US$ 0,07 do limite: a CLI do Claude só para depois de ultrapassar o orçamento da chamada. Aceitável, mas registrado.
-- A escrita do Copywriter em `products/` foi negada; o escopo permite. HIPÓTESE: caminho absoluto fora do padrão `./products/**` do `--allowedTools`. Investigar no próximo ciclo.
+- A escrita do Copywriter em `products/` foi negada; o escopo permite. Corrigido em 2026-12-13: a causa era a regra `Write(./products/**)`, que o Claude Code nunca casa (ele confere toda gravação contra regras `Edit(caminho)`). Agentes só com `Write` (Copywriter, Creative Producer) ficavam sem permissão de gravar; `claudeAllowedTools` agora gera `Edit(...)`, com teste em `packages/core/test/team.test.ts`.
+
+Situação na segunda sessão de 2026-12-13: o teste continua em 12 de 17. Para seguir, o Luis precisa reenfileirar a etapa 14 no terminal dele (canal humano) e o orçamento diário precisa renovar (00:00 UTC = 21h de Brasília). Nesta sessão foram fechadas as pendências técnicas: escrita do Copywriter, tipos de tarefa na matriz e cache de pesquisa (`npm run check` 177/177).
 
 ## 10. Testes de falha e recuperação
 
