@@ -1,0 +1,268 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { describe, test } from 'node:test';
+import { makeVault } from '../../memory/test/fixture.ts';
+
+const main = path.join(import.meta.dirname, '..', 'src', 'main.ts');
+const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'me-cli-'));
+const vault = makeVault();
+const env = {
+  ...process.env,
+  MONEYENGINE_SKIP_DOTENV: '1',
+  MONEYENGINE_ENV: 'test',
+  MONEYENGINE_DATA_DIR: dataDir,
+  MONEYENGINE_LOG_DIR: path.join(dataDir, 'logs'),
+  MONEYENGINE_BRAIN_PATH: vault,
+};
+const me = (...args: string[]) => {
+  const r = spawnSync(process.execPath, [main, ...args], { env, encoding: 'utf8' });
+  return { code: r.status, out: r.stdout, err: r.stderr };
+};
+
+describe('CLI me', () => {
+  test('versão, ajuda e diagnóstico', () => {
+    assert.match(me('--version').out, /^\d+\.\d+\.\d+/);
+    assert.match(me('help').out, /Discover\. Build\. Sell\. Scale\./);
+    const d = me('doctor', '--strict');
+    assert.equal(d.code, 0, d.out + d.err);
+    assert.doesNotMatch(d.out, /FALHA/);
+  });
+  test('fila: tarefa sensível aguarda aprovação; agente não aprova; Luis aprova', () => {
+    const add = me(
+      'tasks',
+      'add',
+      '--agent',
+      'traffic-manager',
+      '--type',
+      'ads.propose_budget',
+      '--title',
+      'Orçamento teste',
+      '--sensitive',
+      'spend_money',
+    );
+    assert.equal(add.code, 0, add.err);
+    const id = add.out.split(' ')[0] as string;
+    assert.match(add.out, /awaiting_approval/);
+    assert.match(me('approvals', 'list').out, new RegExp(id));
+    const denied = me('approvals', 'approve', id, '--by', 'orchestrator');
+    assert.equal(denied.code, 2);
+    assert.match(denied.err, /PERMISSION_DENIED/);
+    assert.match(me('approvals', 'approve', id, '--by', 'luis').out, /ready/);
+    assert.match(me('tasks', 'show', id).out, /approved/);
+  });
+  test('cofre: criar nota, buscar e registrar checkpoint', () => {
+    assert.match(
+      me('brain', 'new', 'aprendizado', 'Teste da CLI', '--agent', 'offer-hunter').out,
+      /Criada: 13 - Collective Memory/,
+    );
+    assert.match(me('brain', 'search', 'Teste da CLI').out, /Teste da CLI/);
+    assert.equal(me('brain', 'new', 'aprendizado', 'Teste da CLI').code, 2, 'não sobrescreve');
+    assert.match(
+      me('brain', 'checkpoint', '--summary', 'teste', '--agent', 'auditor').out,
+      /Checkpoint registrado/,
+    );
+    assert.match(
+      fs.readFileSync(path.join(vault, '00 - Command Center', 'CHECKPOINT.md'), 'utf8'),
+      /\| Auditor \| teste \|/,
+    );
+  });
+  test('workflows e erros de uso', () => {
+    assert.match(
+      me('workflows', 'plan', 'offer-mining', '--param', 'nicho=financas', '--param', 'mercado=BR').out,
+      /2 tarefa\(s\)/,
+    );
+    assert.equal(me('workflows', 'plan', 'offer-mining').code, 2, 'parâmetros obrigatórios');
+    assert.equal(me('comando-inexistente').code, 2);
+    assert.match(
+      me('finance', 'summary', '--from', '2026-01-01', '--to', '2026-01-31').out,
+      /Sem dados disponíveis/,
+    );
+  });
+});
+
+/**
+ * Ciclo comercial de ponta a ponta com DADOS DE TESTE: cada "agente" aqui é o próprio teste usando
+ * os comandos do protocolo (tasks next --claim / tasks complete). Nenhum executor real, nenhuma
+ * publicação, nenhum gasto. Mostra que fila, dependências, portões do Luis e cofre funcionam juntos.
+ */
+describe('CLI: equipe e ciclo comercial controlado (dados de TESTE)', () => {
+  const eData = fs.mkdtempSync(path.join(os.tmpdir(), 'me-e2e-'));
+  const eVault = makeVault();
+  const eEnv = {
+    ...env,
+    MONEYENGINE_DATA_DIR: eData,
+    MONEYENGINE_BRAIN_PATH: eVault,
+    CLAUDE_CLI_PATH: path.join(eData, 'sem-claude.exe'),
+  };
+  const run = (...args: string[]) => {
+    const r = spawnSync(process.execPath, [main, ...args], { env: eEnv, encoding: 'utf8' });
+    return { code: r.status, out: r.stdout, err: r.stderr };
+  };
+  type T = { id: string; agent: string; type: string; status: string; title: string };
+  const tasks = (status?: string): T[] =>
+    JSON.parse(run('tasks', 'list', '--json', ...(status ? ['--status', status] : [])).out || '[]');
+
+  test('16 etapas executadas na ordem, com os dois portões de decisão do Luis', () => {
+    const plan = run(
+      'workflows',
+      'plan',
+      'commercial-cycle',
+      '--param',
+      'nicho=TESTE-E2E',
+      '--param',
+      'mercado=BR',
+    );
+    assert.match(plan.out, /16 tarefa\(s\)/, plan.err);
+    const order: string[] = [];
+    const gates: string[] = [];
+    for (let guard = 0; guard < 40; guard++) {
+      const ready = tasks('ready');
+      if (!ready.length) {
+        const pending = run('approvals', 'list').out;
+        const gate = tasks('awaiting_approval')[0];
+        if (!gate) break;
+        assert.match(pending, new RegExp(gate.id));
+        const denied = run('approvals', 'approve', gate.id, '--by', 'orchestrator');
+        assert.equal(denied.code, 2, 'agente não aprova');
+        assert.match(run('approvals', 'approve', gate.id, '--by', 'luis', '--note', 'TESTE').out, /ready/);
+        gates.push(gate.title);
+        continue;
+      }
+      for (const t of ready) {
+        const msg = run('tasks', 'next', '--agent', t.agent, '--claim').out;
+        const id = /taskId: (\S+)/.exec(msg)?.[1] as string;
+        const worker = /worker: (\S+)/.exec(msg)?.[1] as string;
+        assert.ok(id && worker, msg);
+        if (t.type === 'offer.mine')
+          assert.match(
+            run('brain', 'new', 'oferta', 'Oferta TESTE E2E', '--agent', 'offer-hunter').out,
+            /Criada/,
+          );
+        if (t.title.includes('autorizar publicação'))
+          assert.match(msg, /aprovadas nesta tarefa: publish, spend_money/);
+        const bad = run('tasks', 'complete', id, '--worker', worker, '--result', '{"status":"done"}');
+        assert.equal(bad.code, 2, 'resultado sem resumo é recusado');
+        const res = JSON.stringify({
+          summary: `[TESTE] ${t.title}`,
+          status: 'done',
+          outputs: [],
+          evidence: ['dado de teste'],
+        });
+        assert.match(run('tasks', 'complete', id, '--worker', worker, '--result', res).out, /succeeded/);
+        order.push(t.agent);
+      }
+    }
+    assert.equal(tasks('succeeded').length, 16);
+    assert.equal(order[0], 'offer-hunter');
+    assert.equal(order.at(-1), 'orchestrator');
+    assert.equal(order.indexOf('product-developer') > order.indexOf('financial-analyst'), true);
+    assert.equal(gates.length, 2);
+    assert.ok(
+      fs.existsSync(path.join(eVault, '03 - Offer Hunter', 'Ofertas Mineradas', 'Oferta TESTE E2E.md')),
+    );
+  });
+
+  test('delegação pelo protocolo, duplicidade recusada e mensagens no histórico', () => {
+    const parent = run(
+      'tasks',
+      'add',
+      '--agent',
+      'orchestrator',
+      '--type',
+      'ops.plan',
+      '--title',
+      'Plano TESTE delegação',
+    ).out.split(' ')[0] as string;
+    const args = [
+      'tasks',
+      'delegate',
+      '--from',
+      'orchestrator',
+      '--parent',
+      parent,
+      '--to',
+      'market-researcher',
+      '--type',
+      'market.research',
+      '--title',
+      'Pesquisar público TESTE',
+      '--objective',
+      'Entender o público do nicho de teste',
+      '--criteria',
+      'Fontes com data',
+      '--constraints',
+      'Sem gasto',
+    ];
+    const first = run(...args);
+    assert.match(first.out, /ready/, first.err);
+    const dup = run(...args);
+    assert.equal(dup.code, 2);
+    assert.match(dup.err, /duplicada/);
+    const notAllowed = run(
+      'tasks',
+      'delegate',
+      '--from',
+      'offer-hunter',
+      '--parent',
+      parent,
+      '--to',
+      'auditor',
+      '--type',
+      'audit.data',
+      '--title',
+      'Auditar X',
+      '--objective',
+      'auditoria fora da permissão',
+      '--criteria',
+      'x',
+    );
+    assert.equal(notAllowed.code, 2);
+    const id = first.out.split(' ')[0] as string;
+    assert.match(
+      run(
+        'tasks',
+        'message',
+        id,
+        '--from',
+        'market-researcher',
+        '--to',
+        'orchestrator',
+        '--status',
+        'blocked',
+        '--next',
+        'aguardar fonte',
+        '--blockers',
+        'fonte exige login',
+      ).out,
+      /registrada/,
+    );
+    assert.match(run('tasks', 'show', id).out, /market-researcher → orchestrator \[blocked\]/);
+  });
+
+  test('pausa de emergência, relatório, finanças e executor indisponível', () => {
+    assert.match(run('ops', 'pause', '--by', 'auditor', '--reason', 'teste de emergência').out, /PAUSADA/);
+    assert.equal(run('ops', 'resume', '--by', 'orchestrator').code, 2);
+    assert.match(run('tasks', 'next', '--agent', 'market-researcher', '--claim').out, /pausada/);
+    assert.match(run('ops', 'resume', '--by', 'luis').out, /ativa/);
+    const rep = run('report');
+    assert.match(rep.out, /Relatório da operação/);
+    assert.match(rep.out, /Execuções de agentes/);
+    assert.match(run('report', '--save').out, /Salvo no cofre: 15 - Reports\/Diarios/);
+    assert.match(run('finance', 'policy', 'show').out, /RASCUNHO/);
+    const spend = run('finance', 'check-spend', '--amount', '1000', '--cash', '100000');
+    assert.equal(spend.code, 1);
+    assert.match(spend.out, /BLOQUEADO/);
+    assert.match(
+      run('finance', 'max-cac', '--price', '9700', '--platform-fee-bps', '999', '--margin-bps', '2000').out,
+      /CAC máximo/,
+    );
+    const ex = run('run', '--executor', 'claude-code');
+    assert.equal(ex.code, 3);
+    assert.match(ex.err, /Nada foi executado/);
+    assert.equal(run('agents', 'sync', '--check').code, 0);
+    assert.match(run('agents', 'list').out, /customer-success\s+haiku/);
+  });
+});

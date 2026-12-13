@@ -1,0 +1,13 @@
+{
+  "$comment": "Política financeira da operação. Rascunho = nenhum gasto autorizado. Só o Luis aprova (status approved, approvedBy luis, approvedOn AAAA-MM-DD) e a decisão vai para DECISIONS.md e o cofre.",
+  "status": "draft",
+  "approvedBy": null,
+  "approvedOn": null,
+  "currency": "BRL",
+  "dailyAdBudgetCents": 0,
+  "monthlyAdBudgetCents": 0,
+  "maxLossCents": 0,
+  "maxCacCents": 0,
+  "cashReserveCents": 0,
+  "minWorkingCapitalCents": 0
+}

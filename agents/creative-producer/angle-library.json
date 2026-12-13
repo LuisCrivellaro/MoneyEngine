@@ -1,0 +1,830 @@
+{
+  "$comment": "Biblioteca inicial de ângulos de anúncio do Creative Producer. Ângulos originais e genéricos: adaptar ao produto, preencher {{variaveis}} só com fatos verdadeiros e cumprir a coluna proofRequired. Nada de depoimento, número ou resultado inventado.",
+  "version": 1,
+  "objectives": ["alcance", "consideracao", "conversao", "retencao"],
+  "creativeRecordFields": [
+    "produto",
+    "publico",
+    "angulo",
+    "gancho",
+    "beneficio",
+    "formato",
+    "cta",
+    "versao",
+    "hipotese",
+    "resultados"
+  ],
+  "formats": [
+    "feed 1:1",
+    "feed 4:5",
+    "stories 9:16",
+    "reels 9:16",
+    "carrossel",
+    "thumbnail 16:9",
+    "demonstração de tela",
+    "motion com texto",
+    "avatar identificado"
+  ],
+  "angles": [
+    {
+      "id": "dor-problema-01",
+      "category": "dor-problema",
+      "objective": "consideracao",
+      "angle": "Custo invisível do problema",
+      "hookTemplate": "Quanto tempo você perde por semana com {{problema}}?",
+      "proofRequired": "estimativa explicada ou dado com fonte"
+    },
+    {
+      "id": "dor-problema-02",
+      "category": "dor-problema",
+      "objective": "consideracao",
+      "angle": "O erro que todo mundo comete",
+      "hookTemplate": "Se você faz {{habito}}, está perdendo {{resultado}}.",
+      "proofRequired": "exemplo real do erro, sem acusar pessoas"
+    },
+    {
+      "id": "dor-problema-03",
+      "category": "dor-problema",
+      "objective": "consideracao",
+      "angle": "A tarefa que ninguém gosta",
+      "hookTemplate": "A parte mais chata de {{atividade}} pode levar 5 minutos.",
+      "proofRequired": "demonstração de tela"
+    },
+    {
+      "id": "dor-problema-04",
+      "category": "dor-problema",
+      "objective": "consideracao",
+      "angle": "Sintoma versus causa",
+      "hookTemplate": "O problema não é {{sintoma}}. É {{causa}}.",
+      "proofRequired": "explicação verificável"
+    },
+    {
+      "id": "dor-problema-05",
+      "category": "dor-problema",
+      "objective": "consideracao",
+      "angle": "Antes de dar errado",
+      "hookTemplate": "O que acontece se {{risco}} acontecer amanhã?",
+      "proofRequired": "cenário plausível, sem alarmismo"
+    },
+    {
+      "id": "dor-problema-06",
+      "category": "dor-problema",
+      "objective": "consideracao",
+      "angle": "Retrabalho",
+      "hookTemplate": "Você refaz {{tarefa}} toda semana? Isso tem solução.",
+      "proofRequired": "demonstração do fluxo"
+    },
+    {
+      "id": "dor-problema-07",
+      "category": "dor-problema",
+      "objective": "consideracao",
+      "angle": "Planilha que virou monstro",
+      "hookTemplate": "Sua planilha de {{tema}} também ficou impossível de manter?",
+      "proofRequired": "antes/depois do processo"
+    },
+    {
+      "id": "dor-problema-08",
+      "category": "dor-problema",
+      "objective": "consideracao",
+      "angle": "Decisão no escuro",
+      "hookTemplate": "Decidir {{decisao}} sem números é chute.",
+      "proofRequired": "exemplo de painel"
+    },
+    {
+      "id": "dor-problema-09",
+      "category": "dor-problema",
+      "objective": "consideracao",
+      "angle": "Esquecimento caro",
+      "hookTemplate": "Esquecer {{compromisso}} custa caro. Lembrar não deveria depender de você.",
+      "proofRequired": "demonstração do lembrete"
+    },
+    {
+      "id": "dor-problema-10",
+      "category": "dor-problema",
+      "objective": "consideracao",
+      "angle": "Sobrecarga de ferramentas",
+      "hookTemplate": "Cinco apps para fazer uma coisa só?",
+      "proofRequired": "comparação de fluxo"
+    },
+    {
+      "id": "resultado-transformacao-01",
+      "category": "resultado-transformacao",
+      "objective": "conversao",
+      "angle": "Dia típico depois",
+      "hookTemplate": "Como fica sua semana com {{tarefa}} resolvida.",
+      "proofRequired": "roteiro ilustrativo marcado como exemplo"
+    },
+    {
+      "id": "resultado-transformacao-02",
+      "category": "resultado-transformacao",
+      "objective": "conversao",
+      "angle": "Do caos ao controle",
+      "hookTemplate": "De {{estado_atual}} para {{estado_desejado}} em {{passos}} passos.",
+      "proofRequired": "passos reais do produto"
+    },
+    {
+      "id": "resultado-transformacao-03",
+      "category": "resultado-transformacao",
+      "objective": "conversao",
+      "angle": "Tempo devolvido",
+      "hookTemplate": "O que você faria com {{horas}} horas a mais por mês?",
+      "proofRequired": "cálculo transparente de tempo economizado"
+    },
+    {
+      "id": "resultado-transformacao-04",
+      "category": "resultado-transformacao",
+      "objective": "conversao",
+      "angle": "Primeira vitória rápida",
+      "hookTemplate": "Em 10 minutos você já tem {{entregavel}}.",
+      "proofRequired": "demonstração cronometrada"
+    },
+    {
+      "id": "resultado-transformacao-05",
+      "category": "resultado-transformacao",
+      "objective": "conversao",
+      "angle": "Clareza",
+      "hookTemplate": "Finalmente saber exatamente {{informacao}}.",
+      "proofRequired": "tela do produto"
+    },
+    {
+      "id": "resultado-transformacao-06",
+      "category": "resultado-transformacao",
+      "objective": "conversao",
+      "angle": "Profissionalismo",
+      "hookTemplate": "Entregue {{entregavel}} com cara de empresa grande.",
+      "proofRequired": "exemplo de saída do produto"
+    },
+    {
+      "id": "resultado-transformacao-07",
+      "category": "resultado-transformacao",
+      "objective": "conversao",
+      "angle": "Tranquilidade",
+      "hookTemplate": "Durma sabendo que {{risco}} está sob controle.",
+      "proofRequired": "funcionalidade que sustenta a promessa"
+    },
+    {
+      "id": "resultado-transformacao-08",
+      "category": "resultado-transformacao",
+      "objective": "conversao",
+      "angle": "Consistência",
+      "hookTemplate": "Faça {{habito}} todo dia sem depender de força de vontade.",
+      "proofRequired": "mecanismo do produto"
+    },
+    {
+      "id": "resultado-transformacao-09",
+      "category": "resultado-transformacao",
+      "objective": "conversao",
+      "angle": "Escala pessoal",
+      "hookTemplate": "Atenda mais {{clientes}} sem trabalhar mais horas.",
+      "proofRequired": "demonstração de automação"
+    },
+    {
+      "id": "resultado-transformacao-10",
+      "category": "resultado-transformacao",
+      "objective": "conversao",
+      "angle": "Menos erros",
+      "hookTemplate": "Zero {{erro}} esquecido no fim do mês.",
+      "proofRequired": "checagem automática mostrada"
+    },
+    {
+      "id": "demonstracao-01",
+      "category": "demonstracao",
+      "objective": "consideracao",
+      "angle": "Tela gravada em 15 segundos",
+      "hookTemplate": "Olha isso: {{acao}} em um clique.",
+      "proofRequired": "gravação real do produto"
+    },
+    {
+      "id": "demonstracao-02",
+      "category": "demonstracao",
+      "objective": "consideracao",
+      "angle": "Antes e depois do processo",
+      "hookTemplate": "Esquerda: como era. Direita: com {{produto}}.",
+      "proofRequired": "mesmo caso nos dois lados"
+    },
+    {
+      "id": "demonstracao-03",
+      "category": "demonstracao",
+      "objective": "consideracao",
+      "angle": "Passo a passo em 3 telas",
+      "hookTemplate": "3 passos para {{resultado}}.",
+      "proofRequired": "telas reais"
+    },
+    {
+      "id": "demonstracao-04",
+      "category": "demonstracao",
+      "objective": "consideracao",
+      "angle": "Desafio cronometrado",
+      "hookTemplate": "Consigo fazer {{tarefa}} antes do vídeo acabar?",
+      "proofRequired": "cronômetro na tela, sem corte"
+    },
+    {
+      "id": "demonstracao-05",
+      "category": "demonstracao",
+      "objective": "consideracao",
+      "angle": "Caso extremo",
+      "hookTemplate": "Testei com {{volume}} itens. Veja o resultado.",
+      "proofRequired": "teste reproduzível"
+    },
+    {
+      "id": "demonstracao-06",
+      "category": "demonstracao",
+      "objective": "consideracao",
+      "angle": "Funcionalidade escondida",
+      "hookTemplate": "Pouca gente sabe que dá para {{acao}}.",
+      "proofRequired": "tela real"
+    },
+    {
+      "id": "demonstracao-07",
+      "category": "demonstracao",
+      "objective": "consideracao",
+      "angle": "Do zero ao pronto",
+      "hookTemplate": "Começando do zero: {{entregavel}} pronto em minutos.",
+      "proofRequired": "gravação contínua"
+    },
+    {
+      "id": "demonstracao-08",
+      "category": "demonstracao",
+      "objective": "consideracao",
+      "angle": "Comparação lado a lado",
+      "hookTemplate": "Jeito manual vs. {{produto}}.",
+      "proofRequired": "mesma tarefa, tempos medidos"
+    },
+    {
+      "id": "demonstracao-09",
+      "category": "demonstracao",
+      "objective": "consideracao",
+      "angle": "Erro corrigido ao vivo",
+      "hookTemplate": "Errei de propósito para mostrar o que acontece.",
+      "proofRequired": "gravação real"
+    },
+    {
+      "id": "demonstracao-10",
+      "category": "demonstracao",
+      "objective": "consideracao",
+      "angle": "Template em uso",
+      "hookTemplate": "Esse modelo já vem pronto para {{caso}}.",
+      "proofRequired": "arquivo real do produto"
+    },
+    {
+      "id": "objecao-01",
+      "category": "objecao",
+      "objective": "conversao",
+      "angle": "É difícil de usar?",
+      "hookTemplate": "Achou que precisava saber {{habilidade}}? Não precisa.",
+      "proofRequired": "demonstração para iniciante"
+    },
+    {
+      "id": "objecao-02",
+      "category": "objecao",
+      "objective": "conversao",
+      "angle": "Vale o preço?",
+      "hookTemplate": "{{preco}} é menos que {{comparacao_honesta}}.",
+      "proofRequired": "comparação verificável"
+    },
+    {
+      "id": "objecao-03",
+      "category": "objecao",
+      "objective": "conversao",
+      "angle": "Não tenho tempo",
+      "hookTemplate": "Configuração em {{minutos}} minutos, uma vez só.",
+      "proofRequired": "tempo medido"
+    },
+    {
+      "id": "objecao-04",
+      "category": "objecao",
+      "objective": "conversao",
+      "angle": "Já tentei outras soluções",
+      "hookTemplate": "Por que {{produto}} é diferente de {{alternativa}}.",
+      "proofRequired": "diferença concreta de funcionalidade"
+    },
+    {
+      "id": "objecao-05",
+      "category": "objecao",
+      "objective": "conversao",
+      "angle": "E se não servir para mim?",
+      "hookTemplate": "Garantia de {{dias}} dias: testou, não serviu, devolvemos.",
+      "proofRequired": "política de reembolso real"
+    },
+    {
+      "id": "objecao-06",
+      "category": "objecao",
+      "objective": "conversao",
+      "angle": "Meus dados estão seguros?",
+      "hookTemplate": "Seus dados ficam {{onde}}. Veja como.",
+      "proofRequired": "explicação técnica verdadeira"
+    },
+    {
+      "id": "objecao-07",
+      "category": "objecao",
+      "objective": "conversao",
+      "angle": "Funciona no celular?",
+      "hookTemplate": "Funciona no celular, no tablet e no computador.",
+      "proofRequired": "gravação nos três"
+    },
+    {
+      "id": "objecao-08",
+      "category": "objecao",
+      "objective": "conversao",
+      "angle": "Preciso de suporte",
+      "hookTemplate": "Travou? Suporte em {{prazo}}.",
+      "proofRequired": "prazo que a operação cumpre"
+    },
+    {
+      "id": "objecao-09",
+      "category": "objecao",
+      "objective": "conversao",
+      "angle": "É mais uma assinatura",
+      "hookTemplate": "Pagamento único. Sem mensalidade.",
+      "proofRequired": "somente se for verdade"
+    },
+    {
+      "id": "objecao-10",
+      "category": "objecao",
+      "objective": "conversao",
+      "angle": "Serve para o meu caso?",
+      "hookTemplate": "Feito para {{publico}}. Não é para {{nao_publico}}.",
+      "proofRequired": "critério honesto de quem não deve comprar"
+    },
+    {
+      "id": "educativo-01",
+      "category": "educativo",
+      "objective": "alcance",
+      "angle": "Mito comum",
+      "hookTemplate": "Mito: {{mito}}. Verdade: {{verdade}}.",
+      "proofRequired": "fonte da verdade"
+    },
+    {
+      "id": "educativo-02",
+      "category": "educativo",
+      "objective": "alcance",
+      "angle": "Checklist rápido",
+      "hookTemplate": "5 itens para conferir antes de {{evento}}.",
+      "proofRequired": "checklist útil por si só"
+    },
+    {
+      "id": "educativo-03",
+      "category": "educativo",
+      "objective": "alcance",
+      "angle": "Conceito em 30 segundos",
+      "hookTemplate": "O que é {{conceito}} e por que importa.",
+      "proofRequired": "definição correta"
+    },
+    {
+      "id": "educativo-04",
+      "category": "educativo",
+      "objective": "alcance",
+      "angle": "Conta que ninguém faz",
+      "hookTemplate": "Faça essa conta antes de {{decisao}}.",
+      "proofRequired": "fórmula mostrada"
+    },
+    {
+      "id": "educativo-05",
+      "category": "educativo",
+      "objective": "alcance",
+      "angle": "Ferramenta gratuita",
+      "hookTemplate": "Uma forma grátis de {{tarefa}} (e quando ela não basta).",
+      "proofRequired": "alternativa real citada"
+    },
+    {
+      "id": "educativo-06",
+      "category": "educativo",
+      "objective": "alcance",
+      "angle": "Erro de iniciante",
+      "hookTemplate": "Todo iniciante em {{tema}} erra isso.",
+      "proofRequired": "explicação prática"
+    },
+    {
+      "id": "educativo-07",
+      "category": "educativo",
+      "objective": "alcance",
+      "angle": "Regra simples",
+      "hookTemplate": "Uma regra para {{decisao}}: {{regra}}.",
+      "proofRequired": "regra testável"
+    },
+    {
+      "id": "educativo-08",
+      "category": "educativo",
+      "objective": "alcance",
+      "angle": "Glossário visual",
+      "hookTemplate": "3 termos de {{tema}} explicados com desenho.",
+      "proofRequired": "definições corretas"
+    },
+    {
+      "id": "educativo-09",
+      "category": "educativo",
+      "objective": "alcance",
+      "angle": "Pergunta frequente",
+      "hookTemplate": "Me perguntam muito: {{pergunta}}?",
+      "proofRequired": "resposta verificável"
+    },
+    {
+      "id": "educativo-10",
+      "category": "educativo",
+      "objective": "alcance",
+      "angle": "Tendência explicada",
+      "hookTemplate": "O que muda em {{tema}} este ano.",
+      "proofRequired": "fonte datada"
+    },
+    {
+      "id": "curiosidade-padrao-01",
+      "category": "curiosidade-padrao",
+      "objective": "alcance",
+      "angle": "Número surpreendente com fonte",
+      "hookTemplate": "{{dado}}. A maioria não sabe disso.",
+      "proofRequired": "dado com fonte e data"
+    },
+    {
+      "id": "curiosidade-padrao-02",
+      "category": "curiosidade-padrao",
+      "objective": "alcance",
+      "angle": "Pergunta aberta",
+      "hookTemplate": "Você sabe quanto {{metrica}} você tem hoje?",
+      "proofRequired": "nenhuma"
+    },
+    {
+      "id": "curiosidade-padrao-03",
+      "category": "curiosidade-padrao",
+      "objective": "alcance",
+      "angle": "Lista incompleta",
+      "hookTemplate": "3 sinais de que {{problema}}. O terceiro é o mais comum.",
+      "proofRequired": "sinais reais"
+    },
+    {
+      "id": "curiosidade-padrao-04",
+      "category": "curiosidade-padrao",
+      "objective": "alcance",
+      "angle": "Bastidor do processo",
+      "hookTemplate": "Como montamos {{entregavel}} por dentro.",
+      "proofRequired": "bastidor real"
+    },
+    {
+      "id": "curiosidade-padrao-05",
+      "category": "curiosidade-padrao",
+      "objective": "alcance",
+      "angle": "Teste de 7 dias",
+      "hookTemplate": "Fiz {{habito}} por 7 dias com {{produto}}. Resultado:",
+      "proofRequired": "teste real registrado; nunca inventado"
+    },
+    {
+      "id": "curiosidade-padrao-06",
+      "category": "curiosidade-padrao",
+      "objective": "alcance",
+      "angle": "O que ninguém mostra",
+      "hookTemplate": "A parte de {{tema}} que os tutoriais pulam.",
+      "proofRequired": "conteúdo útil"
+    },
+    {
+      "id": "curiosidade-padrao-07",
+      "category": "curiosidade-padrao",
+      "objective": "alcance",
+      "angle": "Previsão verificável",
+      "hookTemplate": "Se você fizer {{acao}}, em 30 dias vai notar {{efeito}}.",
+      "proofRequired": "efeito plausível, não garantido"
+    },
+    {
+      "id": "curiosidade-padrao-08",
+      "category": "curiosidade-padrao",
+      "objective": "alcance",
+      "angle": "Comparativo honesto",
+      "hookTemplate": "Testei 3 jeitos de {{tarefa}}. Ranking:",
+      "proofRequired": "teste real"
+    },
+    {
+      "id": "curiosidade-padrao-09",
+      "category": "curiosidade-padrao",
+      "objective": "alcance",
+      "angle": "Erro meu",
+      "hookTemplate": "Errei {{erro}} e aprendi isso.",
+      "proofRequired": "história da marca, verdadeira"
+    },
+    {
+      "id": "curiosidade-padrao-10",
+      "category": "curiosidade-padrao",
+      "objective": "alcance",
+      "angle": "Pergunta para o público",
+      "hookTemplate": "Qual destes é o seu caso? 1, 2 ou 3?",
+      "proofRequired": "nenhuma"
+    },
+    {
+      "id": "identidade-publico-01",
+      "category": "identidade-publico",
+      "objective": "consideracao",
+      "angle": "Para quem é",
+      "hookTemplate": "Se você é {{publico}}, isso foi feito para você.",
+      "proofRequired": "segmentação honesta"
+    },
+    {
+      "id": "identidade-publico-02",
+      "category": "identidade-publico",
+      "objective": "consideracao",
+      "angle": "Rotina reconhecível",
+      "hookTemplate": "Segunda-feira de quem trabalha com {{area}}:",
+      "proofRequired": "cena plausível"
+    },
+    {
+      "id": "identidade-publico-03",
+      "category": "identidade-publico",
+      "objective": "consideracao",
+      "angle": "Linguagem do nicho",
+      "hookTemplate": "Quem é de {{area}} vai entender esse {{termo}}.",
+      "proofRequired": "termo usado de verdade pelo público"
+    },
+    {
+      "id": "identidade-publico-04",
+      "category": "identidade-publico",
+      "objective": "consideracao",
+      "angle": "Profissional solo",
+      "hookTemplate": "Você faz tudo sozinho em {{negocio}}? Isso ajuda.",
+      "proofRequired": "funcionalidade adequada"
+    },
+    {
+      "id": "identidade-publico-05",
+      "category": "identidade-publico",
+      "objective": "consideracao",
+      "angle": "Iniciante",
+      "hookTemplate": "Começando em {{area}}? Comece pelo básico certo.",
+      "proofRequired": "conteúdo para iniciante"
+    },
+    {
+      "id": "identidade-publico-06",
+      "category": "identidade-publico",
+      "objective": "consideracao",
+      "angle": "Avançado",
+      "hookTemplate": "Para quem já domina {{area}} e quer ganhar tempo.",
+      "proofRequired": "funcionalidade avançada"
+    },
+    {
+      "id": "identidade-publico-07",
+      "category": "identidade-publico",
+      "objective": "consideracao",
+      "angle": "Pequena equipe",
+      "hookTemplate": "Times de 2 a 10 pessoas: organizem {{processo}}.",
+      "proofRequired": "recurso de equipe real"
+    },
+    {
+      "id": "identidade-publico-08",
+      "category": "identidade-publico",
+      "objective": "consideracao",
+      "angle": "Região ou idioma",
+      "hookTemplate": "Feito para {{mercado}}, em {{idioma}}.",
+      "proofRequired": "adaptação real"
+    },
+    {
+      "id": "identidade-publico-09",
+      "category": "identidade-publico",
+      "objective": "consideracao",
+      "angle": "Valores",
+      "hookTemplate": "Para quem prefere {{valor}} a {{contrario}}.",
+      "proofRequired": "coerência com o produto"
+    },
+    {
+      "id": "identidade-publico-10",
+      "category": "identidade-publico",
+      "objective": "consideracao",
+      "angle": "Momento de vida",
+      "hookTemplate": "Mudou de {{situacao}}? Reorganize {{tema}}.",
+      "proofRequired": "aplicação real"
+    },
+    {
+      "id": "oferta-preco-01",
+      "category": "oferta-preco",
+      "objective": "conversao",
+      "angle": "Preço por dia",
+      "hookTemplate": "Menos de {{valor_dia}} por dia.",
+      "proofRequired": "conta correta"
+    },
+    {
+      "id": "oferta-preco-02",
+      "category": "oferta-preco",
+      "objective": "conversao",
+      "angle": "O que está incluso",
+      "hookTemplate": "Tudo que vem no {{produto}}:",
+      "proofRequired": "lista real"
+    },
+    {
+      "id": "oferta-preco-03",
+      "category": "oferta-preco",
+      "objective": "conversao",
+      "angle": "Bônus real",
+      "hookTemplate": "Comprando agora: {{bonus}} incluso.",
+      "proofRequired": "bônus entregue de fato, sem prazo falso"
+    },
+    {
+      "id": "oferta-preco-04",
+      "category": "oferta-preco",
+      "objective": "conversao",
+      "angle": "Pacote",
+      "hookTemplate": "{{produto}} + {{complemento}} juntos por {{preco}}.",
+      "proofRequired": "preço real"
+    },
+    {
+      "id": "oferta-preco-05",
+      "category": "oferta-preco",
+      "objective": "conversao",
+      "angle": "Garantia em destaque",
+      "hookTemplate": "Teste por {{dias}} dias sem risco.",
+      "proofRequired": "garantia real"
+    },
+    {
+      "id": "oferta-preco-06",
+      "category": "oferta-preco",
+      "objective": "conversao",
+      "angle": "Comparação com alternativa paga",
+      "hookTemplate": "Uma assinatura de {{alternativa}} custa {{x}}. Isso custa {{y}} uma vez.",
+      "proofRequired": "preços com fonte e data"
+    },
+    {
+      "id": "oferta-preco-07",
+      "category": "oferta-preco",
+      "objective": "conversao",
+      "angle": "Preço de lançamento verdadeiro",
+      "hookTemplate": "Preço de lançamento até {{data}}.",
+      "proofRequired": "data real cumprida; sem reinício"
+    },
+    {
+      "id": "oferta-preco-08",
+      "category": "oferta-preco",
+      "objective": "conversao",
+      "angle": "Versão gratuita",
+      "hookTemplate": "Comece grátis com {{versao_gratuita}}.",
+      "proofRequired": "versão gratuita existente"
+    },
+    {
+      "id": "oferta-preco-09",
+      "category": "oferta-preco",
+      "objective": "conversao",
+      "angle": "Pagamento facilitado",
+      "hookTemplate": "Pix ou cartão em até {{parcelas}}x.",
+      "proofRequired": "condições reais do checkout"
+    },
+    {
+      "id": "oferta-preco-10",
+      "category": "oferta-preco",
+      "objective": "conversao",
+      "angle": "Custo de não resolver",
+      "hookTemplate": "Quanto custa continuar com {{problema}} por mais um ano?",
+      "proofRequired": "estimativa explicada"
+    },
+    {
+      "id": "confianca-transparencia-01",
+      "category": "confianca-transparencia",
+      "objective": "consideracao",
+      "angle": "Como funciona por dentro",
+      "hookTemplate": "Sem mistério: como {{produto}} faz {{acao}}.",
+      "proofRequired": "explicação verdadeira"
+    },
+    {
+      "id": "confianca-transparencia-02",
+      "category": "confianca-transparencia",
+      "objective": "consideracao",
+      "angle": "Limitações honestas",
+      "hookTemplate": "O que {{produto}} não faz (e por quê).",
+      "proofRequired": "limitações reais"
+    },
+    {
+      "id": "confianca-transparencia-03",
+      "category": "confianca-transparencia",
+      "objective": "consideracao",
+      "angle": "Política clara",
+      "hookTemplate": "Reembolso, suporte e privacidade em 20 segundos.",
+      "proofRequired": "políticas publicadas"
+    },
+    {
+      "id": "confianca-transparencia-04",
+      "category": "confianca-transparencia",
+      "objective": "consideracao",
+      "angle": "Atualização do produto",
+      "hookTemplate": "Novidade em {{produto}}: {{funcionalidade}}.",
+      "proofRequired": "funcionalidade lançada"
+    },
+    {
+      "id": "confianca-transparencia-05",
+      "category": "confianca-transparencia",
+      "objective": "consideracao",
+      "angle": "Roadmap aberto",
+      "hookTemplate": "O que vem a seguir em {{produto}}.",
+      "proofRequired": "roadmap real, sem promessa de data incerta"
+    },
+    {
+      "id": "confianca-transparencia-06",
+      "category": "confianca-transparencia",
+      "objective": "consideracao",
+      "angle": "Dados de uso agregados",
+      "hookTemplate": "{{n}} {{unidades}} criados com {{produto}} este mês.",
+      "proofRequired": "número real do sistema"
+    },
+    {
+      "id": "confianca-transparencia-07",
+      "category": "confianca-transparencia",
+      "objective": "consideracao",
+      "angle": "Feito com cuidado",
+      "hookTemplate": "Testamos {{produto}} em {{n}} cenários antes de lançar.",
+      "proofRequired": "testes reais"
+    },
+    {
+      "id": "confianca-transparencia-08",
+      "category": "confianca-transparencia",
+      "objective": "consideracao",
+      "angle": "Pergunta difícil respondida",
+      "hookTemplate": "Perguntaram se {{produto}} vale a pena. Resposta honesta:",
+      "proofRequired": "resposta equilibrada"
+    },
+    {
+      "id": "confianca-transparencia-09",
+      "category": "confianca-transparencia",
+      "objective": "consideracao",
+      "angle": "Comparativo justo",
+      "hookTemplate": "Quando escolher {{alternativa}} em vez de {{produto}}.",
+      "proofRequired": "comparação justa"
+    },
+    {
+      "id": "confianca-transparencia-10",
+      "category": "confianca-transparencia",
+      "objective": "consideracao",
+      "angle": "Avatar identificado",
+      "hookTemplate": "Oi, sou a assistente virtual do {{produto}} (sim, sou uma IA).",
+      "proofRequired": "avatar declarado como artificial"
+    },
+    {
+      "id": "retencao-recompra-01",
+      "category": "retencao-recompra",
+      "objective": "retencao",
+      "angle": "Primeiros passos",
+      "hookTemplate": "Comprou? Faça isso primeiro.",
+      "proofRequired": "roteiro de onboarding real"
+    },
+    {
+      "id": "retencao-recompra-02",
+      "category": "retencao-recompra",
+      "objective": "retencao",
+      "angle": "Recurso subutilizado",
+      "hookTemplate": "Você já usou {{funcionalidade}}?",
+      "proofRequired": "funcionalidade existente"
+    },
+    {
+      "id": "retencao-recompra-03",
+      "category": "retencao-recompra",
+      "objective": "retencao",
+      "angle": "Resultado do cliente com permissão",
+      "hookTemplate": "Como {{cliente_autorizado}} usa {{produto}}.",
+      "proofRequired": "autorização registrada; sem invenção"
+    },
+    {
+      "id": "retencao-recompra-04",
+      "category": "retencao-recompra",
+      "objective": "retencao",
+      "angle": "Complemento natural",
+      "hookTemplate": "Quem usa {{produto}} costuma precisar de {{complemento}}.",
+      "proofRequired": "complemento real"
+    },
+    {
+      "id": "retencao-recompra-05",
+      "category": "retencao-recompra",
+      "objective": "retencao",
+      "angle": "Lembrete de valor",
+      "hookTemplate": "Este mês {{produto}} fez {{acao}} por você.",
+      "proofRequired": "dado real da conta"
+    },
+    {
+      "id": "retencao-recompra-06",
+      "category": "retencao-recompra",
+      "objective": "retencao",
+      "angle": "Desafio de uso",
+      "hookTemplate": "Desafio de 7 dias com {{produto}}.",
+      "proofRequired": "desafio útil"
+    },
+    {
+      "id": "retencao-recompra-07",
+      "category": "retencao-recompra",
+      "objective": "retencao",
+      "angle": "Atualização gratuita",
+      "hookTemplate": "Atualização liberada para quem já comprou.",
+      "proofRequired": "atualização real"
+    },
+    {
+      "id": "retencao-recompra-08",
+      "category": "retencao-recompra",
+      "objective": "retencao",
+      "angle": "Pesquisa de satisfação",
+      "hookTemplate": "O que falta em {{produto}}? Responda em 1 minuto.",
+      "proofRequired": "pesquisa real"
+    },
+    {
+      "id": "retencao-recompra-09",
+      "category": "retencao-recompra",
+      "objective": "retencao",
+      "angle": "Reativação",
+      "hookTemplate": "Faz tempo que você não abre {{produto}}. Mudou isso:",
+      "proofRequired": "mudanças reais"
+    },
+    {
+      "id": "retencao-recompra-10",
+      "category": "retencao-recompra",
+      "objective": "retencao",
+      "angle": "Indicação transparente",
+      "hookTemplate": "Indique e ganhe {{beneficio}}.",
+      "proofRequired": "programa real, regras claras"
+    }
+  ]
+}

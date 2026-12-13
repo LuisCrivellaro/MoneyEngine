@@ -1,20 +1,35 @@
 {
   "permissions": {
-    "additionalDirectories": [
-      "C:\\Users\\Pichau\\MoneyEngine Brain"
-    ],
     "allow": [
-      "Bash(node \"C:/Users/Pichau/MoneyEngine Brain/.brain/me-brain.mjs\" status)",
-      "Bash(node \"C:/Users/Pichau/MoneyEngine Brain/.brain/me-brain.mjs\" buscar *)",
-      "Bash(node \"C:/Users/Pichau/MoneyEngine Brain/.brain/me-brain.mjs\" validar)",
-      "Read(//c/Users/Pichau/MoneyEngine Brain/**)"
+      "Bash(npm run me -- status)",
+      "Bash(npm run me -- doctor*)",
+      "Bash(npm run me -- brain context)",
+      "Bash(npm run me -- brain search *)",
+      "Bash(npm run me -- brain recall *)",
+      "Bash(npm run me -- brain read *)",
+      "Bash(npm run me -- agents *)",
+      "Bash(npm run me -- workflows list)",
+      "Bash(npm run me -- tasks list*)",
+      "Bash(npm run me -- tasks show *)",
+      "Bash(npm run me -- approvals list)",
+      "Bash(npm run me -- ops status)",
+      "Bash(npm run me -- integrations status)",
+      "Bash(npm test)",
+      "Bash(npm run lint)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run build)",
+      "Bash(npm run check)"
     ],
     "deny": [
-      "Edit(//c/Users/Pichau/AI Brain/**)",
-      "Write(//c/Users/Pichau/AI Brain/**)",
-      "Read(//c/Users/Pichau/MoneyEngine Brain/.obsidian/workspace*.json)",
       "Read(./.env)",
-      "Read(./.env.*)"
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Bash(npm run me -- approvals approve*)",
+      "Bash(npm run me -- approvals reject*)",
+      "Bash(node packages/cli/src/main.ts approvals approve*)",
+      "Bash(node packages/cli/src/main.ts approvals reject*)"
     ]
   },
   "hooks": {
@@ -23,8 +38,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"C:/Users/Pichau/MoneyEngine Brain/.brain/me-brain.mjs\" status || echo \"MoneyEngine Brain INACESSIVEL em C:/Users/Pichau/MoneyEngine Brain: avise o usuario e nao finja ter consultado a memoria.\"",
-            "timeout": 15
+            "command": "node \"$CLAUDE_PROJECT_DIR/packages/cli/src/main.ts\" status || echo \"MoneyEngine: status indisponivel. Confira MONEYENGINE_BRAIN_PATH no .env (ver .env.example). Avise o usuario e nao finja ter consultado a memoria.\"",
+            "timeout": 20
           }
         ]
       }

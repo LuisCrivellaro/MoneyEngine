@@ -1,0 +1,42 @@
+{
+  "id": "customer-support",
+  "name": "Atendimento ao cliente",
+  "description": "Manter base de respostas, coletar feedback e transformar objeções em melhorias do produto.",
+  "status": "defined",
+  "params": ["produto"],
+  "steps": [
+    {
+      "key": "knowledge-base",
+      "agent": "customer-success",
+      "type": "support.answer_kb",
+      "title": "Montar base de respostas de {{produto}}",
+      "dependsOn": [],
+      "expectedResult": "Respostas para dúvidas frequentes e objeções",
+      "acceptanceCriteria": ["Sem dados pessoais de clientes no cofre"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "feedback",
+      "agent": "customer-success",
+      "type": "support.feedback",
+      "title": "Consolidar feedback de clientes de {{produto}}",
+      "dependsOn": [],
+      "expectedResult": "Resumo de feedback e objeções com frequência",
+      "acceptanceCriteria": ["Dados anonimizados"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "improvements",
+      "agent": "product-developer",
+      "type": "product.maintain",
+      "title": "Implementar melhorias priorizadas de {{produto}}",
+      "dependsOn": ["feedback"],
+      "expectedResult": "Melhorias entregues com testes",
+      "acceptanceCriteria": ["Cada melhoria ligada a um feedback registrado"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    }
+  ]
+}

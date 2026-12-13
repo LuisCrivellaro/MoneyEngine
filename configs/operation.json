@@ -1,0 +1,41 @@
+{
+  "$comment": "Limites operacionais do MoneyEngine. Sem segredos. Alterar exige decisão registrada (DECISIONS.md).",
+  "tasks": {
+    "defaultMaxAttempts": 3,
+    "maxAttemptsCap": 5,
+    "retryBackoffSeconds": [30, 120, 600],
+    "leaseSeconds": 900,
+    "handlerTimeoutSeconds": 600,
+    "maxDelegationDepth": 3,
+    "maxChildrenPerTask": 10,
+    "maxTasksCreatedPerDay": 200,
+    "maxGlobalConcurrency": 4
+  },
+  "approval": {
+    "sensitiveActions": [
+      "spend_money",
+      "publish",
+      "contact_customer",
+      "create_account",
+      "refund",
+      "change_budget",
+      "delete_data",
+      "send_email"
+    ],
+    "costApprovalThresholdCents": 0,
+    "approvers": ["luis"],
+    "emergencyPausers": ["orchestrator", "auditor"]
+  },
+  "finance": {
+    "baseCurrency": "BRL",
+    "defaultDailyAdBudgetCents": 0,
+    "defaultMaxLossCents": 0,
+    "defaultMaxCacCents": 0
+  },
+  "execution": {
+    "$comment": "Custo de IA dos agentes (USD, informado pelo executor). Proteção contra laço e gasto acidental de cota.",
+    "maxBudgetUsdPerTask": 1,
+    "dailyBudgetUsd": 5,
+    "maxRunsPerAgentPerDay": 20
+  }
+}

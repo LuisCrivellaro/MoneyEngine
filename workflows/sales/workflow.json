@@ -1,0 +1,53 @@
+{
+  "id": "sales",
+  "name": "Vendas e entrega",
+  "description": "Preparar checkout, entrega automática, controle de acesso e recuperação de carrinho de um produto.",
+  "status": "defined",
+  "params": ["produto"],
+  "steps": [
+    {
+      "key": "delivery",
+      "agent": "product-developer",
+      "type": "product.component",
+      "title": "Preparar entrega automática e controle de acesso de {{produto}}",
+      "dependsOn": [],
+      "expectedResult": "Mecanismo de entrega testado com eventos de compra simulados em ambiente de teste",
+      "acceptanceCriteria": ["Liberação e revogação de acesso testadas", "Reembolso revoga acesso"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "checkout-request",
+      "agent": "orchestrator",
+      "type": "ops.triage",
+      "title": "Solicitar ao Luis a configuração do checkout de {{produto}}",
+      "dependsOn": [],
+      "expectedResult": "Pedido de aprovação para criar produto/checkout na Hotmart",
+      "acceptanceCriteria": ["Aprovação humana antes de criar contas ou publicar"],
+      "sensitiveActions": ["create_account", "publish"],
+      "priority": "normal"
+    },
+    {
+      "key": "recovery",
+      "agent": "customer-success",
+      "type": "support.recovery_plan",
+      "title": "Planejar recuperação de carrinho de {{produto}}",
+      "dependsOn": [],
+      "expectedResult": "Plano de recuperação (mensagens e momentos) sem spam",
+      "acceptanceCriteria": ["Respeita opt-in", "Envio real só com aprovação"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "security",
+      "agent": "auditor",
+      "type": "audit.security",
+      "title": "Auditar segurança de pagamentos e entrega de {{produto}}",
+      "dependsOn": ["delivery"],
+      "expectedResult": "Achados sobre webhooks, segredos e controle de acesso",
+      "acceptanceCriteria": ["Assinatura de webhook verificada", "Nenhum segredo no repositório"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    }
+  ]
+}

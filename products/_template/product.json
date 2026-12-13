@@ -1,0 +1,37 @@
+{
+  "id": "__PRODUCT_ID__",
+  "name": "__PRODUCT_NAME__",
+  "status": "idea",
+  "format": null,
+  "markets": ["BR"],
+  "brand": {
+    "name": null,
+    "faceless": true,
+    "guideNote": null
+  },
+  "vault": {
+    "offerNote": null,
+    "researchNotes": [],
+    "validationNote": null,
+    "productNote": null,
+    "funnelNote": null
+  },
+  "commerce": {
+    "checkoutProvider": "hotmart",
+    "checkoutStatus": "pending",
+    "deliveryMode": null,
+    "offers": []
+  },
+  "tracking": {
+    "status": "pending",
+    "utmCampaignPrefix": "__PRODUCT_ID__"
+  },
+  "finance": {
+    "currency": "BRL",
+    "budgetDecisionNote": null
+  },
+  "approvals": {
+    "publishedBy": null,
+    "publishApprovalTaskId": null
+  }
+}

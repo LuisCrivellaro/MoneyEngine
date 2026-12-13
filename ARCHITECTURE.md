@@ -1,0 +1,72 @@
+# Arquitetura
+
+Estado: Etapa 02 (fundação). Decisões e alternativas descartadas em [DECISIONS.md](DECISIONS.md).
+
+## Visão em camadas
+
+```
+          Luis (aprovações, pausa, decisões)
+                     │
+            CLI `me` (packages/cli)  ←── futura central web (apps/command-center)
+                     │
+   ┌─────────────────┼──────────────────────────────┐
+   │ core            │ memory          finance      │ integrations
+   │ agentes         │ MoneyEngine     ledger       │ contratos + situação
+   │ fila (SQLite)   │ Brain           resumo       │ OpenBot (executor)
+   │ runner          │ (Obsidian)      orçamento    │ Hotmart, Supabase... (pendentes)
+   │ workflows       │                              │
+   └─────────────────┴──────────────────────────────┘
+                     │
+                  shared: erros, validação, segredos, escrita atômica, locks, config, logs
+```
+
+Regra de dependência: `shared` não depende de ninguém; `memory`, `finance` e `core` dependem só de `shared`; `integrations` depende de `shared` e dos tipos de `finance`; `cli` junta tudo. Produtos (`products/<slug>`) podem usar `packages/`, nunca outro produto.
+
+## Pacote único, módulos internos
+
+Um `package.json` só (`moneyengine`, privado). Os módulos ficam em `packages/<nome>/src` e se importam por caminho relativo com extensão `.ts`. O Node 24 executa TypeScript direto (remoção de tipos), então não há etapa de build para rodar; `npm run build` gera `dist/` só para verificar a compilação e para uso futuro em deploy. Quando algum módulo precisar de versão ou deploy próprio, ele vira workspace npm sem mudar o código.
+
+## Dados: onde cada coisa mora
+
+| Dado                                                                                                       | Fonte oficial                        | Hoje                               | Futuro                        |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------------ | ---------------------------------- | ----------------------------- |
+| Código, configs, docs técnicas, definições de agentes e workflows                                          | Git                                  | este repositório                   | igual                         |
+| Conhecimento operacional (pesquisas, ofertas, decisões, aprendizados, experimentos, checkpoints, handoffs) | MoneyEngine Brain                    | Markdown no cofre                  | igual                         |
+| Tarefas, eventos, aprovações, estado da operação                                                           | Banco                                | `data/moneyengine.db` (SQLite)     | Postgres/Supabase             |
+| Lançamentos financeiros                                                                                    | Banco                                | mesma base SQLite, tabela imutável | Postgres/Supabase             |
+| Segredos                                                                                                   | `.env` local / gerenciador de senhas | —                                  | secrets do provedor de deploy |
+
+Nada é duplicado: uma tarefa pode apontar para notas do cofre (`inputs`), um produto aponta para notas e tarefas (`product.json`), mas cada informação tem um único dono. Modelo de dados em [docs/data-model.md](docs/data-model.md).
+
+## Memória (packages/memory)
+
+`Vault` lê e escreve o cofre direto no sistema de arquivos (não precisa do Obsidian aberto). Escrita segura para vários agentes: lock por nota com arquivo `wx` em `.brain/locks/` (lock abandonado é tomado depois de 30 s), escrita atômica por temporário + rename, verificação otimista por hash, área de escrita por agente e bloqueio de segredos. O script do cofre (`.brain/me-brain.mjs`) segue o mesmo protocolo, então os dois convivem. Detalhes em [docs/memory-integration.md](docs/memory-integration.md).
+
+## Orquestração (packages/core)
+
+- **AgentRegistry**: carrega e valida `agents/*/agent.json`; cada tipo de tarefa tem um único agente dono; delegação só entre agentes declarados.
+- **TaskQueue** (SQLite, WAL, `BEGIN IMMEDIATE`): estados `awaiting_approval → pending → ready → running → succeeded | failed | cancelled | blocked`. Dependências, prioridade, idempotência, aprovação, lease com recuperação, tentativas com espera crescente, cancelamento e bloqueio em cascata, pausa global e histórico de eventos com segredos mascarados.
+- **runOnce**: um ciclo do runner. Recupera leases vencidos, respeita pausa, reserva tarefas só de agentes com executor registrado, executa em paralelo com tempo limite. Não existe laço infinito: quem chama (CLI, agendador, n8n) decide a frequência.
+- **Workflows**: `workflows/*/workflow.json` validados (agente e tipo compatíveis, dependências só para etapas anteriores, parâmetros declarados) e convertidos em tarefas por `planWorkflow`, de forma idempotente.
+
+Protocolo completo em [docs/task-protocol.md](docs/task-protocol.md).
+
+## Finanças (packages/finance)
+
+Valores em centavos inteiros. Ledger imutável com fonte obrigatória. `summarize` separa receita bruta, deduções (taxas, impostos, reembolsos, chargebacks), receita líquida, custos variáveis (anúncios, IA, suporte), margem de contribuição, custos fixos, lucro operacional e fluxo de caixa (por data de liquidação). `evaluateSpend` nunca aprova sozinho: no máximo devolve "precisa de aprovação". Detalhes em [docs/finance.md](docs/finance.md).
+
+## Integrações (packages/integrations)
+
+Contratos para checkout, entrega/área de membros, anúncios (leitura e escrita aprovada), e-mail e executor de agentes. `INTEGRATIONS` registra a situação real de cada uma; as não conectadas lançam `NotConnectedError` em vez de fingir sucesso. O executor OpenBot usa a CLI oficial do app (tarefa via stdin, códigos de saída mapeados). Comércio em [docs/commerce.md](docs/commerce.md); integrações em [docs/integrations.md](docs/integrations.md).
+
+## Produtos (products/)
+
+`products/_template` define o modelo: `product.json` (ciclo de vida, marca, links para o cofre, ofertas, checkout, rastreamento, aprovações), `src/`, `sales-page/`, `delivery/`, `docs/`. `me products new` copia o modelo. Isolamento: segredos, deploy e webhooks por produto. Detalhes em [docs/product-factory.md](docs/product-factory.md).
+
+## Execução de agentes
+
+Hoje: nenhum executor registrado, então nenhuma tarefa é executada. Opções preparadas: sessões do Claude Code usando a CLI e a skill do cofre; OpenBot via `OpenBotExecutor`; scripts determinísticos para tarefas sem IA. A Etapa 03 escolhe e liga o primeiro executor.
+
+## Segurança
+
+Ver [SECURITY.md](SECURITY.md).

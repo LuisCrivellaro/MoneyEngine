@@ -1,0 +1,64 @@
+{
+  "id": "creative-production",
+  "name": "Produção de criativos",
+  "description": "Criar ângulos, roteiros, imagens e vídeos originais para anúncios de um produto, sem rosto do Luis e com direitos de uso.",
+  "status": "defined",
+  "params": ["produto"],
+  "steps": [
+    {
+      "key": "angles",
+      "agent": "copywriter",
+      "type": "copy.ad",
+      "title": "Definir ângulos e hooks de anúncio para {{produto}}",
+      "dependsOn": [],
+      "expectedResult": "Lista de ângulos e hooks com hipótese de cada um",
+      "acceptanceCriteria": ["Ângulos baseados em dores registradas", "Sem promessa enganosa"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "scripts",
+      "agent": "creative-producer",
+      "type": "creative.script",
+      "title": "Roteirizar vídeos de {{produto}}",
+      "dependsOn": ["angles"],
+      "expectedResult": "Roteiros curtos por ângulo",
+      "acceptanceCriteria": ["Formato faceless ou demonstração"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "images",
+      "agent": "creative-producer",
+      "type": "creative.image",
+      "title": "Produzir imagens de anúncio de {{produto}}",
+      "dependsOn": ["angles"],
+      "expectedResult": "Imagens em 18 - Assets com licença registrada",
+      "acceptanceCriteria": ["Direitos de uso garantidos"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "videos",
+      "agent": "creative-producer",
+      "type": "creative.video",
+      "title": "Produzir vídeos de anúncio de {{produto}}",
+      "dependsOn": ["scripts"],
+      "expectedResult": "Vídeos prontos para teste",
+      "acceptanceCriteria": ["Sem imagem ou voz de pessoa real sem licença"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "compliance",
+      "agent": "auditor",
+      "type": "audit.compliance",
+      "title": "Revisar criativos de {{produto}}",
+      "dependsOn": ["images", "videos"],
+      "expectedResult": "Achados de conformidade por criativo",
+      "acceptanceCriteria": ["Políticas das plataformas de anúncio verificadas"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    }
+  ]
+}

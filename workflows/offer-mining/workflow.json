@@ -1,0 +1,38 @@
+{
+  "id": "offer-mining",
+  "name": "Mineração de ofertas",
+  "description": "Encontrar e triar ofertas digitais com sinais de demanda em um nicho e mercado.",
+  "status": "defined",
+  "params": ["nicho", "mercado"],
+  "steps": [
+    {
+      "key": "mine",
+      "agent": "offer-hunter",
+      "type": "offer.mine",
+      "title": "Minerar ofertas em {{nicho}} ({{mercado}})",
+      "dependsOn": [],
+      "expectedResult": "Notas de oferta no cofre com fonte, data e sinais de escala",
+      "acceptanceCriteria": [
+        "Cada oferta tem fonte e data de captura",
+        "Duplicatas verificadas no cofre antes de registrar",
+        "Nenhuma afirmação de lucro sem evidência"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "triage",
+      "agent": "offer-hunter",
+      "type": "offer.triage",
+      "title": "Triar ofertas mineradas em {{nicho}}",
+      "dependsOn": ["mine"],
+      "expectedResult": "Ofertas classificadas (descartar, observar, validar) e handoff ao Market Researcher",
+      "acceptanceCriteria": [
+        "Classificação justificada por oferta",
+        "Handoff criado para as ofertas enviadas à validação"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "financial-analysis",
+  "name": "Análise financeira",
+  "description": "Fechar o resultado de um período com receita, taxas, impostos, reembolsos, custos e lucro real.",
+  "status": "defined",
+  "params": ["periodo"],
+  "steps": [
+    {
+      "key": "report",
+      "agent": "financial-analyst",
+      "type": "finance.report",
+      "title": "Fechar relatório financeiro de {{periodo}}",
+      "dependsOn": [],
+      "expectedResult": "Relatório com receita bruta, deduções, custos e lucro operacional por moeda",
+      "acceptanceCriteria": [
+        "Números com fonte (exports das plataformas)",
+        "Faturamento não tratado como lucro"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "profitability",
+      "agent": "financial-analyst",
+      "type": "finance.profitability",
+      "title": "Analisar lucratividade por produto em {{periodo}}",
+      "dependsOn": ["report"],
+      "expectedResult": "Margem de contribuição, CAC, LTV e ROAS por produto",
+      "acceptanceCriteria": ["Produtos com prejuízo destacados"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "audit",
+      "agent": "auditor",
+      "type": "audit.quality",
+      "title": "Auditar os números de {{periodo}}",
+      "dependsOn": ["report"],
+      "expectedResult": "Conferência de fontes e cálculos",
+      "acceptanceCriteria": ["Divergências registradas como achados"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "summary",
+      "agent": "orchestrator",
+      "type": "ops.report",
+      "title": "Resumo executivo de {{periodo}} para o Luis",
+      "dependsOn": ["profitability", "audit"],
+      "expectedResult": "Resumo com decisões recomendadas",
+      "acceptanceCriteria": ["Recomendações ligadas aos números auditados"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    }
+  ]
+}

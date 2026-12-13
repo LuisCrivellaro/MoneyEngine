@@ -1,0 +1,77 @@
+{
+  "id": "market-validation",
+  "name": "Validação comercial",
+  "description": "Validar uma oferta com pesquisa, concorrência e viabilidade financeira antes de desenvolver qualquer produto.",
+  "status": "defined",
+  "params": ["oferta"],
+  "steps": [
+    {
+      "key": "research",
+      "agent": "market-researcher",
+      "type": "market.research",
+      "title": "Pesquisar mercado e público da oferta {{oferta}}",
+      "dependsOn": [],
+      "expectedResult": "Nota de pesquisa com público, dores, tamanho e fontes",
+      "acceptanceCriteria": [
+        "Fontes linkadas",
+        "Hipóteses marcadas como hipótese",
+        "Campo valida_ate preenchido"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "competitors",
+      "agent": "market-researcher",
+      "type": "competitor.analyze",
+      "title": "Analisar concorrentes da oferta {{oferta}}",
+      "dependsOn": [],
+      "expectedResult": "Notas de concorrente com preço, posicionamento e diferenciais",
+      "acceptanceCriteria": [
+        "Pelo menos os principais concorrentes registrados com fonte",
+        "Nada copiado de material protegido"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "validate",
+      "agent": "market-researcher",
+      "type": "offer.validate",
+      "title": "Validar a oferta {{oferta}} com critérios objetivos",
+      "dependsOn": ["research", "competitors"],
+      "expectedResult": "Nota de validação com critérios, pesos, evidências e recomendação",
+      "acceptanceCriteria": [
+        "Tabela de critérios preenchida com evidência",
+        "Recomendação aprovar, rejeitar ou testar mais"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "unit-economics",
+      "agent": "financial-analyst",
+      "type": "finance.budget_check",
+      "title": "Estimar viabilidade financeira da oferta {{oferta}}",
+      "dependsOn": ["validate"],
+      "expectedResult": "Projeção de margem de contribuição, CAC máximo e limite de prejuízo, marcada como hipótese",
+      "acceptanceCriteria": ["Projeções separadas de dados reais", "Faturamento não tratado como lucro"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "decision",
+      "agent": "orchestrator",
+      "type": "ops.triage",
+      "title": "Consolidar validação da oferta {{oferta}} para decisão do Luis",
+      "dependsOn": ["validate", "unit-economics"],
+      "expectedResult": "Nota de decisão proposta com recomendação e riscos",
+      "acceptanceCriteria": [
+        "Decisão registrada como proposta (decisor: Luis)",
+        "Links para pesquisa, validação e projeção"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    }
+  ]
+}

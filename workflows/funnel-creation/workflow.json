@@ -1,0 +1,64 @@
+{
+  "id": "funnel-creation",
+  "name": "Criação de funil",
+  "description": "Montar página de vendas, sequência de e-mails e ofertas complementares de um produto, com revisão de conformidade antes de qualquer publicação.",
+  "status": "defined",
+  "params": ["produto"],
+  "steps": [
+    {
+      "key": "sales-copy",
+      "agent": "copywriter",
+      "type": "copy.sales_page",
+      "title": "Escrever a página de vendas de {{produto}}",
+      "dependsOn": [],
+      "expectedResult": "Copy da página com promessa cumprível, sem depoimentos inventados",
+      "acceptanceCriteria": ["Sem prova social falsa ou escassez falsa", "Promessas verificáveis"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "page-design",
+      "agent": "designer",
+      "type": "design.ui",
+      "title": "Desenhar a página de vendas de {{produto}}",
+      "dependsOn": ["sales-copy"],
+      "expectedResult": "Layout da página pronto para implementação",
+      "acceptanceCriteria": ["Versão mobile considerada"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "emails",
+      "agent": "copywriter",
+      "type": "copy.email",
+      "title": "Escrever e-mails do funil de {{produto}}",
+      "dependsOn": [],
+      "expectedResult": "Sequência de e-mails (boas-vindas, recuperação, pós-venda)",
+      "acceptanceCriteria": ["Opt-in e descadastro previstos (LGPD)"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "compliance",
+      "agent": "auditor",
+      "type": "audit.compliance",
+      "title": "Revisar conformidade do funil de {{produto}}",
+      "dependsOn": ["page-design", "emails"],
+      "expectedResult": "Nota de auditoria de honestidade comercial e políticas das plataformas",
+      "acceptanceCriteria": ["Nenhuma alegação enganosa", "Políticas Hotmart/anúncios consideradas"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "publish-request",
+      "agent": "orchestrator",
+      "type": "ops.triage",
+      "title": "Solicitar ao Luis a publicação do funil de {{produto}}",
+      "dependsOn": ["compliance"],
+      "expectedResult": "Pedido de aprovação com links para copy, layout e auditoria",
+      "acceptanceCriteria": ["Aprovação humana registrada antes de publicar"],
+      "sensitiveActions": ["publish"],
+      "priority": "normal"
+    }
+  ]
+}

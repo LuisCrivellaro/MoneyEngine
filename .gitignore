@@ -1,10 +1,25 @@
-# Segredos e configurações locais
+# Segredos e configurações locais (nunca versionar)
 .env
 .env.*
 !.env.example
 .claude/settings.local.json
+*.pem
+*.key
+secrets/
+
+# Dados locais de execução (fila de tarefas, ledger, logs)
+data/
+logs/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Build e dependências
+node_modules/
+dist/
+coverage/
 
 # Sistema
 .DS_Store
 Thumbs.db
-node_modules/

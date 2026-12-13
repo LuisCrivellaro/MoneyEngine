@@ -1,0 +1,130 @@
+# Decisões de arquitetura
+
+Formato: contexto, decisão, motivo, alternativas, consequência. Mais recente primeiro dentro de cada etapa. Decisões operacionais (de negócio) ficam no MoneyEngine Brain, em `13 - Collective Memory/Decisoes`.
+
+## Etapa 02 (2026-12-13)
+
+### D-001. Pacote único com módulos internos, sem monorepo
+
+- **Contexto:** a referência sugeria várias apps e pacotes. Só existe código de fundação, sem produto.
+- **Decisão:** um `package.json`; módulos em `packages/<nome>/src`; imports relativos com `.ts`.
+- **Motivo:** zero configuração de workspaces, um `npm install`, refatoração simples. Evita apps vazias.
+- **Alternativas:** npm workspaces (adiado até um módulo precisar de deploy próprio); pnpm/turborepo (ferramentas extras sem ganho agora).
+- **Consequência:** separar um módulo depois é mover a pasta e criar um `package.json`.
+
+### D-002. TypeScript executado direto pelo Node 24, sem dependência de produção
+
+- **Decisão:** Node 24 (remoção nativa de tipos), `tsc` só para typecheck e build de verificação. Dependências só de desenvolvimento: `typescript`, `@types/node`, `@biomejs/biome`.
+- **Motivo:** menos superfície de ataque e manutenção; nada para instalar além do Node.
+- **Alternativas:** tsx/ts-node (dependência a mais), Bun/Deno (não instalados; menos padrão para as ferramentas).
+- **Consequência:** só sintaxe TypeScript "apagável" (`erasableSyntaxOnly`): sem enums e sem parameter properties.
+
+### D-003. SQLite embutido (`node:sqlite`) para fila e ledger locais
+
+- **Decisão:** `data/moneyengine.db` com WAL, `busy_timeout` e transações `BEGIN IMMEDIATE`; migrações por `user_version`.
+- **Motivo:** transações reais e concorrência entre processos sem servidor, sem conta e sem custo. SQL portável para Postgres.
+- **Alternativas:** JSON em arquivos (sem transações), Supabase já (exige conta: proibido nesta etapa), Redis/BullMQ (servidor e dependências).
+- **Consequência:** operação limitada a uma máquina até a migração para Postgres/Supabase (planejada).
+
+### D-004. Obsidian é a memória operacional; Git e banco não duplicam o cofre
+
+- **Decisão:** GitHub = código, configuração e documentação técnica; MoneyEngine Brain = conhecimento operacional; banco = dados transacionais e financeiros.
+- **Motivo:** cada informação com um dono; pessoas e agentes leem o cofre em Markdown.
+- **Consequência:** tarefas e produtos guardam referências a notas, não cópias.
+
+### D-005. Escrita concorrente no cofre por lock de arquivo + escrita atômica + hash otimista
+
+- **Decisão:** lock `.brain/locks/<sha1(caminho)>.lock` criado com `wx` (abandonado após 30 s), temporário + rename, `expectedHash` opcional, nunca sobrescrever nota existente. O script do cofre adota o mesmo protocolo.
+- **Motivo:** funciona entre processos e ferramentas diferentes (CLI, script, agentes) sem servidor.
+- **Alternativas:** banco para o cofre (perderia a legibilidade), Obsidian CLI (exige o app aberto), git no cofre (conflitos de merge para agentes).
+- **Consequência:** edições manuais no Obsidian não usam o lock; o hash otimista detecta a mudança e a escrita falha em vez de sobrescrever.
+
+### D-006. Fila com aprovação humana e proteções anti-loop no próprio banco
+
+- **Decisão:** status `awaiting_approval` para ações sensíveis e custo estimado > 0 (limite configurável, hoje 0); só aprovadores humanos (`luis`) aprovam, pausam, retomam e reenfileiram. Limites: profundidade de delegação 3, 10 subtarefas por tarefa, 200 tarefas por dia, 3 tentativas (máx. 5), espera 30 s/2 min/10 min, lease 15 min, concorrência global 4.
+- **Motivo:** gasto e publicação nunca dependem de um agente; laços de agentes são cortados por construção (dependência só para tarefa existente; subtarefa exige mãe).
+- **Consequência:** a operação é mais lenta onde envolve dinheiro, por escolha.
+
+### D-007. Runner sem laço próprio e sem simulação
+
+- **Decisão:** `runOnce` executa um ciclo; só reserva tarefas de agentes com executor real registrado.
+- **Motivo:** evita gasto de tokens em laço e "agentes trabalhando" de mentira.
+- **Consequência:** a Etapa 03 precisa ligar um executor (Claude Code, OpenBot ou script) e um agendador.
+
+### D-008. Definição dos agentes em JSON versionado, validada por código
+
+- **Decisão:** `agents/<id>/agent.json` como fonte única; perfis no cofre são a visão operacional e apontam para o JSON.
+- **Motivo:** validação automática (permissões, delegação, tipos de tarefa) e sem duplicar regras.
+- **Alternativa:** subagentes `.claude/agents/*.md` para cada um agora (adiado: prompts completos são da Etapa 03; serão gerados a partir do JSON para não duplicar).
+
+### D-009. Central de comando = CLI por enquanto
+
+- **Decisão:** `me` (packages/cli). Interface web documentada em `apps/command-center/README.md`, sem código.
+- **Motivo:** o pedido proíbe painéis decorativos e dados falsos; não há dados reais para mostrar.
+- **Consequência:** quando houver dados, a web lê o mesmo banco; stack provável Next.js + Tailwind + shadcn/ui.
+
+### D-010. Hotmart para checkout e área de membros; Cloudflare para páginas e webhooks
+
+- **Decisão (planejada, nada conectado):** Hotmart cobre Pix, cartão, boleto, assinaturas, order bump, upsell, afiliados, reembolso e área de membros. Cloudflare Pages/Workers para páginas de vendas e receptor de webhooks.
+- **Motivo:** não construir pagamento nem área de membros; planos gratuitos; mercado brasileiro.
+- **Consequência:** dependência de política da Hotmart; contratos neutros (`CheckoutProvider`, `DeliveryProvider`) permitem trocar.
+
+### D-011. Biome para lint/format; `node:test` para testes
+
+- **Motivo:** uma ferramenta para lint e formatação; test runner embutido. Menos dependências.
+
+### D-012. Caminhos pessoais fora do repositório
+
+- **Decisão:** caminhos locais em `.env` (`MONEYENGINE_BRAIN_PATH`, `OPENBOT_CLI_PATH`) e `.claude/settings.local.json`; `.claude/settings.json` usa `$CLAUDE_PROJECT_DIR`. Um teste falha se aparecer caminho de usuário ou segredo em arquivo versionado.
+- **Motivo:** pedido explícito; repositório portátil entre máquinas.
+
+### D-013. Avaliadas e adiadas
+
+| Tecnologia                          | Situação         | Motivo                                                                          |
+| ----------------------------------- | ---------------- | ------------------------------------------------------------------------------- |
+| Next.js, React, Tailwind, shadcn/ui | adiado           | sem interface real nesta etapa; serão usados na central web e páginas de vendas |
+| Python                              | não usado        | nenhuma necessidade atual; uv disponível se surgir (ex.: análise de dados)      |
+| Supabase/Postgres                   | planejado        | exige conta; migração quando houver vendas ou várias máquinas                   |
+| Cloudflare                          | planejado        | exige conta; primeira página de vendas                                          |
+| n8n                                 | opcional         | só se uma automação for mais simples nele que em código                         |
+| Claude Cowork                       | compatível       | lê o cofre e o repositório; sem configuração específica                         |
+| OpenBot                             | adaptador pronto | app fechado no teste; depende de "Local scripts" ligado por agente              |
+
+## Etapa 03 (2026-12-13)
+
+### D-014. Subagentes nativos gerados de uma fonte única
+
+- **Decisão:** cada agente vive em `agents/<id>/agent.json` + `prompt.md`. `me agents sync` gera `.claude/agents/<id>.md` (frontmatter `tools`, `model`, `effort`, `maxTurns`, `skills`, hook `PreToolUse`); `me openbot setup` gera o AGENTS.md do OpenBot. Um teste falha se o gerado estiver desatualizado.
+- **Motivo:** regras em um só lugar; Claude Code e OpenBot recebem o mesmo agente.
+- **Alternativas recusadas:** Agent Teams (experimental, uma instância completa por colega, custo cresce linearmente, recomendado para 3 a 5 colegas, não para 12 papéis); Agent SDK próprio (duplicaria o que OpenBot e Claude Code já fazem).
+
+### D-015. Fila como registro oficial; OpenBot como executor principal
+
+- **Decisão:** delegação, aprovações, limites e custo ficam na fila do MoneyEngine. O OpenBot executa os agentes, mostra o trabalho, roda rotinas e pede aprovação de comandos no app. `me run --executor openbot|claude-code` faz a ponte. Agentes não delegam pelo `send_message` do OpenBot.
+- **Motivo:** o OpenBot não tem teto de custo, idempotência em rotinas nem criação de agentes por API; a fila já garante aprovação, anti-loop e histórico. Assim não há dois orquestradores.
+- **Consequência:** os agentes precisam ser criados no app pelo Luis (limitação do OpenBot 0.72).
+
+### D-016. Modelo por agente conforme o custo do erro
+
+- **Decisão:** Haiku no Customer Success; Opus no Product Developer e no Auditor; Sonnet nos demais. Esforço e `maxTurns` por agente.
+- **Motivo:** economia sem perder qualidade onde erro custa caro (código e auditoria).
+
+### D-017. Guarda de ferramentas e execução sem modo irrestrito
+
+- **Decisão:** hook `PreToolUse` por subagente (`packages/cli/src/guard.ts`) e, no modo headless, `--allowedTools` derivado da definição com `--permission-prompts none`. Bash só por prefixo liberado, sem encadear; comandos do Luis (aprovar, retomar, reenfileirar), git que altera histórico e instalação de pacotes são negados; escrita só em `repoWrite`.
+- **Motivo:** pedido explícito de não habilitar permissões irrestritas; defesa contra instrução vinda de conteúdo externo.
+
+### D-018. Aprovação depois das dependências; pausa de emergência por agentes
+
+- **Decisão:** tarefa que exige aprovação fica `pending` até as dependências terminarem e só então vai para `awaiting_approval`. Orchestrator e Auditor podem pausar a operação; só o Luis retoma.
+- **Motivo:** o Luis decide com o resultado em mãos; risco grave pode ser contido sem esperar.
+
+### D-019. Tetos de custo de IA e devolução no limite de uso
+
+- **Decisão:** `configs/operation.json` → `execution`: US$ 1 por tarefa, US$ 5 por dia, 20 execuções por agente por dia. Custo informado pelo executor é registrado por execução; custo não informado aparece como desconhecido. Limite de uso da conta do provedor devolve a tarefa à fila sem gastar tentativa e encerra o ciclo.
+- **Motivo:** proteção contra laço e consumo acidental; achado real do teste (conta no limite de 5 horas).
+
+### D-020. Política financeira em rascunho até o Luis aprovar
+
+- **Decisão:** `configs/finance-policy.json` com orçamento diário e mensal, limite de prejuízo, CAC máximo, reserva de caixa e capital de giro, tudo zero e `status: draft`. Rascunho bloqueia qualquer gasto; mesmo aprovada, a checagem só chega a "precisa de aprovação do Luis".
+- **Motivo:** nenhum gasto sem decisão explícita; valores dependem de dados que ainda não existem.

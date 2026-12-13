@@ -1,0 +1,67 @@
+{
+  "id": "campaign-management",
+  "name": "Gestão de campanha",
+  "description": "Planejar, aprovar e analisar campanhas pagas com orçamento e limite de prejuízo definidos pelo Luis.",
+  "status": "defined",
+  "params": ["produto", "plataforma"],
+  "steps": [
+    {
+      "key": "plan",
+      "agent": "traffic-manager",
+      "type": "ads.plan",
+      "title": "Planejar campanha de {{produto}} em {{plataforma}}",
+      "dependsOn": [],
+      "expectedResult": "Plano com públicos, criativos, eventos de conversão e métricas",
+      "acceptanceCriteria": ["Tracking definido antes de gastar"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "budget",
+      "agent": "traffic-manager",
+      "type": "ads.propose_budget",
+      "title": "Propor orçamento da campanha de {{produto}}",
+      "dependsOn": ["plan"],
+      "expectedResult": "Proposta de orçamento diário, CPA máximo e limite de prejuízo",
+      "acceptanceCriteria": ["Proposta apenas; nenhum gasto executado"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "finance-check",
+      "agent": "financial-analyst",
+      "type": "finance.budget_check",
+      "title": "Checar orçamento proposto para {{produto}}",
+      "dependsOn": ["budget"],
+      "expectedResult": "Parecer sobre CAC máximo e limite de prejuízo frente à margem",
+      "acceptanceCriteria": ["Cálculo com margem de contribuição, não com faturamento"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "launch-request",
+      "agent": "orchestrator",
+      "type": "ops.triage",
+      "title": "Solicitar ao Luis a ativação da campanha de {{produto}}",
+      "dependsOn": ["finance-check"],
+      "expectedResult": "Pedido de aprovação de gasto com valores e limites",
+      "acceptanceCriteria": ["Aprovação humana registrada antes de qualquer gasto"],
+      "sensitiveActions": ["spend_money", "change_budget", "publish"],
+      "priority": "normal"
+    },
+    {
+      "key": "analyze",
+      "agent": "traffic-manager",
+      "type": "ads.analyze",
+      "title": "Analisar resultados da campanha de {{produto}}",
+      "dependsOn": ["launch-request"],
+      "expectedResult": "Análise com ROAS, CPA e recomendação baseada em dados reais",
+      "acceptanceCriteria": [
+        "Métricas com fonte da plataforma",
+        "Recomendação de pausar ao atingir o limite de prejuízo"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    }
+  ]
+}

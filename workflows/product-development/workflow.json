@@ -1,0 +1,57 @@
+{
+  "id": "product-development",
+  "name": "Desenvolvimento de produto",
+  "description": "Construir um produto original a partir de uma oferta validada, reaproveitando componentes.",
+  "status": "defined",
+  "params": ["produto"],
+  "steps": [
+    {
+      "key": "brand",
+      "agent": "designer",
+      "type": "design.brand",
+      "title": "Definir identidade do produto {{produto}}",
+      "dependsOn": [],
+      "expectedResult": "Guia de marca (nome, cores, tipografia) com ativos licenciados",
+      "acceptanceCriteria": ["Ativos com licença registrada", "Marca própria, sem rosto do Luis"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "build",
+      "agent": "product-developer",
+      "type": "product.build",
+      "title": "Desenvolver o produto {{produto}}",
+      "dependsOn": ["brand"],
+      "expectedResult": "Código em products/<slug> com testes e documentação",
+      "acceptanceCriteria": [
+        "Testes passando",
+        "Nenhum segredo no código",
+        "Componentes reutilizáveis extraídos quando fizer sentido"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "ui",
+      "agent": "designer",
+      "type": "design.ui",
+      "title": "Desenhar a interface do produto {{produto}}",
+      "dependsOn": ["brand"],
+      "expectedResult": "Telas e fluxos aprovados para implementação",
+      "acceptanceCriteria": ["Fluxo principal coberto", "Acessibilidade básica considerada"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "quality",
+      "agent": "auditor",
+      "type": "audit.quality",
+      "title": "Auditar qualidade e segurança do produto {{produto}}",
+      "dependsOn": ["build", "ui"],
+      "expectedResult": "Nota de auditoria com achados e severidade",
+      "acceptanceCriteria": ["Checklist de segurança executado", "Achados críticos resolvidos ou com alerta"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    }
+  ]
+}

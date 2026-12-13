@@ -1,0 +1,56 @@
+{
+  "id": "organic-growth",
+  "name": "Crescimento orgânico",
+  "description": "Planejar e produzir conteúdo orgânico (SEO, redes sociais, comunidades) para um produto, com publicação só após aprovação.",
+  "status": "defined",
+  "params": ["produto"],
+  "steps": [
+    {
+      "key": "plan",
+      "agent": "organic-growth",
+      "type": "organic.plan",
+      "title": "Planejar canais e pautas orgânicas de {{produto}}",
+      "dependsOn": [],
+      "expectedResult": "Plano com canais, pautas, palavras-chave e frequência",
+      "acceptanceCriteria": [
+        "Canais escolhidos com justificativa",
+        "Sem compra de seguidores ou engajamento artificial"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "content",
+      "agent": "organic-growth",
+      "type": "organic.content",
+      "title": "Produzir lote de conteúdo orgânico de {{produto}}",
+      "dependsOn": ["plan"],
+      "expectedResult": "Lote de conteúdos prontos para revisão",
+      "acceptanceCriteria": ["Conteúdo original", "Fontes citadas quando houver dados"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "compliance",
+      "agent": "auditor",
+      "type": "audit.compliance",
+      "title": "Revisar conteúdo orgânico de {{produto}}",
+      "dependsOn": ["content"],
+      "expectedResult": "Achados de conformidade e honestidade comercial",
+      "acceptanceCriteria": ["Nenhuma alegação enganosa", "Regras das plataformas consideradas"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "publish-request",
+      "agent": "orchestrator",
+      "type": "ops.triage",
+      "title": "Solicitar ao Luis a publicação do conteúdo de {{produto}}",
+      "dependsOn": ["compliance"],
+      "expectedResult": "Pedido de aprovação com o lote revisado",
+      "acceptanceCriteria": ["Aprovação humana registrada antes de publicar"],
+      "sensitiveActions": ["publish"],
+      "priority": "normal"
+    }
+  ]
+}

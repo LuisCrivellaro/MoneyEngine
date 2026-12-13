@@ -1,0 +1,581 @@
+#!/usr/bin/env node
+/**
+ * `me`: linha de comando do MoneyEngine (central de comando atual, sem interface web).
+ * Uso: npm run me -- <comando>   ou   node packages/cli/src/main.ts <comando>
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  AgentRegistry,
+  loadWorkflows,
+  PRIORITIES,
+  planWorkflow,
+  TASK_STATUSES,
+  TaskQueue,
+} from '../../core/src/index.ts';
+import { CURRENCIES, formatMoney, LedgerStore, summarize } from '../../finance/src/index.ts';
+import { INTEGRATIONS, OpenBotExecutor } from '../../integrations/src/index.ts';
+import { NOTE_TYPE_NAMES, type NoteType, Vault, type VaultActor } from '../../memory/src/index.ts';
+import {
+  createLogger,
+  type FmValueLike,
+  findSecrets,
+  loadConfig,
+  MoneyEngineError,
+  oneOf,
+  slug,
+  ValidationError,
+} from './support.ts';
+import {
+  agentsSync,
+  executorFor,
+  finance,
+  openbot,
+  report,
+  run,
+  type TeamContext,
+  tasksProtocol,
+} from './team.ts';
+
+interface Args {
+  pos: string[];
+  flags: Record<string, string | true>;
+  multi: Record<string, string[]>;
+}
+
+function parseArgs(argv: string[]): Args {
+  const pos: string[] = [];
+  const flags: Record<string, string | true> = {};
+  const multi: Record<string, string[]> = {};
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i] as string;
+    if (a.startsWith('--')) {
+      const key = a.slice(2);
+      const next = argv[i + 1];
+      if (next !== undefined && !next.startsWith('--')) {
+        i++;
+        flags[key] = next;
+        multi[key] = [...(multi[key] ?? []), next];
+      } else flags[key] = true;
+    } else pos.push(a);
+  }
+  return { pos, flags, multi };
+}
+
+const flag = (a: Args, k: string): string | undefined =>
+  typeof a.flags[k] === 'string' ? (a.flags[k] as string) : undefined;
+const need = (a: Args, k: string): string => {
+  const v = flag(a, k);
+  if (!v) throw new ValidationError(`Parâmetro obrigatório: --${k}`);
+  return v;
+};
+/** Escreve uma linha e devolve 0 (código de saída de sucesso). */
+const out = (s = ''): 0 => {
+  process.stdout.write(`${s}\n`);
+  return 0;
+};
+const json = (v: unknown): 0 => out(JSON.stringify(v, null, 2));
+
+const config = loadConfig();
+const VERSION = JSON.parse(fs.readFileSync(path.join(config.rootDir, 'package.json'), 'utf8'))
+  .version as string;
+const logger = createLogger('cli', { logDir: config.logDir });
+const dbPath = path.join(config.dataDir, 'moneyengine.db');
+
+function agents() {
+  return AgentRegistry.load(config.rootDir);
+}
+function queue() {
+  return new TaskQueue({ dbPath, agents: agents(), limits: config.limits, logger });
+}
+function vault(agentId?: string): Vault {
+  if (!config.brainPath) throw new ValidationError('MONEYENGINE_BRAIN_PATH não definido no .env');
+  const base = new Vault({ root: config.brainPath });
+  if (!agentId) return base;
+  const actor: VaultActor =
+    agentId === 'luis'
+      ? { id: 'luis', writeScopes: 'all' }
+      : (() => {
+          const def = agents().get(agentId);
+          return { id: def.id, name: def.name, writeScopes: def.permissions.vaultWrite };
+        })();
+  return base.as(actor);
+}
+
+const team: TeamContext = {
+  config,
+  agents,
+  queue,
+  ledger: () => new LedgerStore(dbPath),
+  vault,
+  out,
+};
+
+function parsePairs(pairs: string[]): Record<string, FmValueLike> {
+  const o: Record<string, FmValueLike> = {};
+  for (const p of pairs) {
+    const i = p.indexOf('=');
+    if (i < 1) throw new ValidationError(`Par inválido (use chave=valor): ${p}`);
+    const k = p.slice(0, i);
+    const v = p.slice(i + 1);
+    o[k] =
+      v === ''
+        ? null
+        : v === 'true'
+          ? true
+          : v === 'false'
+            ? false
+            : /^-?\d+(\.\d+)?$/.test(v)
+              ? Number(v)
+              : v;
+  }
+  return o;
+}
+
+const HELP = `MoneyEngine ${VERSION} — Discover. Build. Sell. Scale.
+
+  me status                                   Estado geral (cofre, fila, aprovações, pausa)
+  me doctor [--strict]                        Verifica ambiente e configuração
+
+  me brain context                            Estado atual e fase (CHECKPOINT/MASTER_CONTEXT)
+  me brain search "termos" [--type T] [--limit N]
+  me brain recall "tema"                      Decisões, aprendizados, erros e estratégias sobre o tema
+  me brain read <nota>
+  me brain new <tipo> "Título" [--agent ID]   Cria nota pelo template, na pasta certa
+  me brain set <nota> chave=valor ... [--agent ID]
+  me brain checkpoint --summary "..." [--tool claude-code] [--agent ID] [--detail "..."] [--state "linha" ...]
+
+  me agents list | show <id> [--prompt]
+  me agents sync [--check]                    Gera .claude/agents/<id>.md a partir de agents/<id>/
+  me tasks add --agent ID --type T --title "..." [--objective "..."] [--criteria "..." ...] [--expected "..."]
+               [--param chave=valor ...] [--product P] [--priority low|normal|high|urgent]
+               [--depends id,id] [--sensitive publish,...] [--cost CENTAVOS] [--approval] [--key IDEMPOTENCIA]
+  me tasks list [--status S] [--agent ID] [--json]
+  me tasks show <id> [--json]
+  me tasks next --agent ID [--claim] [--json]  Próxima tarefa pronta; --claim reserva e mostra a mensagem
+  me tasks delegate --from ID --parent TASK --to ID --type T --title "..." --objective "..." --criteria "..." ...
+               [--context "..."] [--evidence "..." ...] [--files "..." ...] [--constraints "..." ...]
+               [--expected "..."] [--depends id,id] [--product P] [--sensitive publish,...]
+  me tasks message <id> --from ID --to ID|luis --status in_progress|blocked|needs_approval|done|partial --next "..."
+               [--blockers "..." ...] [--evidence "..." ...] [--text "..."]
+  me tasks complete <id> --worker W --result '<json>' | --result-file F
+  me tasks fail <id> --worker W --error "..." [--no-retry]
+  me tasks cancel <id> --reason "..." [--by luis]
+  me tasks requeue <id> --by luis --reason "..."
+  me tasks recover                            Recupera tarefas de workers que caíram
+  me approvals list
+  me approvals approve|reject <taskId> --by luis [--note "..."]
+  me ops status | pause --by luis|orchestrator|auditor --reason "..." | resume --by luis
+  me report [--since AAAA-MM-DD] [--save]     Relatório consolidado (fila, aprovações, execuções, custo)
+  me run --executor claude-code|openbot [--agent ID,ID] [--limit N] [--parallel] [--timeout-min M]
+  me openbot status | setup | install [--apply]
+  me workflows list | plan <id> --param chave=valor ... [--product P]
+  me products new <slug> --name "Nome"
+  me integrations status [--probe]
+  me finance summary --from AAAA-MM-DD --to AAAA-MM-DD [--currency BRL]
+  me finance policy show
+  me finance max-cac --price C [--platform-fee-bps N] [--platform-fixed C] [--tax-bps N] [--refund-bps N]
+               [--infra C] [--support C] [--ai C] [--margin-bps N] [--json]
+  me finance check-spend --amount C [--spent-today C] [--spent-month C] [--profit C] [--cac C] [--cash C]
+  me finance reconcile --from AAAA-MM-DD --to AAAA-MM-DD --external-file export.json
+`;
+
+async function main(argv: string[]): Promise<number> {
+  const a = parseArgs(argv);
+  const [cmd, sub, ...rest] = a.pos;
+  if (a.flags.version || cmd === 'version') return out(VERSION);
+  if (!cmd || cmd === 'help' || a.flags.help) return out(HELP);
+
+  switch (cmd) {
+    case 'status': {
+      const lines: string[] = [];
+      try {
+        const v = vault();
+        const ctx = v.context();
+        lines.push(`MoneyEngine Brain: acessível (${v.root})`);
+        for (const l of ctx.checkpointState.slice(0, 7)) lines.push(`  ${l.replace(/\*\*/g, '')}`);
+      } catch (err) {
+        lines.push(
+          `MoneyEngine Brain INACESSÍVEL: ${(err as Error).message}. Avise o usuário; não finja ter consultado a memória.`,
+        );
+      }
+      const q = queue();
+      const st = q.stats();
+      const pause = q.pauseState();
+      const pending = q.approvals({ pendingOnly: true }).length;
+      lines.push(
+        `Fila: ${
+          Object.entries(st)
+            .filter(([, n]) => n > 0)
+            .map(([s, n]) => `${s}=${n}`)
+            .join(' ') || 'vazia'
+        } | Aprovações pendentes: ${pending} | Operação: ${pause.paused ? `PAUSADA (${pause.reason})` : 'ativa'}`,
+      );
+      lines.push(
+        'Protocolo: CLAUDE.md do repo + skill moneyengine-brain. Buscar no cofre antes de criar; registrar ao terminar.',
+      );
+      q.close();
+      out(lines.join('\n'));
+      return 0;
+    }
+
+    case 'doctor': {
+      const checks: [string, boolean, string][] = [];
+      const major = Number(process.versions.node.split('.')[0]);
+      checks.push(['Node >= 24', major >= 24, process.versions.node]);
+      checks.push(['configs/operation.json', true, 'válido']);
+      try {
+        const r = agents();
+        checks.push(['Agentes', r.list().length === 12, `${r.list().length} definidos`]);
+        const w = loadWorkflows(config.rootDir, r);
+        checks.push(['Workflows', w.length > 0, `${w.length} definidos`]);
+      } catch (err) {
+        checks.push(['Agentes/Workflows', false, (err as Error).message]);
+      }
+      try {
+        const v = vault();
+        checks.push(['MoneyEngine Brain', true, v.root]);
+      } catch (err) {
+        checks.push(['MoneyEngine Brain', false, (err as Error).message]);
+      }
+      try {
+        const q = queue();
+        checks.push(['Banco local (SQLite)', true, dbPath]);
+        q.close();
+      } catch (err) {
+        checks.push(['Banco local (SQLite)', false, (err as Error).message]);
+      }
+      const envFile = path.join(config.rootDir, '.env');
+      if (fs.existsSync(envFile)) {
+        const secrets = findSecrets(fs.readFileSync(envFile, 'utf8'));
+        checks.push([
+          '.env fora do Git',
+          true,
+          secrets.length ? `${secrets.length} segredo(s) local(is) — ok, .env é ignorado` : 'sem segredos',
+        ]);
+      }
+      for (const [name, ok, detail] of checks) out(`${ok ? 'OK  ' : 'FALHA'} ${name}: ${detail}`);
+      const failed = checks.filter((c) => !c[1]).length;
+      return failed && a.flags.strict ? 1 : 0;
+    }
+
+    case 'brain': {
+      const actorId = flag(a, 'agent');
+      switch (sub) {
+        case 'context': {
+          const c = vault().context();
+          out('Estado atual:');
+          for (const l of c.checkpointState) out(`  ${l}`);
+          out('Fase:');
+          for (const l of c.phase) out(`  ${l}`);
+          return 0;
+        }
+        case 'search': {
+          const q = rest.join(' ');
+          const hits = vault().search(q, { type: flag(a, 'type'), limit: Number(flag(a, 'limit') ?? 10) });
+          if (!hits.length) return out('Nada encontrado.');
+          for (const h of hits)
+            out(
+              `${h.path}  [${[h.type, h.status, h.evidence].filter(Boolean).join('/')}]${h.snippet ? `\n    ${h.snippet}` : ''}`,
+            );
+          return 0;
+        }
+        case 'recall': {
+          const r = vault().recall(rest.join(' '));
+          const label: Record<string, string> = {
+            decisions: 'Decisões',
+            learnings: 'Aprendizados',
+            errors: 'Erros',
+            experiments: 'Experimentos',
+            winningStrategies: 'Estratégias vencedoras',
+            failedStrategies: 'Estratégias fracassadas',
+          };
+          for (const [k, hits] of Object.entries(r)) {
+            out(`${label[k]}: ${hits.length ? '' : 'nenhum registro'}`);
+            for (const h of hits) out(`  - ${h.path} [${h.status ?? ''}/${h.evidence ?? ''}]`);
+          }
+          return 0;
+        }
+        case 'read': {
+          const n = vault().read(rest.join(' '));
+          out(n.raw);
+          return 0;
+        }
+        case 'new': {
+          const [type, ...title] = rest;
+          const t = oneOf(type, 'tipo', NOTE_TYPE_NAMES) as NoteType;
+          const note = await vault(actorId).createNote(t, title.join(' '));
+          out(`Criada: ${note.path}`);
+          return 0;
+        }
+        case 'set': {
+          const [note, ...pairs] = rest;
+          if (!note) throw new ValidationError('Informe a nota');
+          const r = await vault(actorId).updateNote(note, { set: parsePairs(pairs) });
+          out(`Atualizada: ${r.path}`);
+          return 0;
+        }
+        case 'checkpoint': {
+          const r = await vault(actorId).recordCheckpoint({
+            tool: flag(a, 'tool') ?? 'claude-code',
+            agent: actorId && actorId !== 'luis' ? agents().get(actorId).name : (actorId ?? 'Orchestrator'),
+            summary: need(a, 'summary'),
+            detail: flag(a, 'detail'),
+            state: a.multi.state,
+          });
+          out(`Checkpoint registrado em ${r.path}`);
+          return 0;
+        }
+      }
+      break;
+    }
+
+    case 'agents': {
+      if (sub === 'sync') return agentsSync(team, a);
+      const r = agents();
+      if (sub === 'show') {
+        const d = r.get(rest[0] ?? '');
+        return a.flags.prompt
+          ? out(d.prompt)
+          : json({ ...d, prompt: `(${d.prompt.length} caracteres; use --prompt)` });
+      }
+      for (const d of r.list()) out(`${d.id.padEnd(18)} ${d.runtime.model.padEnd(7)} ${d.role}`);
+      return 0;
+    }
+
+    case 'tasks': {
+      const handled = sub ? tasksProtocol(team, sub, a, rest) : null;
+      if (handled !== null) return handled;
+      const q = queue();
+      try {
+        switch (sub) {
+          case 'add': {
+            const t = q.submit(
+              {
+                agent: need(a, 'agent'),
+                type: need(a, 'type'),
+                title: need(a, 'title'),
+                productId: flag(a, 'product') ?? null,
+                priority: oneOf(flag(a, 'priority') ?? 'normal', 'priority', PRIORITIES),
+                dependsOn: flag(a, 'depends')?.split(',').filter(Boolean),
+                sensitiveActions: flag(a, 'sensitive')?.split(',').filter(Boolean),
+                estimatedCostCents: flag(a, 'cost') ? Number(flag(a, 'cost')) : 0,
+                requiresApproval: a.flags.approval === true,
+                idempotencyKey: flag(a, 'key') ?? null,
+                expectedResult: flag(a, 'expected'),
+                acceptanceCriteria: a.multi.criteria,
+                inputs: {
+                  ...(flag(a, 'objective') ? { objective: flag(a, 'objective') } : {}),
+                  ...Object.fromEntries(
+                    Object.entries(parsePairs(a.multi.param ?? [])).map(([k, v]) => [k, String(v)]),
+                  ),
+                },
+              },
+              flag(a, 'by') ?? 'luis',
+            );
+            out(`${t.id} ${t.status}${t.approvalReason ? ` (aprovação: ${t.approvalReason})` : ''}`);
+            return 0;
+          }
+          case 'list': {
+            const status = flag(a, 'status');
+            const list = q.list({
+              status: status ? oneOf(status, 'status', TASK_STATUSES) : undefined,
+              agent: flag(a, 'agent'),
+            });
+            if (a.flags.json) return json(list);
+            if (!list.length) return out('Nenhuma tarefa.');
+            for (const t of list)
+              out(`${t.id}  ${t.status.padEnd(17)} ${t.priority.padEnd(6)} ${t.agent.padEnd(18)} ${t.title}`);
+            return 0;
+          }
+          case 'show': {
+            const id = rest[0] ?? '';
+            const t = q.get(id);
+            if (a.flags.json) return json({ task: t, events: q.events(id) });
+            json(t);
+            out('Histórico:');
+            for (const e of q.events(id)) out(`  ${e.at} ${e.kind.padEnd(16)} ${e.actor}: ${e.message}`);
+            return 0;
+          }
+          case 'cancel':
+            out(q.cancel(rest[0] ?? '', flag(a, 'by') ?? 'luis', need(a, 'reason')).status);
+            return 0;
+          case 'requeue':
+            out(q.requeue(rest[0] ?? '', need(a, 'by'), need(a, 'reason')).status);
+            return 0;
+          case 'recover': {
+            const r = q.recoverExpiredLeases();
+            out(`${r.length} tarefa(s) recuperada(s)`);
+            return 0;
+          }
+        }
+      } finally {
+        q.close();
+      }
+      break;
+    }
+
+    case 'approvals': {
+      const q = queue();
+      try {
+        if (sub === 'list' || !sub) {
+          const list = q.approvals({ pendingOnly: true });
+          if (!list.length) return out('Nenhuma aprovação pendente.');
+          for (const ap of list) {
+            const t = q.get(ap.taskId);
+            out(`${t.id}  ${t.agent}  ${t.title}\n    motivo: ${ap.reason}`);
+          }
+          return 0;
+        }
+        const id = rest[0] ?? '';
+        if (sub === 'approve') return out(q.approve(id, need(a, 'by'), flag(a, 'note')).status);
+        if (sub === 'reject') return out(q.reject(id, need(a, 'by'), flag(a, 'note')).status);
+      } finally {
+        q.close();
+      }
+      break;
+    }
+
+    case 'ops': {
+      const q = queue();
+      try {
+        if (sub === 'pause') q.pause(need(a, 'by'), need(a, 'reason'));
+        else if (sub === 'resume') q.resume(need(a, 'by'));
+        else if (sub && sub !== 'status') break;
+        const p = q.pauseState();
+        out(p.paused ? `PAUSADA por ${p.by} em ${p.at}: ${p.reason}` : 'Operação ativa');
+        return 0;
+      } finally {
+        q.close();
+      }
+    }
+
+    case 'report':
+      return report(team, a);
+
+    case 'run':
+      return run(team, a);
+
+    case 'openbot':
+      return openbot(team, sub, a);
+
+    case 'workflows': {
+      const r = agents();
+      const wfs = loadWorkflows(config.rootDir, r);
+      if (sub === 'plan') {
+        const wf = wfs.find((w) => w.id === rest[0]);
+        if (!wf)
+          throw new ValidationError(`Workflow desconhecido: ${rest[0]} (${wfs.map((w) => w.id).join(', ')})`);
+        const q = queue();
+        try {
+          const params = Object.fromEntries(
+            Object.entries(parsePairs(a.multi.param ?? [])).map(([k, v]) => [k, String(v)]),
+          );
+          const plan = planWorkflow(q, wf, {
+            params,
+            productId: flag(a, 'product') ?? null,
+            createdBy: 'luis',
+            runId: flag(a, 'run'),
+          });
+          out(`Run ${plan.runId}: ${plan.tasks.length} tarefa(s) na fila`);
+          for (const t of plan.tasks)
+            out(`  ${t.id} ${t.status.padEnd(17)} ${t.agent.padEnd(18)} ${t.title}`);
+        } finally {
+          q.close();
+        }
+        return 0;
+      }
+      for (const w of wfs)
+        out(
+          `${w.id.padEnd(22)} ${w.steps.length} etapas  params: ${w.params.join(', ') || '-'}  — ${w.name}`,
+        );
+      return 0;
+    }
+
+    case 'products': {
+      if (sub !== 'new') break;
+      const id = slug(rest[0], 'slug');
+      if (id.startsWith('_')) throw new ValidationError('slug reservado');
+      const name = need(a, 'name');
+      const src = path.join(config.rootDir, 'products', '_template');
+      const dst = path.join(config.rootDir, 'products', id);
+      if (fs.existsSync(dst)) throw new ValidationError(`Produto já existe: products/${id}`);
+      fs.cpSync(src, dst, { recursive: true });
+      for (const f of ['product.json', 'README.md']) {
+        const p = path.join(dst, f);
+        fs.writeFileSync(
+          p,
+          fs.readFileSync(p, 'utf8').replaceAll('__PRODUCT_ID__', id).replaceAll('__PRODUCT_NAME__', name),
+        );
+      }
+      out(
+        `Produto criado em products/${id} (status: idea). Registre a pesquisa no MoneyEngine Brain antes de desenvolver.`,
+      );
+      return 0;
+    }
+
+    case 'integrations': {
+      for (const i of INTEGRATIONS) out(`${i.id.padEnd(12)} ${i.status.padEnd(9)} ${i.purpose}`);
+      if (a.flags.probe) {
+        try {
+          const c = await executorFor(team, 'claude-code').isAvailable();
+          out(`\nClaude Code: ${c.available ? 'disponível' : 'indisponível'} (${c.detail})`);
+        } catch (err) {
+          out(`\nClaude Code: ${(err as Error).message}`);
+        }
+        try {
+          const r = await new OpenBotExecutor({ cliPath: config.openbotCliPath }).isAvailable();
+          out(`\nOpenBot: ${r.available ? 'disponível' : 'indisponível'} (${r.detail})`);
+        } catch (err) {
+          out(`\nOpenBot: ${(err as Error).message}`);
+        }
+      }
+      return 0;
+    }
+
+    case 'finance': {
+      if (sub !== 'summary') {
+        const handled = finance(team, sub, a, rest);
+        if (handled !== null) return handled;
+        break;
+      }
+      const currency = oneOf(
+        flag(a, 'currency') ?? config.limits.finance.baseCurrency,
+        'currency',
+        CURRENCIES,
+      );
+      const store = new LedgerStore(dbPath);
+      try {
+        const s = summarize(store.list({ currency }), { from: need(a, 'from'), to: need(a, 'to'), currency });
+        if (!s.entries) return out(`Sem dados disponíveis: nenhum lançamento em ${currency} no período.`);
+        const m = (c: number) => formatMoney(c, currency);
+        out(
+          `Receita bruta ${m(s.grossRevenue)} | Receita líquida ${m(s.netRevenue)} | Margem de contribuição ${m(s.contributionMargin)}`,
+        );
+        out(
+          `Custos fixos ${m(s.fixedCosts)} | Lucro operacional ${m(s.operatingProfit)} | Fluxo de caixa ${m(s.netCashFlow)}`,
+        );
+      } finally {
+        store.close();
+      }
+      return 0;
+    }
+  }
+  throw new ValidationError(`Comando desconhecido: ${a.pos.join(' ')}. Use "me help".`);
+}
+
+main(process.argv.slice(2)).then(
+  (code) => {
+    process.exitCode = code;
+  },
+  (err: unknown) => {
+    if (err instanceof MoneyEngineError) {
+      process.stderr.write(`Erro [${err.code}]: ${err.message}\n`);
+      process.exitCode = 2;
+    } else {
+      logger.error('cli.crash', { message: String(err) });
+      process.stderr.write(`Erro inesperado: ${err instanceof Error ? err.message : String(err)}\n`);
+      process.exitCode = 1;
+    }
+  },
+);

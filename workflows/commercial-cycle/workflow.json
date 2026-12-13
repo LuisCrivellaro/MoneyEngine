@@ -1,0 +1,212 @@
+{
+  "id": "commercial-cycle",
+  "name": "Ciclo comercial completo",
+  "description": "Fluxo principal da operação: da mineração de ofertas à recomendação de escala, com dois portões de decisão do Luis (aprovar o produto; autorizar publicação e gasto) e auditoria obrigatória antes de publicar.",
+  "status": "defined",
+  "params": ["nicho", "mercado"],
+  "steps": [
+    {
+      "key": "mine",
+      "agent": "offer-hunter",
+      "type": "offer.mine",
+      "title": "Minerar ofertas em {{nicho}} ({{mercado}})",
+      "dependsOn": [],
+      "expectedResult": "Até 50 oportunidades pesquisadas, 10 analisadas e 3 recomendadas, com fontes e datas",
+      "acceptanceCriteria": [
+        "Cada oportunidade com URL, data e sinal observado",
+        "Nenhuma venda, faturamento ou demanda inventados",
+        "Notas de oferta criadas no cofre"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "validate",
+      "agent": "market-researcher",
+      "type": "offer.validate",
+      "title": "Validar as 3 ofertas recomendadas em {{nicho}}",
+      "dependsOn": ["mine"],
+      "expectedResult": "Relatório comercial por oferta com recomendação aprovar, validar melhor, arquivar ou rejeitar",
+      "acceptanceCriteria": [
+        "Tabela de critérios mínimos com evidência",
+        "Evidência, hipótese e estimativa separadas"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "viability",
+      "agent": "financial-analyst",
+      "type": "finance.viability",
+      "title": "Viabilidade econômica das ofertas validadas em {{nicho}}",
+      "dependsOn": ["validate"],
+      "expectedResult": "Cenários com margem de contribuição, CAC máximo, ponto de equilíbrio e prejuízo máximo do teste",
+      "acceptanceCriteria": [
+        "Projeções marcadas como hipótese e fora do ledger",
+        "Faturamento não tratado como lucro"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "consolidate",
+      "agent": "orchestrator",
+      "type": "ops.recommend",
+      "title": "Consolidar recomendação de produto em {{nicho}} para o Luis",
+      "dependsOn": ["viability"],
+      "expectedResult": "Recomendação com opções, custos, riscos e evidências",
+      "acceptanceCriteria": [
+        "Links para oferta, validação e viabilidade",
+        "Decisão proposta (decisor: Luis)"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "approve-product",
+      "agent": "orchestrator",
+      "type": "ops.approval_request",
+      "title": "Decisão do Luis: aprovar produto em {{nicho}}",
+      "dependsOn": ["consolidate"],
+      "expectedResult": "Decisão registrada no cofre (aprovado, ajustar ou rejeitar)",
+      "acceptanceCriteria": ["Só avança com aprovação explícita do Luis na fila"],
+      "sensitiveActions": [],
+      "priority": "high",
+      "requiresApproval": true
+    },
+    {
+      "key": "build",
+      "agent": "product-developer",
+      "type": "product.build",
+      "title": "Desenvolver o produto aprovado em {{nicho}}",
+      "dependsOn": ["approve-product"],
+      "expectedResult": "Produto funcional em products/<slug> com testes e documentação",
+      "acceptanceCriteria": ["npm run check passa", "Sem segredos no código", "Produto original"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "design",
+      "agent": "designer",
+      "type": "design.brand",
+      "title": "Identidade e interfaces do produto em {{nicho}}",
+      "dependsOn": ["approve-product"],
+      "expectedResult": "Guia de marca, interfaces e estrutura da página de vendas",
+      "acceptanceCriteria": ["Contraste e responsividade verificados", "Ativos com licença registrada"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "copy",
+      "agent": "copywriter",
+      "type": "copy.sales_page",
+      "title": "Copy da página de vendas e e-mails do produto em {{nicho}}",
+      "dependsOn": ["build", "design"],
+      "expectedResult": "Textos de página, e-mails e anúncios com promessas verificáveis",
+      "acceptanceCriteria": [
+        "Sem depoimento inventado, escassez falsa ou ganho garantido",
+        "Objeções vindas de pesquisa registrada"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "creatives",
+      "agent": "creative-producer",
+      "type": "creative.script",
+      "title": "Criativos e variações para o produto em {{nicho}}",
+      "dependsOn": ["copy"],
+      "expectedResult": "Lote de criativos com os 10 campos registrados",
+      "acceptanceCriteria": [
+        "Cada criativo com ângulo, gancho, hipótese e versão",
+        "Direitos de uso documentados"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "paid-plan",
+      "agent": "traffic-manager",
+      "type": "ads.plan",
+      "title": "Plano de aquisição paga do produto em {{nicho}}",
+      "dependsOn": ["creatives", "viability"],
+      "expectedResult": "Plano com CAC máximo, estrutura de teste, orçamento proposto e critérios de pausa",
+      "acceptanceCriteria": ["CAC máximo calculado", "Nenhuma campanha iniciada"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "organic-plan",
+      "agent": "organic-growth",
+      "type": "organic.plan",
+      "title": "Plano orgânico do produto em {{nicho}}",
+      "dependsOn": ["copy"],
+      "expectedResult": "Estratégia por canal e calendário inicial",
+      "acceptanceCriteria": ["Conteúdo original e sem spam", "Publicação só com aprovação"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "audit",
+      "agent": "auditor",
+      "type": "audit.compliance",
+      "title": "Auditoria pré-lançamento do produto em {{nicho}}",
+      "dependsOn": ["build", "design", "copy", "creatives", "paid-plan", "organic-plan"],
+      "expectedResult": "Relatório de auditoria com achados, gravidade e status final",
+      "acceptanceCriteria": ["Status final explícito", "Achado crítico bloqueia o lançamento"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "authorize-launch",
+      "agent": "orchestrator",
+      "type": "ops.approval_request",
+      "title": "Decisão do Luis: autorizar publicação e gasto do produto em {{nicho}}",
+      "dependsOn": ["audit"],
+      "expectedResult": "Autorização (ou não) de publicação e orçamento, registrada",
+      "acceptanceCriteria": [
+        "Auditoria sem problema crítico",
+        "Política financeira aprovada antes de qualquer gasto"
+      ],
+      "sensitiveActions": ["publish", "spend_money"],
+      "priority": "high",
+      "requiresApproval": true
+    },
+    {
+      "key": "support-ready",
+      "agent": "customer-success",
+      "type": "support.answer_kb",
+      "title": "Base de respostas e suporte do produto em {{nicho}}",
+      "dependsOn": ["authorize-launch"],
+      "expectedResult": "Base de respostas com fontes e fluxo de reembolso para aprovação humana",
+      "acceptanceCriteria": ["Nenhuma condição comercial inventada", "Casos sensíveis encaminhados ao Luis"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "results",
+      "agent": "financial-analyst",
+      "type": "finance.profitability",
+      "title": "Resultados financeiros do produto em {{nicho}}",
+      "dependsOn": ["support-ready"],
+      "expectedResult": "Lucratividade real com fontes, reconciliação e recomendação",
+      "acceptanceCriteria": ["Dados reais reconciliados", "Sem dados = sem conclusão"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "improve",
+      "agent": "orchestrator",
+      "type": "ops.recommend",
+      "title": "Recomendações de melhoria e escala do produto em {{nicho}}",
+      "dependsOn": ["results"],
+      "expectedResult": "Recomendação de manter, corrigir, escalar ou encerrar, com evidências",
+      "acceptanceCriteria": [
+        "Escala só com lucro operacional comprovado",
+        "Pedido de aprovação para qualquer aumento de gasto"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    }
+  ]
+}
