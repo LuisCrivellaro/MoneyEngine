@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.0 (2026-12-13, não publicado)
+
+Etapa 05: orquestração, comunicação e automação multiagentes ([ETAPA_05_REPORT.md](ETAPA_05_REPORT.md), [docs/orchestration.md](docs/orchestration.md)).
+
+- Fila: estados Em revisão e Pausada, revisão cruzada, pausa e retomada por tarefa, ações de nível 3 recusadas, envelope de 18 campos (`me tasks show`).
+- Autonomia em 3 níveis, canal humano na CLI e caminhos protegidos na guarda.
+- Workflows 01 a 09 reescritos e roteiro `e2e-drill` (17 etapas); Orchestrator inicia workflows.
+- Rotinas (`configs/routines.json`, `me routines`, `me tick`), central (`me central`, `me logs`), melhoria contínua (`me improve scan`).
+- `packages/commerce` (eventos de pagamento com deduplicação) e `finance recommend`.
+- Teste integrado executado por agentes reais (executor Claude Code).
+
 ## 0.4.0 (2026-12-13, não publicado)
 
 Etapa 04: ferramentas, skills e MCPs ([ETAPA_04_REPORT.md](ETAPA_04_REPORT.md)).

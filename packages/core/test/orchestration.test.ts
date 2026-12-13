@@ -505,3 +505,28 @@ describe('Quem abre workflows', () => {
     q.close();
   });
 });
+
+describe('Tarefa de revisão automática', () => {
+  test('entrega em revisão abre uma tarefa para o agente revisor, uma vez por tentativa', () => {
+    const { q } = setup();
+    const t0 = q.submit(
+      { agent: 'creative-producer', type: 'creative.image', title: 'Criativo Y', reviewer: 'designer' },
+      'luis',
+    );
+    const deliver = (w: string) => {
+      const [t] = q.claim(w, { agents: ['creative-producer'] });
+      q.complete(t?.id ?? '', w, { summary: 'entregue', status: 'done' });
+    };
+    deliver('w1');
+    const [rv] = q.ensureReviewTasks();
+    assert.equal(rv?.agent, 'designer');
+    assert.equal(rv?.type, 'design.review');
+    assert.equal(rv?.parentId, t0.id);
+    assert.match(String(rv?.inputs.objective), /tasks review/);
+    assert.equal(q.ensureReviewTasks().length, 0, 'idempotente');
+    q.review(t0.id, 'designer', 'reject', 'falta versão 9:16');
+    deliver('w2');
+    assert.equal(q.ensureReviewTasks().length, 1, 'nova entrega, nova revisão');
+    q.close();
+  });
+});

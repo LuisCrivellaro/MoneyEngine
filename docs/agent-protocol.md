@@ -70,6 +70,10 @@ npm run me -- tasks message tsk_Z --from market-researcher --to orchestrator --s
 | Limite de recursos | `configs/operation.json` → `execution`: US$ 1 por tarefa, US$ 5 por dia, 20 execuções por agente por dia |
 | Aprovação humana | ações sensíveis e portões de workflow ficam `awaiting_approval` **depois** que as dependências terminam; só o Luis aprova |
 | Parada de emergência | Orchestrator e Auditor podem pausar (`ops pause`); só o Luis retoma |
+| Revisão cruzada | etapa com `reviewer` fica "Em revisão" ao concluir; só o revisor ou o Luis aceita (`tasks review <id> --by <revisor> --accept\|--reject --note`); o executor nunca revisa a si mesmo |
+| Pausa por tarefa | `tasks pause <id> --by <ator> --reason` (Luis, Orchestrator, Auditor ou criador); `tasks resume` (Luis, Orchestrator ou criador) |
+| Níveis de autonomia | nível 2 aguarda aprovação; nível 3 é recusado pela fila ([orchestration.md](orchestration.md)) |
+| Envelope de 18 campos | `tasks show <id> [--json]` |
 
 ## Protocolo de memória (MoneyEngine Brain)
 

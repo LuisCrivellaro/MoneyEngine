@@ -60,6 +60,7 @@ Grave o resultado em JSON (arquivo temporário fora do repositório, ou `--resul
 - Sucesso: `npm run me -- tasks complete <taskId> --worker <worker> --result-file <arquivo>`
 - Falha transitória: `npm run me -- tasks fail <taskId> --worker <worker> --error "motivo"` (nova tentativa automática com espera).
 - Falha definitiva (entrada errada, fora do escopo): acrescente `--no-retry`.
+- Se a tarefa tem revisor, ela fica "Em revisão" depois do `complete`. Se você é o revisor indicado: `npm run me -- tasks review <taskId> --by <seu-id> --accept --note "o que conferiu"` ou `--reject --note "o que falta"`. Nunca revise a própria entrega.
 
 ## 7. Registrar no cofre
 

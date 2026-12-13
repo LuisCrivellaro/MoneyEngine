@@ -49,6 +49,8 @@ Nada é duplicado: uma tarefa pode apontar para notas do cofre (`inputs`), um pr
 - **runOnce**: um ciclo do runner. Recupera leases vencidos, respeita pausa, reserva tarefas só de agentes com executor registrado, executa em paralelo com tempo limite. Não existe laço infinito: quem chama (CLI, agendador, n8n) decide a frequência.
 - **Workflows**: `workflows/*/workflow.json` validados (agente e tipo compatíveis, dependências só para etapas anteriores, parâmetros declarados) e convertidos em tarefas por `planWorkflow`, de forma idempotente.
 
+- **Etapa 05**: estados `in_review` e `paused`, revisão cruzada (`review`), autonomia em 3 níveis, rotinas (`routines.ts` + `me tick`), melhoria contínua (`improve.ts`), envelope de 18 campos (`taskEnvelope`). Eventos de pagamento em `packages/commerce`. Guia: [docs/orchestration.md](docs/orchestration.md).
+
 Protocolo completo em [docs/task-protocol.md](docs/task-protocol.md).
 
 ## Finanças (packages/finance)

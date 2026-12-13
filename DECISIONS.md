@@ -158,3 +158,45 @@ Formato: contexto, decisão, motivo, alternativas, consequência. Mais recente p
 
 - **Decisão:** `data/creative` (ignorada pelo git) entra no escopo de escrita desses dois agentes, além de `products/`. Os outros seguem só em `products/` e no cofre.
 - **Motivo:** achado do teste prático: a skill de criativos mandava salvar roteiros numa pasta que a guarda (corretamente) bloqueava.
+
+## Etapa 05 (2026-12-13)
+
+### D-027. Fila do MoneyEngine como fonte da verdade; OpenBot executa e agenda
+
+- **Decisão:** estado, dependências, aprovações, revisão, custo e histórico ficam só na fila SQLite. O OpenBot executa agentes (`openbot-cli run`) e agenda (rotina do Orchestrator chamando `me tick`); não guarda estado próprio da operação. Routine flows e workflows internos do OpenBot não são usados para coordenar a equipe.
+- **Motivo:** o OpenBot não expõe pela CLI as rotinas nem os fluxos (só agentes dentro do app usam essas ferramentas); duas filas gerariam estados divergentes. Pedido explícito de não criar orquestração redundante.
+
+### D-028. Autonomia em 3 níveis imposta pela fila
+
+- **Decisão:** nível 2 = `approval.sensitiveActions` (aguarda o Luis); nível 3 = `approval.restrictedActions` (recusado mesmo com aprovação). A configuração recusa a mesma ação nos dois níveis. `refund` e `delete_data` passaram para o nível 3.
+- **Motivo:** o pedido exigia aplicação técnica, não só instrução em prompt.
+
+### D-029. Canal humano obrigatório para agir como Luis
+
+- **Decisão:** aprovar, rejeitar, retomar a operação, cancelar, reenfileirar e criar tarefa como Luis exigem terminal interativo; dentro de executor de agente (`MONEYENGINE_EXECUTOR`) sempre recusado. `tasks cancel` deixou de assumir `--by luis`.
+- **Motivo:** achado da revisão: um agente sem `--by` agia como Luis. No OpenBot não há hook de guarda; a CLI precisa se defender sozinha.
+
+### D-030. Caminhos protegidos para todos os agentes
+
+- **Decisão:** `PROTECTED_PATHS` na guarda bloqueia escrita de qualquer agente em configs, agents, .claude, .mcp.json, núcleo de packages, tests, workflows e package.json, mesmo dentro do escopo declarado.
+- **Motivo:** o Product Developer tinha escopo em `packages/` inteiro e poderia alterar fila, guarda e limites (agente mudando as próprias permissões).
+
+### D-031. Estados Em revisão e Pausada por tarefa
+
+- **Decisão:** etapa com `reviewer` vai para `in_review` e só libera dependentes quando o revisor (outro agente ou o Luis) aceita; recusa volta com motivo e gasta tentativa. Pausa por tarefa preserva o estado anterior (inclusive aguardando aprovação).
+- **Motivo:** fila pedida com Em revisão e Pausada; revisão cruzada (Auditor, Designer) sem o executor aprovar a si mesmo.
+
+### D-032. Rotinas declarativas, desligadas e idempotentes por período
+
+- **Decisão:** `configs/routines.json` com 11 rotinas desligadas; `me tick` planeja cada rotina no máximo uma vez por período (`routine:<id>:<período>`) e pula as que dependem de integração não conectada.
+- **Motivo:** nada recorrente sem autorização; computador pode estar desligado (atrasa, não duplica).
+
+### D-033. Orchestrator abre workflows oficiais sem tarefa-mãe
+
+- **Decisão:** `workflows plan --by orchestrator` e `planWorkflow` com exceção explícita na fila só para o Orchestrator. Outros agentes seguem exigindo tarefa-mãe e limite de delegação.
+- **Motivo:** o teste integrado começa com o Orchestrator criando a tarefa; workflows são roteiros fixos e idempotentes, ainda sob o teto diário de tarefas.
+
+### D-034. Eventos de pagamento deduplicados fora do cofre
+
+- **Decisão:** pacote `packages/commerce` com tabela própria; dedupe por id e por pedido+tipo; evento real recusado enquanto a integração estiver `pending`; comprador só por hash.
+- **Motivo:** pedido de deduplicação de pagamentos e de não usar o Obsidian como banco de pagamentos; LGPD.

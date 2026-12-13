@@ -45,6 +45,7 @@ export async function dispatchOnce(
   opts: DispatchOptions,
 ): Promise<DispatchReport> {
   const log = opts.logger ?? silentLogger;
+  queue.ensureReviewTasks();
   const report: DispatchReport = {
     paused: false,
     stoppedBy: null,

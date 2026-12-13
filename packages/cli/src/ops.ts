@@ -330,6 +330,7 @@ export async function tick(ctx: TeamContext, a: CliArgs): Promise<number> {
   const summary: Record<string, unknown> = { at: now.toISOString() };
   try {
     summary.recovered = q.recoverExpiredLeases().map((t) => t.id);
+    summary.reviews = q.ensureReviewTasks().map((t) => t.id);
     if (q.isPaused()) {
       summary.paused = true;
       ctx.out(`Operação pausada: nada planejado nem executado (${q.pauseState().reason}).`);

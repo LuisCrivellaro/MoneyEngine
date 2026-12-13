@@ -972,6 +972,56 @@ export class TaskQueue {
     });
   }
 
+  /**
+   * Abre a tarefa de revisão para cada entrega "Em revisão" cujo revisor é um agente.
+   * Idempotente por entrega e tentativa (`review:<id>:<tentativa>`): pode ser chamada a cada despacho.
+   * O revisor decide com `tasks review`; a tarefa de revisão só registra que ele trabalhou nisso.
+   */
+  ensureReviewTasks(): Task[] {
+    const created: Task[] = [];
+    const rows = this.db
+      .prepare("SELECT id FROM tasks WHERE status = 'in_review' AND reviewer IS NOT NULL")
+      .all() as Row[];
+    for (const r of rows) {
+      const t = this.get(String(r.id));
+      const reviewer = t.reviewer as string;
+      if (!this.agents.has(reviewer)) continue; // revisor humano: aparece na central
+      const def = this.agents.get(reviewer);
+      const type =
+        def.permissions.taskTypes.find((x) => x.endsWith('.review')) ??
+        def.permissions.taskTypes.find((x) => x === 'audit.quality') ??
+        def.permissions.taskTypes[0];
+      if (!type) continue;
+      const key = `review:${t.id}:${t.attempts}`;
+      if (this.db.prepare('SELECT 1 FROM tasks WHERE idempotency_key = ?').get(key)) continue;
+      created.push(
+        this.submit(
+          {
+            agent: reviewer,
+            type,
+            title: `Revisar entrega: ${t.title}`.slice(0, 200),
+            productId: t.productId,
+            priority: t.priority,
+            parentId: t.id,
+            inputs: {
+              reviewOf: t.id,
+              objective: `Revisar o resultado de ${t.id} (npm run me -- tasks show ${t.id}) contra os critérios de aceite. Decidir com: npm run me -- tasks review ${t.id} --by ${reviewer} --accept --note "o que conferiu" (ou --reject --note "o que falta"). Depois concluir esta tarefa.`,
+              ...(t.inputs.runId ? { runId: t.inputs.runId } : {}),
+            },
+            expectedResult: 'Decisão de revisão registrada na entrega',
+            acceptanceCriteria: [
+              'tasks review executado com nota objetiva',
+              'Critérios de aceite conferidos um a um',
+            ],
+            idempotencyKey: key,
+          },
+          'system',
+        ),
+      );
+    }
+    return created;
+  }
+
   /** Recupera tarefas cujo worker caiu (lease vencido): contam como tentativa falha. */
   recoverExpiredLeases(): Task[] {
     const expired = this.db

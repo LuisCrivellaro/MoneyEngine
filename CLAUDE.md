@@ -52,6 +52,7 @@ Operação de produtos digitais executada por agentes de IA e supervisionada pel
 - Protocolo de tarefas e memória: [docs/agent-protocol.md](docs/agent-protocol.md) e skill `moneyengine-tasks`. Conformidade comercial: skill `moneyengine-compliance`.
 - Execução real: `npm run me -- run --executor openbot|claude-code` ([docs/openbot.md](docs/openbot.md)). Nunca use modo de permissões irrestrito nem reutilize credenciais de assinatura em ferramentas de terceiros sem confirmação do Luis.
 - Ferramentas (Etapa 04): catálogo único em `configs/tools.json` (`me tools list|matrix|publish`); nada vira "gratuita_funcional" sem teste com evidência. Skill nova de terceiro: commit fixo em `configs/vendored-skills.json`, licença conferida, `SOURCE.md`. MCP do projeto em `.mcp.json` (versão fixa); no OpenBot o MCP se liga pela interface. Detalhes em [docs/skills-mcp-matrix.md](docs/skills-mcp-matrix.md).
+- Orquestração (Etapa 05): fila é a fonte da verdade; OpenBot executa e agenda (`me tick`); autonomia em 3 níveis, canal humano e caminhos protegidos. Guia em [docs/orchestration.md](docs/orchestration.md). Rotinas em `configs/routines.json` só ligam com o Luis.
 - Custos de IA: tetos em `configs/operation.json` → `execution`; gastos de negócio só com `configs/finance-policy.json` aprovada pelo Luis.
 
 ## Comandos
