@@ -4,11 +4,11 @@ Primeira coisa a ler para retomar o trabalho técnico. O estado operacional fica
 
 ## Objetivo atual
 
-Etapa 07: primeiro produto, a b01 (Calda), escolhida pelo Luis (D-038), construída e testada localmente, e a fábrica reutilizável. Onde parou: [products/b01-confeitaria/HANDOFF.md](products/b01-confeitaria/HANDOFF.md). Fila e próximos passos exatos: [AI_HANDOFF.md](AI_HANDOFF.md) seção 0.
+Etapa 08: infraestrutura comercial e automação de vendas ([docs/prompts/ETAPA_08_PROMPT.md](docs/prompts/ETAPA_08_PROMPT.md)), tudo em ambiente de teste. Fila e próximos passos exatos: [AI_HANDOFF.md](AI_HANDOFF.md) seção 0.
 
 ## Etapa atual
 
-**Etapa 06 concluída em 2026-12-13** ([ETAPA_06_REPORT.md](ETAPA_06_REPORT.md)): 63 oportunidades, 10 investigadas, finalistas b04 (63), b01 (61) e b05 (60), finanças, funil, validação e auditoria aprovada com ressalvas (corrigidas). Recomendação: b01 como experimento de validação quase sem custo; b04 como segunda opção. **Etapa 07 em andamento:** b01 escolhida pelo Luis (D-038); app Calda funcional e testado no navegador (offline, atualização, licença e cancelamento, 360 px, axe 0 violações); falta suporte, demos, auditoria independente e relatório. Nada publicado nem vendido. Etapa 05 segue com o teste integrado em 12 de 17 etapas (depende do Luis).
+**Etapa 06 concluída em 2026-12-13** ([ETAPA_06_REPORT.md](ETAPA_06_REPORT.md)): 63 oportunidades, 10 investigadas, finalistas b04 (63), b01 (61) e b05 (60), finanças, funil, validação e auditoria aprovada com ressalvas (corrigidas). Recomendação: b01 como experimento de validação quase sem custo; b04 como segunda opção. **Etapa 07 concluída em 2026-12-13** ([ETAPA_07_REPORT.md](ETAPA_07_REPORT.md)): app Calda funcional, auditoria independente aprovada com ressalvas (0 críticos, 0 altos; 10 achados corrigidos, 1 parcial), E2E 14/14, base de suporte, template de produto com a fábrica. **Não validado comercialmente**; nada publicado nem vendido. **Etapa 08 em andamento.** Etapa 05 segue com o teste integrado em 12 de 17 etapas (depende do Luis).
 
 ## Concluídas
 
@@ -23,14 +23,14 @@ Etapa 07: primeiro produto, a b01 (Calda), escolhida pelo Luis (D-038), constru�
 
 ## Em andamento
 
-Etapa 07: app Calda em `products/b01-confeitaria` (avaliar com `me products build` + `me products serve`). Falta base de suporte, demonstrações, auditoria independente e `ETAPA_07_REPORT.md`. Correções da fábrica achadas no navegador em D-039. Prompts originais em `docs/prompts/`.
+Etapa 08 (infraestrutura comercial). A Calda fica disponível para avaliação: `me products build b01-confeitaria` + `me products serve b01-confeitaria` (guia em [products/b01-confeitaria/HANDOFF.md](products/b01-confeitaria/HANDOFF.md)). Prompts originais em `docs/prompts/`.
 
 Teste integrado `run_e2e_etapa05` na fila local: a etapa 14 falhou (motivo corrigido no código) e precisa de `tasks requeue` pelo Luis; a etapa 11 e a revisão da etapa 7 aguardam o orçamento do dia seguinte; as etapas 15 a 17 vêm depois.
 
 ## Pendências
 
 Do Luis:
-0. **Decidir o primeiro produto** e responder enquadramento tributário e contador ([PRIMEIRO_PRODUTO.md](PRIMEIRO_PRODUTO.md)).
+0. **Avaliar a Calda**, autorizar ou não a fase 0 de validação, responder enquadramento tributário e contador, preencher os PENDENTE de termos e privacidade e decidir o A08 (licença no backup). O Luis pediu para deixar essas decisões para o fim das etapas.
 1. Reenfileirar a etapa 14 e rodar `me run --executor claude-code` até a fila esvaziar (com orçamento novo do dia).
 2. `CLAUDE_CLI_PATH` no `.env`.
 3. OpenBot: conferir os 12 agentes, `openbot install --apply`, MCPs, rotina do Orchestrator.
@@ -49,15 +49,16 @@ Técnicas:
 
 ## Decisões recentes
 
-D-035 a D-037 (intel, execução por subagentes, fábrica local-first) e D-027 a D-034 em [DECISIONS.md](DECISIONS.md): fila como fonte da verdade (OpenBot executa e agenda), 3 níveis de autonomia, canal humano, caminhos protegidos, Em revisão e Pausada, rotinas idempotentes, Orchestrator abre workflows, eventos de pagamento fora do cofre.
+D-040 (E2E separado do `npm test`, taxa fixa por pedido, revogação que só cresce), D-038 e D-039 (Calda; app instalado), D-035 a D-037 (intel, execução por subagentes, fábrica local-first) e D-027 a D-034 em [DECISIONS.md](DECISIONS.md): fila como fonte da verdade (OpenBot executa e agenda), 3 níveis de autonomia, canal humano, caminhos protegidos, Em revisão e Pausada, rotinas idempotentes, Orchestrator abre workflows, eventos de pagamento fora do cofre.
 
 ## Testes executados (2026-12-13)
 
 | Teste | Resultado |
 |---|---|
-| `npm run check` | passou (lint, tipos, build, testes); 252/252 em 2026-12-13 (Calda) |
-| Calda no navegador (in-app, Edge) | fluxo completo em 360 px e 1280 px, offline com servidor desligado, atualização com aviso, licença válida e cancelada |
-| axe-core 4.14.1 na Calda | 0 violações WCAG 2.2 AA em 12 telas e nos termos |
+| `npm run check` | passou (lint, tipos, build, testes); 258/258 em 2026-12-13 |
+| `npm run e2e:calda` (Edge sem janela) | 14/14 passos: fluxo completo, backup e restauração, licença adulterada e válida, offline, cancelamento, endereço malformado, desktop |
+| axe-core 4.14.1 na Calda (dentro do E2E) | 0 violações WCAG 2.2 AA em 25 verificações (11 telas em claro e escuro, onboarding, termos e privacidade) |
+| Auditor independente | aprovado com ressalvas, 0 críticos, 0 altos ([docs/etapa07/auditoria.json](docs/etapa07/auditoria.json)) |
 | Validador do cofre | nenhum erro, 1 aviso antigo |
 | Teste integrado real (executor Claude Code) | 12 de 17 etapas + 1 revisão; parou no teto diário (US$ 5,07) |
 | Falha e recuperação (interrupção, falha de agente, dependência, duplicidade, gasto e publicação não autorizados, limite, memória) | cobertos por testes automatizados |
@@ -66,6 +67,6 @@ D-035 a D-037 (intel, execução por subagentes, fábrica local-first) e D-027 a
 
 ## Próximos passos
 
-1. Fechar o teste integrado (pendência 1).
-2. Etapa 06: primeiro ciclo real a partir da oportunidade "controle financeiro simples para MEI" (indício, 22/30; Market Researcher recomendou validar melhor).
-3. Rotina diária do Orchestrator no OpenBot (decisão do Luis).
+1. Etapa 08 (na fila, em execução).
+2. Decisões do Luis (pendência 0), deixadas para o fim a pedido dele.
+3. Fechar o teste integrado da Etapa 05 (pendência 1).

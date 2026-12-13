@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.7.0 (em andamento, não publicado)
+## 0.7.0 (2026-12-13, não publicado)
 
 Etapa 07: primeiro produto (b01, Calda, escolhida pelo Luis, D-038) e fábrica.
 
@@ -9,6 +9,10 @@ Etapa 07: primeiro produto (b01, Calda, escolhida pelo Luis, D-038) e fábrica.
 - Fábrica: `me products icons`, `me products serve`, `me products license keygen|issue|revoke`, `build.copy` no build, `serve-static.ts`, aviso de versão nova e rede primeiro para pedido sem cache no service worker (D-039), licença só com base64url canônico.
 - Correções: `--version` depois de um comando não imprime mais a versão da CLI (engolia `me products build --version`); custo por porção agora é a soma das partes mostradas.
 - Política de privacidade e termos de uso PRELIMINARES no app, com os pontos que dependem do Luis marcados como PENDENTE.
+- Template de produto (`products/_template`) é um PWA mínimo da fábrica; `me products new` troca os marcadores em todos os arquivos e valida o nome; o build recusa manifesto com ícone ausente.
+- E2E no navegador (`npm run e2e:calda`, 14 passos, com axe-core) que grava capturas e vídeo em `products/b01-confeitaria/demo/`.
+- Auditoria independente ([ETAPA_07_REPORT.md](ETAPA_07_REPORT.md), D-040): taxa fixa por pedido, revogação que só cresce e fora do pré-cache, teto de PBKDF2 no backup, roteador robusto, nome neutro do marketplace e aviso de não afiliação, "Sem taxa", barra de total no celular, nomes acessíveis iguais ao texto visível.
+- Base de suporte da Calda (`products/b01-confeitaria/suporte/`).
 
 ## 0.6.0 (2026-12-13, não publicado)
 

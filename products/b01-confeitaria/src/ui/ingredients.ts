@@ -72,13 +72,13 @@ export function ingredientsScreen(ctx: Ctx): HTMLElement {
                 {
                   type: 'button',
                   class: 'row',
-                  'aria-label': `${i.name}, ${packText(i)}, ${unitCost(i)}, editar`,
                   onclick: () => editIngredient(ctx, i),
                 },
                 h(
                   'span',
                   { class: 'row__main' },
                   h('span', { class: 'row__title' }, i.name),
+                  h('span', { class: 'sr-only' }, ', '),
                   h('span', { class: 'row__sub' }, packText(i)),
                   age > INGREDIENT_PRICE_STALE_DAYS
                     ? h(
@@ -89,7 +89,9 @@ export function ingredientsScreen(ctx: Ctx): HTMLElement {
                       )
                     : null,
                 ),
+                h('span', { class: 'sr-only' }, ', '),
                 h('span', { class: 'row__value num' }, unitCost(i)),
+                h('span', { class: 'sr-only' }, ', editar'),
               ),
             );
           })

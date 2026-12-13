@@ -1,6 +1,6 @@
 {
   "produto": "b01-confeitaria",
-  "executadoEm": "2026-12-13T20:10:37.243Z",
+  "executadoEm": "2026-12-13T20:17:14.498Z",
   "dados": "fictícios",
   "passos": [
     {
@@ -52,6 +52,11 @@
       "detalhe": "volta ao modo demonstração, dados preservados"
     },
     {
+      "passo": "acessibilidade WCAG 2.2 AA (axe-core) nas 11 telas (claro e escuro) e nos 2 documentos",
+      "ok": true,
+      "detalhe": "24 verificações, 0 violações"
+    },
+    {
       "passo": "endereço malformado volta para a tela inicial",
       "ok": true
     },
@@ -60,8 +65,9 @@
       "ok": true
     },
     {
-      "passo": "tela de desktop",
-      "ok": true
+      "passo": "tela de desktop e onboarding no axe",
+      "ok": true,
+      "detalhe": "onboarding em 1280 px, axe 0 violações"
     }
   ],
   "falhas": 0

@@ -65,6 +65,8 @@ async function main() {
   );
   check(b.status === 0, `build falhou: ${b.stdout}${b.stderr}`);
   fs.writeFileSync(path.join(DIST, 'revoked.json'), '[]\n');
+  // axe-core servido pelo próprio servidor (a CSP do app bloqueia script injetado); apagado no fim.
+  fs.copyFileSync(path.join(ROOT, 'node_modules/axe-core/axe.min.js'), path.join(DIST, '__axe.js'));
   let server: http.Server = await serveStatic(DIST, PORT);
 
   const browser = await launchBrowser();
@@ -238,8 +240,13 @@ async function main() {
         k.privateKey,
       );
       await page.goto(`${BASE}#/ajustes/licenca`);
-      await label('Código de licença').fill(`${token.slice(0, 40)}x${token.slice(41)}`);
+      // Troca um caractere da assinatura por outro SEMPRE diferente (trocar por um fixo falhava
+      // quando o original já era aquele caractere).
+      const at = token.length - 10;
+      const forged = `${token.slice(0, at)}${token[at] === 'A' ? 'B' : 'A'}${token.slice(at + 1)}`;
+      await label('Código de licença').fill(forged);
       await btn('Ativar').click();
+      await page.locator('.form-error:not([hidden]), .field__error:not([hidden])').first().waitFor();
       check(!(await mainText()).includes('Licença ativa'), 'código adulterado não pode ativar');
       await label('Código de licença').fill(token);
       await btn('Ativar').click();
@@ -275,6 +282,51 @@ async function main() {
     });
   } else server = await serveStatic(DIST, PORT);
 
+  await step(
+    'acessibilidade WCAG 2.2 AA (axe-core) nas 11 telas (claro e escuro) e nos 2 documentos',
+    async () => {
+      const screens = [
+        '#/receitas',
+        `#/receitas/nova`,
+        '#/insumos',
+        '#/precos',
+        '#/custos',
+        '#/ajustes',
+        '#/ajustes/negocio',
+        '#/ajustes/backup',
+        '#/ajustes/instalar',
+        '#/ajustes/licenca',
+        '#/ajustes/sobre',
+      ];
+      const problems: string[] = [];
+      let checked = 0;
+      const audit = async (where: string) => {
+        await page.addScriptTag({ url: './__axe.js' }).catch(() => {});
+        const r = (await page.evaluate(async () => {
+          const axe = (globalThis as unknown as { axe: { run: (o: unknown) => Promise<unknown> } }).axe;
+          return axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] });
+        })) as { violations: { id: string; nodes: unknown[] }[] };
+        checked++;
+        for (const v of r.violations) problems.push(`${where}: ${v.id} (${v.nodes.length})`);
+      };
+      for (const scheme of ['light', 'dark'] as const) {
+        await page.emulateMedia({ colorScheme: scheme });
+        for (const hash of screens) {
+          await page.goto(`${BASE}${hash}`);
+          await page.locator('main h1').first().waitFor();
+          await audit(`${scheme} ${hash}`);
+        }
+      }
+      for (const doc of ['termos.html', 'privacidade.html']) {
+        await page.goto(`${BASE}${doc}`);
+        await audit(doc);
+      }
+      await page.emulateMedia({ colorScheme: 'light' });
+      check(problems.length === 0, problems.join('; '));
+      return `${checked} verificações, 0 violações`;
+    },
+  );
+
   await step('endereço malformado volta para a tela inicial', async () => {
     for (const bad of ['#/constructor', '#/toString', '#/%E0%A4%A']) {
       await page.goto(`${BASE}${bad}`);
@@ -290,7 +342,7 @@ async function main() {
   await ctx.close();
   if (video) fs.copyFileSync(await video.path(), path.join(DEMO, 'calda-demo.webm'));
 
-  await step('tela de desktop', async () => {
+  await step('tela de desktop e onboarding no axe', async () => {
     const d = await browser.newContext({
       viewport: { width: 1280, height: 800 },
       locale: 'pt-BR',
@@ -300,12 +352,21 @@ async function main() {
     await p.goto(BASE);
     await p.getByLabel('Nome do negócio', { exact: true }).waitFor();
     await p.screenshot({ path: path.join(DEMO, '06-desktop-onboarding.png') });
+    // O onboarding só aparece com o app vazio: é aqui que ele passa pelo axe.
+    await p.addScriptTag({ url: './__axe.js' });
+    const r = (await p.evaluate(async () => {
+      const axe = (globalThis as unknown as { axe: { run: (o: unknown) => Promise<unknown> } }).axe;
+      return axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] });
+    })) as { violations: { id: string }[] };
+    check(r.violations.length === 0, `onboarding: ${r.violations.map((v) => v.id).join(', ')}`);
     await d.close();
+    return 'onboarding em 1280 px, axe 0 violações';
   });
 
   await browser.close();
   server.close();
   fs.writeFileSync(path.join(DIST, 'revoked.json'), '[]\n');
+  fs.rmSync(path.join(DIST, '__axe.js'), { force: true });
   fs.rmSync(videoDir, { recursive: true, force: true });
   const failed = steps.filter((s) => !s.ok).length;
   fs.writeFileSync(

@@ -1,6 +1,6 @@
 # AI_HANDOFF: continuidade do MoneyEngine
 
-> Atualizado em 2026-12-13 (quinta sessão): **Etapa 06 concluída; Etapa 07 em andamento com a b01 (Calda) escolhida pelo Luis** (ver seção 0 e `products/b01-confeitaria/HANDOFF.md`).
+> Atualizado em 2026-12-13 (quinta sessão): **Etapas 06 e 07 concluídas; Etapa 08 (infraestrutura comercial) em andamento** (ver seção 0).
 > Este arquivo é a fonte de continuidade para qualquer IA (Claude, ChatGPT, Codex). Leia-o inteiro antes de agir.
 > Seção "Estado atual" e "Próximos passos" refletem o último ponto salvo; confira `git log -5` para ver o commit mais recente.
 
@@ -11,8 +11,8 @@ Atualizado em 2026-12-13, quarta sessão. Regra do Luis: seguir a fila de forma 
 **Prompts originais, palavra por palavra:** [docs/prompts/ETAPA_06_PROMPT.md](docs/prompts/ETAPA_06_PROMPT.md), [docs/prompts/FILA_E_ETAPA_07_PROMPT.md](docs/prompts/FILA_E_ETAPA_07_PROMPT.md) e [docs/prompts/ETAPA_08_PROMPT.md](docs/prompts/ETAPA_08_PROMPT.md). Eles valem acima dos resumos abaixo.
 
 1. **Etapa 06: mineração real de ofertas e inteligência comercial: CONCLUÍDA** ([ETAPA_06_REPORT.md](ETAPA_06_REPORT.md)).
-2. **Etapa 07: validação e desenvolvimento do primeiro produto digital: EM ANDAMENTO.** O Luis escolheu a **b01 (Calda)** (D-038). App funcional e testado localmente; o ponto exato está em [products/b01-confeitaria/HANDOFF.md](products/b01-confeitaria/HANDOFF.md). Nada publicado, vendido nem anunciado: fase 0, tributação e contador seguem pendentes.
-3. **Etapa 08: infraestrutura comercial e automação de vendas: NA FILA** (começa automaticamente ao concluir a Etapa 07; prompt em `docs/prompts/ETAPA_08_PROMPT.md`). Fila e regra do Luis: execução contínua; sem acesso ao consumo de créditos, commits e atualizações periódicas deste arquivo; decisões que dependem do Luis ficam para o fim (pedido dele em 2026-12-13).
+2. **Etapa 07: primeiro produto digital: CONCLUÍDA** ([ETAPA_07_REPORT.md](ETAPA_07_REPORT.md)). Calda (b01) funcional, 258 testes, E2E 14/14, auditoria aprovada com ressalvas; estado em [products/b01-confeitaria/HANDOFF.md](products/b01-confeitaria/HANDOFF.md). Não validada comercialmente; nada publicado.
+3. **Etapa 08: infraestrutura comercial e automação de vendas: EM ANDAMENTO** (prompt em `docs/prompts/ETAPA_08_PROMPT.md`; tudo em ambiente de teste, sem conta, cobrança, e-mail real nem publicação). Fila e regra do Luis: execução contínua; sem acesso ao consumo de créditos, commits e atualizações periódicas deste arquivo; decisões que dependem do Luis ficam para o fim (pedido dele em 2026-12-13).
 
 ### 0.0 Estado exato
 
@@ -22,16 +22,11 @@ Atualizado em 2026-12-13, quarta sessão. Regra do Luis: seguir a fila de forma 
 - Recomendação: **b01 como experimento de validação quase sem custo; b04 como segunda opção (depende de revisão jurídica e sanitária não cotada)**. Critério da fase 0: ≥ 5 pré-vendas pagas e, além disso, ≥ 8 pré-vendas ou ≥ 40 cadastros e 5 conversas.
 - Cofre: 10 ofertas, 10 concorrentes, mercado, relatório financeiro, auditoria, decisão pendente (status `proposta`) e 6 aprendizados. Validador: nenhum erro.
 
-**Etapa 07 (pronto):**
-- `packages/factory`: money, rates, store, backup, license, pdf, i18n, pwa e `build-static` (Node). Docs em [docs/factory.md](docs/factory.md), decisão D-037.
-- `packages/commerce/src/hotmart.ts`: webhook Hotmart 2.0.0.
-- CLI `me products build <slug>`.
-- `npm run check`: 215/215.
+**Etapa 07 (concluída):** fábrica (`packages/factory`, template PWA, `products new/icons/build/serve/license`), Calda em `products/b01-confeitaria` (app, demos, suporte, termos preliminares), E2E `npm run e2e:calda`, auditoria em `docs/etapa07/auditoria.json`, decisões D-038 a D-040. `npm run check`: 258/258.
 
-**Falta, na ordem:**
-1. **Esperar a decisão do Luis** (produto, fase 0, enquadramento tributário, contador). Não desenvolver produto comercial nem publicar nada antes.
-2. Fábrica, enquanto espera: template de produto em `products/_template` usando `packages/factory` (main.ts, index.html, product.json com `pwa`), script de novo produto, teste ponta a ponta com Playwright do build estático (offline, instalação, backup e restauração), fluxo de licença ligado ao webhook (emissão em ambiente de teste), i18n no template.
-3. Com a decisão: PRD, identidade, produto, demos, suporte, termos e o restante do pedido da Etapa 07 (seção 0.2), e `ETAPA_07_REPORT.md`.
+**Etapa 08, na ordem do prompt:** comércio centralizado para vários produtos e marcas; fábrica de páginas de vendas e funis; Hotmart preparada (sem conexão); pagamentos seguros (idempotência, fora de ordem, reconciliação); entrega automática e área de membros; ofertas complementares, e-mails e recuperação de carrinho; atendimento, tracking e Command Center; workflow de lançamento, finanças, idiomas; segurança; `INTEGRATION_SETUP.md`; 20 E2E; `ETAPA_08_REPORT.md` (22 seções); README, ARCHITECTURE, ROADMAP, CHECKPOINT, DECISIONS. Incluir A05 da auditoria (HMAC no buyerRef).
+
+**Para o fim (decisões do Luis):** ver CHECKPOINT, pendência 0.
 
 **Como os agentes rodam:** subagentes do projeto chamados pelo Claude Code (D-036). Eles rodam em segundo plano; o JSON de cada um se extrai do transcript em `~/.claude/projects/<projeto>/<sessão>/subagents/agent-<id>.jsonl`. Pesquisadores que batem no limite de 40 passos entregam o que têm se receberem uma mensagem pedindo a entrega. Os agentes não gravam no cofre nem na fila; quem consolida e registra é a sessão principal.
 

@@ -1,0 +1,142 @@
+{
+  "etapa": "07",
+  "produto": "b01-confeitaria",
+  "auditor": "subagente auditor (leitura apenas)",
+  "data": "2026-12-13",
+  "veredito": "aprovado_com_ressalvas",
+  "criticos": 0,
+  "altos": 0,
+  "achados": [
+    {
+      "id": "A01",
+      "severidade": "media",
+      "area": "comercial",
+      "descricao": "Promessa de logotipo no PDF que o gerador não cumpre",
+      "status": "corrigido",
+      "evidencia_da_correcao": "comercial.md: 'nome do negócio e contato'"
+    },
+    {
+      "id": "A02",
+      "severidade": "media",
+      "area": "comercial",
+      "descricao": "Exemplo didático comparava contas diferentes",
+      "status": "corrigido",
+      "evidencia_da_correcao": "prices.ts: 'somando 40%: R$ 14,00 (sobra 8,6%)' contra 'dividindo: R$ 16,67'"
+    },
+    {
+      "id": "A03",
+      "severidade": "media",
+      "area": "calculo",
+      "descricao": "Taxa fixa por pedido cobrada em cada porção e multiplicada no orçamento",
+      "status": "corrigido",
+      "evidencia_da_correcao": "calc.ts orderFeeCents; orçamento soma 1 vez; testes domain e services"
+    },
+    {
+      "id": "A04",
+      "severidade": "media",
+      "area": "comercial",
+      "descricao": "Aviso 'não afiliado ao iFood' sumia com o canal ligado; nome não neutro",
+      "status": "corrigido",
+      "evidencia_da_correcao": "nome 'Marketplace de delivery (ex.: iFood)'; aviso no cartão e em Sobre; teste"
+    },
+    {
+      "id": "A05",
+      "severidade": "media",
+      "area": "privacidade",
+      "descricao": "buyerRef = sha256 do e-mail sem sal (pseudonimizado)",
+      "status": "parcial",
+      "evidencia_da_correcao": "texto da privacidade corrigido; HMAC com segredo do servidor de licenças fica para a Etapa 08"
+    },
+    {
+      "id": "A06",
+      "severidade": "baixa",
+      "area": "seguranca",
+      "descricao": "PBKDF2 sem teto de iterações; salt e iv sem validação",
+      "status": "corrigido",
+      "evidencia_da_correcao": "backup.ts: teto 5.000.000, salt 16 e iv 12 bytes; teste"
+    },
+    {
+      "id": "A07",
+      "severidade": "baixa",
+      "area": "seguranca",
+      "descricao": "Cópia velha de revoked.json podia desfazer cancelamento",
+      "status": "corrigido",
+      "evidencia_da_correcao": "revoked.json fora do pré-cache; app une as listas; testes"
+    },
+    {
+      "id": "A08",
+      "severidade": "baixa",
+      "area": "comercial",
+      "descricao": "Licença viaja no backup; sem vínculo com aparelho",
+      "status": "decisao_do_luis",
+      "evidencia_da_correcao": "limite do modelo local-first; termos PENDENTE"
+    },
+    {
+      "id": "A09",
+      "severidade": "baixa",
+      "area": "privacidade",
+      "descricao": "Política dizia 'com licença ativa' e prometia aviso inexistente",
+      "status": "corrigido",
+      "evidencia_da_correcao": "privacidade.html ajustada; forma de aviso PENDENTE"
+    },
+    {
+      "id": "A10",
+      "severidade": "baixa",
+      "area": "comercial",
+      "descricao": "Balcão e WhatsApp mostravam 'Taxa conferida em' sem conferência",
+      "status": "corrigido",
+      "evidencia_da_correcao": "prices.ts: 'Sem taxa neste canal.'"
+    },
+    {
+      "id": "A11",
+      "severidade": "baixa",
+      "area": "qualidade",
+      "descricao": "Roteador casava '#/constructor' e quebrava com '%E0'",
+      "status": "corrigido",
+      "evidencia_da_correcao": "app.ts: Object.hasOwn e try; passo E2E"
+    },
+    {
+      "id": "A12",
+      "severidade": "baixa",
+      "area": "comercial",
+      "descricao": "Teste citado no comercial (60/0,77) não existia",
+      "status": "corrigido",
+      "evidencia_da_correcao": "teste 'exemplo do comercial' em domain.test.ts"
+    },
+    {
+      "id": "A13",
+      "severidade": "baixa",
+      "area": "comercial",
+      "descricao": "Suporte, responsável, CNPJ e chave de produção pendentes",
+      "status": "decisao_do_luis",
+      "evidencia_da_correcao": "bloqueio declarado antes de qualquer venda"
+    },
+    {
+      "id": "A14",
+      "severidade": "media",
+      "area": "oportunidade",
+      "descricao": "Substituto grátis do iFood; diferenciação 2/5; sem pré-venda",
+      "status": "risco_aberto",
+      "evidencia_da_correcao": "manter portão de ≥5 pré-vendas; pergunta na entrevista; critério de parada é do Luis"
+    }
+  ],
+  "extra_achado_no_e2e": [
+    {
+      "descricao": "Painel fixo do editor crescia ao perder o foco e cobria 'Adicionar ingrediente' no meio do toque (celular)",
+      "status": "corrigido",
+      "evidencia": "barra fixa de total com altura constante; passo E2E da ficha técnica"
+    },
+    {
+      "descricao": "Itens de lista com aria-label diferente do texto visível (WCAG 2.5.3)",
+      "status": "corrigido",
+      "evidencia": "axe-core 4.14.1: 0 violações em 24 verificações"
+    }
+  ],
+  "comandos": [
+    "npm run me -- audit deps (0 vulnerabilidades)",
+    "npm run me -- audit code (7 avisos, todos falsos positivos)",
+    "npm test",
+    "git log -S (chave privada nunca no histórico)",
+    "npm run e2e:calda (14/14)"
+  ]
+}

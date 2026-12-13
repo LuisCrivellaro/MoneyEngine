@@ -71,13 +71,18 @@ Relatório: [ETAPA_05_REPORT.md](ETAPA_05_REPORT.md). Guia: [docs/orchestration.
 - [x] Finanças (10 × 3 cenários), funil e validação dos finalistas, auditoria independente com correções.
 - [x] Relatório [ETAPA_06_REPORT.md](ETAPA_06_REPORT.md) e decisão pedida em [PRIMEIRO_PRODUTO.md](PRIMEIRO_PRODUTO.md).
 
-## Etapa 07: primeiro produto e fábrica (em andamento)
+## Etapa 07: primeiro produto e fábrica (concluída, com decisões do Luis pendentes)
 
-- [ ] Decisão do Luis sobre o produto e a validação (fase 0).
-- [x] `packages/factory`: dinheiro, taxas versionadas, armazenamento local, backup cifrado, licença offline, PDF, i18n, PWA, build estático.
-- [x] Webhook Hotmart 2.0.0 (`packages/commerce/src/hotmart.ts`).
-- [ ] Template de produto com a fábrica, script de novo produto, E2E do build e fluxo de licença em ambiente de teste.
-- [ ] Produto aprovado: PRD, identidade, produto, demos, suporte, termos, `ETAPA_07_REPORT.md`.
+- [x] Decisão do Luis sobre o produto: b01 (D-038). Fase 0 de validação ainda pendente.
+- [x] `packages/factory`: dinheiro, taxas versionadas, armazenamento local, backup cifrado, licença offline, PDF, i18n, PWA, build estático, servidor local, ícones.
+- [x] Webhook Hotmart 2.0.0 e `fulfillment.ts` (licença na compra, cancelamento no reembolso), em teste.
+- [x] Template de produto com a fábrica, `products new` com teste de `new` seguido de `build`, E2E no navegador (`npm run e2e:calda`) e fluxo de licença em ambiente de teste.
+- [x] Calda: PRD, identidade, app, demos reais, base de suporte, termos e privacidade preliminares, auditoria independente com correções, [ETAPA_07_REPORT.md](ETAPA_07_REPORT.md).
+- [ ] Validação comercial (≥ 5 pré-vendas), chave de produção, textos revisados: dependem do Luis.
+
+## Etapa 08: infraestrutura comercial e automação de vendas (em andamento)
+
+Escopo em [docs/prompts/ETAPA_08_PROMPT.md](docs/prompts/ETAPA_08_PROMPT.md). Tudo em ambiente de teste, sem conta, cobrança, e-mail real ou publicação.
 
 ## Depois
 
@@ -90,7 +95,7 @@ Relatório: [ETAPA_05_REPORT.md](ETAPA_05_REPORT.md). Guia: [docs/orchestration.
 
 ## Próximas ações
 
-1. Luis decidir o primeiro produto ([PRIMEIRO_PRODUTO.md](PRIMEIRO_PRODUTO.md)) e responder enquadramento tributário e contador.
+1. Luis avaliar a Calda ([products/b01-confeitaria/HANDOFF.md](products/b01-confeitaria/HANDOFF.md)), autorizar ou não a fase 0 e responder enquadramento tributário e contador.
 2. Luis revisar as Etapas 05 e 06 (`ETAPA_05_REPORT.md`, `ETAPA_06_REPORT.md`).
 3. Abrir o OpenBot, criar os 12 agentes conforme `data/openbot/CRIAR-AGENTES.md` e rodar `npm run me -- openbot install --apply`.
 4. Decidir a conta de provedor de cada agente no OpenBot (ver termos de uso em docs/openbot.md).

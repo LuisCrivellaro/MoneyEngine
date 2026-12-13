@@ -85,16 +85,18 @@ export function recipesScreen(ctx: Ctx): HTMLElement {
             {
               type: 'button',
               class: 'row',
-              'aria-label': `${r.name}, rende ${yieldText(r.yieldPortions, r.portionLabel)}, ${value}, editar`,
               onclick: () => ctx.go(`#/receitas/${encodeURIComponent(r.id)}`),
             },
             h(
               'span',
               { class: 'row__main' },
               h('span', { class: 'row__title' }, r.name),
+              h('span', { class: 'sr-only' }, ', '),
               h('span', { class: 'row__sub' }, `Rende ${yieldText(r.yieldPortions, r.portionLabel)}`),
             ),
+            h('span', { class: 'sr-only' }, ', '),
             h('span', { class: `row__value num${c.ok ? '' : ' row__value--warn'}` }, value),
+            h('span', { class: 'sr-only' }, ', editar'),
           ),
         );
       }),

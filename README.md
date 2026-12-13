@@ -203,7 +203,8 @@ Resumo; política completa em [SECURITY.md](SECURITY.md).
 | Política financeira, CAC máximo, checagem de gasto, reconciliação                    | **Implementados e testados**; política em rascunho (nenhum gasto autorizado)    |
 | Biblioteca de 100 ângulos de anúncio                                                 | **Criada**                                                                      |
 | Modelo financeiro (ledger, resumo, indicadores, guarda de orçamento)                  | **Implementado e testado**; sem dados reais                                     |
-| Template de produto e `products new`                                                  | **Implementado**                                                                |
+| Fábrica de produtos (`packages/factory`, template PWA, `products new/icons/build/serve/license`) | **Implementada e testada** ([docs/factory.md](docs/factory.md)); `new` seguido de `build` coberto por teste |
+| Primeiro produto: **Calda** (b01, precificação para confeitaria)                       | **Funcional e testado** (258 testes, E2E 14/14 no Edge, axe 0 violações); **não validado comercialmente**, nada publicado ([relatório](ETAPA_07_REPORT.md)) |
 | CLI `me` (central de comando)                                                         | **Implementada**                                                                |
 | OpenBot (executor, setup, install, status)                                           | **Implementado e testado com CLI simulado**; app fechado; agentes não criados   |
 | Hotmart, Supabase, Cloudflare, anúncios, e-mail, analytics, redes sociais, n8n        | **Pendentes**: só contratos e documentação                                      |
@@ -233,10 +234,11 @@ Resumo; versão completa em [ROADMAP.md](ROADMAP.md).
 3. **Etapa 03** (concluída, com pendências do Luis): equipe de 12 agentes, protocolos, OpenBot e controles financeiros.
 4. **Etapa 04** (concluída, com pendências do Luis): skills, MCPs e ferramentas por agente ([relatório](ETAPA_04_REPORT.md)).
 5. **Etapa 05** (implementada; teste integrado em 12 de 17 etapas): orquestração multiagentes ([relatório](ETAPA_05_REPORT.md)).
-6. **Etapa 06**: primeiro ciclo real de mineração e validação, com decisão do Luis.
-7. Primeiro produto, funil e conexão Hotmart (com aprovação).
-8. Tráfego com orçamento e limite de prejuízo aprovados; análise de lucro real.
-9. Central de comando web e migração para Postgres quando o volume pedir.
+6. **Etapa 06** (concluída): primeiro ciclo real de mineração e validação ([relatório](ETAPA_06_REPORT.md)).
+7. **Etapa 07** (concluída, com decisões do Luis pendentes): primeiro produto, Calda, e fábrica de produtos ([relatório](ETAPA_07_REPORT.md)).
+8. **Etapa 08** (em andamento): infraestrutura comercial e automação de vendas, sem conexão real.
+9. Tráfego com orçamento e limite de prejuízo aprovados; análise de lucro real.
+10. Central de comando web e migração para Postgres quando o volume pedir.
 
 ## Licença
 

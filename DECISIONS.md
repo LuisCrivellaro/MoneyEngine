@@ -228,3 +228,11 @@ Formato: contexto, decisão, motivo, alternativas, consequência. Mais recente p
 - **Motivo:** cancelar acesso no reembolso é obrigação comercial; correção de cálculo precisa chegar a quem já instalou; em app de preço, a conta na tela precisa fechar centavo a centavo e nunca subestimar o custo.
 - **Alternativas:** `skipWaiting` automático (troca a versão no meio de uma edição); rede primeiro para tudo (perde o uso offline rápido); total pelo valor exato (conta não fecha na tela).
 - **Consequência:** testes do service worker simulado, da soma das partes e do base64 canônico; teste de ponta a ponta no navegador da atualização, do uso offline e do cancelamento.
+
+### D-040. Fechamento da Etapa 07: E2E separado, taxa fixa por pedido, revogação que só cresce
+
+- **Contexto:** a auditoria independente da Calda (2026-12-13, [docs/etapa07/auditoria.json](docs/etapa07/auditoria.json)) e o E2E no navegador acharam: a taxa fixa do canal entrava em cada porção e o orçamento de 50 unidades a cobrava 50 vezes (A03); uma cópia velha da lista de cancelamentos podia desfazer um cancelamento (A07); o painel fixo do editor crescia ao perder o foco e cobria o botão no meio do toque, no celular.
+- **Decisão:** (1) o E2E com navegador real roda em `npm run e2e:calda`, fora do `npm test` (precisa do Edge e leva cerca de 1 minuto), e também gera as demos e a auditoria axe; (2) a taxa fixa é por pedido: `orderFeeCents` = taxa fixa ÷ (1 − taxas − imposto − margem), somada uma vez; (3) a lista de cancelamentos no app só cresce (união) e `revoked.json` fica fora do pré-cache; cancelamento por engano se resolve com licença nova; (4) no celular, o total do editor fica numa barra fixa de altura constante e o painel completo vai para o fim do formulário; (5) o template de produto já é um PWA da fábrica e o build recusa manifesto com ícone ausente.
+- **Motivo:** preço inflado e cancelamento desfeito são falhas comerciais; toque perdido é falha de uso que teste unitário não pega.
+- **Alternativas:** E2E dentro do `npm test` (quebraria o check em máquina sem Edge); ratear a taxa fixa por um "tamanho médio de pedido" (exigiria campo novo e chute); "descancelar" licença (abre porta para cópia velha).
+- **Consequência:** testes de domínio, serviço, fábrica e CLI cobrindo cada correção; E2E com 14 passos; nova auditoria antes de qualquer venda.

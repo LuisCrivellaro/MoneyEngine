@@ -245,20 +245,22 @@ export function pricesScreen(ctx: Ctx): HTMLElement {
                 {
                   type: 'button',
                   class: 'row',
-                  'aria-label': `${c.name}, desligado, editar`,
                   onclick: () => editChannel(ctx, c),
                 },
                 h(
                   'span',
                   { class: 'row__main' },
                   h('span', { class: 'row__title' }, c.name),
+                  h('span', { class: 'sr-only' }, ', '),
                   h('span', { class: 'row__sub' }, c.note || 'Desligado'),
                 ),
+                h('span', { class: 'sr-only' }, ', '),
                 h(
                   'span',
                   { class: 'row__value num' },
                   `${percent(c.percentBps)}${c.fixedCents ? ` + ${money(c.fixedCents)}` : ''}`,
                 ),
+                h('span', { class: 'sr-only' }, ', desligado, editar'),
               ),
             ),
           ),
