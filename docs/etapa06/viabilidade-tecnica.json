@@ -1,0 +1,756 @@
+{
+  "author": "Product Developer (subagente, só leitura)",
+  "capturedAt": "2026-12-13",
+  "commonAssumptions": [
+    "Formato local-first: dados do cliente ficam no aparelho dele (IndexedDB), sem servidor de dados nosso",
+    "Hospedagem estática no Cloudflare Pages gratuito (500 builds/mês, 20 mil arquivos, 25 MiB por arquivo; developers.cloudflare.com/pages/platform/limits, 2026-12-13); banda não documentada é premissa",
+    "Licença e webhook num Cloudflare Worker gratuito (100 mil requisições/dia, 10 ms CPU; KV 1.000 gravações/dia); pago a partir de US$ 5/mês",
+    "Supabase desnecessário nos MVPs",
+    "Base da fábrica (pwa-shell, local-store com backup, pdf-kit, licença assinada, adaptador do webhook Hotmart, money-br, i18n, E2E) ~6 dias, uma vez",
+    "Stack: HTML/CSS + TypeScript compilado com tsc, sem framework (muda o padrão Next.js da skill; registrar decisão)",
+    "Licenças de pdf-lib (MIT), pdfjs-dist (Apache-2.0) e tesseract.js (Apache-2.0) informadas de memória: conferir e fixar versão antes de usar",
+    "Dias de desenvolvimento sem histórico de calibragem"
+  ],
+  "items": [
+    {
+      "id": "b01",
+      "format": "PWA local-first",
+      "complexity": "baixa",
+      "devDays": 7,
+      "devScore": 8,
+      "automationScore": 4,
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "mainRisk": "navegador apagar dados (Safari iOS sem instalar); taxas do iFood mudam",
+      "reusable": ["pwa-shell", "local-store", "pdf-kit", "money-br", "rates-table", "licença"]
+    },
+    {
+      "id": "b02",
+      "format": "web estático com tabela de taxas versionada",
+      "complexity": "media",
+      "devDays": 8,
+      "devScore": 7,
+      "automationScore": 3,
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "mainRisk": "regras de comissão complexas e manutenção contínua; tabela errada causa dano",
+      "reusable": ["rates-table", "money-br", "csv", "monitor de páginas oficiais"]
+    },
+    {
+      "id": "b03",
+      "format": "web local com pdf.js e parser por banco",
+      "complexity": "alta",
+      "devDays": 14,
+      "devScore": 5,
+      "automationScore": 4,
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "mainRisk": "precisão do parsing, layouts que mudam, falta de amostras reais",
+      "reusable": ["pdf-text-extract", "parser com golden files", "export-ofx/csv"]
+    },
+    {
+      "id": "b04",
+      "format": "PWA local com assinatura desenhada e PDF (presencial)",
+      "complexity": "media",
+      "devDays": 11,
+      "devScore": 6,
+      "automationScore": 4,
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "mainRisk": "conteúdo exige revisão profissional; validade da assinatura; dado de saúde (link remoto fica para fase 2)",
+      "reusable": ["doc-template-engine", "signature-pad", "backup criptografado"]
+    },
+    {
+      "id": "b05",
+      "format": "PWA local-first com PDF e QR Pix estático",
+      "complexity": "baixa",
+      "devDays": 9,
+      "devScore": 7,
+      "automationScore": 4,
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "mainRisk": "BR Code precisa bater com o manual do BCB; modelos de contrato exigem revisão jurídica",
+      "reusable": ["pix-brcode", "doc-template-engine", "numeração", "share-whatsapp"]
+    },
+    {
+      "id": "b06",
+      "format": "web local com importador SINACOR/B3",
+      "complexity": "alta",
+      "devDays": 18,
+      "devScore": 4,
+      "automationScore": 3,
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "mainRisk": "cálculo fiscal errado vira responsabilidade; eventos corporativos; legislação",
+      "reusable": ["pdf-text-extract", "rates-table fiscal"]
+    },
+    {
+      "id": "b07",
+      "format": "PWA local-first com gráficos SVG e PDF com marca",
+      "complexity": "baixa",
+      "devDays": 7,
+      "devScore": 8,
+      "automationScore": 5,
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "mainRisk": "equações conferidas na fonte científica; dado de saúde de terceiros só local",
+      "reusable": ["svg-charts", "pdf-kit com marca", "backup criptografado"]
+    },
+    {
+      "id": "b08",
+      "format": "web estático 100% no navegador",
+      "complexity": "media",
+      "devDays": 9,
+      "devScore": 7,
+      "automationScore": 5,
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "mainRisk": "memória com arquivos grandes; compressão real limitada; risco é comercial (concorrência grátis)",
+      "reusable": ["pdf-ops", "miniaturas", "signature-pad", "i18n"]
+    },
+    {
+      "id": "b09",
+      "format": "PWA local-first de livro-caixa",
+      "complexity": "media",
+      "devDays": 10,
+      "devScore": 6,
+      "automationScore": 3,
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "mainRisk": "regras 2026 (redutor) a confirmar; tabela muda todo ano; formato de importação do Carnê-Leão Web é hipótese",
+      "reusable": ["rates-table fiscal", "livro-caixa"]
+    },
+    {
+      "id": "b10",
+      "format": "calculadora web de simulação com PDF",
+      "complexity": "media",
+      "devDays": 9,
+      "devScore": 5,
+      "automationScore": 2,
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "mainRisk": "regulamentação incerta; pode induzir a erro; exige revisão contábil; janela curta",
+      "reusable": ["rates-table com cenários", "motor de simulação"]
+    }
+  ],
+  "technicalOrder": ["b01", "b07", "b05", "b02", "b08", "b04", "b09", "b10", "b03", "b06"],
+  "detailed": [
+    {
+      "id": "b01",
+      "format": "PWA local-first (web estático instalável, dados em IndexedDB, backup por arquivo)",
+      "stack": [
+        "HTML/CSS + TypeScript compilado com tsc, sem framework",
+        "IndexedDB",
+        "pdf-lib (MIT, a conferir)",
+        "Cloudflare Pages (gratuito, conta pendente)",
+        "Cloudflare Worker para licença (gratuito)",
+        "node:test + playwright-core + axe-core"
+      ],
+      "mvpFeatures": [
+        "Cadastro de insumos com unidade, preço da embalagem e conversão de unidades",
+        "Ficha técnica com rendimento, perda e custo por porção",
+        "Custos fixos rateados e mão de obra por hora",
+        "Preço por canal (balcão, WhatsApp, iFood e cartão/Pix) com taxas editáveis e margem alvo",
+        "PDF de orçamento ou cardápio com a marca do cliente",
+        "Backup: exportar e importar JSON/CSV, com lembrete"
+      ],
+      "outOfScope": [
+        "Sincronização entre aparelhos",
+        "Controle de estoque",
+        "Integração com a API do iFood",
+        "Emissão de nota fiscal",
+        "Multiusuário"
+      ],
+      "complexity": "baixa",
+      "technicalRisks": [
+        "Armazenamento apagado pelo navegador (Safari no iOS sem instalar a PWA)",
+        "Taxas do iFood e de cartão mudam: valores-padrão precisam de data e fonte, e o usuário pode editar",
+        "Erro de arredondamento: usar centavos inteiros"
+      ],
+      "externalDependencies": [
+        "Cloudflare Pages e Workers (conta pendente, aprovação do Luis)",
+        "Hotmart para checkout e webhook (pendente)"
+      ],
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "assumptions": [
+        "Plano gratuito do Cloudflare Pages e Workers (limites conferidos em developers.cloudflare.com, 13/12/2026)",
+        "Licença conferida offline, cerca de 1 requisição ao Worker por compra",
+        "Domínio e taxas da Hotmart fora da conta",
+        "Faixa de 6 a 8 dias, sem a base da fábrica (cerca de 6 dias, uma vez só)"
+      ],
+      "devDays": 7,
+      "reusableComponents": [
+        "pwa-shell (manifest, service worker, aviso de atualização)",
+        "local-store (IndexedDB com migração de esquema, persist() e backup)",
+        "pdf-kit",
+        "money-br (centavos, formato BRL, leitura de '1.234,56')",
+        "rates-table (tabela de taxas com vigência e fonte)",
+        "licença assinada (Worker de emissão e verificação offline)"
+      ],
+      "devScore": 8,
+      "automationScore": 4,
+      "notes": "É o MVP mais rápido e ataca a dor registrada (apps que perdem dados). A automação fica em 4, e não 5, porque as taxas padrão do iFood precisam de revisão periódica."
+    },
+    {
+      "id": "b02",
+      "format": "Web app estático com tabela de taxas versionada em JSON publicada no mesmo site (o app avisa quando sai versão nova)",
+      "stack": [
+        "HTML/CSS + TypeScript (tsc)",
+        "IndexedDB",
+        "JSON de taxas versionado no repositório",
+        "Cloudflare Pages (gratuito)",
+        "Agente com Playwright para monitorar as páginas oficiais de tarifas"
+      ],
+      "mvpFeatures": [
+        "Tabela de taxas por canal (Mercado Livre clássico e premium, Shopee, TikTok Shop) com vigência e link da fonte",
+        "Lucro real por item: custo, frete, embalagem, imposto efetivo informado pelo usuário e taxa fixa",
+        "Preço mínimo e preço sugerido por margem alvo",
+        "Comparação do mesmo item entre canais",
+        "Lista de produtos com importação e exportação CSV",
+        "Aviso de tabela nova, mostrando o que mudou"
+      ],
+      "outOfScope": [
+        "Integração com APIs dos marketplaces",
+        "Sincronização com ERP ou Bling",
+        "Cálculo tributário automático por regime ou NCM",
+        "Programas de frete por categoria completos"
+      ],
+      "complexity": "media",
+      "technicalRisks": [
+        "Regras de comissão por categoria, faixa de preço e taxa fixa são complexas e mudam",
+        "Tabela errada gera dano direto: a mudança precisa de revisão humana",
+        "Manutenção contínua é custo recorrente de tempo"
+      ],
+      "externalDependencies": [
+        "Cloudflare Pages (conta pendente)",
+        "Hotmart (pendente)",
+        "Páginas públicas de tarifas dos marketplaces (dado, não API)"
+      ],
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "assumptions": [
+        "JSON de taxas servido como arquivo estático (sem custo por requisição no Pages)",
+        "Cálculo 100% no navegador",
+        "Inclui 2 dias de levantamento e teste das regras de taxa"
+      ],
+      "devDays": 8,
+      "reusableComponents": [
+        "rates-table (vigência, fonte e diff entre versões)",
+        "money-br",
+        "importar e exportar CSV",
+        "monitor de páginas oficiais (agente + Playwright, com revisão humana)",
+        "pwa-shell",
+        "licença"
+      ],
+      "devScore": 7,
+      "automationScore": 3,
+      "notes": "Tecnicamente simples. O valor está em manter a tabela certa: um agente detecta a mudança, mas publicar a tabela nova exige revisão."
+    },
+    {
+      "id": "b03",
+      "format": "Web app local: o PDF é lido no navegador (pdf.js), parser de layout por banco e exportação; nada sai do aparelho",
+      "stack": [
+        "HTML/CSS + TypeScript (tsc)",
+        "pdfjs-dist (Apache-2.0, a conferir) com extração de texto e coordenadas",
+        "Gerador OFX e CSV próprio",
+        "tesseract.js (Apache-2.0) só como beta para PDF escaneado, fora do MVP",
+        "Cloudflare Pages (gratuito)",
+        "Arquivos de referência (golden files) por banco"
+      ],
+      "mvpFeatures": [
+        "Envio de um ou vários PDFs com detecção do banco e do layout",
+        "Extração de data, descrição, valor, crédito ou débito e saldo para 4 ou 5 bancos (Itaú, Nubank, Inter, Bradesco, Banco do Brasil)",
+        "Conferência automática: saldo inicial + movimentos = saldo final, com destaque do que não bateu",
+        "Grade para revisar e corrigir linhas",
+        "Exportação CSV (abre no Excel) e OFX",
+        "Aviso de layout não suportado, com pedido de amostra anônima"
+      ],
+      "outOfScope": [
+        "OCR de extrato escaneado ou foto",
+        "XLSX nativo (até conferir a licença de uma biblioteca)",
+        "Categorização automática",
+        "Integração com sistemas contábeis ou API",
+        "Processamento em servidor"
+      ],
+      "complexity": "alta",
+      "technicalRisks": [
+        "Precisão do parsing: tabelas quebradas entre páginas, descrições em várias linhas, layouts que mudam sem aviso",
+        "Falta de amostras reais: extrato é dado pessoal, só com consentimento e anonimização, nunca no repositório",
+        "Concorrente estrangeiro usa OCR/LLM; nossa vantagem (privacidade, bancos brasileiros) é hipótese",
+        "Variações de OFX entre sistemas contábeis brasileiros"
+      ],
+      "externalDependencies": [
+        "Cloudflare Pages (conta pendente)",
+        "Hotmart (pendente)",
+        "Amostras de extratos com consentimento (bloqueio para testar)"
+      ],
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "assumptions": [
+        "A maioria dos extratos baixados do internet banking é PDF digital com texto, não imagem (hipótese a confirmar com amostras)",
+        "Sem OCR nem LLM em servidor no MVP, por isso custo variável zero",
+        "Cerca de 2 dias por banco, mais 4 dias do núcleo"
+      ],
+      "devDays": 14,
+      "reusableComponents": [
+        "pdf-text-extract (pdf.js com reconstrução de linhas e colunas por coordenada)",
+        "framework de parser com testes por arquivo de referência",
+        "export-ofx e export-csv",
+        "money-br",
+        "licença"
+      ],
+      "devScore": 5,
+      "automationScore": 4,
+      "notes": "A conferência de saldo é o que torna o produto confiável e testável. O maior custo é manter os parsers e conseguir amostras reais."
+    },
+    {
+      "id": "b04",
+      "format": "PWA local-first no aparelho do profissional: a cliente preenche presencialmente, assina na tela e o PDF é gerado e compartilhado",
+      "stack": [
+        "HTML/CSS + TypeScript (tsc)",
+        "IndexedDB",
+        "Canvas para assinatura desenhada",
+        "pdf-lib (MIT, a conferir)",
+        "Motor de modelos com variáveis e campos condicionais",
+        "Cloudflare Pages (gratuito)"
+      ],
+      "mvpFeatures": [
+        "Biblioteca de modelos por procedimento: anamnese, termo de consentimento, uso de imagem, POP e evolução",
+        "Formulário guiado gerado a partir do modelo, com campos obrigatórios",
+        "Assinatura desenhada com data e hora e hash do conteúdo no rodapé",
+        "PDF final com a marca do profissional, compartilhado pelo celular ou baixado",
+        "Cadastro local de clientes com histórico de documentos",
+        "Backup criptografado com senha do usuário e aviso de LGPD"
+      ],
+      "outOfScope": [
+        "Link remoto para a cliente preencher em casa (exige backend com dado de saúde)",
+        "Assinatura com certificado ICP-Brasil",
+        "POPs por município",
+        "Agenda e financeiro"
+      ],
+      "complexity": "media",
+      "technicalRisks": [
+        "Conteúdo (termos, POPs) exige revisão de profissional da área; o gargalo é o conteúdo, não o código",
+        "Validade jurídica da assinatura desenhada: tratar como registro de concordância, sem promessa de validade jurídica",
+        "Dado de saúde sensível: não pode sair do aparelho; backup precisa de criptografia",
+        "Regras sanitárias mudam por município"
+      ],
+      "externalDependencies": [
+        "Cloudflare Pages (conta pendente)",
+        "Hotmart (pendente)",
+        "Revisor da área (esteticista ou biomédico) para os modelos"
+      ],
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "assumptions": [
+        "Nenhum dado de cliente final nos nossos servidores",
+        "Criptografia do backup com WebCrypto (AES-GCM e PBKDF2), sem algoritmo caseiro",
+        "Inclui cerca de 3 dias para estruturar os modelos; a revisão de conteúdo é externa e fica fora da conta"
+      ],
+      "devDays": 11,
+      "reusableComponents": [
+        "doc-template-engine (modelo, formulário e PDF)",
+        "signature-pad",
+        "pdf-kit",
+        "local-store com backup criptografado",
+        "aviso de LGPD e consentimento",
+        "licença"
+      ],
+      "devScore": 6,
+      "automationScore": 4,
+      "notes": "Fazer presencial e local corta o backend e o risco de LGPD. O link remoto, que é o diferencial citado na pesquisa, fica para uma fase 2 com custo e risco maiores."
+    },
+    {
+      "id": "b05",
+      "format": "PWA local-first de documentos com QR Pix estático gerado no próprio aparelho",
+      "stack": [
+        "HTML/CSS + TypeScript (tsc)",
+        "IndexedDB",
+        "pdf-lib (MIT, a conferir)",
+        "Gerador BR Code Pix próprio (EMV com CRC16, conforme manual do BCB)",
+        "Gerador de QR (próprio ou biblioteca MIT, a conferir)",
+        "Cloudflare Pages (gratuito)"
+      ],
+      "mvpFeatures": [
+        "Cadastro de clientes e de serviços com preço",
+        "Orçamento com numeração, validade e PDF",
+        "Contrato a partir do orçamento, com modelos por profissão e aviso de que não é assessoria jurídica",
+        "Recibo e fatura com QR Pix estático (chave, valor e identificador)",
+        "Envio por WhatsApp (link wa.me e compartilhamento do PDF)",
+        "Painel simples de pendentes e pagos, com exportação CSV"
+      ],
+      "outOfScope": [
+        "NFS-e (exige certificado e integração municipal ou nacional)",
+        "Pix dinâmico ou conciliação automática (exige PSP)",
+        "Assinatura eletrônica com validade jurídica",
+        "Portal do cliente",
+        "Sincronização entre aparelhos"
+      ],
+      "complexity": "baixa",
+      "technicalRisks": [
+        "O BR Code precisa ser validado contra o manual e os exemplos do BCB, e lido por apps de banco reais",
+        "Compartilhar arquivo pelo celular varia entre navegadores (com download como alternativa)",
+        "Modelos de contrato exigem revisão jurídica (conteúdo)"
+      ],
+      "externalDependencies": [
+        "Cloudflare Pages (conta pendente)",
+        "Hotmart (pendente)",
+        "Manual do BR Code do Banco Central (documento público)"
+      ],
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "assumptions": [
+        "QR Pix estático não precisa de PSP nem de custo",
+        "Faixa de 8 a 10 dias, sem a base da fábrica"
+      ],
+      "devDays": 9,
+      "reusableComponents": [
+        "pix-brcode (gerador com teste dos exemplos oficiais)",
+        "doc-template-engine",
+        "pdf-kit",
+        "numeração sequencial de documentos",
+        "share-whatsapp",
+        "local-store",
+        "licença"
+      ],
+      "devScore": 7,
+      "automationScore": 4,
+      "notes": "Divide o motor de documentos com a b04, então fazer as duas juntas sai mais barato. O gerador de Pix serve para qualquer produto futuro que cobre."
+    },
+    {
+      "id": "b06",
+      "format": "Web app local: importação da nota de corretagem (PDF no padrão SINACOR) ou da planilha de negociações da B3, com apuração no navegador",
+      "stack": [
+        "HTML/CSS + TypeScript (tsc)",
+        "pdfjs-dist (Apache-2.0, a conferir)",
+        "Leitor de XLSX (biblioteca a escolher e conferir a licença)",
+        "IndexedDB",
+        "Tabela de regras fiscais versionada (rates-table)",
+        "Cloudflare Pages (gratuito)"
+      ],
+      "mvpFeatures": [
+        "Importação de notas SINACOR em PDF e da planilha de negociações da B3",
+        "Preço médio por ativo e lucro por venda, separando swing trade e day trade",
+        "Regras de isenção, alíquota e IRRF por categoria (ações e FIIs), com vigência e fonte",
+        "Prejuízo acumulado e compensação por categoria",
+        "Valor do DARF mensal com código e vencimento (sem emitir o DARF)",
+        "Relatório anual de bens e direitos e de renda variável para a declaração"
+      ],
+      "outOfScope": [
+        "Opções, futuros, BDRs, ETFs no exterior, cripto, aluguel de ações",
+        "Eventos corporativos automáticos (desdobramento e bonificação entram como ajuste manual)",
+        "Emissão de DARF",
+        "Notas de corretoras fora do padrão SINACOR"
+      ],
+      "complexity": "alta",
+      "technicalRisks": [
+        "Cálculo fiscal errado vira responsabilidade: precisa de casos de teste revisados por contador",
+        "Legislação de renda variável pode mudar; regras de 2026 e 2027 a conferir na fonte oficial antes de começar",
+        "Variação de layout entre corretoras",
+        "Eventos corporativos e custos (emolumentos, corretagem) rateados errado"
+      ],
+      "externalDependencies": [
+        "Cloudflare Pages (conta pendente)",
+        "Hotmart (pendente)",
+        "Revisão contábil dos casos de teste (externa)",
+        "Notas de corretagem de exemplo com consentimento"
+      ],
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "assumptions": [
+        "A maioria das corretoras usa o layout SINACOR (hipótese)",
+        "A Área do Investidor da B3 exporta as negociações em planilha (hipótese a confirmar)",
+        "Faixa de 15 a 20 dias"
+      ],
+      "devDays": 18,
+      "reusableComponents": [
+        "pdf-text-extract",
+        "framework de parser com arquivos de referência",
+        "rates-table fiscal com vigência",
+        "money-br",
+        "licença"
+      ],
+      "devScore": 4,
+      "automationScore": 3,
+      "notes": "Tem a demanda comprovada mais forte (217 avaliações), mas é o MVP mais caro e o que mais gera suporte em casos específicos. Não vale como primeiro produto."
+    },
+    {
+      "id": "b07",
+      "format": "PWA local-first para o profissional, com gráficos próprios em SVG e PDF com a marca dele",
+      "stack": [
+        "HTML/CSS + TypeScript (tsc)",
+        "IndexedDB",
+        "Gráficos SVG próprios (sem biblioteca)",
+        "pdf-lib (MIT, a conferir)",
+        "Cloudflare Pages (gratuito)"
+      ],
+      "mvpFeatures": [
+        "Cadastro de alunos com histórico de avaliações",
+        "Protocolos de dobras cutâneas (Jackson & Pollock 3 e 7, Guedes) com densidade, percentual de gordura (Siri), massa magra e massa gorda",
+        "Perimetria, IMC e relação cintura-quadril",
+        "Comparação entre avaliações e gráfico de evolução",
+        "PDF da avaliação com logo e cores do profissional",
+        "Backup e restauração com aviso de LGPD"
+      ],
+      "outOfScope": [
+        "Fotos e avaliação postural",
+        "Bioimpedância por integração",
+        "Prescrição de treino",
+        "Acesso do aluno pelo próprio aparelho",
+        "Sincronização entre aparelhos"
+      ],
+      "complexity": "baixa",
+      "technicalRisks": [
+        "As equações e coeficientes precisam ser conferidos na fonte científica original e testados contra exemplos publicados",
+        "Dado de saúde de terceiros: fica só no aparelho, com backup criptografado",
+        "Armazenamento apagado pelo navegador (mesmo risco da b01)"
+      ],
+      "externalDependencies": [
+        "Cloudflare Pages (conta pendente)",
+        "Hotmart (pendente)",
+        "Artigos com as equações (fonte pública)"
+      ],
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "assumptions": ["As fórmulas não mudam com legislação", "Faixa de 6 a 8 dias"],
+      "devDays": 7,
+      "reusableComponents": [
+        "svg-charts (linha e barra simples)",
+        "pdf-kit com marca do cliente",
+        "local-store com backup criptografado",
+        "pwa-shell",
+        "licença"
+      ],
+      "devScore": 8,
+      "automationScore": 5,
+      "notes": "Regras estáveis, nenhum servidor e pouca manutenção. É a melhor relação entre velocidade e automação das 10."
+    },
+    {
+      "id": "b08",
+      "format": "Web app estático 100% no navegador (privacidade) com licença de pagamento único",
+      "stack": [
+        "HTML/CSS + TypeScript (tsc)",
+        "pdf-lib (MIT, a conferir) para manipular",
+        "pdfjs-dist (Apache-2.0, a conferir) para miniaturas",
+        "Web Workers para não travar a tela",
+        "i18n (PT-BR, EN, ES)",
+        "Cloudflare Pages (gratuito)"
+      ],
+      "mvpFeatures": [
+        "Juntar PDFs",
+        "Dividir e extrair páginas",
+        "Reordenar, girar e excluir páginas com miniaturas",
+        "Imagens para PDF e PDF para JPG ou PNG",
+        "Inserir assinatura (imagem ou desenho) e texto",
+        "Funciona offline depois de instalado, sem enviar nada"
+      ],
+      "outOfScope": [
+        "Compressão real (recomprimir imagem dentro do PDF fica limitado no navegador)",
+        "OCR",
+        "Editar texto existente",
+        "Converter Office para PDF",
+        "Preencher formulários complexos"
+      ],
+      "complexity": "media",
+      "technicalRisks": [
+        "Memória com arquivos grandes, principalmente no Safari do iOS",
+        "PDFs criptografados ou fora do padrão",
+        "Concorrência gratuita forte: é risco de negócio, não técnico"
+      ],
+      "externalDependencies": [
+        "Cloudflare Pages (conta pendente)",
+        "Hotmart ou checkout internacional (pendente)"
+      ],
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "assumptions": [
+        "Todo o processamento no aparelho do usuário",
+        "Faixa de 8 a 10 dias, com testes de arquivos grandes"
+      ],
+      "devDays": 9,
+      "reusableComponents": [
+        "pdf-ops (juntar, dividir, girar, imagem)",
+        "visualizador de miniaturas pdf.js",
+        "signature-pad",
+        "i18n",
+        "pwa-shell",
+        "licença"
+      ],
+      "devScore": 7,
+      "automationScore": 5,
+      "notes": "Sem dado, sem servidor e quase sem suporte. Muita coisa serve aos outros produtos (assinatura, PDF). A dúvida é comercial (vai alguém pagar?), não técnica."
+    },
+    {
+      "id": "b09",
+      "format": "PWA local-first de livro-caixa com cálculo mensal do Carnê-Leão",
+      "stack": [
+        "HTML/CSS + TypeScript (tsc)",
+        "IndexedDB",
+        "rates-table fiscal (tabela progressiva mensal com vigência)",
+        "pdf-lib (MIT, a conferir)",
+        "Cloudflare Pages (gratuito)"
+      ],
+      "mvpFeatures": [
+        "Lançamento de receitas por pagador (PF ou PJ) e marca de recibo emitido no Receita Saúde",
+        "Despesas dedutíveis do livro-caixa por categoria, com aviso do que é dedutível",
+        "Cálculo mensal do Carnê-Leão: tabela vigente, deduções (INSS, dependentes, pensão, livro-caixa) e redutor se aplicável",
+        "Resumo mensal pronto para digitar ou importar no Carnê-Leão Web",
+        "Lembrete de vencimento e relatório anual",
+        "Backup criptografado e exportação CSV"
+      ],
+      "outOfScope": [
+        "Emitir recibo no Receita Saúde (sistema do governo)",
+        "Enviar ao Carnê-Leão Web ou emitir DARF",
+        "Pessoa jurídica ou Simples",
+        "Vários profissionais"
+      ],
+      "complexity": "media",
+      "technicalRisks": [
+        "Regras de 2026 (redutor da Lei 15.270/2025 aplicado ao carnê-leão) precisam ser confirmadas na fonte oficial",
+        "Tabela muda todo ano: manutenção obrigatória",
+        "CPF e vínculo com paciente são dados sensíveis: só locais",
+        "A importação de escrituração no Carnê-Leão Web e o formato do arquivo são hipótese a conferir"
+      ],
+      "externalDependencies": [
+        "Cloudflare Pages (conta pendente)",
+        "Hotmart (pendente)",
+        "Revisão contábil dos casos de teste (externa)"
+      ],
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "assumptions": [
+        "Sem API pública do governo para terceiros (hipótese); por isso a ferramenta prepara os dados e o usuário lança",
+        "Faixa de 9 a 11 dias"
+      ],
+      "devDays": 10,
+      "reusableComponents": [
+        "rates-table fiscal",
+        "livro-caixa (lançamentos e categorias)",
+        "money-br",
+        "local-store com backup criptografado",
+        "lembretes locais",
+        "licença"
+      ],
+      "devScore": 6,
+      "automationScore": 3,
+      "notes": "Se o Carnê-Leão Web aceitar importar arquivo, exportar nesse formato vira o diferencial. Precisa ser confirmado antes de construir."
+    },
+    {
+      "id": "b10",
+      "format": "Calculadora web estática de simulação com premissas editáveis e relatório PDF (alternativa ainda mais rápida: planilha)",
+      "stack": [
+        "HTML/CSS + TypeScript (tsc)",
+        "rates-table com cenários de alíquota e cronograma de transição",
+        "pdf-lib (MIT, a conferir)",
+        "Cloudflare Pages (gratuito)"
+      ],
+      "mvpFeatures": [
+        "Perfil: regime atual (Simples, Presumido), setor, parcela de vendas B2B e B2C, faturamento e compras",
+        "Cronograma de transição 2026-2033 com a carga atual comparada à simulada por ano",
+        "Cenários de alíquota de referência editáveis, com fonte e data de cada premissa",
+        "Reduções setoriais da LC 214/2025 por atividade (lista conferida)",
+        "Comparação para optante do Simples: ficar no regime ou recolher IBS/CBS por fora (efeito do crédito para cliente B2B)",
+        "Relatório PDF com premissas, fontes e aviso de que não substitui contador"
+      ],
+      "outOfScope": [
+        "Apuração real",
+        "Split payment",
+        "Cálculo item a item por NCM ou NBS",
+        "Emissão de nota",
+        "MEI (impacto pequeno, fora do público principal)"
+      ],
+      "complexity": "media",
+      "technicalRisks": [
+        "Regulamentação e alíquotas definitivas ainda saindo: o resultado é cenário, nunca valor certo",
+        "Interpretação jurídica errada induz o cliente a erro: exige revisão contábil antes de vender",
+        "Atualizações frequentes até 2033",
+        "Prazo curto para a janela de jan/2027"
+      ],
+      "externalDependencies": [
+        "Cloudflare Pages (conta pendente)",
+        "Hotmart (pendente)",
+        "Contador revisor (externo)",
+        "Textos oficiais (EC 132/2023, LC 214/2025 e regulamentação)"
+      ],
+      "infraMonthlyBRL": {
+        "100": 0,
+        "1000": 0
+      },
+      "variableCostPerCustomerBRL": 0,
+      "assumptions": [
+        "Todo o cálculo no navegador",
+        "Inclui cerca de 3 dias de levantamento de regras; a revisão contábil é externa e fica fora da conta",
+        "Faixa de 8 a 10 dias"
+      ],
+      "devDays": 9,
+      "reusableComponents": [
+        "rates-table com cenários",
+        "motor de simulação ano a ano",
+        "pdf-kit para relatório com premissas",
+        "componente de aviso legal",
+        "licença"
+      ],
+      "devScore": 5,
+      "automationScore": 2,
+      "notes": "O código é simples, mas a regra muda e é incerta. Cada atualização precisa de especialista e o suporte tende a virar consultoria. É a de maior risco de prometer o que não se cumpre."
+    }
+  ]
+}

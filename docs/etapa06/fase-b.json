@@ -1,0 +1,365 @@
+{
+  "capturedAt": "2026-12-13",
+  "method": "Consolidação manual de grupos semelhantes entre lotes (sinônimos que a comparação automática por nome não pega), depois escolha das 10 para a Fase C por nota, força das evidências (compra comprovada > intenção > demanda > interesse), custo e risco regulatório.",
+  "candidates": [
+    {
+      "id": "b01",
+      "name": "Precificação e ficha técnica para confeitaria e food (calculadora web + taxas de iFood/cartão)",
+      "members": ["mk-precificacao-confeitaria", "br-precificacao-confeitaria", "ad-precificacao-food"],
+      "phaseC": true,
+      "why": "compradores reais no Hotmart (146 avaliações só de compradores), apps pagos com reclamação de perda de dados, anunciantes na Meta há 6+ meses",
+      "bestScore": 71,
+      "independentHosts": ["hotmart.com", "apps.apple.com", "facebook.com"]
+    },
+    {
+      "id": "b02",
+      "name": "Calculadora de preço para marketplaces com tabela de taxas versionada",
+      "members": ["br-precificacao-marketplace"],
+      "phaseC": true,
+      "why": "mudança de taxas em 2026 e concorrentes pagos",
+      "bestScore": 70,
+      "independentHosts": ["gosmarter.com.br", "hotmart.com", "tributei.net"]
+    },
+    {
+      "id": "b03",
+      "name": "Conversor de extratos bancários PDF para Excel/OFX (bancos brasileiros)",
+      "members": ["st-conversor-extratos"],
+      "phaseC": true,
+      "why": "receita verificada de concorrente estrangeiro (73 assinaturas)",
+      "bestScore": 74,
+      "independentHosts": ["trustmrr.com"]
+    },
+    {
+      "id": "b04",
+      "name": "Documentos para profissionais de beleza e saúde (anamnese, termos, POPs, evoluções)",
+      "members": [
+        "br-anamnese-termos-estetica",
+        "br-pops-sanitarios-estetica",
+        "mk-docs-profissoes-regulamentadas"
+      ],
+      "phaseC": true,
+      "why": "kits com 85-100 avaliações de compradores no Hotmart; gerador com 27 mil documentos alegados",
+      "bestScore": 68,
+      "independentHosts": ["geracontratos.com.br", "hotmart.com", "apps.apple.com"]
+    },
+    {
+      "id": "b05",
+      "name": "Kit do prestador autônomo: orçamento, contrato, recibo e fatura (pagamento único, Pix)",
+      "members": [
+        "mk-docs-prestador",
+        "in-freelancer-lite",
+        "st-faturamento-unico-pix",
+        "ad-proposta-orcamento-oficios"
+      ],
+      "phaseC": true,
+      "why": "kits pagos com avaliações de compradores; cluster de ferramentas sem assinatura",
+      "bestScore": 70,
+      "independentHosts": [
+        "hotmart.com",
+        "hellobonsai.com",
+        "honeybook.com",
+        "indiehackers.com",
+        "appsumo.com",
+        "producthunt.com",
+        "facebook.com"
+      ]
+    },
+    {
+      "id": "b06",
+      "name": "Apuração de IR de renda variável com importação de nota de corretagem",
+      "members": ["mk-ir-renda-variavel"],
+      "phaseC": true,
+      "why": "217 avaliações de compradores no Hotmart",
+      "bestScore": 65,
+      "independentHosts": ["hotmart.com"]
+    },
+    {
+      "id": "b07",
+      "name": "Avaliação física para personal trainers (composição corporal e evolução)",
+      "members": ["mk-avaliacao-fisica-personal"],
+      "phaseC": true,
+      "why": "51 avaliações de compradores no Hotmart",
+      "bestScore": 65,
+      "independentHosts": ["hotmart.com"]
+    },
+    {
+      "id": "b08",
+      "name": "Kit de PDF no navegador com foco em privacidade (pagamento único)",
+      "members": ["st-pdf-privacidade"],
+      "phaseC": true,
+      "why": "Show HN com 791 pontos; pedidos de taxa única",
+      "bestScore": 69,
+      "independentHosts": ["news.ycombinator.com", "breezepdf.com"]
+    },
+    {
+      "id": "b09",
+      "name": "Livro-caixa e Carnê-Leão para autônomos da saúde",
+      "members": ["br-carne-leao-saude"],
+      "phaseC": true,
+      "why": "obrigação mensal (Receita Saúde desde 2025) e nova tabela 2026",
+      "bestScore": 67,
+      "independentHosts": ["agilize.com.br", "documentacao.senior.com.br"]
+    },
+    {
+      "id": "b10",
+      "name": "Calculadora de impacto da Reforma Tributária (IBS/CBS) para pequenos negócios",
+      "members": ["ad-reforma-tributaria"],
+      "phaseC": true,
+      "why": "janela de jan/2027 e anunciantes ativos",
+      "bestScore": 66,
+      "independentHosts": ["facebook.com"]
+    },
+    {
+      "id": "b11",
+      "name": "Portal de cliente para freelancers",
+      "members": ["mk-portal-cliente-freelancer"],
+      "phaseC": false,
+      "why": "fica de reserva: saturação no Gumroad (41 produtos)",
+      "bestScore": 67,
+      "independentHosts": ["cedabranding.gumroad.com", "gumroad.com"]
+    },
+    {
+      "id": "b12",
+      "name": "Gerador de currículo com pagamento único",
+      "members": ["in-resume-1x", "ad-curriculo-ia-br"],
+      "phaseC": false,
+      "why": "reserva: concorrência enorme e aquisição lenta",
+      "bestScore": 64,
+      "independentHosts": ["trustpilot.com", "facebook.com"]
+    },
+    {
+      "id": "b13",
+      "name": "Controle de estoque simples por nicho",
+      "members": ["ad-estoque-planilha", "mk-kits-planilhas-pequeno-negocio"],
+      "phaseC": false,
+      "why": "reserva: diferenciação baixa",
+      "bestScore": 62,
+      "independentHosts": ["facebook.com", "gumroad.com"]
+    },
+    {
+      "id": "b14",
+      "name": "Pedidos de avaliação no Google para negócios locais",
+      "members": ["in-reviews-local"],
+      "phaseC": false,
+      "why": "reserva: aquisição de pequeno negócio sem rosto é difícil",
+      "bestScore": 66,
+      "independentHosts": ["g2.com"]
+    },
+    {
+      "id": "b15",
+      "name": "Registro de quilometragem sem assinatura (EUA/UK)",
+      "members": ["in-mileage-1x"],
+      "phaseC": false,
+      "why": "reserva: app com GPS em segundo plano e concorrente grátis",
+      "bestScore": 63,
+      "independentHosts": ["mileiq.com", "support.mileiq.com", "apps.apple.com"]
+    },
+    {
+      "id": "b16",
+      "name": "Assinatura eletrônica para o Brasil",
+      "members": ["st-assinatura-eletronica-br"],
+      "phaseC": false,
+      "why": "reserva: validade jurídica e concorrência estabelecida",
+      "bestScore": 63,
+      "independentHosts": ["github.com", "news.ycombinator.com"]
+    },
+    {
+      "id": "b17",
+      "name": "Modelo financeiro e plano de negócios",
+      "members": ["mk-modelo-financeiro-plano-negocios"],
+      "phaseC": false,
+      "why": "reserva: público estrangeiro e tíquete incerto",
+      "bestScore": 63,
+      "independentHosts": ["tdavidson.gumroad.com", "dbarnett.gumroad.com"]
+    },
+    {
+      "id": "b18",
+      "name": "Organizador para vendedores de print-on-demand",
+      "members": ["mk-organizador-pod"],
+      "phaseC": false,
+      "why": "reserva: página principal não abriu",
+      "bestScore": 62,
+      "independentHosts": ["amazonmerchtools.gumroad.com", "gumroad.com"]
+    },
+    {
+      "id": "b19",
+      "name": "Kit de planilhas fiscais para autónomos (UK/ES/MX)",
+      "members": ["in-templates-autonomos", "in-mtd-uk", "in-verifactu-es"],
+      "phaseC": false,
+      "why": "reserva: regras fiscais estrangeiras, sem venda observada",
+      "bestScore": 66,
+      "independentHosts": ["gov.uk", "apps.apple.com", "vodafone.es", "diariodeleon.es"]
+    },
+    {
+      "id": "b20",
+      "name": "Tesouraria simples para igrejas",
+      "members": ["br-tesouraria-igreja"],
+      "phaseC": false,
+      "why": "reserva: sem prova de compra",
+      "bestScore": 59,
+      "independentHosts": ["blog.asaas.com", "planilhadefluxo.com.br"]
+    }
+  ],
+  "rejected": [
+    {
+      "id": "ad-notion-planner-us",
+      "score": 66,
+      "reason": "saturado, diferenciação baixa, tíquete muito baixo"
+    },
+    {
+      "id": "ad-agenda-barbearia",
+      "score": 55,
+      "reason": "saturado; WhatsApp API e suporte pesados"
+    },
+    {
+      "id": "ad-etsy-listings-ia",
+      "score": 52,
+      "reason": "depende de API do Etsy e custo de IA"
+    },
+    {
+      "id": "ad-conteudo-redes-ia",
+      "score": 49,
+      "reason": "custo de IA e concorrência gratuita forte"
+    },
+    {
+      "id": "ad-financas-conversacional",
+      "score": 38,
+      "reason": "Open Finance exige autorização regulatória; incumbentes grandes"
+    },
+    {
+      "id": "ad-dashboards-cfo-us",
+      "score": 62,
+      "reason": "abaixo das 20 consolidadas: nota/confiança menores ou risco maior que as alternativas do mesmo grupo"
+    },
+    {
+      "id": "ad-catalogo-colecao",
+      "score": 52,
+      "reason": "abaixo das 20 consolidadas: nota/confiança menores ou risco maior que as alternativas do mesmo grupo"
+    },
+    {
+      "id": "ad-rotulo-nutricional",
+      "score": 55,
+      "reason": "abaixo das 20 consolidadas: nota/confiança menores ou risco maior que as alternativas do mesmo grupo"
+    },
+    {
+      "id": "br-lucro-motorista-app",
+      "score": 57,
+      "reason": "saturado de grátis; público paga pouco"
+    },
+    {
+      "id": "br-agenda-solo",
+      "score": 53,
+      "reason": "incumbentes com base enorme e nota alta; diferenciação quase nula"
+    },
+    {
+      "id": "br-orcamento-obra",
+      "score": 49,
+      "reason": "sem sinal de demanda, só de oferta"
+    },
+    {
+      "id": "br-recibo-orcamento-os",
+      "score": 59,
+      "reason": "mercado muito saturado; diferenciação baixa"
+    },
+    {
+      "id": "br-pmoc-ar-condicionado",
+      "score": 58,
+      "reason": "abaixo das 20 consolidadas: nota/confiança menores ou risco maior que as alternativas do mesmo grupo"
+    },
+    {
+      "id": "br-gestao-psicologo",
+      "score": 56,
+      "reason": "dado psicológico sensível, risco jurídico e suporte pesado"
+    },
+    {
+      "id": "in-cfdi-mx",
+      "score": 51,
+      "reason": "preço por folio já muito baixo; exige PAC com custo por timbre"
+    },
+    {
+      "id": "in-gov-latam",
+      "score": 55,
+      "reason": "nota baixa do app oficial não prova mercado pagante; câmbio e regras locais"
+    },
+    {
+      "id": "in-testimonial-lite",
+      "score": 61,
+      "reason": "diferenciação só por preço; planos grátis já existem"
+    },
+    {
+      "id": "in-upwork-ext",
+      "score": 62,
+      "reason": "mercado cheio de extensões baratas; risco de termos da plataforma"
+    },
+    {
+      "id": "in-whatsapp-lat",
+      "score": 52,
+      "reason": "abaixo das 20 consolidadas: nota/confiança menores ou risco maior que as alternativas do mesmo grupo"
+    },
+    {
+      "id": "mk-calculos-eletricos",
+      "score": 60,
+      "reason": "abaixo das 20 consolidadas: nota/confiança menores ou risco maior que as alternativas do mesmo grupo"
+    },
+    {
+      "id": "mk-calculos-agronomicos",
+      "score": 57,
+      "reason": "abaixo das 20 consolidadas: nota/confiança menores ou risco maior que as alternativas do mesmo grupo"
+    },
+    {
+      "id": "mk-agendamento-whatsapp-latam",
+      "score": 62,
+      "reason": "abaixo das 20 consolidadas: nota/confiança menores ou risco maior que as alternativas do mesmo grupo"
+    },
+    {
+      "id": "mk-prospeccao-ads-tools",
+      "score": 57,
+      "reason": "depende de dados/canais de terceiros; risco de plataforma e conformidade; preço vitalício comprime margem"
+    },
+    {
+      "id": "st-crm-corretor-seguros",
+      "score": 58,
+      "reason": "integrações com operadoras e venda outbound; amostra pequena"
+    },
+    {
+      "id": "st-automacao-dm-instagram",
+      "score": 61,
+      "reason": "viola termos do Instagram; risco de banimento e spam"
+    },
+    {
+      "id": "st-preparacao-provas",
+      "score": 61,
+      "reason": "abaixo das 20 consolidadas: nota/confiança menores ou risco maior que as alternativas do mesmo grupo"
+    },
+    {
+      "id": "st-app-largar-vicios",
+      "score": 54,
+      "reason": "depende de mídia paga e tema de saúde sensível"
+    },
+    {
+      "id": "st-gravador-tela-unico",
+      "score": 59,
+      "reason": "abaixo das 20 consolidadas: nota/confiança menores ou risco maior que as alternativas do mesmo grupo"
+    },
+    {
+      "id": "st-ditado-offline",
+      "score": 56,
+      "reason": "demanda fraca observada"
+    },
+    {
+      "id": "st-agendador-posts-vertical",
+      "score": 60,
+      "reason": "concorrência fortíssima; integrações com redes sociais pesadas"
+    },
+    {
+      "id": "st-faturamento-oss-hospedado",
+      "score": 59,
+      "reason": "sobrepõe st-faturamento-unico-pix; AGPL; demanda de hospedagem não comprovada"
+    },
+    {
+      "id": "st-kits-criadores",
+      "score": 55,
+      "reason": "vendas mínimas; mercado de vendedores para vendedores"
+    }
+  ]
+}

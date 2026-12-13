@@ -1,0 +1,233 @@
+{
+  "id": "b10",
+  "name": "Calculadora de impacto da Reforma Tributária (IBS/CBS) para pequenos negócios e MEI",
+  "description": "Simulador/planilha para comparar a carga atual com a de 2027-2033 por regime (Simples, Presumido, MEI), com avisos de prazo. Fase C: o espaço pago está tomado por ferramentas gratuitas oficiais e comerciais.",
+  "problem": "Donos de pequenos negócios querem saber quanto IBS/CBS vão pagar e se vale optar pelo Simples híbrido. Para o MEI o problema é pequeno: o DAS continua fixo e a mudança relevante é emitir nota fiscal em todas as vendas.",
+  "audience": "Microempresas do Simples Nacional com vendas B2B (decisão de regime híbrido), empresas do Lucro Presumido pequenas, contadores de pequeno porte. MEI e nanoempreendedor são público secundário.",
+  "icp": "Dono de microempresa optante do Simples que vende a outras empresas (PJ) e precisa decidir manter o DAS ou migrar para o regime híbrido para repassar crédito a clientes; sem contador consultivo.",
+  "markets": ["BR"],
+  "evidence": [
+    {
+      "url": "https://www12.senado.leg.br/noticias/materias/2024/12/16/novos-tributos-comecam-a-ser-testados-em-2026-e-transicao-vai-ate-2033",
+      "kind": "interesse_presumido",
+      "note": "FATO (Agência Senado, 2024-12-16, resumo via WebFetch): 2026 é teste (0,9% CBS + 0,1% IBS destacados em nota, sem cobrança efetiva); 2027 começa a CBS e extingue PIS/Cofins; 2033 vigência plena e fim de ICMS/ISS. A matéria não cita Simples nem MEI. O intervalo 2029-2032 da transição do IBS veio de InfinitePay e e-auditoria, não do Senado.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+      "kind": "interesse_presumido",
+      "note": "FATO (texto oficial da LC 214/2025, lido só em parte): art. 26, IV, diz que o nanoempreendedor não é contribuinte de IBS/CBS; o art. 233 traz a redação da LC 227/2026, ou seja, a regulamentação ainda está sendo alterada. Não li os arts. 332 em diante nem os dispositivos sobre Simples/MEI (texto truncado pela ferramenta).",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/julho/receita-federal-libera-ferramenta-oficial-de-calculo-da-reforma-tributaria-sobre-o-consumo",
+      "kind": "demanda_observada",
+      "note": "FATO: Receita Federal (notícia de 2025-07-18, beta) lançou a Calculadora de Tributos, 'aberta, gratuita e em código aberto', com simulador web e API REST. Concorrente gratuito oficial e fonte barata do motor de cálculo.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/nota-fiscal-de-servico-nacional-passa-a-ter-novo-modelo-com-regras-da-reforma-tributaria",
+      "kind": "demanda_observada",
+      "note": "FATO (Ministério da Fazenda, 2026-12-07): a Calculadora de Tributos passará a calcular IBS/CBS também para o Simples Nacional a partir de jan/2027, consultando os dados do Simples. NFS-e nova com campos do Simples em pleno funcionamento em jan/2027. Isso tira justamente a lacuna que um produto privado ocuparia.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://agenciasebrae.com.br/economia-e-politica/como-a-reforma-tributaria-vai-afetar-o-mei-sebrae-responde/",
+      "kind": "interesse_presumido",
+      "note": "FATO (Agência Sebrae, 2026-08-21): o MEI segue com contribuição mensal fixa, sem incidência de IBS/CBS nas vendas; nota fiscal obrigatória em todas as vendas a partir de 2027-01-01. Divergência: a Omie cita 2027-01-04 (não verificado).",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.omie.com.br/blog/omie-lanca-simulador-gratuito-reforma-tributaria/",
+      "kind": "demanda_observada",
+      "note": "FATO (post de 2026-08-07): simulador gratuito da Omie compara Simples, Presumido, Real e híbrido, de 2026 a 2033; MEI não é mencionado.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=reforma%20tribut%C3%A1ria&search_type=keyword_unordered",
+      "kind": "demanda_observada",
+      "note": "FATO: ~14.000 resultados ativos para 'reforma tributária' (Meta Ad Library, 2026-12-13, me browse; a página devolveu HTTP 403 no cabeçalho, mas o conteúdo carregou). Omie (calculadora e simulador grátis, desde 2026-09/10), Professor Fellipe Guerra, MBA Trevisan, curso a R$ 27 (Contabilidade no Brasil). Quase tudo é curso para contador ou isca de ERP; não vi anúncio de calculadora paga nessa amostra. Anunciar não prova venda.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://hotmart.com/pt-br/marketplace/produtos?q=reforma%20tribut%C3%A1ria",
+      "kind": "demanda_observada",
+      "note": "FATO (me browse): ~25 produtos sobre o tema, de R$ 3,90 a R$ 1.700 (cursos e e-books). Só um traz planilha: 'Reforma Tributária Descomplicada 2026-2033' R$ 39,90 (PDF + Excel de simulações educativas). A listagem não mostra avaliações dos produtos do tema, então não há compra comprovada.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.infinitepay.io/materiais/calculadora-reforma-tributaria",
+      "kind": "interesse_presumido",
+      "note": "Resumo via WebFetch, não verificado: ferramenta de conteúdo da InfinitePay compara Simples, Presumido e Real de 2026 a 2033; diz que a opção Simples/híbrido pode mudar semestralmente (abril e setembro). Há divergência de data da janela de opção entre fontes (30/09, 15/10, 30/10/2026): conferir na Resolução CGSN antes de qualquer aviso de prazo no produto.",
+      "capturedAt": "2026-12-13"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Calculadora de Tributos (Receita Federal)",
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/julho/receita-federal-libera-ferramenta-oficial-de-calculo-da-reforma-tributaria-sobre-o-consumo",
+      "price": "0",
+      "currency": "BRL",
+      "period": "gratuito",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Beta e voltada a emissores e sistemas (NCM, cClassTrib, API); sem comparação de regimes ao longo de 2027-2033 para o dono do negócio (fonte: página oficial)",
+        "Cálculo para Simples só entra em jan/2027 (Fazenda, 2026-12-07)",
+        "Não achei página específica para MEI (busca em gov.br)"
+      ]
+    },
+    {
+      "name": "Simulador de Cenários da Reforma Tributária (Omie)",
+      "url": "https://www.omie.com.br/blog/omie-lanca-simulador-gratuito-reforma-tributaria/",
+      "price": "0",
+      "currency": "BRL",
+      "period": "gratuito",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Não menciona MEI na página",
+        "Funil de captação para o ERP Omie, não ferramenta neutra",
+        "Não informa premissas nem precisão; diz que não substitui contador"
+      ]
+    },
+    {
+      "name": "Calculadora da Reforma Tributária (Conta Azul)",
+      "url": "https://contaazul.com/materiais-gratuitos/ferramentas/calculadora-reforma-tributaria/",
+      "price": "gratuidade não informada na página",
+      "currency": "BRL",
+      "period": "n/d",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Calcula IBS/CBS por item (UF, município, NCM, CST, cClassTrib), difícil para leigo",
+        "Resultados 'aproximados' segundo a própria página",
+        "Não menciona Simples/MEI/Presumido"
+      ]
+    },
+    {
+      "name": "Calculadora e conteúdo InfinitePay",
+      "url": "https://www.infinitepay.io/materiais/calculadora-reforma-tributaria",
+      "price": "conteúdo grátis (cadastro só para outros produtos)",
+      "currency": "BRL",
+      "period": "gratuito",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Artigo explicativo; o artigo traz exemplo que contrasta com a tese de neutralidade (aumento de ~R$ 846 em serviço de R$ 5.000 no Presumido); não verifiquei se há calculadora interativa"
+      ]
+    },
+    {
+      "name": "Planilha e calculadoras gratuitas (Escola Superior ESN)",
+      "url": "https://escolasuperioresn.com.br/?p=10458",
+      "price": "0 (exige e-mail e WhatsApp)",
+      "currency": "BRL",
+      "period": "gratuito",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Captura de lead obrigatória",
+        "Planilha estática no Excel; sem atualização automática (hipótese)"
+      ]
+    },
+    {
+      "name": "Reforma Tributária Descomplicada 2026-2033 (Hotmart, Descomplica Reforma Tributária)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/reforma-tributaria-descomplicada-20262033/I108289119A",
+      "price": "39.90",
+      "currency": "BRL",
+      "period": "único",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Planilha de simulação 'educativa', sem avaliações visíveis na página",
+        "Mistura apostila, mapa e checklist; foco educativo, não ferramenta de decisão"
+      ]
+    },
+    {
+      "name": "Planilha Cálculo Simples Nacional e MEI + Bônus (Hotmart)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-de-calculo-simples-nacional-anexos-i-ii-iii-iv-e-v-2021/N59168119C",
+      "price": "não exibido na página",
+      "currency": "BRL",
+      "period": "único",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Nota 3,6 com 9 avaliações (Hotmart); cobre DAS e anexos, 'antes, durante e pós reforma' só por menção"
+      ]
+    },
+    {
+      "name": "VGL Treinamento Digital: Planilha IBS e CBS",
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=planilha%20mei&search_type=keyword_unordered",
+      "price": "n/d",
+      "currency": "BRL",
+      "period": "n/d",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Anúncio ativo desde 2026-10-21 (ID 1097158519617056, Fase A); não achei página de venda nem preço: sem dado"
+      ]
+    },
+    {
+      "name": "Meiday",
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=planilha%20mei&search_type=keyword_unordered",
+      "price": "n/d",
+      "currency": "BRL",
+      "period": "n/d",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Anúncio ativo desde 2026-11-11 (Fase A); busca web não achou página nem preço: sem dado"
+      ]
+    }
+  ],
+  "differentiators": [
+    "Foco MEI/Simples B2B em linguagem leiga: 'continuo no DAS ou migro para o híbrido?', em vez de cálculo por NCM",
+    "Aviso de prazos e checklist de nota fiscal (obrigação do MEI em 2027), que não é cálculo",
+    "Marca neutra, sem funil de ERP, com premissas e fontes legais exibidas"
+  ],
+  "mvpFeatures": [
+    "Questionário de 8 perguntas (regime, faturamento, % vendas B2B, margem) com resultado: manter DAS, híbrido ou revisar",
+    "Comparação ano a ano 2027-2033 com premissas editáveis e fonte legal por linha",
+    "Painel de prazos (nota fiscal MEI, janelas de opção do Simples) apenas com datas confirmadas em norma",
+    "Exportação em PDF com aviso 'não substitui contador'"
+  ],
+  "externalDependencies": [
+    "Alíquotas de referência de 2027+ ainda pendentes na tabela da NF-e ('Aguardar Legislação', via resumo da busca, não verificado)",
+    "Regulamentação em mudança (LC 227/2026 já alterou a LC 214/2025); Comitê Gestor do IBS",
+    "Calculadora oficial da Receita (API/código aberto) como motor: pode virar dependência e também concorrente",
+    "Revisão por contador habilitado para validar as fórmulas"
+  ],
+  "risks": [
+    "Erro de cálculo tributário com dano ao cliente e risco jurídico/reputacional",
+    "Regulamentação ainda saindo: o produto fica desatualizado e exige acompanhamento contínuo",
+    "Janela que fecha: pico de interesse em dez/2026-2027; depois cai",
+    "Concorrência gratuita oficial e de ERPs com orçamento de anúncio",
+    "Para MEI, a dor de cálculo praticamente não existe (DAS fixo); o público mais numeroso paga pouco ou nada",
+    "Promessas de 'economia de imposto' podem violar a conformidade comercial do MoneyEngine"
+  ],
+  "internationalization": "Baixa. O produto é específico da EC 132/2023 e da LC 214/2025. Reformas de IVA em outros países seguem leis próprias e exigem outro motor. Hipótese: não reaproveitável além de modelos genéricos de IVA.",
+  "scoreParts": {
+    "demanda": 9,
+    "margem": 11,
+    "desenvolvimento": 5,
+    "primeiraVenda": 4,
+    "aquisicao": 4,
+    "investimento": 8,
+    "diferenciacao": 1,
+    "automacao": 2,
+    "escalabilidade": 2,
+    "internacional": 0
+  },
+  "justifications": {
+    "demanda": "Interesse alto (14 mil resultados de anúncio, ~25 produtos no Hotmart) mas é interesse de conteúdo; pagamento por calculadora não comprovado e há 6+ alternativas grátis.",
+    "margem": "Custo marginal quase zero, mas o preço de referência é R$ 0 (Receita, Omie, Conta Azul); a planilha paga mais próxima custa R$ 39,90.",
+    "desenvolvimento": "Lógica tributária com regras ainda em mudança, validação contábil e risco de erro: acima do que um operador solo faz com segurança.",
+    "primeiraVenda": "Janela de jan/2027 ajuda, mas o comprador compara com grátis oficial; sem evidência de quem pagaria.",
+    "aquisicao": "Anúncio e SEO dominados por Omie, ERPs e escolas; CAC alto para ticket baixo.",
+    "investimento": "Baixo: planilha ou PWA simples, sem custo recorrente relevante, exceto a revisão contábil.",
+    "diferenciacao": "Qualquer diferencial (linguagem simples, MEI) é copiável em dias pelos grandes e a Receita cobre o Simples em jan/2027.",
+    "automacao": "Atualizações legais são manuais e contínuas; pouca automação possível.",
+    "escalabilidade": "Demanda concentrada em 2026-2028; depois decai.",
+    "internacional": "Não aplicável fora do Brasil."
+  },
+  "score": 46,
+  "confidence": "media",
+  "recommendation": "descartar",
+  "openQuestions": [
+    "Alguém pagou por uma calculadora ou planilha de reforma (preço e avaliações de VGL, Meiday e outros)? A busca não achou nenhuma venda comprovada.",
+    "Qual o preço real e o volume de vendas da planilha do VGL, que só vimos em anúncio?",
+    "A calculadora da Receita cobrirá MEI/Simples com interface amigável em jan/2027?",
+    "As janelas de opção do Simples híbrido: datas oficiais (Resolução CGSN) e se há nova janela em abril/2027"
+  ]
+}

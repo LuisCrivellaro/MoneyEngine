@@ -65,7 +65,7 @@ Tetos em `configs/operation.json` → `execution`: US$ 5 por dia, US$ 1 por tare
 
 ## Workflows
 
-`npm run me -- workflows list`. Os nove fluxos da operação: `offer-mining`, `product-development`, `funnel-creation`, `creative-production`, `campaign-management`, `organic-growth`, `sales`, `financial-analysis`, `continuous-improvement`. Toda etapa que publica, gasta ou ativa integração é do Orchestrator e aguarda o Luis. `e2e-drill` é o roteiro do teste integrado (17 etapas, sem ação sensível).
+`npm run me -- workflows list`. Os nove fluxos da operação: `offer-mining`, `product-development`, `funnel-creation`, `creative-production`, `campaign-management`, `organic-growth`, `sales`, `financial-analysis`, `continuous-improvement`. Toda etapa que publica, gasta ou ativa integração é do Orchestrator e aguarda o Luis. `offer-intel` é a mineração recorrente da Etapa 06 (rotina semanal desligada; ver [intel.md](intel.md)). `e2e-drill` é o roteiro do teste integrado (17 etapas, sem ação sensível).
 
 Quem inicia: o Luis (`workflows plan <id> --param ...`) ou o Orchestrator (`--by orchestrator`). Acompanhamento: `workflows status <run>` e `workflows report <run> --save`.
 

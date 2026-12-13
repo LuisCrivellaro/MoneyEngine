@@ -46,7 +46,6 @@
         },
         {
           "url": "https://www.facebook.com/ads/library/?id=4526391127602119",
-          "source": "facebook.com/ads/library#viniexcel",
           "kind": "interesse_presumido",
           "note": "Viniexcel: planilha de precificação com taxas do iFood, desde 28/10/2026"
         }
@@ -629,10 +628,9 @@
           "note": "dezenas de kits de fichas e termos"
         },
         {
-          "url": "https://apps.apple.com/br/app/myanamnese/id0",
-          "source": "apps.apple.com",
+          "url": "https://apps.apple.com/br/app/myanamnese-v2/id6738325564",
           "kind": "demanda_observada",
-          "note": "myAnamnese 4,83★ (6), Ficha Prime 4,09★ (23) via research appstore"
+          "note": "myAnamnese v2 4,83★ (6) e Ficha Prime 4,09★ (23; https://apps.apple.com/br/app/ficha-prime/id1533123973), conferido de novo via me research appstore em 2026-12-13"
         }
       ],
       "differentiation": "link para a cliente preencher e assinar no celular, PDF final, termos por procedimento, uso de imagem",
@@ -704,10 +702,9 @@
           "note": "reajuste de 100% (trecho de busca)"
         },
         {
-          "url": "https://apps.apple.com/br/app/trinks/id0",
-          "source": "apps.apple.com",
+          "url": "https://apps.apple.com/br/app/minha-agenda-pra-profissionais/id1485713642",
           "kind": "demanda_observada",
-          "note": "Trinks 48.641 avaliações 4,92★"
+          "note": "Minha Agenda 22.651 avaliações 4,92★; Tua Agenda 16.105 (conferido em 2026-12-13)"
         }
       ],
       "rejectionReason": "incumbentes com base enorme e nota alta; diferenciação quase nula",
@@ -739,10 +736,9 @@
       "prices": [],
       "evidence": [
         {
-          "url": "https://apps.apple.com/br/",
-          "source": "apps.apple.com",
+          "url": "https://apps.apple.com/br/app/or%C3%A7amento-de-obra-com-ia/id6809431956",
           "kind": "hipotese",
-          "note": "~20 apps de orçamento de obra sem tração"
+          "note": "busca devolve apps de 2026 com 0-5 avaliações (ex.: Orçamento de Obra com IA, 5); sinal só de oferta"
         }
       ],
       "rejectionReason": "sem sinal de demanda, só de oferta",

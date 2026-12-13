@@ -1,51 +1,33 @@
-# PROMPT MASTER DE CONTINUIDADE: MoneyEngine, Etapa 05
+# PROMPT MASTER DE CONTINUIDADE: MoneyEngine, Etapas 06 e 07
 
-Copie tudo abaixo e envie para a próxima IA (Claude Code, Codex, ChatGPT com acesso ao repositório).
+Copie tudo abaixo e envie para a próxima IA (Claude Code de preferência, com acesso ao repositório).
 
 ---
 
-Você vai continuar o desenvolvimento do **MoneyEngine**, uma operação de produtos digitais executada por 12 agentes de IA e supervisionada pelo Luis (CEO). Responda e documente em **português do Brasil**, de forma direta.
+Você vai continuar o **MoneyEngine**, uma operação de produtos digitais executada por 12 agentes de IA e supervisionada pelo Luis (CEO). Responda e documente em **português do Brasil**, de forma direta.
 
 ## Acesso
 
-- Repositório: https://github.com/LuisCrivellaro/MoneyEngine, branch `main`. Se já houver um clone local, use-o e rode `git pull`; não clone por cima de alterações locais.
-- Rode `git log -5 --oneline` para ver o último commit.
+- Repositório: https://github.com/LuisCrivellaro/MoneyEngine, branch `main`. Use o clone local se existir e rode `git pull`; não clone por cima de alterações locais.
+- `git log -5 --oneline` para ver o último commit.
 
 ## Leia antes de agir, nesta ordem
 
-1. `AI_HANDOFF.md`: contexto completo, prompt original da Etapa 05, o que foi feito, decisões, pendências e próximos passos em ordem. **É a fonte principal.**
-2. `CLAUDE.md` e `AGENTS.md`: regras inegociáveis do projeto.
-3. `CHECKPOINT.md`, `DECISIONS.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `ETAPA_04_REPORT.md` e, se existir, `ETAPA_05_REPORT.md`.
+1. `AI_HANDOFF.md`, **seção 0**: fila, estado exato da Etapa 06 e a lista numerada do que falta. É a fonte principal.
+2. Os prompts originais do Luis, palavra por palavra: `docs/prompts/ETAPA_06_PROMPT.md` e `docs/prompts/FILA_E_ETAPA_07_PROMPT.md`. Eles definem o escopo e valem acima de qualquer resumo.
+3. `CLAUDE.md` e `AGENTS.md` (regras inegociáveis), `CHECKPOINT.md`, `DECISIONS.md` (D-035, D-036), `docs/intel.md`.
+4. Dados já produzidos: `docs/etapa06/` (fase-a, registro-fase-a.json, fase-b.json, fase-c/, premissas-financeiras.json, viabilidade-tecnica.json).
 
 ## Tarefa
 
-Concluir a **Etapa 05: orquestração, comunicação e automação multiagentes**. Situação em 2026-12-13: implementação concluída e validada (`npm run check` 170/170); teste integrado real em 12 de 17 etapas, parado no teto diário de IA. O que falta depende sobretudo do Luis (requeue no terminal dele e orçamento do dia seguinte) e está na seção 7 do `AI_HANDOFF.md`. Continue sem reiniciar, sem refazer o que já está pronto e sem criar tarefas fora do escopo descrito em `AI_HANDOFF.md` (seção 3). Se a seção 7 disser que tudo foi concluído, apenas valide o estado final (`npm run check`, `npm run me -- doctor --strict`, `npm run me -- central`) e relate; não invente trabalho.
+Retome a **Etapa 06** do ponto exato descrito no AI_HANDOFF (refazer a Fase C das 6 oportunidades que faltam, escolher os 3 finalistas, finanças, copy, tráfego, auditoria, cofre, `ETAPA_06_REPORT.md` e `PRIMEIRO_PRODUTO.md`). Ao terminar, comece a **Etapa 07** sem esperar nova autorização. Como o Luis ainda não aprovou nenhum produto, apresente os 3 finalistas e a recomendação pedindo só essa decisão e, enquanto isso, construa a fábrica reutilizável de produtos.
+
+Trabalhe de forma autônoma e contínua. Pare só quando tudo estiver concluído e testado, ou quando os créditos chegarem a 90%. Sem acesso ao consumo, faça commits, pushes e atualizações periódicas do `AI_HANDOFF.md`.
 
 ## Regras que não podem ser quebradas
 
-- Nada de gastar dinheiro, publicar, criar contas, enviar mensagens a clientes, movimentar dinheiro ou fazer vendas fictícias. Integrações não conectadas ficam `pending`.
-- Não ler nem gravar `.env`, tokens, chaves ou senhas. Não abrir arquivos de configuração/token do app OpenBot.
-- Não declarar a operação pronta para produção comercial.
-- Agentes não podem alterar as próprias permissões, segurança ou limites; não enfraqueça a guarda (`packages/core/src/agent-files.ts`), o canal humano (`packages/cli/src/human.ts`) nem os níveis de autonomia (`configs/operation.json`).
-- Não aprovar nada em nome do Luis. Ações de aprovação na CLI exigem terminal interativo dele.
-- Memória operacional = cofre **MoneyEngine Brain** (caminho em `MONEYENGINE_BRAIN_PATH`). Nunca usar o cofre pessoal "AI Brain".
-- Fonte única dos agentes: `agents/<id>/agent.json` + `prompt.md`; depois de mudar, `npm run me -- agents sync`. Nunca editar `.claude/agents/*.md` à mão.
-- Código novo com teste. `npm run check` precisa passar antes de concluir.
-- Não use `Set-Content`/`Get-Content` do PowerShell 5.1 para editar arquivos (corrompe UTF-8). Use editor ou Node.
-- Não deixe caminhos pessoais (pasta do usuário) em arquivos versionados: há um teste que barra isso.
-- Commit e push: o Luis autorizou em 2026-12-13 para salvar o progresso desta etapa. Mensagens descritivas, nunca incluir segredos.
-
-## Como validar
-
-```bash
-npm install          # só se node_modules não existir
-npm run check        # lint, tipos, testes, build
-npm run me -- doctor --strict
-npm run me -- central
-npm run me -- workflows list
-npm run me -- routines list
-```
-
-## Ao terminar
-
-Atualize `AI_HANDOFF.md` (estado e pendências), `CHECKPOINT.md`, `ETAPA_05_REPORT.md`, registre o checkpoint no MoneyEngine Brain (`npm run me -- brain checkpoint --summary "..."`), faça commit e push e informe ao Luis o que ficou pendente com ele.
+- A memória do projeto é o cofre **MoneyEngine Brain** (caminho em `MONEYENGINE_BRAIN_PATH` no `.env`). Nunca use o cofre pessoal "AI Brain".
+- Nada de dados inventados: cada número tem fonte e data; hipótese não vira fato; estimativa de venda de concorrente nunca é fato.
+- Sem contas, gastos, publicações, anúncios ou mensagens comerciais. Não desenvolva o produto comercial sem a aprovação expressa do Luis. Não aprove nada em nome dele.
+- Não leia nem grave `.env`, tokens ou senhas. Não use mouse nem teclado do Luis. Não enfraqueça o guard, o canal humano nem os níveis de autonomia.
+- Código novo com teste; `npm run check` passando antes de cada commit.

@@ -4,11 +4,11 @@ Primeira coisa a ler para retomar o trabalho técnico. O estado operacional fica
 
 ## Objetivo atual
 
-Operação multiagentes integrada (Etapa 05) e pronta para o primeiro ciclo real `offer-mining` → `market-validation` (Etapa 06).
+Etapa 06: escolher o primeiro produto com evidência real (mineração, análise profunda, finanças, auditoria). Depois, Etapa 07: decisão do Luis sobre o produto e fábrica reutilizável. Fila e próximos passos exatos: [AI_HANDOFF.md](AI_HANDOFF.md) seção 0.
 
 ## Etapa atual
 
-**Etapa 05: orquestração, comunicação e automação multiagentes. Implementada em 2026-12-13; teste integrado em 12 de 17 etapas (parado no teto diário de IA).** Tudo commitado e enviado ao GitHub (`main`), com autorização do Luis.
+**Etapa 06 em andamento (~60%), pausada a pedido do Luis em 2026-12-13.** Prontos: `packages/intel` e `me intel` (régua 0-100, portão de finalista), Fase A (63 oportunidades reais), Fase B (20 consolidadas, 10 para análise profunda), premissas financeiras verificadas, viabilidade técnica das 10 e Fase C de 4 das 10 (`docs/etapa06/`). Falta: Fase C das outras 6, finalistas, finanças, copy, tráfego, auditoria, cofre e relatórios. Etapa 05 segue implementada, com o teste integrado em 12 de 17 etapas (depende do Luis).
 
 ## Concluídas
 
@@ -22,6 +22,8 @@ Operação multiagentes integrada (Etapa 05) e pronta para o primeiro ciclo real
   - teste integrado real: 12 etapas executadas por agentes, 5 bugs achados e corrigidos.
 
 ## Em andamento
+
+Etapa 06 (ver acima e AI_HANDOFF seção 0). Prompts originais em `docs/prompts/`.
 
 Teste integrado `run_e2e_etapa05` na fila local: a etapa 14 falhou (motivo corrigido no código) e precisa de `tasks requeue` pelo Luis; a etapa 11 e a revisão da etapa 7 aguardam o orçamento do dia seguinte; as etapas 15 a 17 vêm depois.
 
@@ -52,7 +54,7 @@ D-027 a D-034 em [DECISIONS.md](DECISIONS.md): fila como fonte da verdade (OpenB
 
 | Teste | Resultado |
 |---|---|
-| `npm run check` | passou (lint, tipos, build, testes); 177/177 na segunda sessão |
+| `npm run check` | passou (lint, tipos, build, testes); 184/184 ao pausar a Etapa 06 |
 | Teste integrado real (executor Claude Code) | 12 de 17 etapas + 1 revisão; parou no teto diário (US$ 5,07) |
 | Falha e recuperação (interrupção, falha de agente, dependência, duplicidade, gasto e publicação não autorizados, limite, memória) | cobertos por testes automatizados |
 | OpenBot real | não executado: app fechado |

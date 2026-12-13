@@ -1,26 +1,55 @@
 # AI_HANDOFF: continuidade do MoneyEngine
 
-> Atualizado em 2026-12-13 (terceira sessão): Etapa 05 implementada (teste integrado 12/17, pendente do Luis); **Etapa 06 em andamento; Etapa 07 na fila** (ver seção 0).
+> Atualizado em 2026-12-13 (fim da terceira sessão, pausa pedida pelo Luis): Etapa 05 implementada (teste integrado 12/17, pendente do Luis); **Etapa 06 em andamento (~60%); Etapa 07 na fila** (ver seção 0, com a lista exata do que falta).
 > Este arquivo é a fonte de continuidade para qualquer IA (Claude, ChatGPT, Codex). Leia-o inteiro antes de agir.
 > Seção "Estado atual" e "Próximos passos" refletem o último ponto salvo; confira `git log -5` para ver o commit mais recente.
 
 ## 0. Fila de tarefas em execução (ler primeiro)
 
-Atualizado em 2026-12-13 (terceira sessão). O Luis pediu execução autônoma e contínua de uma fila; encerrar só quando tudo estiver concluído ou quando o consumo de créditos do Claude chegar a 90%. Sem acesso ao consumo de créditos: commits e atualizações periódicas deste arquivo (commit e push autorizados pelo Luis para isso).
+Atualizado em 2026-12-13, fim da sessão: **o Luis pediu para parar por hoje** e deixar tudo pronto para continuar. Ao retomar, siga a fila na ordem, de forma autônoma e contínua (regra do Luis): encerrar só quando tudo estiver concluído e testado, ou quando o consumo de créditos chegar a 90%. Sem acesso ao consumo, faça commits, pushes e atualizações periódicas deste arquivo (autorizados pelo Luis para isso). Não interromper para relatórios intermediários; pedir a intervenção dele só quando indispensável.
 
-1. **Etapa 06: mineração real de ofertas e inteligência comercial** (EM ANDAMENTO). Prompt completo resumido na seção 0.1. Entregas: `ETAPA_06_REPORT.md`, `PRIMEIRO_PRODUTO.md`, notas no MoneyEngine Brain, workflow recorrente de mineração (desligado), CHECKPOINT e ROADMAP atualizados.
-2. **Etapa 07: validação e desenvolvimento do primeiro produto digital** (NA FILA, começa sozinha após a 06). Resumo na seção 0.2.
+**Prompts originais, palavra por palavra:** [docs/prompts/ETAPA_06_PROMPT.md](docs/prompts/ETAPA_06_PROMPT.md) e [docs/prompts/FILA_E_ETAPA_07_PROMPT.md](docs/prompts/FILA_E_ETAPA_07_PROMPT.md). Eles valem acima dos resumos abaixo.
+
+1. **Etapa 06: mineração real de ofertas e inteligência comercial** (EM ANDAMENTO, ~60%).
+2. **Etapa 07: validação e desenvolvimento do primeiro produto digital** (NA FILA; começa sozinha ao fim da 06).
+
+### 0.0 Estado exato da Etapa 06 e o que falta
+
+**Pronto (no repositório):**
+- `packages/intel` + `me intel score|dedupe|diff|review` + workflow `offer-intel` + rotina `offer-intel-weekly` (desligada) + rubrica 0-100 no Offer Hunter. Docs em [docs/intel.md](docs/intel.md); decisões D-035 e D-036.
+- **Fase A:** 63 oportunidades reais em `docs/etapa06/fase-a/*.json`, consolidadas em `docs/etapa06/registro-fase-a.json`.
+- **Fase B:** 20 candidatas consolidadas e 32 descartadas com motivo em `docs/etapa06/fase-b.json`; 10 escolhidas para a Fase C (b01-b10).
+- **Premissas financeiras verificadas:** `docs/etapa06/premissas-financeiras.json` (Hotmart 9,9% + R$ 2,49 por venda na faixa de até 5 dígitos; Simples Anexo III 6% e Anexo V 15,5%; CDC art. 49).
+- **Viabilidade técnica das 10** (Product Developer): `docs/etapa06/viabilidade-tecnica.json`. Tudo local-first, infra R$ 0 nos planos gratuitos, base da fábrica ~6 dias. Ordem técnica: b01, b07, b05, b02, b08, b04, b09, b10, b03, b06.
+- **Fase C concluída para 4 das 10** em `docs/etapa06/fase-c/<id>.json`:
+  - b04 documentos beleza/saúde: **63, investigar**. O link com assinatura já existe no myAnamnese v2 (R$ 34,90/mês).
+  - b05 kit do prestador: **60, descartar como produto isolado** (mercado saturado, recibo grátis); serve como módulo do motor de documentos de b04.
+  - b07 avaliação física: **56, investigar**. Há dor e pagamento, mas mercado saturado e preço de R$ 9,90/mês.
+  - b10 reforma tributária: **46, descartar**. A calculadora oficial da Receita é grátis e cobre o Simples a partir de jan/2027.
+- No cofre: validação e oferta MEI antigas encerradas (não priorizar/rejeitada), com o motivo.
+
+**Falta, na ordem:**
+1. **Refazer a Fase C das outras 6.** Os agentes foram parados quando o Luis encerrou a sessão; o trabalho parcial deles se perdeu. Rodar 3 Market Researchers com o mesmo pedido usado antes (cada um devolve um bloco JSON por oportunidade com: id, name, description, problem, audience, icp, markets, evidence[{url,kind,note,capturedAt}], competitors[{name,url,price,currency,period,capturedAt,weaknesses}], differentiators, mvpFeatures, externalDependencies, risks, internationalization, scoreParts, justifications, score, confidence, recommendation, openQuestions):
+   - b01 precificação confeitaria/food + b02 precificação marketplaces. Pedir também para confirmar numa fonte oficial do Hotmart se só compradores podem avaliar; isso sustenta as marcações `compra_comprovada` de várias oportunidades.
+   - b03 conversor de extratos PDF (há demanda paga no Brasil? quais bancos já exportam OFX?) + b08 kit de PDF no navegador.
+   - b06 IR renda variável + b09 Carnê-Leão saúde.
+   Os resultados chegam como mensagem do subagente; o JSON pode ser extraído do transcript em `~/.claude/projects/<projeto>/<sessão>/subagents/agent-<id>.jsonl` com um script, para não ter que copiar à mão.
+2. Rodar `me intel score` com as 10 notas revisadas e aplicar o portão (finalista: nota ≥ 60, confiança diferente de baixa, 3 fontes independentes). Escolher os **3 finalistas** e gravar `docs/etapa06/fase-d.json`. Até aqui, b01 é a candidata mais forte: compradores no Hotmart, apps pagos com queixa de perda de dados, anúncios ativos há 6+ meses e o MVP técnico mais rápido.
+3. **Financial Analyst:** as 10 com cenários pessimista, intermediário e otimista e premissas explícitas, usando `me finance unit` e `max-cac` e as premissas verificadas. Para as 10: preço, ticket, taxas, impostos, infra, IA, suporte, CAC, reserva de reembolso, margem de contribuição, lucro operacional, CAC de equilíbrio, CAC para a margem alvo, ROAS de equilíbrio, capital de giro, ponto de equilíbrio e investimento inicial. Nada de taxa de conversão inventada.
+4. **Copywriter e Traffic Manager** para os 3 finalistas: posicionamento, funil preliminar (produto principal, order bump, upsell, downsell, cross-sell, assinatura opcional, página de vendas, demonstração, entrega, recuperação de carrinho, suporte, orgânico, pago, só com benefícios reais), marketing sem rosto, exemplos originais de criativos e plano de validação com e sem anúncios pagos, com limite de prejuízo.
+5. **Auditor** independente: questionar a favorita, conferir links, preços, contas, notas e riscos jurídicos e de licença. Corrigir as inconsistências.
+6. **Cofre** (MoneyEngine Brain): ofertas (as 10 em `03 - Offer Hunter/Ofertas em Analise`), rejeitadas com motivo, finalistas, concorrentes, hipóteses financeiras (`10 - Financial Intelligence`), mercados (`11 - Global Expansion`), aprendizados e estratégias (`13 - Collective Memory`), sem duplicatas. Usar `me brain new`/`set`; o corpo das notas se preenche por script Node (UTF-8).
+7. `ETAPA_06_REPORT.md` (17 seções do prompt) e `PRIMEIRO_PRODUTO.md` (tabela comparando os 3 finalistas, com destaque na recomendada). Atualizar CHECKPOINT, ROADMAP, CHANGELOG. `npm run check`, commit e push.
+8. Começar a Etapa 07: o Luis ainda **não** aprovou nenhum produto. Apresentar os 3 finalistas e a recomendação pedindo só essa decisão; enquanto isso, construir a fábrica reutilizável (componentes da viabilidade técnica: pwa-shell, local-store com backup, pdf-kit, money-br, licença, adaptador de webhook Hotmart, i18n, E2E).
+
+**Como os agentes rodam:** subagentes do projeto (`offer-hunter`, `market-researcher`, `financial-analyst` etc.) chamados pelo Claude Code, porque o OpenBot estava fechado e o teto diário do executor da fila (US$ 5) estava esgotado (D-036). Os agentes não gravam no cofre nem na fila; quem consolida e registra é a sessão principal. Chamar o Agent **sem** o parâmetro `run_in_background` (com ele, falhou com erro vazio).
+
+**Cuidados aprendidos nesta sessão:** não gravar URL de exemplo ou placeholder como evidência (aconteceu e foi corrigido); conferir a soma das notas por critério (dois totais vieram errados de um agente); a comparação automática de nomes não pega sinônimos entre lotes, então a consolidação é manual.
 
 ### 0.1 Etapa 06 (resumo fiel do pedido)
 Minerar ofertas reais (não fictícias) em bibliotecas de anúncios (Meta, TikTok Creative Center, Google Ads Transparency), marketplaces (Hotmart, Gumroad, AppSumo, Etsy, Creative Fabrica, Creative Market), descoberta (Product Hunt, Indie Hackers, HN, GitHub, Acquire) e demanda (Trends, Reddit, G2, Capterra, Reclame Aqui, Google Play, App Store, YouTube, fóruns), BR e exterior (EUA, UK, ES, PT, MX, CO, CL, AR). Fases: A) 50+ ofertas, B) até 20 qualificadas, C) 10 investigadas a fundo, D) 3 finalistas, E) recomendação do primeiro produto. Pontuação 0-100 (demanda 20, margem 20, dev 10, 1ª venda 10, aquisição 10, investimento 10, diferenciação 5, automação 5, escala 5, internacional 5) + confiança separada; 3 evidências independentes por finalista; separar demanda observada, interesse presumido, intenção de compra, compra comprovada e hipótese. Financial Analyst: 10 finalistas com cenários pessimista/intermediário/otimista e premissas explícitas. Funil preliminar dos 3 finalistas; marketing sem rosto; plano de validação (com e sem anúncios pagos, limite de prejuízo). Auditor independente questiona a favorita. Sem contas, gastos, publicações, mensagens comerciais, dados inventados ou cópia. Não desenvolver o produto sem aprovação do Luis.
 
 **Como está sendo executada:** agentes especializados do MoneyEngine acionados diretamente pelo Claude Code (subagentes `offer-hunter`, `market-researcher` etc.), porque o OpenBot está fechado (abrir exigiria usar mouse/teclado do Luis) e o teto diário do executor da fila (US$ 5) estava esgotado até 00:00 UTC. Registrar isso no relatório.
-
-**Progresso da Etapa 06 (atualizar a cada commit):**
-- Feito: `packages/intel` (régua 0-100 com confiança, portão de finalista com 3 fontes independentes, registro com duplicatas, diferenças de preço e reavaliação) + `me intel score|dedupe|diff|review` + workflow `offer-intel` e rotina semanal `offer-intel-weekly` (desligada) + rubrica no prompt do Offer Hunter.
-- Fase A concluída: 63 oportunidades reais em 5 lotes (`docs/etapa06/fase-a/*.json`: marketplaces, internacional, startups, brasil, anuncios), consolidadas em `docs/etapa06/registro-fase-a.json`; 23 descartadas na coleta com motivo. Pela régua, nenhuma passa direto a finalista: falta a 3ª fonte independente (é o trabalho da Fase C).
-- Fontes bloqueadas: Reclame Aqui (Cloudflare), Reddit, G2/Capterra (parcial), Google Trends (429), Indie Hackers (Cloudflare), Etsy/Creative Fabrica (403), TikTok Creative Center; Acquire sem login não lista.
-- Próximo: Fase B (consolidar clusters semelhantes entre lotes à mão e qualificar até 20), Fase C (10 a fundo), finanças, viabilidade, copy, tráfego, auditoria, cofre, relatórios.
 
 ### 0.2 Etapa 07 (resumo fiel do pedido)
 Transformar a recomendação da Etapa 06 no primeiro produto funcional, seguro, testado e comercialmente utilizável, e criar uma fábrica reutilizável de produtos em `packages/`/`products/`. Antes de desenvolver: revisar a oportunidade (Auditor busca evidências contrárias) e **verificar se o Luis aprovou expressamente o produto; se não aprovou, apresentar os 3 finalistas e a recomendação pedindo só essa decisão, e enquanto isso preparar a fábrica (atividades independentes)**. Entregas: `PRD.md`; identidade visual (nome, logo, paleta, tipografia, design system, onboarding, responsivo, checar conflito de marca); produto completo (front, back, dados, validação, erros, estados, acessibilidade, segurança, performance, docs; nada decorativo ou fictício; API paga só com chave do cliente ou alternativa local); fábrica reutilizável (identidade, componentes, auth/acesso, banco, config, checkout/webhooks/entrega, docs, testes, analytics, suporte, i18n, deploy, script de novo produto); estrutura comercial (preço, objeções, order bump/upsell só com benefício real); viabilidade com 10/100/1.000/10.000 clientes; preparação para Hotmart/checkout/webhooks/liberação/revogação em ambiente de teste; demos reais (capturas, vídeo) sem rosto/voz do Luis; base de suporte (Customer Success); segurança e termos/privacidade preliminares; auditoria e testes (unit, integração, E2E Playwright, responsivo, a11y, performance, segurança, acesso, build, lint, tipos, dependências, segredos). Relatório `ETAPA_07_REPORT.md` (22 seções), atualizar README, ROADMAP, CHECKPOINT, DECISIONS; produto rodando localmente para avaliação. Sem contas, gastos, publicação; não declarar validado sem vendas reais.

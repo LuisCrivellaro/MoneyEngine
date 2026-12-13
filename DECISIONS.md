@@ -200,3 +200,13 @@ Formato: contexto, decisão, motivo, alternativas, consequência. Mais recente p
 
 - **Decisão:** pacote `packages/commerce` com tabela própria; dedupe por id e por pedido+tipo; evento real recusado enquanto a integração estiver `pending`; comprador só por hash.
 - **Motivo:** pedido de deduplicação de pagamentos e de não usar o Obsidian como banco de pagamentos; LGPD.
+
+### D-035. Inteligência de ofertas em pacote próprio com portão de finalista
+
+- **Decisão:** `packages/intel` guarda a régua 0-100 da Etapa 06 (pesos fixos, justificativa obrigatória por critério, confiança separada) e o portão de finalista: nota ≥ 60, confiança diferente de baixa e pelo menos 3 fontes independentes (domínios distintos, sem contar hipóteses). O registro de oportunidades detecta duplicatas por nome ou concorrente principal, mudanças de preço e itens a reavaliar. CLI `me intel`; workflow `offer-intel` e rotina semanal `offer-intel-weekly`, desligada.
+- **Motivo:** o pedido proíbe aprovar nota alta com evidência fraca; a regra precisa ser código testado, não opinião do agente. A comparação de nomes é conservadora (Jaccard sobre radicais): sinônimos entre lotes são consolidados à mão na Fase B e registrados em `docs/etapa06/fase-b.json`.
+
+### D-036. Etapa 06 executada por subagentes do projeto na sessão do Claude Code
+
+- **Decisão:** a mineração e a análise da Etapa 06 rodaram com os agentes do MoneyEngine como subagentes do Claude Code (mesmas permissões e prompts de `agents/`), e não pelo OpenBot nem pelo executor da fila.
+- **Motivo:** o OpenBot estava fechado (abri-lo exigiria mouse e teclado do Luis, o que o pedido proíbe) e o teto diário do executor (US$ 5) estava esgotado. Os agentes não gravam no cofre nem na fila; o Orchestrator (esta sessão) consolida, registra e cita a origem de cada dado.

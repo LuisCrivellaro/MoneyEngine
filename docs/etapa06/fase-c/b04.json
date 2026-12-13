@@ -1,0 +1,212 @@
+{
+  "id": "b04",
+  "name": "Documentos para profissionais de beleza e saúde (anamnese, termos por procedimento, POPs)",
+  "description": "Web app/PWA em português em que a profissional escolhe a ficha de anamnese e o termo de consentimento do procedimento (estética, micropigmentação, sobrancelha, tatuagem, massoterapia). A cliente preenche e assina no celular (na hora, no aparelho da profissional, ou por link) e o sistema gera o PDF final. Fase 2: pacote de POPs de biossegurança. Modelo preferencial: dados guardados só no aparelho da profissional, com backup cifrado exportável.",
+  "problem": "Ficha em papel ou Word estático, sem assinatura organizada, difícil de guardar e achar depois, e sem termo específico por procedimento. As soluções digitais existentes são sistemas de clínica caros, apps pequenos com problemas de suporte e uso em vários aparelhos, ou kits de modelos para imprimir.",
+  "audience": "Esteticistas, designers de sobrancelha, micropigmentadoras, lash designers, tatuadores, massoterapeutas e donas de studio solo ou com poucas profissionais no Brasil.",
+  "icp": "Profissional autônoma ou dona de studio com 1 a 4 profissionais, atende por WhatsApp/Instagram, usa ficha em papel, Word ou Canva e não paga sistema de clínica de R$ 300 por mês ou mais. É sensível a custo (aceita cerca de R$ 30 a R$ 250 por ano ou pagamento único) e tem medo de processo e de intercorrência. É o ICP deduzido dos preços e produtos observados, sem entrevista (HIPÓTESE).",
+  "markets": ["BR", "LatAm (hipótese, baixa prioridade)"],
+  "evidence": [
+    {
+      "url": "https://geracontratos.com.br/ficha-de-anamnese/estetica",
+      "kind": "demanda_observada",
+      "note": "Ficha de estética por R$ 29,90 (único; antes R$ 49,90 riscado); site alega '+27 mil documentos criados' (ALEGAÇÃO do site, não verificada). Ficha sai em branco com o nome da profissional; a página não descreve assinatura digital da cliente e diz 'Nenhum dado de paciente passa pelo site'. Lida em 2026-12-13.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://hotmart.com/pt-br/marketplace/produtos?q=anamnese+estetica+termo+consentimento",
+      "kind": "compra_comprovada",
+      "note": "Listagem da busca na Hotmart. 'Plataforma Regularize Já - Regularização e Documentação Sanitária' (iREC Cursos) com nota 4,9 e 95 avaliações. Avaliações da Hotmart são de compradores (premissa da Fase A, não reverificada). Mais de 300 POPs, PGRSS e manual de rotinas. Preço não apareceu. Mostra pagamento por POPs, não por ficha digital. Também há 'Kit Essencial Estética Pro' (fichas e termos), que a ordem do texto da listagem sugere custar R$ 35,00 (atribuição por posição, sem avaliações), e vários outros kits de ficha.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://apps.apple.com/br/app/myanamnese-v2/id6738325564",
+      "kind": "intencao_de_compra",
+      "note": "myAnamnese v2: assinatura mensal R$ 34,90 e anual R$ 249,90. Link de pré-anamnese por e-mail ou WhatsApp e termo assinado pelo celular, só para assinantes. 4,83 estrelas com apenas 6 avaliações. Armazenamento não explicado e LGPD não citada. Planos pagos públicos, sem volume de compra.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://apps.apple.com/br/app/ficha-prime/id1533123973",
+      "kind": "demanda_observada",
+      "note": "Ficha Prime: 4,1 estrelas com 23 avaliações. Planos de R$ 24,90 (período não informado) e anuidade de R$ 149,90 ou R$ 199,90. Avaliações visíveis citam: erro na compra do plano após 5 fichas, suporte inexistente, impossibilidade de usar no tablet da recepção e no computador da secretária, e dúvida sobre validade jurídica frente ao papel. É dor real observada, em amostra pequena.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://play.google.com/store/search?q=ficha%20de%20anamnese%20est%C3%A9tica&c=apps&hl=pt_BR&gl=BR",
+      "kind": "interesse_presumido",
+      "note": "Google Play BR: dezenas de apps de ficha estética (myAnamnese FibonApps 3,3; Cutis Anamnese 4,1; Estética Fácil 4,7; Estética Ágil sem nota). A busca não trouxe número de downloads nem de avaliações. Só indica oferta.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=ficha%20de%20anamnese&search_type=keyword_unordered",
+      "kind": "interesse_presumido",
+      "note": "Meta Ad Library BR, cerca de 1.100 resultados ativos. Quase todos são cursos que citam ficha de anamnese como bônus. Há anúncio ativo da Trinks (gestão para beleza) desde 2026-10-15 e anúncios de kits de documentos para psicologia. Não há anunciante de ficha digital isolada nas amostras lidas. Sinal de aquisição por produto de beleza, não de venda de ficha.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.asaas.com/c/78f00c1lhu1t6y5x",
+      "kind": "intencao_de_compra",
+      "note": "Clinicnet Essencial: R$ 311,25 por mês, até 3 usuários, assinatura digital incluída. Anamnese não consta na página. É sistema de clínica, não concorrente direto, mas mostra a faixa de preço de quem substitui papel.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://biz.booksy.com/pt-pt/solucoes-por-setor/software-de-profissionais-de-beleza",
+      "kind": "intencao_de_compra",
+      "note": "Booksy (página de Portugal): fichas de anamnese digitais e termos de consentimento incluídos em plano de 29,99 EUR por mês. Preço de Portugal, não do Brasil. Citado via resultado de busca.",
+      "capturedAt": "2026-12-13"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Gera Contratos (ficha de anamnese de estética)",
+      "url": "https://geracontratos.com.br/ficha-de-anamnese/estetica",
+      "price": 29.9,
+      "currency": "BRL",
+      "period": "único por documento",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Ficha em branco para imprimir. A página não descreve assinatura da cliente nem guarda. Termo de consentimento por procedimento não aparece na página lida (fonte: própria página)."
+    },
+    {
+      "name": "myAnamnese v2 (Sacomani Desenvolvimento de Software)",
+      "url": "https://apps.apple.com/br/app/myanamnese-v2/id6738325564",
+      "price": 34.9,
+      "currency": "BRL",
+      "period": "mensal (anual R$ 249,90)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Só 6 avaliações. Link e assinatura só para assinantes. Local de armazenamento e LGPD não explicados. Notas de versão citam correção de bugs de sincronização."
+    },
+    {
+      "name": "Ficha Prime",
+      "url": "https://apps.apple.com/br/app/ficha-prime/id1533123973",
+      "price": 149.9,
+      "currency": "BRL",
+      "period": "anual (outro plano anual R$ 199,90)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Avaliações visíveis citam erro de compra, falta de suporte, não usar em vários aparelhos, perda de acesso com assinatura válida e dúvida jurídica. Sem link direto para a cliente (usa WhatsApp). Local de armazenamento não esclarecido."
+    },
+    {
+      "name": "Hotmart: Fichas para Estética (Jaque Pagani) - anamnese, POP, contrato e termo",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/fichas-para-estetica-fichas-anamnese-pop-contrato-de-prestacao-de-servicos-termo-de-consentimento-guia-resumido/V87667405O",
+      "price": 109.9,
+      "currency": "BRL",
+      "period": "único (de R$ 350,00 riscado)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Word editável e guia em PDF, sem assinatura digital nem guarda. Nota e avaliações não carregaram."
+    },
+    {
+      "name": "Hotmart: Kit Essencial Estética Pro (Wesley Alves Silva de Almeida)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/kit-essencial-estetica-pro-fichas-de-anamnese-e-termos-de-consentimento/A103592569E",
+      "price": 35,
+      "currency": "BRL",
+      "period": "único (preço lido por posição na listagem)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Documentos estáticos, sem avaliações visíveis. Termos para HOF, PEIM, PDO, toxina e outros. Mostra que já existe termo por procedimento em kit por menos de R$ 40."
+    },
+    {
+      "name": "Plataforma Regularize Já (iREC Cursos, Hotmart)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/manual-de-rotinas-e-procedimentos-internos-para-estetica/K16925163U",
+      "price": null,
+      "currency": "BRL",
+      "period": "não visível",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Preço e avaliações individuais não carregaram. Inclui mais de 300 POPs, PGRSS e suporte pessoal por 1 ano, ou seja, serviço de assessoria intensivo difícil de igualar com produto leve. Ponto fraco não observado."
+    },
+    {
+      "name": "Clinicnet Essencial (via Asaas)",
+      "url": "https://www.asaas.com/c/78f00c1lhu1t6y5x",
+      "price": 311.25,
+      "currency": "BRL",
+      "period": "mensal",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Preço alto para solo. Anamnese não consta na página do plano."
+    },
+    {
+      "name": "Booksy (Portugal)",
+      "url": "https://biz.booksy.com/pt-pt/solucoes-por-setor/software-de-profissionais-de-beleza",
+      "price": 29.99,
+      "currency": "EUR",
+      "period": "mensal",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Preço e plano de Portugal. Não conferido para o Brasil. É suíte de agenda, não produto de documentos."
+    },
+    {
+      "name": "Formulários genéricos (forms.app, Jotform, Docusign)",
+      "url": "https://forms.app/pt/modelos/formulario-de-liberacao-de-tatuagem-digital",
+      "price": 0,
+      "currency": "BRL",
+      "period": "plano grátis (preços pagos não conferidos)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Templates de termo de tatuagem e assinatura existem de graça, mas a profissional ainda monta tudo. Os dados ficam na nuvem desses serviços."
+    }
+  ],
+  "differentiators": [
+    "Dados da cliente só no aparelho da profissional (local-first), com backup cifrado exportável. Hoje nenhum concorrente observado afirma isso com clareza. É HIPÓTESE de valor, sem evidência de que a profissional pague por isso.",
+    "Termo de consentimento por procedimento, com blocos ativáveis, menor de idade e responsável, e uso de imagem.",
+    "PDF final com trilha de evidência da assinatura (data e hora, hash do documento, dispositivo), sem prometer validade jurídica.",
+    "Pagamento único ou anual barato, contra assinatura de R$ 34,90 por mês do concorrente mais próximo.",
+    "Modo balcão: a cliente assina no aparelho da profissional sem link e sem servidor. Isso resolve o caso mais comum."
+  ],
+  "mvpFeatures": [
+    "PWA offline-first instalável, com cadastro da profissional (nome, registro, logotipo).",
+    "5 a 8 modelos de ficha (facial e corporal, micropigmentação, sobrancelha, cílios, tatuagem, massoterapia) e 8 a 10 termos por procedimento, revisados por advogado ou sanitarista.",
+    "Preenchimento e assinatura da cliente em tela (canvas), em modo balcão, com PDF final com a ficha preenchida.",
+    "Armazenamento local cifrado (IndexedDB) com exportação e importação de backup cifrado, e pedido de armazenamento persistente.",
+    "Fluxo de menor de idade com campo de responsável.",
+    "Opcional na fase 2: link ou QR de pré-preenchimento por relay efêmero com cifra ponta a ponta (a chave fica no fragmento da URL, o servidor só vê texto cifrado, com TTL curto) e pacote estático de POPs.",
+    "Aviso claro de que não é assessoria jurídica e não garante validade em disputa."
+  ],
+  "externalDependencies": [
+    "Revisão jurídica e sanitária dos modelos (serviço pago, só com aprovação do Luis).",
+    "Checkout (Hotmart, Kiwify ou Stripe): conta nova só com aprovação.",
+    "Hospedagem estática gratuita e, na fase 2, um relay efêmero (função serverless com armazenamento por TTL). Plano grátis não verificado.",
+    "Comportamento de armazenamento de iOS e Android (Safari limita armazenamento de sites não instalados): a profissional deve instalar o PWA na tela inicial."
+  ],
+  "risks": [
+    "LGPD: dado de saúde é dado pessoal sensível (Lei 13.709/2018, art. 5, II). Para tratá-lo, a base é consentimento específico e destacado (art. 11, I) ou tutela da saúde, que o art. 11, II, f limita a 'procedimento realizado por profissionais de saúde'. Esteticista ou tatuador pode não ser 'profissional de saúde' nesse sentido (HIPÓTESE jurídica, precisa de advogado). Fonte: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm (lida até cerca de 100 mil caracteres de 125 mil).",
+    "Papel do produto: se os dados ficam só no aparelho e nada chega ao servidor, a profissional tende a ser a controladora e o produto é só software (HIPÓTESE sem parecer jurídico). Se houver relay, mesmo cifrado, é preciso definir se somos operadores. O art. 42 prevê responsabilidade solidária do operador em certos casos. Decisão a validar com advogado.",
+    "Viabilidade técnica do modelo local: no iOS, o armazenamento de sites não instalados pode ser apagado após 7 dias sem uso, e apps instalados na tela inicial têm tratamento diferente (a documentação sobre persist() é incompleta; ver https://developer.apple.com/forums/thread/710157 e https://webkit.org/?p=14403). Perder as fichas é o pior risco para a cliente. Exige backup cifrado obrigatório e aviso.",
+    "Assinatura eletrônica: a Lei 14.063/2020 define assinatura simples, avançada e qualificada (art. 4). A MP 2.200-2/2001 (art. 10, §2) admite outros meios de comprovar autoria se as partes os aceitarem. O art. 14 da Lei 14.063 exige assinatura avançada ou qualificada em documentos de profissionais de saúde ligados à sua área. Se isso alcançar o público (esteticista não é necessariamente profissional de saúde), uma assinatura desenhada na tela, que é simples, pode não bastar (HIPÓTESE, sem parecer jurídico). Fontes: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14063.htm e https://www.planalto.gov.br/ccivil_03/mpv/antigas_2001/2200-2.htm.",
+    "Responsabilidade por modelo jurídico e sanitário: erro no termo pode virar prejuízo da cliente. Regras sanitárias variam por município e por procedimento. A fonte que cita a RDC 72/2009 e prazo de guarda de 5 anos para tatuagem não é jurídica e se contradiz sobre o prazo (https://forms-legal.com/brasil/personal/consent/termo-consentimento-tatuagem-brasil), então não pode ser usada como regra.",
+    "Concorrência: myAnamnese v2 já tem link e assinatura de termo. Gera Contratos cobre ficha barata. Existem kits de termos por procedimento por menos de R$ 40.",
+    "Prazo de retenção de ficha de profissional de saúde: não verificado (prontuário tem regra própria). Ver pergunta aberta.",
+    "Claims de marketing: não prometer 'validade jurídica garantida' nem 'LGPD compliant'.",
+    "Ações sensíveis, todas dependem de aprovação do Luis: teste de página de espera, anúncio, contato em comunidade, criação de conta de checkout e revisão jurídica paga."
+  ],
+  "internationalization": "Baixa prioridade. Espanhol (México, Argentina, Colômbia) tem público de estética grande, mas as regras de consentimento, dado sensível e sanitárias são diferentes, e cada país exige novos modelos e revisão local. Há concorrentes grandes de agenda com ficha (Booksy ES/PT, Treatwell ES aparecem em buscas). A parte técnica (PWA, PDF, assinatura) é reutilizável. Os modelos não. Nota 2 de 5.",
+  "scoreParts": {
+    "demanda": 12,
+    "margem": 14,
+    "desenvolvimento": 7,
+    "primeiraVenda": 6,
+    "aquisicao": 5,
+    "investimento": 8,
+    "diferenciacao": 2,
+    "automacao": 4,
+    "escalabilidade": 3,
+    "internacional": 2
+  },
+  "justifications": {
+    "demanda": "12/20. Há pagamento observado por kits e POPs na Hotmart (4,9 com 95 avaliações de compradores) e planos pagos públicos de apps, mas nenhuma compra comprovada de ficha digital em si. 27 mil documentos é alegação do site.",
+    "margem": "14/20. Custo marginal quase zero em modelo local e sem servidor de dados, mas o preço de mercado é baixo (R$ 29,90 a R$ 250 por ano). Taxas do checkout não conferidas.",
+    "desenvolvimento": "7/10. PWA com formulário, canvas de assinatura, PDF e backup cifrado é viável. O custo está nos modelos revisados e na cifra, e no relay, se existir.",
+    "primeiraVenda": "6/10. Existe público comprando kits baratos, mas sem canal próprio de demanda confirmado. A primeira venda depende de checkout, página e teste que ainda exigem aprovação.",
+    "aquisicao": "5/10. A palavra-chave 'ficha de anamnese' é disputada por Gera Contratos, Canva e kits. O anúncio de produto é caro para um tíquete baixo. O canal orgânico e o marketplace são possíveis, mas não testados.",
+    "investimento": "8/10. Software e hospedagem são baratos. O custo inevitável é a revisão jurídica e sanitária dos modelos (valor não cotado).",
+    "diferenciacao": "2/5. O link com assinatura já existe no myAnamnese v2. Resta a privacidade local e o termo por procedimento, ambos copiáveis e sem prova de que a cliente paga por eles.",
+    "automacao": "4/5. Entrega e uso são totalmente digitais. Suporte e atualização de modelos exigem trabalho recorrente.",
+    "escalabilidade": "3/5. Mais profissões e procedimentos são fáceis de acrescentar, mas cada um precisa de revisão. Limitada por regras municipais.",
+    "internacional": "2/5. Reaproveita a base técnica, mas não os modelos jurídicos, e a Fase A já tinha esse tema como LatAm por hipótese."
+  },
+  "score": 63,
+  "confidence": "media",
+  "recommendation": "investigar",
+  "openQuestions": [
+    "Uma esteticista ou tatuadora paga por privacidade local, ou só por ficha barata? Teste barato: conversa em comunidade sem spam ou página de espera (ambos exigem aprovação do Luis).",
+    "Qual é a base legal e o papel do produto (controlador, operador ou só software) nos modelos local-first e com relay? Precisa de parecer de advogado.",
+    "Esteticista, tatuador e massoterapeuta contam como 'profissional de saúde' para o art. 11, II, f da LGPD e para o art. 14 da Lei 14.063?",
+    "Qual é o prazo e a forma legal de guarda de ficha por tipo de profissão e município (RDC e normas sanitárias locais)? A fonte lida é inconsistente.",
+    "Qual é o custo e o prazo de uma revisão jurídica e sanitária de 10 a 15 modelos?",
+    "Quanto custa de fato o myAnamnese v2 em volume (poucas avaliações podem significar poucos clientes)?",
+    "Dá para manter o armazenamento local confiável no iOS e no Android sem backup manual pela profissional?"
+  ]
+}

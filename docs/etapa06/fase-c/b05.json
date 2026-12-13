@@ -1,0 +1,218 @@
+{
+  "id": "b05",
+  "name": "Kit do prestador autônomo: orçamento, contrato, recibo e fatura com Pix (pagamento único)",
+  "description": "Web app/PWA em português, com cadastro local do prestador, para gerar orçamento, contrato curto por ofício, recibo (valor por extenso) e fatura/cobrança com QR e 'copia e cola' de Pix estático, em PDF e com envio por WhatsApp. Pagamento único, sem mensalidade, sem servidor de dados.",
+  "problem": "O autônomo fecha serviço sem orçamento e contrato padronizados e improvisa recibo e cobrança. As opções são: apps com assinatura mensal, kits de modelos em Word, geradores grátis de recibo ou contrato pago por documento.",
+  "audience": "Prestadores de serviço autônomos e MEIs no Brasil (pintor, eletricista, encanador, designer, freelancer, técnico).",
+  "icp": "Autônomo ou MEI solo, usa celular e WhatsApp, cobra por Pix, não quer assinatura mensal e hoje usa app grátis ou modelo em Word. Disposição a pagar deduzida de preços observados: cerca de R$ 25 a R$ 70 único, ou R$ 19,90 a R$ 34,90 por mês nos apps (HIPÓTESE, sem entrevista).",
+  "markets": ["BR", "MX/LatAm (hipótese fraca)", "US/UK (hipótese fraca)"],
+  "evidence": [
+    {
+      "url": "https://apps.apple.com/br/app/criador-de-recibo-e-or%C3%A7amento/id6443624707",
+      "kind": "intencao_de_compra",
+      "note": "Criador de Recibo e Orçamento: 4,84 estrelas com 510 avaliações. Planos pagos públicos de R$ 19,90 e R$ 24,90 por mês, e R$ 149,90 e R$ 199,90 por ano. Uma avaliação visível reclama de achar recibos um por um (dev respondeu com busca). A contagem de avaliações não prova número de pagantes.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://apps.apple.com/br/app/meu-ajudante/id1621722596",
+      "kind": "intencao_de_compra",
+      "note": "Meu Ajudante: 4,9 estrelas com cerca de 2,8 mil avaliações. Assinatura mensal PRO R$ 34,90, anual R$ 189,90 e R$ 289,90, outros planos de R$ 169,90 a R$ 239,90 (períodos não informados). Uma avaliação visível reclama de não editar a descrição de imagem no orçamento. Mostra que há quem sustente app pago no segmento.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/freeladoc-modelos-de-contrato-briefing-e-utilitarios/L53608165T",
+      "kind": "compra_comprovada",
+      "note": "FreelaDoc: nota 4,6 e 19 avaliações (premissa de que avaliação na Hotmart vem de comprador, não reverificada). Preço R$ 25,90 vindo da Fase A. A página desta vez não carregou preço. 'Gerador de Contrato Automático' (AutoDocs): 5,0 com 13 avaliações e R$ 289,70 (Fase A). É compra de volume pequeno.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://hotmart.com/pt-br/marketplace/produtos?q=contrato+orcamento+recibo+prestador+de+servicos",
+      "kind": "interesse_presumido",
+      "note": "Busca na Hotmart: 9 produtos de kit ou gerador para prestador (Kit do Prestador, Pack Pro para pintores, Orçamento Pronto, Documentos PRO e outros). Preço e nota só apareceram para 2 deles. Mostra oferta saturada, não demanda.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://geracontratos.com.br/recibo-de-pagamento",
+      "kind": "intencao_de_compra",
+      "note": "Gera Contratos cobra R$ 29,90 por recibo (de R$ 49,90 riscado), pagamento único por documento, em PDF e Word. Contrato de prestação de serviços: R$ 39,90 com assinatura manual e R$ 69,90 com assinatura digital (preços via trecho de busca da própria empresa, a URL do contrato que tentei abrir deu 404; checar no checkout). Pagamento por documento, não por produto.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.infinitepay.io/materiais/recibo-online",
+      "kind": "hipotese",
+      "note": "Contraprova: geradores de recibo em PDF 100% grátis e sem cadastro (InfinitePay, Planilha de Fluxo, https://www.planilhadefluxo.com.br/ferramentas/gerador-de-recibo). O recibo avulso, por si, não gera pagamento. Alegação dos sites, vistos via busca.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.hellobonsai.com/pricing",
+      "kind": "intencao_de_compra",
+      "note": "Fase A: Bonsai Essentials US$ 25 por mês. HoneyBook Starter US$ 29 por mês (https://www.honeybook.com/pricing). Públicos e em inglês, para o recorte internacional.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://appsumo.com/products/chargd/",
+      "kind": "compra_comprovada",
+      "note": "Fase A: Chargd, faturamento de pagamento único, US$ 14,25 na AppSumo, 24 compras exibidas pela plataforma. Venda real e pequena. O cluster 'invoice sem assinatura' no Product Hunt tem 1 a 2 votos por lançamento (Fase A).",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://apps.apple.com/mx/app/facturas-recibos-cotizaci%C3%B3n/id6479451684",
+      "kind": "interesse_presumido",
+      "note": "App Store MX para 'cotización recibo factura': 20 apps, quase todos grátis para baixar, 14 dos 20 com menos de 100 avaliações. Os maiores são Presupuestos para clientes (4,96 com 584) e Billdu (4,86 com 205). Sem preço de plano visto. Saturado também em espanhol.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/II_ManualdePadroesparaIniciacaodoPix.pdf",
+      "kind": "hipotese",
+      "note": "O Pix estático segue o padrão BR Code do Banco Central e pode ser gerado sem cadastro prévio (documento da Febraban citado pela busca). Confirmação de pagamento chega pelo PSP. Isso implica que 'fatura com Pix' sem confirmação automática é tecnicamente simples. Fonte lida só via resumo de busca, não abri o manual.",
+      "capturedAt": "2026-12-13"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Criador de Recibo e Orçamento (Mateus Rocha Baviera)",
+      "url": "https://apps.apple.com/br/app/criador-de-recibo-e-or%C3%A7amento/id6443624707",
+      "price": 19.9,
+      "currency": "BRL",
+      "period": "mensal (outro plano R$ 24,90; anual R$ 149,90 ou R$ 199,90)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Avaliação visível: difícil achar recibo um por um com muito volume (o dev diz ter corrigido). Assinatura recorrente, que é o oposto do pagamento único proposto."
+    },
+    {
+      "name": "Meu Ajudante",
+      "url": "https://apps.apple.com/br/app/meu-ajudante/id1621722596",
+      "price": 34.9,
+      "currency": "BRL",
+      "period": "mensal PRO (anual R$ 189,90 a R$ 289,90)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Avaliação visível: não edita a descrição da imagem no orçamento e é 'pouco prático'. Assinatura mensal alta para solo."
+    },
+    {
+      "name": "Gera Contratos (recibo, orçamento e contrato)",
+      "url": "https://geracontratos.com.br/recibo-de-pagamento",
+      "price": 29.9,
+      "currency": "BRL",
+      "period": "único por documento (contrato R$ 39,90 ou R$ 69,90 com assinatura digital)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Cobra por documento: quem emite muitos recibos paga a cada um. Orçamento aparece a R$ 29,90 e a R$ 49,90 (não consegui confirmar o atual). Não é app com histórico."
+    },
+    {
+      "name": "FreelaDoc (Hotmart)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/freeladoc-modelos-de-contrato-briefing-e-utilitarios/L53608165T",
+      "price": 25.9,
+      "currency": "BRL",
+      "period": "único (preço da Fase A)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Arquivos editáveis (modelo estático), sem gerador nem Pix (fonte: página e Fase A). 19 avaliações, nota 4,6."
+    },
+    {
+      "name": "Gerador de Contrato Automático (AutoDocs, Hotmart)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/geradordecontrato/S82785349K",
+      "price": 289.7,
+      "currency": "BRL",
+      "period": "único (Fase A)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Exige configurar Google Apps Script (Fase A). Preço bem acima de kits comuns. 13 avaliações, nota 5,0."
+    },
+    {
+      "name": "Geradores grátis de recibo (InfinitePay, Planilha de Fluxo)",
+      "url": "https://www.infinitepay.io/materiais/recibo-online",
+      "price": 0,
+      "currency": "BRL",
+      "period": "grátis, sem cadastro (alegação dos sites)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Só recibo. Não calculam retenção nem fazem orçamento ou contrato (Planilha de Fluxo e outros: resumo de busca, não verificado)."
+    },
+    {
+      "name": "Bonsai (Essentials)",
+      "url": "https://www.hellobonsai.com/pricing",
+      "price": 25,
+      "currency": "USD",
+      "period": "mensal",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Suíte cara para quem só faz proposta e fatura. Em inglês (Fase A)."
+    },
+    {
+      "name": "HoneyBook (Starter)",
+      "url": "https://www.honeybook.com/pricing",
+      "price": 29,
+      "currency": "USD",
+      "period": "mensal",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Assinatura mensal alta para freela solo. Em inglês (Fase A)."
+    },
+    {
+      "name": "Chargd (AppSumo)",
+      "url": "https://appsumo.com/products/chargd/",
+      "price": 14.25,
+      "currency": "USD",
+      "period": "único",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Só 24 compras exibidas pela plataforma. Em inglês e sem Pix (Fase A)."
+    }
+  ],
+  "differentiators": [
+    "Pagamento único versus apps de R$ 19,90 a R$ 34,90 por mês e kits pagos por documento. Diferença real, mas fácil de copiar e pouco valorizada se o app grátis basta.",
+    "Fatura com QR e 'copia e cola' de Pix estático gerado localmente, sem tocar dinheiro. Não observei concorrente BR de pagamento único com isso, mas não varri o mercado todo.",
+    "Modelos por ofício (pintor, eletricista, encanador, designer) com cláusulas ativáveis. Há 'Pack Pro para pintores' na Hotmart, então só há diferença se o conteúdo for melhor.",
+    "Tudo local, sem cadastro obrigatório e sem dado de cliente no servidor."
+  ],
+  "mvpFeatures": [
+    "PWA com cadastro local do prestador (nome, CPF ou CNPJ, logotipo, chave Pix).",
+    "Orçamento com itens, validade e condições, em PDF, com envio por WhatsApp.",
+    "Recibo com valor por extenso e histórico com busca.",
+    "Contrato curto por ofício, com cláusulas ativáveis e aviso de que não é assessoria jurídica.",
+    "Fatura/cobrança com QR e 'copia e cola' de Pix estático (padrão BR Code), com campo manual 'marcar como pago'.",
+    "Backup local exportável."
+  ],
+  "externalDependencies": [
+    "Checkout (Hotmart, Kiwify ou Stripe): conta só com aprovação do Luis.",
+    "Opcional: PSP (Efí, Asaas ou Mercado Pago) só se quiser confirmar pagamento por API. Sem isso, o Pix é só QR e 'marcar como pago' manual. Contrato de PSP implicaria cadastro e conta.",
+    "Revisão jurídica de modelos de contrato (paga, com aprovação).",
+    "Biblioteca de BR Code (open source, não verificada) ou implementação própria do padrão do Banco Central."
+  ],
+  "risks": [
+    "Mercado saturado: pelo menos 20 apps de orçamento e recibo na App Store BR (muitos lançados em 2026), 9 kits na Hotmart e geradores de recibo grátis. O valor percebido de um kit genérico é baixo e o CAC tende a superar o LTV de R$ 25 a R$ 70.",
+    "Evidência de pagamento fraca para pagamento único: Hotmart com 13 a 19 avaliações por produto, AppSumo com 24 compras (Chargd) e Product Hunt com 1 a 2 votos. O dinheiro está na assinatura de apps grandes.",
+    "Validade jurídica: contrato por modelo não substitui advogado. Responsabilidade por modelo mal ajustado ao caso do usuário. Assinatura do contrato é fora do escopo do MVP. Se for incluída, valem Lei 14.063/2020 e MP 2.200-2 (assinatura simples costuma bastar entre particulares com aceite das partes, HIPÓTESE sem parecer).",
+    "Limites fiscais: recibo e fatura não são nota fiscal (NFS-e). Pessoa jurídica que contrata autônomo pode exigir RPA, retenção de INSS e IR (um dos sites lidos explica isso). O produto precisa dizer que não calcula impostos e não emite NFS-e.",
+    "Pix: gerar QR estático não envolve custódia. Mas qualquer integração de cobrança com PSP é movimentação de dinheiro e exige aprovação do Luis e conta.",
+    "Reuso: o motor de documentos, PDF e assinatura é igual ao de b04. Construir os dois sem compartilhar pacote duplica custo.",
+    "Preços do Gera Contratos para contrato e orçamento vêm de trecho de busca e não foram confirmados no checkout."
+  ],
+  "internationalization": "Fraca. Espanhol: a App Store MX também está saturada (20 resultados, quase todos grátis para baixar). Facturas no México exigem CFDI (já rejeitado na Fase B por custo de PAC), então recibo e cotización sem valor fiscal têm tíquete baixo. Inglês: Bonsai (US$ 25 por mês) e HoneyBook (US$ 29 por mês) mostram pagamento por suíte, não por kit único. O único sinal de pagamento único é Chargd, com 24 compras. Nota 2 de 5.",
+  "scoreParts": {
+    "demanda": 11,
+    "margem": 13,
+    "desenvolvimento": 8,
+    "primeiraVenda": 5,
+    "aquisicao": 4,
+    "investimento": 9,
+    "diferenciacao": 2,
+    "automacao": 4,
+    "escalabilidade": 2,
+    "internacional": 2
+  },
+  "justifications": {
+    "demanda": "11/20. Há uso e pagamento observados nos apps (Meu Ajudante com 2,8 mil avaliações e R$ 34,90 por mês) e compras de kits na Hotmart. Mas a demanda por pagamento único é só a de poucas dezenas de compradores por produto e o recibo avulso é grátis.",
+    "margem": "13/20. Custo marginal zero se for local, mas o tíquete é baixo e o checkout tira parte. Preço de referência R$ 25,90 a R$ 69,90.",
+    "desenvolvimento": "8/10. Orçamento, recibo, contrato curto e Pix estático em PWA são simples. Pix estático segue padrão público do Banco Central.",
+    "primeiraVenda": "5/10. Dá para publicar na Hotmart, mas o nicho tem kits parecidos e sem sinal de compra por busca. Sem canal próprio comprovado.",
+    "aquisicao": "4/10. Palavras-chave de recibo e orçamento dominadas por geradores grátis e por apps. A Hotmart tem 9 kits parecidos. Anúncio de tíquete baixo é arriscado.",
+    "investimento": "9/10. Quase sem custo, a revisão jurídica opcional é o principal.",
+    "diferenciacao": "2/5. Pagamento único e Pix estático diferenciam pouco frente a apps grátis e ao Gera Contratos. Falta ângulo difícil de copiar.",
+    "automacao": "4/5. Entrega e uso digitais, com pouco suporte se for local e sem conta.",
+    "escalabilidade": "2/5. Modelos por ofício escalam, mas o mercado de kits genéricos tem teto baixo.",
+    "internacional": "2/5. Saturado em espanhol e com preço recorrente no inglês."
+  },
+  "score": 60,
+  "confidence": "media",
+  "recommendation": "descartar",
+  "openQuestions": [
+    "Existe um recorte por ofício (por exemplo pintores, eletricistas ou instaladores) com disposição a pagar maior que R$ 70 e menos concorrência? Hoje só há 'Pack Pro para pintores' na Hotmart, sem avaliações lidas.",
+    "Recibo, orçamento e Pix valem como módulo compartilhado do motor de documentos de b04, em vez de produto próprio?",
+    "Qual é a taxa real de conversão de grátis para pago nos apps concorrentes? Não há dado público.",
+    "Os preços de contrato e orçamento do Gera Contratos continuam os mesmos no checkout?",
+    "Quantos pagantes têm os apps da App Store BR com assinatura? Contagem de avaliações não é contagem de pagantes."
+  ]
+}

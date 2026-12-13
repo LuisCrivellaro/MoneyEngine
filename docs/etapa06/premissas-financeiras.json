@@ -1,0 +1,47 @@
+{
+  "capturedAt": "2026-12-13",
+  "facts": [
+    {
+      "item": "Taxa Hotmart (faturamento até 5 dígitos)",
+      "value": "9,9% + R$ 2,49 por venda aprovada",
+      "bps": 990,
+      "fixedCents": 249,
+      "url": "https://hotmart.com/pt-br/taxa-hotmart",
+      "note": "lida com me browse em 2026-12-13; outras páginas oficiais ainda citam R$ 1 fixo, então vale a tabela ao vivo"
+    },
+    {
+      "item": "Taxa Hotmart (6 dígitos)",
+      "value": "até 8,9% + R$ 2,49",
+      "url": "https://hotmart.com/pt-br/taxa-hotmart"
+    },
+    {
+      "item": "Direito de arrependimento",
+      "value": "7 dias a contar da contratação ou do recebimento, com devolução imediata (CDC art. 49)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+    },
+    {
+      "item": "Simples Nacional Anexo V, 1ª faixa",
+      "value": "15,5% até R$ 180 mil em 12 meses; aplica-se com fator r < 28%",
+      "bps": 1550,
+      "url": "https://normas.receita.fazenda.gov.br/sijut2consulta/anexoOutros.action?idArquivoBinario=48446"
+    },
+    {
+      "item": "Simples Nacional Anexo III, 1ª faixa",
+      "value": "6% até R$ 180 mil em 12 meses; com fator r ≥ 28% a atividade do Anexo V vai para o III",
+      "bps": 600,
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+      "note": "alíquota confirmada pelo texto da LC 123 no Planalto via busca (página longa demais para leitura completa); partilha por tributo não conferida"
+    },
+    {
+      "item": "Supabase Free",
+      "value": "US$ 0: 500 MB de banco, 1 GB de storage, 50 mil MAU, 5 GB de egress, pausa após 1 semana sem uso",
+      "url": "https://supabase.com/pricing"
+    }
+  ],
+  "unverified": [
+    "Taxas de Kiwify e Eduzz (páginas /precos deram 404)",
+    "Limites próprios do Cloudflare Pages (página de planos não lista)",
+    "Enquadramento do Luis (CNPJ, anexo, fator r): desconhecido; os cenários usam 6% e 15,5% como faixas",
+    "Efeito da reforma tributária (IBS/CBS) a partir de 2027 no Simples: não modelado"
+  ]
+}

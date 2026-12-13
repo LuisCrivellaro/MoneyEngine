@@ -1,0 +1,249 @@
+{
+  "id": "b07",
+  "name": "Avaliação física para personal trainers (composição corporal e evolução)",
+  "description": "PWA/planilha para registrar dobras cutâneas, perímetros e bioimpedância manual, calcular % de gordura pelos protocolos nacionais (Pollock 3 e 7, Guedes, Petroski), comparar avaliações do aluno e gerar PDF com a marca do profissional.",
+  "problem": "Personal trainers e nutricionistas fazem avaliações em planilha ou apps de assinatura e se queixam de resultados incorretos, perda de dados, relatório que não gera/envia e mudança de compra única para assinatura (App Store, reviews de 1 e 2 estrelas do app Avaliação Física).",
+  "audience": "Profissionais de educação física autônomos, estúdios pequenos e nutricionistas que medem composição corporal.",
+  "icp": "Personal trainer autônomo com 10 a 40 alunos que avalia o aluno a cada 4 a 8 semanas com adipômetro, hoje usa planilha de R$ 50-100 ou app de R$ 10-50/mês e entrega relatório ao aluno por WhatsApp/PDF.",
+  "markets": ["BR"],
+  "evidence": [
+    {
+      "url": "https://hotmart.com/pt-br/marketplace/produtos?q=avalia%C3%A7%C3%A3o%20f%C3%ADsica%20planilha",
+      "kind": "compra_comprovada",
+      "note": "FATO (me browse): planilha de Fabio Ceschini R$ 67,00 com nota 4,5 e 51 avaliações; curso do mesmo produtor R$ 997,00 com 4,9 e 240 avaliações. Avaliações no Hotmart são de compradores. Mas só 1 de ~8 planilhas listadas tem mais de 6 avaliações (Karina Martins 5,0 com 3; Combo 3,0 com 2).",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://apps.apple.com/br/app/avalia%C3%A7%C3%A3o-f%C3%ADsica/id625779830",
+      "kind": "compra_comprovada",
+      "note": "FATO (App Store BR e me research appstore): app Avaliação Física, 4,86★ com 4.672 avaliações; assinatura R$ 9,90/mês ou R$ 104,90/ano (WebFetch). Avaliações de 1★ de pessoas que dizem ter pago a mensalidade ou comprado pacotes.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://apps.apple.com/br/app/mfit-personal/id1283273690",
+      "kind": "demanda_observada",
+      "note": "FATO (me research appstore): MFIT Personal, 4,91★ com 145.742 avaliações; avaliação física, anamnese e treino, teste de 10 dias. 'Preço a partir de R$ 10,90/mês' vem do comparativo da hackceleration (não verificado).",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://hackceleration.com/pt/labs/melhor/sistema-para-personal-trainer",
+      "kind": "intencao_de_compra",
+      "note": "FATO com ressalva (comparativo 'Atualizado em 2026', fonte com interesse comercial, preços das páginas oficiais, não confirmei): planos de R$ 9,90 a R$ 249,90/mês (Nexur, MFIT, Trainer Connect, Welltrainer, Mobitrainer); só Nexur cita Pollock 7 e 3 dobras e bioimpedância de forma explícita.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://play.google.com/store/search?q=avalia%C3%A7%C3%A3o%20f%C3%ADsica%20personal&c=apps&hl=pt_BR&gl=BR",
+      "kind": "demanda_observada",
+      "note": "FATO (WebFetch): 15 apps na busca (Avaliação Física PRO 4,8; PersonalGO 4,9; MFIT 4,4; Tecnofit Personal 4,6; Sanny 3,8 e outros). Número de instalações não apareceu.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://periodicos.ufsc.br/index.php/rbcdh/article/download/1980-0037.2008v10n1p1/3474/12515",
+      "kind": "interesse_presumido",
+      "note": "FATO (busca): estudos brasileiros comparam Jackson e Pollock 3 e 7 dobras, Guedes e Petroski e a conversão densidade para %G pela fórmula de Siri (1961); a escolha da equação muda o resultado (estudo com 431 jovens) e Guedes/Petroski não foram válidos para militares. Implicação: o produto deve citar cada fórmula e a população de origem; confirmar nos artigos originais antes de implementar (Jackson e Pollock 1978; Jackson et al. 1980; Guedes 1985; Petroski 1995).",
+      "capturedAt": "2026-12-13"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Avaliação Física / Avaliação Física PRO (Code App)",
+      "url": "https://apps.apple.com/br/app/avalia%C3%A7%C3%A3o-f%C3%ADsica/id625779830",
+      "price": "9.90 mensal ou 104.90 anual",
+      "currency": "BRL",
+      "period": "mensal/anual",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Resultados masculinos e femininos incorretos (review 1★)",
+        "Perdeu todas as avaliações ao trocar de aparelho, sem recuperação nem reembolso (review 1★)",
+        "Dobras cutâneas aparecem zeradas após salvar; relatório reinicia o app; e-mail e gráficos não enviam (reviews 1-2★)",
+        "Migração de compra única para assinatura com limite de 10 alunos gerou revolta (reviews 1★)",
+        "Suporte lento; app só funciona online/logado (reviews)",
+        "Fonte: Apple RSS (me research reviews), 18 negativas em 50 reviews recentes"
+      ]
+    },
+    {
+      "name": "MFIT Personal",
+      "url": "https://apps.apple.com/br/app/mfit-personal/id1283273690",
+      "price": "a partir de 10.90 (não verificado)",
+      "currency": "BRL",
+      "period": "mensal",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Grade de planos só visível dentro do app",
+        "Carteira depende de aprovação de até 3 dias úteis; Pix a 2,59% (comparativo hackceleration)",
+        "Dobras não são citadas no comparativo (hackceleration)"
+      ]
+    },
+    {
+      "name": "Nexur",
+      "url": "https://hackceleration.com/pt/labs/melhor/sistema-para-personal-trainer",
+      "price": "19.90 a 249.90",
+      "currency": "BRL",
+      "period": "mensal (por faixa de alunos)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Nota 3,3 em 61 avaliações na App Store",
+        "Relatos de carga não salva (2023) e falta de PDF offline (2025)",
+        "Reembolso só no cartão; app próprio custa R$ 789/ano (hackceleration, fonte comercial)"
+      ]
+    },
+    {
+      "name": "Trainer Connect",
+      "url": "https://apps.apple.com/br/app/trainer-connect-treino-com-ia/id6762042983",
+      "price": "9.90 (3 alunos); 39.90 ilimitado; 399.90 anual",
+      "currency": "BRL",
+      "period": "mensal/anual",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Poucas avaliações nas lojas (46 na App Store BR)",
+        "Créditos de IA acabam em uso intenso (hackceleration)",
+        "Dobras não citadas"
+      ]
+    },
+    {
+      "name": "Personal Fit",
+      "url": "https://hackceleration.com/pt/labs/gratis/app-personal-trainer",
+      "price": "49.90",
+      "currency": "BRL",
+      "period": "mensal",
+      "capturedAt": "2026-12-13",
+      "weaknesses": ["Avaliação física completa só no plano pago; grátis limitado a 1 aluno"]
+    },
+    {
+      "name": "Welltrainer",
+      "url": "https://apps.apple.com/br/app/welltrainer-app-para-personal/id6760789710",
+      "price": "37 / 57 / 97",
+      "currency": "BRL",
+      "period": "mensal",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Avaliação física não mencionada no comparativo; app com marca própria só no plano de R$ 97; foco em treino e IA"
+      ]
+    },
+    {
+      "name": "Wiki4Fit",
+      "url": "https://apps.apple.com/br/app/wiki4fit/id660284507",
+      "price": "preço não encontrado (App Store: grátis; teste 15 dias segundo busca)",
+      "currency": "BRL",
+      "period": "n/d",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "4,8★ com 3,6 mil avaliações; página não cita protocolos de dobras; preço mensal não localizado"
+      ]
+    },
+    {
+      "name": "Planilha de Avaliação Física (Excel Easy)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-de-avaliacao-fisica-zepdt/N67471254V",
+      "price": "49.90",
+      "currency": "BRL",
+      "period": "único",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Até 6 avaliações por aluno; 3 protocolos de dobras; licença de uso pessoal; sem ajustes por parte do autor; sem nota visível"
+      ]
+    },
+    {
+      "name": "Planilha para Avaliação Antropométrica e de Composição Corporal (Fabio Ceschini)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-para-avaliacao-antropometrica-e-de-composicao-corporal/J15760010S",
+      "price": "67.00",
+      "currency": "BRL",
+      "period": "único",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Excel sem PDF mencionado; sem comparação de evolução citada; vende por marca do autor (curso de R$ 997 e 240 avaliações)"
+      ]
+    },
+    {
+      "name": "Planilhas de avaliação física Feminina e Masculina (Karina Martins)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/personal-trainer-do-zero-planilhas-de-avaliacao-fisica-feminina-e-masculina-completa-e-personalizaveis/Y19413066K",
+      "price": "97.00",
+      "currency": "BRL",
+      "period": "único",
+      "capturedAt": "2026-12-13",
+      "weaknesses": ["Só 3 avaliações (5,0★); só Pollock 7 dobras citado; relatório final em planilha"]
+    },
+    {
+      "name": "Girths & caliper (internacional)",
+      "url": "https://apps.apple.com/app/id1447380258",
+      "price": "não encontrado (download grátis, compra no app)",
+      "currency": "USD",
+      "period": "n/d",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Jackson-Pollock 3 e 7 dobras, Durnin-Womersley e Sloan; foco no usuário final, não na relação personal-aluno (leitura da busca, não verificado)"
+      ]
+    },
+    {
+      "name": "Trainerize / Everfit (internacional)",
+      "url": "https://trainerize.com/pricing",
+      "price": "10 (Trainerize Grow) / 19 (Everfit Pro)",
+      "currency": "USD",
+      "period": "mensal",
+      "capturedAt": "2026-12-13",
+      "weaknesses": [
+        "Plataformas de gestão; avaliação de composição corporal limitada a métricas; PDF de progresso não confirmado (busca)"
+      ]
+    }
+  ],
+  "differentiators": [
+    "Cálculo auditável: cada protocolo mostra a equação, o autor, o ano e a população de origem, com testes unitários contra valores de referência (ataca o relato de resultado errado)",
+    "Local-first com exportação: dados no dispositivo, backup em arquivo e PDF/relatório offline (ataca perda de dados e dependência de internet)",
+    "Preço claro, sem limite artificial de alunos, com opção de pagamento único (ataca a revolta com a migração para assinatura)",
+    "Relatório PDF comparativo com a marca do profissional e envio por WhatsApp/link"
+  ],
+  "mvpFeatures": [
+    "Cadastro de aluno e anamnese curta (PAR-Q)",
+    "Calculadoras: Jackson e Pollock 3 e 7 dobras, Guedes 3 dobras, Petroski 4 dobras, conversão Siri, perímetros e relação cintura-quadril, IMC",
+    "Entrada manual de bioimpedância (peso, % gordura informado) sem calcular, apenas registrar",
+    "Gráfico de evolução e comparação lado a lado de até N avaliações",
+    "PDF com logo e cor do profissional",
+    "Exportar/importar dados em JSON ou CSV"
+  ],
+  "externalDependencies": [
+    "Artigos científicos originais para equações e valores de teste (Jackson e Pollock 1978; Jackson et al. 1980; Guedes 1985; Petroski 1995; Siri 1961)",
+    "Hospedagem PWA e geração de PDF no navegador (custo baixo)",
+    "Meio de pagamento (a definir pelo Luis; qualquer gasto ou conta exige aprovação)",
+    "Revisão por profissional de educação física ou nutricionista"
+  ],
+  "risks": [
+    "Fórmulas científicas corretas e citadas: equação aplicada a população errada gera % de gordura enganoso; exige faixa de aplicabilidade e aviso",
+    "Mercado saturado: 20 apps na App Store BR e vários lançamentos em 2026; os líderes têm 4.672 e 145.742 avaliações",
+    "Preço de referência muito baixo (R$ 9,90/mês; planilha R$ 49,90), margem unitária pequena",
+    "Dados de saúde são dados pessoais sensíveis (LGPD); local-first reduz, mas não elimina o risco",
+    "Aquisição: profissionais autônomos, ticket baixo, canais fragmentados (Instagram, CREF)"
+  ],
+  "internationalization": "Média. Jackson-Pollock, Durnin-Womersley e Siri são usados no mundo todo; apps em inglês (Girths & caliper, Trainerize, Everfit) mostram demanda, mas o mercado em inglês é mais saturado e com preços em dólar. Guedes e Petroski são só do Brasil. Hipótese: uma versão em inglês é possível com baixo custo, sem teste de demanda.",
+  "scoreParts": {
+    "demanda": 12,
+    "margem": 11,
+    "desenvolvimento": 7,
+    "primeiraVenda": 4,
+    "aquisicao": 4,
+    "investimento": 8,
+    "diferenciacao": 2,
+    "automacao": 3,
+    "escalabilidade": 3,
+    "internacional": 2
+  },
+  "justifications": {
+    "demanda": "Dor repetida em reviews e pagamento comprovado (assinaturas, planilha com 51 avaliações), mas só uma planilha tem volume e o mercado já é bem atendido.",
+    "margem": "Custo marginal baixo (PWA local-first), mas o preço de referência é R$ 9,90/mês ou R$ 49,90 a R$ 97 único.",
+    "desenvolvimento": "Fórmulas simples e conhecidas, PDF no navegador; esforço estimado de 3 a 5 semanas para MVP (estimativa), com testes de referência.",
+    "primeiraVenda": "Há comprador provável, mas 20 apps competem e um profissional só troca se o ganho for claro; sem lista de espera.",
+    "aquisicao": "Público alcançável por Instagram e comunidades de personal, porém ARPU baixo e vários apps com anúncio.",
+    "investimento": "Quase zero de capital: sem servidor pesado, sem integração paga.",
+    "diferenciacao": "Precisão auditável, local-first e preço transparente são reais mas copiáveis; os líderes já têm marca e base.",
+    "automacao": "Produto de software com atendimento reduzido; suporte e revisão de fórmulas ainda manuais.",
+    "escalabilidade": "Software sem custo marginal relevante, mas teto de preço baixo e nicho limitado.",
+    "internacional": "Equações Jackson-Pollock e Siri são globais; Guedes e Petroski são brasileiros; sem teste de demanda fora do Brasil."
+  },
+  "score": 56,
+  "confidence": "media",
+  "recommendation": "investigar",
+  "openQuestions": [
+    "Quanto os profissionais pagam de fato por planilha: vendas reais da planilha Ceschini (Hotmart não mostra) e preços de Wiki4Fit",
+    "O público prefere comprar uma vez ou assinar? Há ~7 reclamações de 1★ sobre a troca de compra única por assinatura (Apple RSS), e a Nexur e o Avaliação Física cobram mensalidade com demanda",
+    "Teste barato sugerido (sensível, exige aprovação do Luis se envolver contato ou publicação): página de espera ou conversa em comunidade sem spam para medir interesse em 'PDF e cálculo auditável com pagamento único'",
+    "Qual a taxa real de uso de bioimpedância manual entre personal trainers"
+  ]
+}
