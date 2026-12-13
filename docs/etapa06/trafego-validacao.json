@@ -1,0 +1,234 @@
+{
+  "author": "traffic-manager",
+  "assumptions": {
+    "fonte": "docs/etapa06/fase-d.json, fase-c/b01,b04,b05.json, premissas-financeiras.json (capturedAt 2026-12-13). Nada vem de conta de anúncio: não há acesso a plataformas.",
+    "cli": "me finance max-cac com taxa Hotmart 9,9% + R$ 2,49 (FATO, premissas-financeiras.json), imposto 6% (HIPÓTESE: Simples Anexo III; enquadramento do Luis desconhecido), reembolso 700 bps (HIPÓTESE de cenário, janela de 7 dias do CDC art. 49), infra R$ 0,50 e suporte R$ 2,00 por venda (HIPÓTESES, sem custo medido).",
+    "sensibilidade_imposto": "Com 15,5% (Anexo V) os tetos caem cerca de R$ 4,65 (b01), R$ 7,51 (b04 a R$ 79) e R$ 3,71 (b05). Conta manual (preço x 9,5 pontos percentuais), não saída da CLI. b01 ficaria em cerca de R$ 28,13 de equilíbrio e R$ 18,33 para 20% de margem.",
+    "politica": "configs/finance-policy.json está em draft, com todos os valores em zero (orçamento diário 0, prejuízo máximo 0, aprovação nula). Nenhum gasto está autorizado. Tudo abaixo é proposta ao Luis.",
+    "precos_usados": "São HIPÓTESES coerentes com os concorrentes da Fase C, não preços decididos. Preço baixo é o fator que mais limita o tráfego pago."
+  },
+  "items": [
+    {
+      "id": "b01",
+      "paidChannels": [
+        {
+          "canal": "Meta Ads (Instagram e Facebook)",
+          "viavel": "sim, para teste pequeno",
+          "porque": "Confeiteiras são alcançáveis por interesse e conteúdo visual (demonstração de ficha técnica e taxa do iFood em vídeo curto). A Meta Ad Library mostra cerca de 580 anúncios ativos na busca 'precificação confeitaria' e anunciantes de ferramenta ativos desde out a dez/2026 (Ficha Técnica PRO, Viniexcel, App Dora). Isso prova que outros pagam por esse canal, não que lucrem. Também indica leilão disputado, com CPM e CPC desconhecidos."
+        },
+        {
+          "canal": "Google Search",
+          "viavel": "condicional, fase 2",
+          "porque": "A intenção é alta ('planilha de precificação confeitaria', 'ficha técnica confeitaria', 'taxa ifood preço de venda'). Mas a calculadora grátis do iFood, 17 apps no Google Play e planilhas de R$ 8,99 disputam as mesmas buscas. Sem dado de CPC, não dá para afirmar que cabe no teto de R$ 33. Só depois de a mensagem do teste em Meta ser validada."
+        },
+        {
+          "canal": "YouTube",
+          "viavel": "orgânico sim, pago não agora",
+          "porque": "Vídeo tutorial 'como precificar bolo e somar taxa do iFood do jeito certo' serve para busca e SEO. Anúncio in-stream só faria sentido como remarketing, e o público de visitantes será pequeno demais."
+        },
+        {
+          "canal": "TikTok Ads",
+          "viavel": "não agora",
+          "porque": "O formato nativo 9:16 funciona no orgânico. Pago exige criativo nativo e volume mínimo que um tíquete de R$ 49 não sustenta sem dado. Sem evidência de público pagante nessa plataforma."
+        }
+      ],
+      "campaignStructure": "DESLIGADA, só plano. Campanha 'b01-validacao-abo-v1', ABO. Objetivo inicial: Leads (cadastro na lista de pré-venda), não Vendas, porque com cerca de R$ 30/dia o pixel não sai da fase de aprendizado em Compra (a Meta pede volume semanal de eventos, e R$ 30/dia não chega perto disso). Conjunto A: interesse (confeitaria, bolos, doces, MEI, delivery), Brasil, 25-55. Conjunto B: público amplo (Advantage+), com o criativo fazendo a segmentação. 2 criativos por conjunto: (1) 'a conta do iFood está errada: dividir por (1 - taxas), não somar'; (2) demonstração da ficha técnica com perda e rendimento. R$ 15/dia por conjunto. Rastreamento antes de ligar: pixel e Conversions API com event_id, evento Lead na confirmação do cadastro, evento Purchase na confirmação do checkout (verificar se a Hotmart repassa UTM e evento ao pixel), UTM padrão 'me finance utm' (utm_campaign=b01-prevenda-v1), consentimento LGPD para cookies de marketing. Janela de atribuição de 7 dias de clique, anotada, e comparada com as vendas reais da Hotmart. Google (fase 2): campanha de Pesquisa com correspondência de frase e exata, negativas 'grátis', 'pdf', 'download', 'curso'.",
+      "audiences": [
+        "Confeiteiras, doceiras e marmitarias autônomas no Brasil, MEI ou informais, que vendem por WhatsApp e iFood (ICP da Fase C, deduzido de preços e anúncios observados, sem entrevista: HIPÓTESE)",
+        "Interesses: confeitaria, bolos, brigadeiro, doces por encomenda, iFood Parceiros, MEI",
+        "Público amplo Advantage+ com o criativo filtrando",
+        "Remarketing de visitantes da página (só quando houver tráfego suficiente; não no teste inicial)"
+      ],
+      "priceUsedCents": 4900,
+      "breakEvenCacCents": 3279,
+      "cacFor20pctMarginCents": 2299,
+      "paidViable": "condicional, improvável no preço de R$ 49 até haver dado real. Só em teste pequeno com limite de perda; o orgânico vem primeiro.",
+      "notes": "Cenário, não fato: com CPC de R$ 0,80 a R$ 2,50 e conversão clique em compra de 1% a 3% (faixa de premissa), o CPA fica entre cerca de R$ 27 e R$ 250. O CAC de equilíbrio de R$ 32,79 só é atingido no canto otimista dessa faixa. Preço de R$ 49 fica entre planilha de R$ 29,90 (iFood, Hotmart) e PreçoFácil a R$ 97, e abaixo dos apps de assinatura (R$ 14,90 a R$ 39,90 por mês). Pagamento único dá menos receita por cliente que o LTV de uma assinatura de R$ 20 a R$ 40 por mês, mas não há dado de retenção para comparar. A compra comprovada é de planilha (146 avaliações em uma planilha de R$ 97, sem número de vendas), não de PWA. A saturação de anunciantes pesa no CPM. Revisar as taxas do iFood (3,2% x 3,5% e totais divergentes entre fontes) antes de qualquer anúncio que cite número. Evitar na copy abordar a situação financeira da pessoa ('você vende no prejuízo?' como afirmação sobre quem vê): conferir a política de atributos pessoais da Meta antes de publicar."
+    },
+    {
+      "id": "b04",
+      "paidChannels": [
+        {
+          "canal": "Meta Ads (Instagram)",
+          "viavel": "condicional, bloqueado por revisão jurídica",
+          "porque": "Esteticistas, designers de sobrancelha, micropigmentadoras e tatuadores vivem no Instagram, e o público é segmentável por interesse. A Ad Library para 'ficha de anamnese' mostra cerca de 1.100 anúncios ativos, quase todos cursos que dão a ficha como bônus. Não achei anunciante de ficha digital isolada nas amostras: pode ser nicho aberto ou prova de que ninguém paga anúncio por esse produto. Não dá para dizer qual. Anúncio que mencione saúde ou procedimento precisa de conferência da política da Meta (conteúdo de saúde e atributos pessoais)."
+        },
+        {
+          "canal": "Google Search",
+          "viavel": "condicional",
+          "porque": "Intenção de fundo de funil ('ficha de anamnese estética', 'termo de consentimento micropigmentação'). Mas Gera Contratos (R$ 29,90), kits da Hotmart a R$ 35 a R$ 109,90 e modelos grátis de Canva e forms.app disputam a busca. CPC desconhecido."
+        },
+        {
+          "canal": "YouTube",
+          "viavel": "orgânico sim, pago não",
+          "porque": "Tutorial de 'como organizar ficha e termo digital' tem demanda de busca presumida, sem dado."
+        },
+        {
+          "canal": "TikTok Ads",
+          "viavel": "não agora",
+          "porque": "Sem evidência de que o público de estética compra por TikTok pago, e há risco de política para conteúdo de procedimentos e tatuagem."
+        }
+      ],
+      "campaignStructure": "DESLIGADA, só plano. Só depois de modelos revisados por advogado e sanitarista (aprovação do Luis; custo não cotado). ABO de teste com objetivo Leads e conjuntos separados por profissão (estética facial, micropigmentação e sobrancelha, tatuagem). Rastreamento igual ao de b01, com consentimento LGPD. A copy não pode prometer 'validade jurídica garantida' nem 'LGPD compliant' (risco registrado em b04).",
+      "audiences": [
+        "Esteticistas autônomas e donas de studio (1 a 4 profissionais)",
+        "Micropigmentadoras e designers de sobrancelha",
+        "Lash designers e massoterapeutas",
+        "Tatuadores, com atenção à política de anúncios da plataforma"
+      ],
+      "priceUsedCents": 7900,
+      "breakEvenCacCents": 5592,
+      "cacFor20pctMarginCents": 4012,
+      "paidViable": "condicional, e só depois da revisão jurídica e sanitária. O preço de R$ 97 deixa mais folga que b01 e b05, mas o produto não pode ser vendido antes da revisão.",
+      "notes": "[Correção da auditoria A05, 2026-12-13] Preço-hipótese único fixado em R$ 79 (mesmo do Copywriter); recalculado com `me finance max-cac --price 7900 --platform-fee-bps 990 --platform-fixed 249 --tax-bps 600 --refund-bps 700 --infra 50 --support 200`: equilíbrio R$ 55,92 e R$ 40,12 para 20% de margem (a R$ 97 seriam R$ 69,80 e R$ 50,40). R$ 97 é primeiro ano ou pagamento único, entre kit de R$ 35 e Ficha Prime a R$ 149,90 por ano e myAnamnese v2 a R$ 249,90 por ano. Assinatura anual seria mais coerente com o concorrente, mas não há dado de retenção. O teto de equilíbrio maior (R$ 69,80) compensa em parte CPM e CPC mais altos. Bloqueios antes de qualquer tráfego: (1) LGPD, dado de saúde sensível, base legal e papel do produto; (2) assinatura desenhada na tela pode não bastar se a Lei 14.063/2020 art. 14 alcançar o público (HIPÓTESE sem parecer); (3) prazo de guarda de ficha não verificado. Esses custos de revisão não entram no CAC e reduzem o payback."
+    },
+    {
+      "id": "b05",
+      "paidChannels": [
+        {
+          "canal": "Meta Ads",
+          "viavel": "não",
+          "porque": "Tíquete de R$ 39. Teto de R$ 17,28 para margem de 20% exige CPA muito baixo para um produto em mercado saturado (20 ou mais apps de orçamento e recibo na App Store BR, 9 kits na Hotmart, geradores de recibo grátis)."
+        },
+        {
+          "canal": "Google Search",
+          "viavel": "não",
+          "porque": "As buscas 'recibo online' e 'modelo de orçamento' são dominadas por geradores grátis (InfinitePay, Planilha de Fluxo) e por apps. Quem busca isso espera grátis."
+        },
+        {
+          "canal": "YouTube",
+          "viavel": "só orgânico",
+          "porque": "Conteúdo 'como fazer orçamento de serviço e cobrar com Pix' para autônomos pode atrair, mas sem pago."
+        },
+        {
+          "canal": "TikTok Ads",
+          "viavel": "não",
+          "porque": "Mesma restrição de tíquete e de saturação, sem evidência de compra."
+        }
+      ],
+      "campaignStructure": "Nenhuma. Recomendação do Market Researcher na Fase C é descartar como produto isolado. Se virar módulo do motor de documentos de b04, atrai-se tráfego pelo b04, não por campanha própria.",
+      "audiences": [
+        "Autônomos e MEI solo (pintor, eletricista, encanador, designer, freelancer), apenas como referência, sem campanha"
+      ],
+      "priceUsedCents": 3900,
+      "breakEvenCacCents": 2508,
+      "cacFor20pctMarginCents": 1728,
+      "paidViable": "não. O preço baixo inviabiliza tráfego pago, com demanda de pagamento único fraca (13 a 19 avaliações por kit, 24 compras no Chargd) e substitutos grátis.",
+      "notes": "Preço de R$ 39 fica entre FreelaDoc (R$ 25,90) e contrato no Gera Contratos (R$ 39,90 a R$ 69,90 por documento). Preço de apps de assinatura (R$ 19,90 a R$ 34,90 por mês) mostra onde está o dinheiro do segmento, mas é assinatura, fora do modelo proposto. Se existir, deve ser módulo de b04, sem verba própria de anúncio."
+    }
+  ],
+  "validationPlan": {
+    "escolhido": "b01",
+    "porqueB01": "(1) [Nota da sessão principal: depois da auditoria a nota caiu para 61 e a b04 ficou com 63; o resto do argumento continua valendo.] Melhor evidência de compra (score 64 na época; 146 avaliações de compradores em uma planilha de R$ 97, FATO da Fase D, sem número de vendas). (2) Único dos três com teto de CAC que cabe, em cenário otimista, em tráfego pago (R$ 32,79 de equilíbrio contra R$ 25,08 de b05), e menor risco que b04. (3) Não depende de revisão jurídica paga nem de dado sensível de saúde (b04 tem LGPD art. 11, assinatura e guarda de ficha em aberto). (4) MVP em 7 dias (viabilidade técnica, devScore 8). b04 tem tíquete maior (teto de R$ 69,80), mas só pode ser vendido depois de revisão paga, então é a segunda opção, não a primeira. Contra b01: diferenciação 2/5, calculadora grátis do iFood, saturação. Isso não impede o teste porque o custo de validar é baixo e o limite de perda é definido.",
+    "hipoteseComercial": "HIPÓTESE: confeiteiras que hoje usam caderno, planilha ou app grátis pagam cerca de R$ 49 uma vez por uma ferramenta que calcula preço por canal (balcão, WhatsApp, iFood, cartão e Pix) com taxas datadas e editáveis, ficha técnica com perda e rendimento e backup por arquivo. Nada disso foi testado com cliente real.",
+    "publico": "Confeiteiras, doceiras e pequenos food sellers autônomos no Brasil que vendem por WhatsApp e às vezes iFood (ICP deduzido, sem entrevista).",
+    "propostaDeValor": "Saiba o preço certo de cada produto em cada canal, sem somar a taxa do iFood do jeito errado, sem perder dado e sem mensalidade. Sem prometer lucro: a ferramenta calcula com os dados que a cliente informa e as taxas mostram data e fonte.",
+    "precoInicial": "R$ 49 (4900 centavos), pagamento único, em pré-venda com data de entrega e reembolso total em 7 dias. Pode virar R$ 39 de pré-venda e R$ 59 a R$ 69 depois do lançamento, só decidido pelo Luis. Não usar preço riscado falso.",
+    "demonstracaoNecessaria": "Antes de qualquer tráfego pago ou orgânico: protótipo clicável ou vídeo de 60 a 90 segundos com um caso real (um bolo com ficha técnica, perda e rendimento, e preço por canal com a fórmula de dividir por (1 - taxas)). Não precisa do produto pronto. Se o produto não existe, a página deve dizer 'em desenvolvimento, entrega prevista em X'. Sem depoimento inventado, sem número de usuários.",
+    "canalDeAquisicao": "Primeiro o orgânico (ver organicValidationPlan), a custo zero. Só depois, com aprovação do Luis e política financeira aprovada, um teste de Meta Ads com Leads, em ABO.",
+    "metricasDeSucesso": {
+      "principal": "Pré-vendas pagas e CPA real (gasto atribuído dividido por vendas confirmadas na Hotmart).",
+      "secundarias": [
+        "Cadastros na lista e custo por cadastro",
+        "Início de checkout por visitante",
+        "Taxa de reembolso nos 7 dias",
+        "Respostas de confeiteiras sobre disposição de pagar"
+      ],
+      "faixasDeCenarioNaoSaoFato": {
+        "ctr": "0,8% a 1,5%",
+        "visitaParaCadastro": "15% a 35%",
+        "cadastroParaCompra": "3% a 10%",
+        "nota": "São premissas de cenário para planejar o tamanho do teste. Não são dados observados e não valem como meta nem como previsão."
+      }
+    },
+    "orcamentoSugerido": {
+      "status": "HIPÓTESE, só proposta ao Luis. Política financeira ainda em rascunho com tudo zerado.",
+      "fase0Organica": "R$ 0 em anúncios, por 2 a 3 semanas.",
+      "fase1Paga": "R$ 300 no total, R$ 30/dia por 10 dias (2 conjuntos x R$ 15/dia). Equivale a cerca de 9 vezes o CAC de equilíbrio de R$ 32,79 e a cerca de 13 vezes o teto de 20% de margem.",
+      "custosFixosAdicionais": "R$ 0 estimado (hospedagem e demonstração gratuitas). Hotmart cobra por venda, sem mensalidade lida nas premissas. Cloudflare Pages com limites não confirmados. Conta e checkout dependem do Luis.",
+      "oQueSeEsperaAprender": "Se o ângulo 'conta do iFood' gera clique e cadastro, qual custo por cadastro e se alguém paga. 10 dias e R$ 300 não dão amostra estatística: menos de 10 vendas é 'observar', não 'vencedor'."
+    },
+    "criteriosDeAprovacao": [
+      "Fase 0 (orgânico): pelo menos 5 pré-vendas pagas em qualquer caminho, mais (a) 8 ou mais pré-vendas no total, ou (b) 40 ou mais cadastros e 5 conversas com intenção de pagar R$ 49. Cadastro sem pagamento não aprova sozinho. [Auditoria A06]",
+      "Fase 1 (paga): CPA atribuído e conferido na Hotmart até R$ 32,79 (equilíbrio), com pelo menos 8 vendas. CPA até R$ 22,99 sustenta a conversa sobre margem de 20%.",
+      "Reembolsos em até 7 dias abaixo de 10% das pré-vendas.",
+      "Mesmo assim, 8 vendas são indício, não prova. Escalar só depois de uma segunda rodada, com +20% ao dia, e proposta ao Luis."
+    ],
+    "criteriosDeAbandono": [
+      "Fase 0: menos de 3 pré-vendas e menos de 20 cadastros em 3 semanas, ou resposta majoritária de que o grátis basta.",
+      "Fase 1: cada conjunto que gastar R$ 100 sem pré-venda e sem início de checkout é pausado.",
+      "Fase 1: campanha inteira pausada ao gastar R$ 150 com menos de 2 vendas, ou ao atingir R$ 300 com CPA acima de R$ 98 (3 vezes o equilíbrio).",
+      "Taxa de reembolso acima de 15%, reclamação de promessa de lucro ou erro nas taxas do iFood e cartão.",
+      "Rejeição de anúncio, conta restrita ou conflito com política da plataforma."
+    ],
+    "limiteMaximoDePrejuizoReais": 300,
+    "limiteNota": "R$ 300 é o teto de gasto em anúncios proposto, supondo zero vendas. Só vale se o Luis aprovar. Não inclui custo de revisão jurídica nem de desenvolvimento. Quem perde esse dinheiro é o Luis.",
+    "planoAlternativo": [
+      "Se o CPA ficar entre R$ 33 e R$ 65 mas houver cadastros e vendas orgânicas: voltar ao orgânico e aos afiliados antes de pagar mais.",
+      "Se o ângulo 'conta do iFood' não converter, testar um recorte mais estreito (marmitaria e delivery) em vez de aumentar verba.",
+      "Subir o preço (R$ 69 a R$ 97) para abrir folga de CAC. O teto cresce, mas o volume pode cair.",
+      "Mudar para b04 (R$ 97, teto de R$ 69,80), só depois de revisão jurídica e sanitária aprovada pelo Luis.",
+      "Se nenhum validar, descartar e registrar o aprendizado no cofre."
+    ],
+    "dependeDeAprovacaoDoLuis": [
+      "Política financeira aprovada (hoje em rascunho, tudo zerado)",
+      "Conta de anúncios, conta de checkout (Hotmart) e conta de domínio ou hospedagem",
+      "Qualquer página publicada, anúncio publicado ou contato com pessoas",
+      "Qualquer gasto, inclusive os R$ 300 propostos"
+    ],
+    "conformidade": "Pré-venda declara que o produto está em desenvolvimento, com prazo de entrega e reembolso de 7 dias (CDC art. 49). Sem depoimento falso, sem escassez falsa, sem promessa de ganho. Taxas do iFood e de cartão mostradas com fonte e data. Checar políticas de anúncios da Meta e da Hotmart antes de publicar; isso ainda não foi verificado.",
+    "handoff": "Financial Analyst: conferir premissas (reembolso 7%, imposto, suporte e infra por venda) e o limite de R$ 300. Creative Producer e Copywriter: criativos e copy honestos, sem depoimento. Orchestrator: pedir ao Luis a política e a aprovação de conta, página e teste.",
+    "faixaCinza": "Entre 3 e 4 pré-vendas pagas, ou entre 20 e 39 cadastros: não aprova nem abandona. Mais 2 semanas de orgânico, uma mudança de mensagem e nova leitura; se continuar na faixa, abandona. [Auditoria A06]",
+    "perguntaObrigatoria": "Nas entrevistas: \"por que não a planilha ou a calculadora grátis do iFood?\" [Auditoria A01/A06]",
+    "preVendaECdc": "A garantia da pré-venda tem de cobrir a data de entrega mais 7 dias (CDC art. 49 admite contar do recebimento), ou compromisso de reembolso manual por escrito igual na página e no checkout. Conferir a política da Hotmart para produto ainda não entregue antes de publicar. Bloqueia publicação. [Auditoria A07]",
+    "conformidadeAntesDePublicar": [
+      "Sem logo nem identidade visual do iFood; aviso \"não afiliado ao iFood\" na página e nos criativos; conferir políticas de PI da Meta e da Hotmart [A08].",
+      "Ganchos em terceira pessoa, sem afirmar a situação de quem vê o anúncio [A09].",
+      "Taxas do iFood como exemplo rotulado, com faixa, fonte e data (23% + 3,2% de pagamento online) [A10].",
+      "Política de privacidade e opt-in na lista de espera; prazo de atualização das taxas declarado na página e no checkout [A14].",
+      "Checklist de conformidade assinado pelo Auditor antes de qualquer publicação."
+    ]
+  },
+  "organicValidationPlan": {
+    "objetivo": "Medir interesse e disposição de pagar sem gasto em anúncios, antes de qualquer verba. Tudo abaixo que envolve página publicada, conta, contato com pessoas ou gasto depende de aprovação do Luis; nada foi feito.",
+    "canais": [
+      {
+        "canal": "Conteúdo curto sem rosto (Instagram Reels, TikTok, YouTube Shorts)",
+        "acao": "Vídeos de 30 a 60 segundos: 'a conta do iFood que quase todo mundo erra' (dividir por 1 - taxas), 'perda e rendimento na ficha técnica', 'preço por canal'. Cada vídeo leva a uma página de lista de espera.",
+        "precisaAprovacao": "conta de rede social e publicação"
+      },
+      {
+        "canal": "Comunidades de confeiteiras (grupos de Facebook, WhatsApp e fóruns)",
+        "acao": "Entrar de forma transparente, ler as regras, ajudar com respostas úteis (por exemplo explicar a fórmula da taxa), nunca postar link de venda sem permissão do administrador. Perguntar 'como você precifica hoje?' para entender a dor. Sem spam e sem perfil falso.",
+        "precisaAprovacao": "contato com pessoas e participação em grupos"
+      },
+      {
+        "canal": "SEO e página de conteúdo",
+        "acao": "Artigo e calculadora demonstrativa 'como precificar no iFood sem prejuízo' com tabela de taxas datada e com fonte (as fontes divergem, então citar a faixa). Concorrência: o blog do iFood Parceiros tem calculadora grátis. Diferenciar com ficha técnica e canais.",
+        "precisaAprovacao": "página publicada e domínio"
+      },
+      {
+        "canal": "Marketplace e afiliados (Hotmart)",
+        "acao": "Listagem da pré-venda e comissão de afiliado para confeiteiras com audiência pequena, com divulgação honesta. A Hotmart tem categoria de culinária e compradores de planilhas semelhantes (FATO da Fase C).",
+        "precisaAprovacao": "conta Hotmart, oferta e contato com afiliados"
+      },
+      {
+        "canal": "Entrevistas de 15 minutos",
+        "acao": "5 a 10 conversas com confeiteiras: mostrar o protótipo, perguntar o que usam hoje, quanto pagariam e por quê. Sem venda forçada.",
+        "precisaAprovacao": "contato com pessoas"
+      }
+    ],
+    "demonstracao": "Vídeo ou protótipo estático da ficha técnica com preço por canal, como no plano principal. Sem produto pronto, deixar claro que está em desenvolvimento.",
+    "metricas": [
+      "Visitas qualificadas e cadastros na lista",
+      "Pré-vendas pagas (fonte da venda)",
+      "Respostas e conversas com intenção de pagar",
+      "Objeções recorrentes (grátis basta, não confio em dado local, prefiro planilha)"
+    ],
+    "criteriosDeAprovacao": "Pelo menos 5 pré-vendas pagas e, além disso, 8 pré-vendas no total ou 40 cadastros e 5 conversas com intenção de pagar R$ 49, em 3 semanas (limiares são hipóteses). Faixa cinza conforme validationPlan.faixaCinza. [Auditoria A06]",
+    "criteriosDeAbandono": "Menos de 3 pré-vendas e menos de 20 cadastros em 3 semanas, ou objeção dominante de que a calculadora grátis do iFood basta.",
+    "limiteDePrejuizoReais": 0,
+    "limiteNota": "Sem anúncios o gasto direto é zero. O custo é tempo e, se o Luis aprovar, domínio e checkout; esses valores não foram cotados.",
+    "riscos": "Orçamento zero não valida preço pago em escala: orgânico mede interesse, não custo de aquisição. Regras dos grupos podem proibir divulgação. Resultado orgânico não prevê desempenho pago."
+  }
+}

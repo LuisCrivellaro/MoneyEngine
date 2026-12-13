@@ -1,0 +1,208 @@
+{
+  "author": "auditor",
+  "verdict": "aprovado_com_ressalvas",
+  "checkedLinks": [
+    {
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-precofacil-4-0-para-confeiteiras/D34442437V",
+      "ok": true,
+      "note": "Lido com Playwright em 2026-12-13. Confere: R$ 97,00 em 10x de R$ 9,70, nota 3,9, 146 avaliações, garantia de 7 dias. O FAQ 'Quem avaliou' diz textualmente que as avaliações são de compradores. Existe a avaliação de 1 estrela 'Sem suporte nenhum para dúvidas' (16/10/2024). PORÉM a avaliação mais recente na lista é de 15/01/2025 e as seguintes são de 26/10/2024, 16/10/2024, 01/10/2024 e 12/09/2024. Não confirmei a ordem de exibição."
+    },
+    {
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-de-precificacao-precofacil-5-0/Y95658782A",
+      "ok": true,
+      "note": "Confere R$ 97,00 em 12x de R$ 10,03 (esse parcelamento é da 5.0, não da 4.5). Nenhuma avaliação visível, então não sustenta 'venda continuada'."
+    },
+    {
+      "url": "https://apps.apple.com/br/app/apre%C3%A7o/id1511299559",
+      "ok": true,
+      "note": "Confere: 3,9 com 144 avaliações, Pro a R$ 39,90/mês e R$ 299,90/ano, sem iFood na descrição. As queixas visíveis são de 2021 (não conseguir assinar o Pro)."
+    },
+    {
+      "url": "https://apps.apple.com/br/app/lucro-na-confeitaria/id1571185374",
+      "ok": true,
+      "note": "Confere: 3,9 com 57 avaliações, R$ 20,90/mês e R$ 199,90/ano, grátis até 6 receitas e 2 produtos. A queixa de o app fechar e não salvar é de 24/11/2024. O histórico tem a versão 3.3.3 'Correção ao salvar o pedido', e o plano grátis já salva na nuvem."
+    },
+    {
+      "url": "https://blog-parceiros.ifood.com.br/calculadora-de-precificacao/",
+      "ok": true,
+      "note": "Confere: grátis, fórmula (preço + entrega + campanha + cupom) ÷ (1 − taxas), aviso contra somar a taxa e frase 'não ... informa as taxas que você paga'. Cita 12%, 23% e 3,2%. O widget mostra 'Percentual aplicado: 17%' sem explicar de onde vem."
+    },
+    {
+      "url": "https://blog-parceiros.ifood.com.br/planilhas",
+      "ok": true,
+      "note": "NÃO CITADO em b01. O iFood oferece 17 planilhas grátis, entre elas 'Ficha técnica gerencial', 'Planilha de precificação' e 'Controle de estoque' (ligado ao CMV)."
+    },
+    {
+      "url": "https://blog-parceiros.ifood.com.br/materiais-gratuitos/planilha-de-precificacao/",
+      "ok": true,
+      "note": "Grátis, pede nome e e-mail. Cobre insumos, custos operacionais, margem de lucro e taxa de venda no iFood. A página não cita taxa de cartão nem vários canais."
+    },
+    {
+      "url": "https://blog-parceiros.ifood.com.br/materiais-gratuitos/ficha-tecnica-gerencial/",
+      "ok": true,
+      "note": "Grátis, pede nome e e-mail. Ficha técnica para os itens. O conteúdo detalhado (rendimento, perda) não aparece na página."
+    },
+    {
+      "url": "https://apps.apple.com/br/app/myanamnese-v2/id6738325564",
+      "ok": true,
+      "note": "b04 confere: 6 avaliações (página mostra 4,8; b04 diz 4,83), R$ 34,90/mês e R$ 249,90/ano, pré-anamnese por link e termo assinado na tela só para assinantes, LGPD não citada. Versão de 5 dias atrás: produto ativo."
+    },
+    {
+      "url": "https://apps.apple.com/br/app/ficha-prime/id1533123973",
+      "ok": true,
+      "note": "b04 confere: 4,1 com 23 avaliações, R$ 24,90, R$ 149,90 e R$ 199,90. As queixas são de 01/09/2023, 26/01/2024 e 16/02/2024, datas que b04 não registra."
+    },
+    {
+      "url": "https://apps.apple.com/br/app/meu-ajudante/id1621722596",
+      "ok": true,
+      "note": "b05 confere: 4,9 com cerca de 2,8 mil avaliações, preços de R$ 34,90 a R$ 289,90, sem menção a Pix. O app também tem calculadora de preço de serviço."
+    },
+    {
+      "url": "https://github.com/Hopding/pdf-lib",
+      "ok": true,
+      "note": "Licença MIT confirmada. Data do último commit ou release não visível na captura, então a manutenção não foi confirmada."
+    }
+  ],
+  "findings": [
+    {
+      "id": "A01",
+      "severity": "media",
+      "area": "dados/concorrência (b01)",
+      "finding": "b01 omite que o próprio iFood dá de graça uma planilha de precificação (insumos, custos operacionais, margem e taxa do iFood) e uma planilha de ficha técnica. b01, fase-d, o relatório e a copy dizem que a alternativa grátis do iFood é 'só a calculadora, sem ficha técnica nem custo de insumo'. Isso é incompleto e enfraquece o diferencial central.",
+      "evidence": "https://blog-parceiros.ifood.com.br/planilhas e /materiais-gratuitos/planilha-de-precificacao/ (lidos em 2026-12-13)",
+      "fix": "Market Researcher: incluir as duas planilhas como concorrentes grátis e rever 'diferenciacao' e 'demanda'. Copywriter: corrigir a objeção 'Já existe calculadora grátis do iFood' e a seção 'Comparação honesta', senão a página vira comparação enganosa por omissão. Critério de aprovação: b01 e funil citam as planilhas grátis do iFood com link e data."
+    },
+    {
+      "id": "A02",
+      "severity": "media",
+      "area": "dados/demanda (b01)",
+      "finding": "A compra comprovada que sustenta b01 pode ser antiga. Na PreçoFácil 4.5 a avaliação mais recente visível é de 15/01/2025 (cerca de 23 meses atrás) e a 5.0 não tem avaliação visível. As 146 avaliações podem ter se acumulado em vários anos (autor com '6 Ano Hotmarter'). O sinal mostra que houve compra, não que haja demanda atual.",
+      "evidence": "Datas lidas na página do produto 4.5 com Playwright; a página da 5.0 não mostra avaliações (2026-12-13)",
+      "fix": "Registrar as datas na evidência e rebaixar a força do sinal ou a nota de 'demanda'. Retirar a inferência 'venda continuada'. Critério: nota de b01 com datas das avaliações e justificativa revista."
+    },
+    {
+      "id": "A03",
+      "severity": "media",
+      "area": "dados/dor (b01)",
+      "finding": "A dor de perder dados se apoia em queixa antiga e possivelmente já corrigida. A queixa do Lucro na Confeitaria é de 24/11/2024 e veio depois a versão 'Correção ao salvar o pedido'. As queixas do Apreço são de 2021 e tratam de assinatura, não de dados. O concorrente salva na nuvem já no plano grátis. A proposta local-first pode piorar a perda de dados no Safari do iOS, risco que o próprio b01 registra.",
+      "evidence": "App Store BR, páginas do Lucro na Confeitaria e do Apreço (2026-12-13)",
+      "fix": "Datar as queixas em b01. Não usar 'app que falha ao salvar' na copy (gancho 2) sem queixa recente. Critério: evidência datada e gancho reescrito ou removido."
+    },
+    {
+      "id": "A04",
+      "severity": "media",
+      "area": "documentos/relatório",
+      "finding": "O ETAPA_06_REPORT.md §1 diz que b01 'é a única com compra comprovada no nicho'. Pela própria classificação, b04 tem 1 compra comprovada e b05 tem 2 (tabela do §8). A afirmação está errada como escrita.",
+      "evidence": "ETAPA_06_REPORT.md linhas 12 e 85-89; b04.json evidence[1]; b05.json evidence[2] e [7]",
+      "fix": "Trocar por 'a evidência de compra mais forte entre os finalistas (146 avaliações de compradores, a mais recente de jan/2025)'. Critério: frase corrigida."
+    },
+    {
+      "id": "A05",
+      "severity": "media",
+      "area": "consistência de preço (b04/b05)",
+      "finding": "O Copywriter usa R$ 79 para b04 e o Traffic Manager usa R$ 97 para calcular o CAC. O order bump de b05 (R$ 29, 'cerca de 37% de R$ 79') também depende de R$ 79. A R$ 79, pela mesma fórmula da CLI, o CAC de equilíbrio cai de R$ 69,80 para cerca de R$ 55,92, e o CAC com 20% de margem de R$ 50,40 para cerca de R$ 40,12 (conta manual).",
+      "evidence": "funil-finalistas.json b04.funil.produtoPrincipal.precoSugerido; trafego-validacao.json items[1].priceUsedCents=9700; `me finance max-cac --price 9700 ... --margin-bps 2000` = R$ 69,80 e R$ 50,40",
+      "fix": "Orchestrator: fixar um preço-hipótese único para b04 e recalcular com `me finance max-cac`. Critério: mesmo preço nos dois documentos e na projeção financeira."
+    },
+    {
+      "id": "A06",
+      "severity": "media",
+      "area": "validação (b01)",
+      "finding": "O critério de aprovação da Fase 0 ('8 pré-vendas OU 40 cadastros e 5 conversas') deixa b01 ser aprovada sem nenhum pagamento. A hipótese que mais ameaça b01 é exatamente 'paga ou fica no grátis'. Também não há regra para a faixa cinza (3 a 7 pré-vendas ou 20 a 39 cadastros).",
+      "evidence": "trafego-validacao.json validationPlan.criteriosDeAprovacao[0] e organicValidationPlan.criteriosDeAprovacao",
+      "fix": "Exigir um mínimo de pré-vendas pagas, por exemplo 5 ou mais, mesmo no caminho dos cadastros, e definir a ação para a faixa cinza. Incluir nas entrevistas a pergunta 'por que não a planilha grátis do iFood'. Critério: critério revisado aprovado pelo Luis."
+    },
+    {
+      "id": "A07",
+      "severity": "media",
+      "area": "CDC/pré-venda",
+      "finding": "A pré-venda com entrega futura e 'reembolso em 7 dias' pode deixar a cliente sem tempo de testar. A garantia da Hotmart conta da compra, mas o art. 49 do CDC admite contar do recebimento. Se a entrega passar de 7 dias, a janela fecha antes de a cliente receber o produto. As regras da Hotmart para vender produto ainda não entregue não foram verificadas.",
+      "evidence": "FAQ 'Prazo de Garantia' da Hotmart (página da PreçoFácil, 2026-12-13); premissas-financeiras.json (art. 49: contratação ou recebimento); trafego-validacao.json precoInicial",
+      "fix": "Na pré-venda, configurar a garantia para cobrir a data de entrega mais 7 dias (ou compromisso de reembolso manual por escrito) e conferir a política da Hotmart para pré-venda antes de publicar. Critério: página e checkout com a mesma regra e com a data de entrega. Bloqueia publicação até corrigir."
+    },
+    {
+      "id": "A08",
+      "severity": "media",
+      "area": "marca de terceiros/anúncios",
+      "finding": "Headlines e criativos de b01 usam 'iFood' como eixo ('Seu brigadeiro dá lucro no iFood?', 'Pare de somar a taxa do iFood'). Uso nominativo e comparativo é possível (CONAR, publicidade comparativa objetiva), mas sem aviso de não afiliação há risco de sugerir parceria. Na Meta há risco de reclamação de propriedade intelectual e de reprovação do anúncio.",
+      "evidence": "funil-finalistas.json b01.headlines, ganchos e exemplosDeCriativo",
+      "fix": "Sem logo nem identidade visual do iFood, aviso 'não afiliado ao iFood' na página e nos criativos, e conferência da política de PI da Meta e da Hotmart antes de publicar. Critério: checklist de conformidade assinado pelo Auditor antes da publicação."
+    },
+    {
+      "id": "A09",
+      "severity": "baixa",
+      "area": "política de anúncios",
+      "finding": "O gancho 'Se você soma 23% ao preço do bolo, está perdendo no iFood' afirma algo sobre a situação de quem vê o anúncio. Pode bater na política de atributos pessoais da Meta, ponto que o próprio Traffic Manager levantou.",
+      "evidence": "funil-finalistas.json b01-c1.texto; trafego-validacao.json items[0].notes",
+      "fix": "Reescrever em terceira pessoa ('Somar 23% ao preço dá prejuízo no iFood: veja a conta')."
+    },
+    {
+      "id": "A10",
+      "severity": "baixa",
+      "area": "copy/números",
+      "finding": "O exemplo usa 23% como 'a taxa do iFood', mas a mesma fonte dá 23% mais 3,2% de pagamento online (cerca de 26,2%). O gancho '3 minutos na tela' afirma um tempo de uso de um produto que ainda não existe.",
+      "evidence": "b01.json evidence[5]; funil-finalistas.json b01.ganchos[2]",
+      "fix": "Rotular 'taxa de exemplo' e citar a faixa com fonte e data. Medir o tempo no protótipo ou remover '3 minutos'."
+    },
+    {
+      "id": "A11",
+      "severity": "baixa",
+      "area": "finanças",
+      "finding": "Todos os CAC de trafego-validacao.json conferem com a CLI: R$ 32,79 e R$ 22,99 (b01), R$ 69,80 e R$ 50,40 (b04), R$ 25,08 e R$ 17,28 (b05). Na sensibilidade de imposto, o valor de b05 está errado: 39 × 9,5 p.p. dá R$ 3,71, não R$ 3,62 (b01 e b04 conferem).",
+      "evidence": "`npm run -s me -- finance max-cac` com as flags da premissa, margem 0 e 2000 bps",
+      "fix": "Corrigir para R$ 3,71."
+    },
+    {
+      "id": "A12",
+      "severity": "baixa",
+      "area": "prazo de desenvolvimento",
+      "finding": "'MVP em 7 dias' não inclui os cerca de 6 dias da base da fábrica (pwa-shell, local-store, pdf-kit, licença, webhook) que viabilidade-tecnica.json lista à parte. O relatório diz que packages/factory e o webhook estão 'prontos e testados', mas não verifiquei isso (não rodei testes).",
+      "evidence": "viabilidade-tecnica.json commonAssumptions[4]; ETAPA_06_REPORT.md linha 13",
+      "fix": "Informar '7 dias, mais o que faltar da base' e registrar no relatório a saída de `npm run check` que comprova a fábrica."
+    },
+    {
+      "id": "A13",
+      "severity": "baixa",
+      "area": "licenças",
+      "finding": "pdf-lib é MIT (confirmado no GitHub). A manutenção não foi confirmada: de memória, sem verificação, a última release é de 2021. A licença do pdf.js (Apache-2.0) foi verificada em b08, não por mim, e exige manter LICENSE e NOTICE. viabilidade-tecnica.json registra as licenças como 'de memória'.",
+      "evidence": "https://github.com/Hopding/pdf-lib; b08.json evidence pdf.js",
+      "fix": "Product Developer: fixar versões, conferir as datas de release e incluir os avisos de licença no bundle."
+    },
+    {
+      "id": "A14",
+      "severity": "baixa",
+      "area": "LGPD/CDC (b01 e b04)",
+      "finding": "A tratativa de LGPD em b04 é adequada (art. 5, II; art. 11; papel de controlador e operador; proibição de 'LGPD compliant'). Faltam em b01 a política de privacidade e a base legal da lista de espera e dos e-mails de recuperação. Em 'pagamento único' falta dizer por quanto tempo as taxas serão atualizadas (informação clara ao consumidor).",
+      "evidence": "trafego-validacao.json (consentimento só para cookies); funil-finalistas.json b01.funil.assinatura",
+      "fix": "Política de privacidade e opt-in na lista antes de publicar. Prazo de atualização das taxas declarado na página e no checkout."
+    },
+    {
+      "id": "A15",
+      "severity": "baixa",
+      "area": "datas de evidência (b04)",
+      "finding": "b04 cita as queixas do Ficha Prime como dor atual, mas elas são de 2023 e 2024. O myAnamnese v2 tem nota 4,8 na página (b04 diz 4,83).",
+      "evidence": "App Store BR (2026-12-13)",
+      "fix": "Datar as queixas."
+    }
+  ],
+  "againstFavorite": [
+    "O iFood dá de graça uma planilha de precificação (insumos, custos operacionais, margem e taxa do iFood) e uma de ficha técnica, além da calculadora. Isso cobre boa parte do núcleo de b01 para quem vende no iFood (https://blog-parceiros.ifood.com.br/planilhas, lido em 2026-12-13).",
+    "A compra comprovada é antiga: a avaliação mais recente visível da PreçoFácil 4.5 é de 15/01/2025 e a 5.0 não tem avaliação visível. Não há sinal de compra recente nesse produto (páginas da Hotmart, 2026-12-13).",
+    "A dor de 'app que perde dados' vem de queixa de nov/2024, com correção posterior ('Correção ao salvar o pedido'). O concorrente salva na nuvem já no plano grátis. A proposta local-first troca um risco por outro (limpeza de dados do Safari no iOS) (App Store BR, Lucro na Confeitaria).",
+    "Há muitas alternativas grátis ou quase grátis: calculadora e planilhas do iFood, plano grátis do Lucro na Confeitaria (6 receitas), 17 apps no Google Play e planilha de R$ 8,99 na Hotmart (b01.json). A confeiteira informal e sensível a preço tem motivo claro para não pagar.",
+    "Pagamento único sem receita recorrente, num produto cujo valor declarado (taxas datadas e atualizadas) exige manutenção contínua. O custo de manter as taxas certas não tem receita que o pague.",
+    "Economia de aquisição apertada: CAC de equilíbrio de R$ 32,79 a R$ 49 (conferido na CLI), contra CPA de cenário entre R$ 27 e R$ 250 e cerca de 580 anúncios disputando o leilão (trafego-validacao.json).",
+    "Vantagem de nota insignificante: 64 contra 63 de b04, com partes subjetivas. Diferenciação 2/5. O próprio pesquisador recomendou 'investigar', não 'construir'."
+  ],
+  "recommendationCoherent": true,
+  "notes": [
+    "As somas conferem: b01 = 13+13+8+6+5+9+2+4+2+2 = 64; b04 = 12+14+7+6+5+8+2+4+3+2 = 63; b05 = 11+13+8+5+4+9+2+4+2+2 = 60. Todas as partes respeitam os pesos (20/20/10/10/10/10/5/5/5/5).",
+    "As contagens de evidência e de domínios independentes do §8 do relatório conferem com os JSON (b01 1/1/2/5 e 7 domínios; b04 1/3/2/2 e 7; b05 2/4/0/2 e 5, hipóteses fora).",
+    "Contas da copy conferem: 60 ÷ 0,77 = R$ 77,92; líquido de R$ 49 após Hotmart = R$ 41,66; R$ 97 após Hotmart ≈ R$ 84,90.",
+    "Não achei depoimento inventado, escassez falsa, preço riscado falso nem promessa de lucro nos documentos do Copywriter e do Traffic Manager. Valores fictícios estão rotulados. Voz de IA está identificada.",
+    "A recomendação (b01 como experimento de validação, sem desenvolver nem anunciar antes) é coerente com a evidência fraca. Ela só fica de pé se: (1) a comparação incluir as planilhas grátis do iFood; (2) a aprovação da Fase 0 exigir pré-venda paga; (3) a pré-venda respeitar a janela de arrependimento a partir da entrega. b04 como segunda opção, travada por revisão jurídica, é coerente.",
+    "Não verificado: Ficha Técnica PRO, App Dora, preço oficial do Gestly, regras da Hotmart para pré-venda, data de release do pdf-lib, testes de packages/factory. O relatório é rascunho: tem seções vazias e diz 'Concluída em 2026-12-13'.",
+    "O MCP Playwright gravou snapshot e log automaticamente em C:\\Projetos\\MoneyEngine\\data\\playwright\\ (page-2026-12-13T18-01-20-587Z.yml e console-2026-12-13T18-01-18-435Z.log). Não fui eu que criei esses arquivos de propósito. Conferir se data/ está no .gitignore antes de commitar.",
+    "Não gravei nada no cofre nem na fila e não fiz contato com ninguém."
+  ]
+}

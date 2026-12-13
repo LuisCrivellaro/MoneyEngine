@@ -1,0 +1,188 @@
+{
+  "id": "b02",
+  "name": "Calculadora de preço para marketplaces com tabela de taxas versionada",
+  "description": "Web app estático em português que calcula lucro real, preço mínimo e preço sugerido por item em Mercado Livre, Shopee e outros canais. Usa uma tabela de taxas em JSON com vigência, link da fonte e aviso de mudança. Comparação do mesmo item entre canais, lista de produtos com CSV e cálculo todo no navegador.",
+  "problem": "As taxas de Mercado Livre e Shopee mudaram em 2026 e variam por categoria, faixa de preço, peso e reputação. O vendedor não sabe o lucro real por item e os sites de taxas divergem entre si. Itens baratos podem virar prejuízo (segundo uma consultoria de sellers, HIPÓTESE, não verificada nas páginas oficiais).",
+  "audience": "Vendedores de marketplace e pequenos e-commerces no Brasil, principalmente com itens de ticket baixo e médio.",
+  "icp": "Seller solo ou microempresa com 20 a 500 SKUs em Mercado Livre e Shopee, que usa planilha e não paga ERP. Aceita no máximo cerca de R$ 8 a R$ 50 por mês, ou R$ 27 a R$ 50 único, pelos preços observados. Dedução sem entrevista (HIPÓTESE).",
+  "markets": ["BR", "LatAm (hipótese)"],
+  "evidence": [
+    {
+      "url": "https://gosmarter.com.br/estudo-precificacao-marketplace-2026-impacto-seller/",
+      "kind": "demanda_observada",
+      "note": "FATO sobre o texto, HIPÓTESE sobre o conteúdo: consultoria de sellers (publicado em 30/08/2026) afirma que o Mercado Livre trocou a tarifa fixa por custo operacional variável por peso, dimensão e preço, e que a Shopee passou a cobrar taxa fixa por item e comissão total perto de 14%. É página comercial que vende diagnóstico; não confirmei nas páginas oficiais.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-de-precificacao-nove-regra-mercado-livre-e-shopee/E104388950I",
+      "kind": "intencao_de_compra",
+      "note": "FATO: 'Planilha de Precificação (Nova Regra) - Mercado Livre e Shopee' a R$ 50,00 único (7x de R$ 8,17). A página lida não mostrou nota nem avaliações. Existe oferta paga que cita regras novas, sem prova de compra.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/hagsxd-precificapro-t5gwb/F105367612L",
+      "kind": "intencao_de_compra",
+      "note": "FATO: PrecificaPro, calculadora para marketplaces, R$ 27,00 na Hotmart. Sem avaliações visíveis na leitura. Mostra o piso de preço pago em torno de R$ 27 a R$ 50.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.jivochat.com.br/blog/ecommerce/calculadoras-de-lucro-e-de-taxas-para-shopee-e-mercado-livre.html",
+      "kind": "interesse_presumido",
+      "note": "EVIDÊNCIA CONTRÁRIA (fonte secundária): comparativo lista 8 calculadoras. Grátis: Precisão Financeira, Sobra Quanto, Dogama (9 marketplaces), ML Turbo e Ecom Calc Tools. Pagas: TagPrice (calculadoras grátis e planos a partir de R$ 49 por mês), Vendedor Lucrativo (5 cálculos grátis e R$ 7,90 por mês) e JoomPulse (R$ 664 por mês). Diz que a tarifa oficial está no simulador da conta do Mercado Livre e na política de comissão da Shopee.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://priceva.com/pt/calculadora-taxas-mercado-livre",
+      "kind": "interesse_presumido",
+      "note": "EVIDÊNCIA CONTRÁRIA: calculadora grátis de uma empresa de repricing, com a nota 'Tarifas conferidas em 13 de outubro de 2026', categoria, peso, imposto e margem desejada. Já faz o núcleo do produto.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://viniensina.com.br/ferramentas/calculadora-mercado-livre/",
+      "kind": "interesse_presumido",
+      "note": "EVIDÊNCIA CONTRÁRIA: calculadora grátis, sem login, com tarifas e tabela de envio 'conferidas na Central de Ajuda do Mercado Livre em 01/11/2026' e preço mínimo sem prejuízo. Mostra que a versão com data já existe de graça.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://tributei.net/?p=20008",
+      "kind": "interesse_presumido",
+      "note": "EVIDÊNCIA CONTRÁRIA: planilha de precificação grátis multicanal (Amazon, Mercado Livre e Shopee) da Tributei, em que o usuário digita as taxas. A versão paga, Precifiquei, calcula tributo por estado (segundo a própria Tributei); o preço não foi lido.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://sebraepr.com.br/precifique",
+      "kind": "interesse_presumido",
+      "note": "EVIDÊNCIA CONTRÁRIA: o Sebrae/PR oferece ferramenta online 'Precifique' em 4 passos com custos, imposto e margem. Gratuidade não explícita na página lida.",
+      "capturedAt": "2026-12-13"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "TagPrice",
+      "url": "https://www.jivochat.com.br/blog/ecommerce/calculadoras-de-lucro-e-de-taxas-para-shopee-e-mercado-livre.html",
+      "price": 49,
+      "currency": "BRL",
+      "period": "mensal, plano Starter, lido em comparativo de terceiros (calculadoras grátis; Pro R$ 97 segundo o resultado de busca)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Preço não conferido no site da TagPrice. Cobre 6 marketplaces e tem extensão e conexão com o Mercado Livre, o que é um produto mais completo que o meu MVP."
+    },
+    {
+      "name": "Vendedor Lucrativo",
+      "url": "https://www.jivochat.com.br/blog/ecommerce/calculadoras-de-lucro-e-de-taxas-para-shopee-e-mercado-livre.html",
+      "price": 7.9,
+      "currency": "BRL",
+      "period": "mensal, com 5 cálculos grátis por mês; lido em comparativo de terceiros",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Sem campo de Ads, segundo o comparativo. Mostra o piso de assinatura em torno de R$ 8."
+    },
+    {
+      "name": "Priceva (calculadora de taxas do Mercado Livre)",
+      "url": "https://priceva.com/pt/calculadora-taxas-mercado-livre",
+      "price": 0,
+      "currency": "BRL",
+      "period": "grátis (lead de produto de repricing, preço do produto pago não lido)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Só Mercado Livre nessa página. Tarifa por categoria é média editável."
+    },
+    {
+      "name": "viniensina (calculadora Mercado Livre)",
+      "url": "https://viniensina.com.br/ferramentas/calculadora-mercado-livre/",
+      "price": 0,
+      "currency": "BRL",
+      "period": "grátis, sem login",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Só Mercado Livre. A tarifa da categoria depende do que o usuário digita. Mantida por um criador de conteúdo; custo de manutenção e frequência de atualização desconhecidos."
+    },
+    {
+      "name": "Planilha de Precificação Multicanal (Tributei)",
+      "url": "https://tributei.net/?p=20008",
+      "price": 0,
+      "currency": "BRL",
+      "period": "grátis",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "O usuário digita as taxas, o que é a dor que o produto quer resolver. A versão paga (Precifiquei) não tem preço lido."
+    },
+    {
+      "name": "Planilha de Precificação (Nova Regra) - Mercado Livre e Shopee (Hotmart)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-de-precificacao-nove-regra-mercado-livre-e-shopee/E104388950I",
+      "price": 50,
+      "currency": "BRL",
+      "period": "único",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Planilha; sem nota visível na leitura. Atualização das taxas depende do autor."
+    },
+    {
+      "name": "PrecificaPro (Hotmart)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/hagsxd-precificapro-t5gwb/F105367612L",
+      "price": 27,
+      "currency": "BRL",
+      "period": "único (a página não informa recorrência)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Sem avaliações visíveis. Não verifiquei como mantém as taxas."
+    }
+  ],
+  "differentiators": [
+    "HIPÓTESE: tabela de taxas com vigência, fonte e diff entre versões, com aviso de 'o que mudou' no app. As calculadoras grátis do Priceva e do viniensina já afirmam datas de conferência, então a diferença seria só o histórico e o alerta.",
+    "HIPÓTESE: preço mínimo e comparação entre canais no mesmo item, com importação de lista por CSV. TagPrice e outros já oferecem isso.",
+    "HIPÓTESE: ferramenta isolada, sem ERP e com dados só no navegador."
+  ],
+  "mvpFeatures": [
+    "Tabela de taxas por canal (Mercado Livre clássico e premium, Shopee, TikTok Shop) com vigência e link da fonte",
+    "Lucro real por item (custo, frete, embalagem, imposto informado e taxa fixa)",
+    "Preço mínimo e preço sugerido por margem alvo",
+    "Comparação do mesmo item entre canais",
+    "Lista de produtos com importação e exportação CSV",
+    "Aviso de tabela nova com o que mudou"
+  ],
+  "externalDependencies": [
+    "Cloudflare Pages (conta pendente)",
+    "Checkout Hotmart (pendente; taxa 9,9% + R$ 2,49 por venda)",
+    "Páginas públicas de tarifas do Mercado Livre e da Shopee (dado, não API). A Central de Ajuda do Mercado Livre devolveu 403 ao meu navegador e a da Shopee não foi aberta",
+    "Revisão humana a cada mudança de tabela"
+  ],
+  "risks": [
+    "Concorrência grátis forte e datada (Priceva, viniensina, Tributei, Sebrae/PR e outras calculadoras), o que derruba a disposição de pagar.",
+    "Fontes secundárias divergem sobre taxas do Mercado Livre (custo fixo extinto em março de 2026, ou ainda existente no Flex) e da Shopee (taxa fixa de R$ 4 a R$ 7, comissão de 14% a 20%). Isso é argumento a favor de uma tabela correta, mas também prova que acertar é difícil. Essa divergência vem de resumos de busca, não de páginas que abri.",
+    "Tabela errada causa dano ao vendedor e responsabilidade comercial; exige revisão humana a cada mudança, trabalho recorrente.",
+    "Concorrentes pagos mais completos (TagPrice com extensão e conexão com o ML; Bling e UpSeller como ERPs).",
+    "Dependência de páginas que mudam e podem bloquear leitura automática (o Mercado Livre devolveu 403).",
+    "Ações de teste e de venda (página de espera, anúncio, contato, conta de checkout) exigem aprovação do Luis."
+  ],
+  "internationalization": "Moderada em tese, não validada. O Mercado Livre opera na América Latina e a estrutura de tabela versionada serve a vários países, mas cada país exige tabela, impostos e revisão próprios (BR, MX, CO, CL, AR). Não pesquisei concorrentes nem tarifas fora do Brasil. A Amazon, a Shopee e o Mercado Livre existem em EUA ou LatAm com regras diferentes, não conferidas.",
+  "scoreParts": {
+    "demanda": 9,
+    "margem": 11,
+    "desenvolvimento": 7,
+    "primeiraVenda": 4,
+    "aquisicao": 4,
+    "investimento": 9,
+    "diferenciacao": 2,
+    "automacao": 3,
+    "escalabilidade": 3,
+    "internacional": 3
+  },
+  "justifications": {
+    "demanda": "9/20. Existe dor atual (mudanças de tarifa em 2026) e ofertas pagas (R$ 27 a R$ 50 na Hotmart, TagPrice a partir de R$ 49 por mês), mas não vi compra comprovada nem avaliações, e há dezenas de calculadoras grátis datadas.",
+    "margem": "11/20. Custo marginal zero, mas os preços observados são baixos (R$ 7,90 a R$ 50 por mês, R$ 27 a R$ 50 único), a taxa Hotmart pesa e a manutenção da tabela é trabalho recorrente.",
+    "desenvolvimento": "7/10. Estimativa de 8 dias em docs/etapa06/viabilidade-tecnica.json (devScore 7), com 2 dias só de levantamento e teste de regras.",
+    "primeiraVenda": "4/10. A disposição de pagar é frágil frente ao grátis e não há canal próprio testado.",
+    "aquisicao": "4/10. As buscas por 'calculadora Mercado Livre' já são atendidas por ferramentas grátis com SEO. Não pesquisei anúncios de b02 na Meta.",
+    "investimento": "9/10. Sem custo de dados nem de servidor; sem revisão jurídica obrigatória.",
+    "diferenciacao": "2/5. Tabela com data e comparação entre canais já existem de graça. O diferencial restante é histórico, alerta e preço mínimo, copiável.",
+    "automacao": "3/5. Entrega automática, mas a tabela precisa de revisão humana a cada mudança.",
+    "escalabilidade": "3/5. Mais canais e países cabem na mesma estrutura, mas cada um adiciona manutenção.",
+    "internacional": "3/5. Estrutura reaproveitável em LatAm, sem validação de mercado nem de tarifas."
+  },
+  "score": 55,
+  "confidence": "baixa",
+  "recommendation": "investigar",
+  "openQuestions": [
+    "Alguém paga por tabela versionada quando Priceva, viniensina e Tributei dão calculadora grátis? Sem prova de compra, a recomendação tende a 'descartar' se um teste barato não mostrar disposição de pagar (teste exige aprovação do Luis).",
+    "As planilhas Hotmart de R$ 27 a R$ 50 têm avaliações e vendas? A leitura não mostrou nota. Verificar o contador de avaliações em 30 dias.",
+    "Quais são as tarifas vigentes do Mercado Livre e da Shopee nas páginas oficiais? A Central de Ajuda do Mercado Livre devolveu 403 e a da Shopee não foi aberta; só li fontes secundárias, que divergem.",
+    "Qual é o preço atual da TagPrice no site oficial e o do Precifiquei da Tributei? Só tenho valor de comparativo de terceiros.",
+    "O estudo da GoSmarter é confiável? É página comercial; as afirmações de ticket e de zona de prejuízo não foram verificadas.",
+    "Não pesquisei anúncios na Meta nem buscas para b02, nem concorrência em países de LatAm.",
+    "Qual é o custo real de manter a tabela atualizada por mês (horas de revisão)? Estimar com a frequência de mudanças de 2026."
+  ]
+}

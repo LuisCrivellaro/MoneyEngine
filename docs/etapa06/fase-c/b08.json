@@ -1,0 +1,164 @@
+{
+  "id": "b08",
+  "name": "Kit de ferramentas de PDF no navegador com foco em privacidade (pagamento único)",
+  "description": "Web app estático e PWA que junta, divide, reordena, gira, converte imagem e PDF e insere assinatura, tudo no navegador (nada sobe para servidor), com licença de pagamento único e funcionamento offline depois de instalado.",
+  "problem": "Ferramentas online populares enviam o arquivo para servidor e limitam o uso grátis por tarefa. Na discussão de lançamento do BreezePDF, comentaristas apontam que a maioria das alternativas sobe o arquivo, motivo que tornou a ferramenta atraente.",
+  "audience": "Usuários que lidam com contratos, documentos pessoais ou financeiros em PDF e preferem não enviar a terceiros. Profissionais autônomos e pequenos escritórios no Brasil e no exterior.",
+  "icp": "Autônomo ou funcionário de pequeno escritório com documento sensível que usa de vez em quando as ferramentas grátis e tolera limites, mas se incomoda de subir arquivo. Disposição de pagar é HIPÓTESE, sem prova.",
+  "markets": ["global", "BR"],
+  "evidence": [
+    {
+      "url": "https://news.ycombinator.com/item?id=43880962",
+      "kind": "demanda_observada",
+      "note": "Show HN do BreezePDF (3/05/2025): 791 pontos e 182 comentários. O autor planeja desktop por 'um preço justo, único', e um comentarista pediu pagamento único em vez de assinatura. Comentários dizem que a maioria das alternativas sobe o arquivo. Mas os pedidos visíveis eram de funções, sem preço citado. Houve desconfiança de privacidade ('não confio'), de longevidade e de monetização. Li cerca de 97% da página.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://breezepdf.com",
+      "kind": "intencao_de_compra",
+      "note": "Hoje o BreezePDF cobra: Pro US$ 7,99 por mês ou US$ 59 por ano, com trial de 7 dias com cartão para baixar o PDF editado. App desktop só no Pro. Não lista compra única. Declara 'seus arquivos nunca saem do aparelho'. A Fase A o descrevia como 'grátis, sem monetização', e isso mudou. O próprio concorrente que gerou a demanda escolheu assinatura.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://github.com/alam00000/bentopdf",
+      "kind": "intencao_de_compra",
+      "note": "BentoPDF: AGPL-3.0, 100+ ferramentas, processamento no navegador (client-side), cerca de 16,7 mil estrelas. Licença comercial por US$ 79 vitalícios para uso proprietário, ou seja, existe preço único público, mas é para quem hospeda o código. Evidência CONTRÁRIA forte: o kit local e grátis já existe. Não vi data da última versão.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://github.com/Stirling-Tools/Stirling-PDF",
+      "kind": "demanda_observada",
+      "note": "Stirling-PDF: 98,8 mil estrelas, 'open-core', roda como app desktop, no navegador ou servidor self-hosted. Planos pagos para empresas (SSO, auditoria) sem preço na página. Evidência CONTRÁRIA: concorrente grande, grátis e privado. O nome exato da licença não ficou visível na página lida.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.ilovepdf.com/pricing",
+      "kind": "intencao_de_compra",
+      "note": "iLovePDF mostra preços em BRL: Premium R$ 35 por mês ou R$ 210 por ano (R$ 18 por mês). O plano grátis limita tarefas por ferramenta (ex.: Comprimir 2, Assinar 3, Juntar 25). Desktop só no Premium. O limite grátis é a razão de compra observada, sem número de assinantes.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://smallpdf.com/pt/pricing",
+      "kind": "intencao_de_compra",
+      "note": "Smallpdf: Pro USD 12 por mês (não confirmei se o valor é da cobrança anual ou mensal, pois a página abriu com 'Anual -31%'). O grátis tem 'download limitado de documentos'. Dá a faixa de preço do mercado, sem volume de vendas.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://github.com/mozilla/pdf.js",
+      "kind": "hipotese",
+      "note": "pdf.js: licença Apache-2.0 e cerca de 54,3 mil estrelas (GitHub, lido). Permite uso comercial. Não verifiquei a licença do pdf-lib (a viabilidade a marca como 'MIT, a conferir'). Comentário do autor do BreezePDF no HN diz que ele evitou o MuPDF por ser AGPL.",
+      "capturedAt": "2026-12-13"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "BreezePDF",
+      "url": "https://breezepdf.com",
+      "price": 59,
+      "currency": "USD",
+      "period": "anual (mensal US$ 7,99)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Código fechado, e comentaristas do HN duvidaram da privacidade, que não dá para auditar. Desktop e OCR só no Pro. Nunca lista pagamento único. Não é aberto."
+    },
+    {
+      "name": "BentoPDF",
+      "url": "https://github.com/alam00000/bentopdf",
+      "price": 79,
+      "currency": "USD",
+      "period": "único vitalício (licença comercial; AGPL grátis)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Foco em auto-hospedagem. Parte dos recursos carrega WASM de CDN. A assinatura digital precisa de proxy CORS em alguns casos. Está em AGPL, o que limita fork fechado."
+    },
+    {
+      "name": "Stirling-PDF",
+      "url": "https://github.com/Stirling-Tools/Stirling-PDF",
+      "price": 0,
+      "currency": "USD",
+      "period": "grátis (open-core; plano pago sem preço visível)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Instalação por Docker no modo servidor. Um comentarista do HN cita PDF24 como instável, mas isso não é sobre o Stirling."
+    },
+    {
+      "name": "iLovePDF",
+      "url": "https://www.ilovepdf.com/pricing",
+      "price": 35,
+      "currency": "BRL",
+      "period": "mensal (anual R$ 210)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Processa em servidor. Limita tarefas por ferramenta no grátis (ex.: comprimir 2)."
+    },
+    {
+      "name": "Smallpdf",
+      "url": "https://smallpdf.com/pt/pricing",
+      "price": 12,
+      "currency": "USD",
+      "period": "mensal (Pro; cobrança anual ou mensal não confirmada)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Grátis com download limitado de documentos. Preço em dólar, sem plano em reais lido."
+    }
+  ],
+  "differentiators": [
+    "Pagamento único: nenhum concorrente pago que li (BreezePDF, iLovePDF, Smallpdf) oferece compra única para o usuário final. O BentoPDF cobra US$ 79 único, mas para uso do código. É HIPÓTESE que o usuário final pague.",
+    "Idioma e preço em reais, com PIX (iLovePDF já cobra em BRL).",
+    "Privacidade verificável: código aberto ou auditável, contra o BreezePDF (fechado). Sem prova de que alguém pague por isso."
+  ],
+  "mvpFeatures": [
+    "Juntar PDFs",
+    "Dividir e extrair páginas",
+    "Reordenar, girar e excluir páginas com miniaturas",
+    "Imagem para PDF e PDF para JPG ou PNG",
+    "Inserir assinatura e texto",
+    "Funcionamento offline depois de instalado, sem enviar nada"
+  ],
+  "externalDependencies": [
+    "pdf.js (Apache-2.0, verificado). pdf-lib (MIT, a conferir na fonte). Evitar MuPDF por ser AGPL.",
+    "Checkout internacional ou Hotmart (conta nova só com aprovação)",
+    "Hospedagem estática gratuita (limites não verificados)"
+  ],
+  "risks": [
+    "Concorrência grátis e madura: Stirling-PDF (98,8 mil estrelas), BentoPDF (16,7 mil, 100+ ferramentas, no navegador) e PDF24 e outros citados no HN.",
+    "Disposição de pagar: o HN mostra interesse em privacidade, mas não preço. O BreezePDF, que nasceu desse interesse, hoje cobra assinatura e não oferece compra única.",
+    "Licença: copiar ou derivar de projeto AGPL (BentoPDF) obriga a abrir o código. Usar MuPDF também. É preciso código próprio sobre bibliotecas permissivas.",
+    "Técnico: memória em arquivos grandes, principalmente no Safari do iOS, e PDFs criptografados.",
+    "Compressão real fica limitada no navegador, e é a função mais procurada nas ferramentas grátis (limite de 2 tarefas no iLovePDF).",
+    "Promessa de privacidade não é auditável sem código aberto: comentaristas do HN duvidaram do BreezePDF por esse motivo."
+  ],
+  "internationalization": "Boa para o produto, fraca para o negócio. A ferramenta quase não depende de idioma (PT-BR, EN, ES com i18n) e não tem exigência legal por país. Mas o mercado em inglês é o mais disputado, e a vantagem em português é só de interface e preço em reais. Concorrentes em reais existem (iLovePDF).",
+  "scoreParts": {
+    "demanda": 9,
+    "margem": 11,
+    "desenvolvimento": 7,
+    "primeiraVenda": 3,
+    "aquisicao": 3,
+    "investimento": 9,
+    "diferenciacao": 1,
+    "automacao": 5,
+    "escalabilidade": 3,
+    "internacional": 4
+  },
+  "justifications": {
+    "demanda": "9/20. O HN com 791 pontos mostra interesse, mas não compra. As ferramentas pagas dependem do limite do grátis, e o grátis aberto (Stirling, BentoPDF) cobre a necessidade.",
+    "margem": "11/20. Custo marginal zero e sem servidor. Mas o preço único não tem referência de usuário final e o teto é baixo (R$ 210 por ano no iLovePDF, US$ 59 no BreezePDF).",
+    "desenvolvimento": "7/10. A viabilidade estima 9 dias e complexidade média, com bibliotecas permissivas.",
+    "primeiraVenda": "3/10. O comprador tem opção grátis privada e madura. Primeira venda depende de checkout e de canal que ainda não existem.",
+    "aquisicao": "3/10. Palavras-chave de PDF são dominadas por iLovePDF, Smallpdf e outros. O HN foi um lançamento único, não canal recorrente (HIPÓTESE).",
+    "investimento": "9/10. Quase sem custo de infraestrutura.",
+    "diferenciacao": "1/5. O kit local e grátis já existe (BentoPDF, Stirling-PDF), e pagamento único não foi provado como desejo.",
+    "automacao": "5/5. Produto 100% digital e sem servidor, com suporte reduzido.",
+    "escalabilidade": "3/5. Novas ferramentas são fáceis de acrescentar, mas o valor de cada uma é baixo diante do grátis.",
+    "internacional": "4/5. A ferramenta é pouco dependente de idioma, mas o mercado externo é saturado."
+  },
+  "score": 55,
+  "confidence": "baixa",
+  "recommendation": "descartar",
+  "openQuestions": [
+    "Não abri PDF24, Sejda, PDFgear nem Adobe: sem preço lido, sem saber se algum vende licença única de desktop.",
+    "Não pesquisei Reddit, Product Hunt nem Gumroad. Falta saber se alguém já vendeu kit de PDF local por pagamento único e quanto vendeu.",
+    "Li cerca de 97% da página do HN. O resto dos comentários pode conter preços citados.",
+    "Qual a licença exata do Stirling-PDF (a página disse 'open-core' sem nome) e o preço do plano pago?",
+    "A licença do pdf-lib e do pdf.js em uso comercial dentro de produto fechado foi só conferida para o pdf.js (Apache-2.0).",
+    "Smallpdf: o USD 12 por mês é cobrança anual ou mensal? A página não deixou claro.",
+    "Quanto o BentoPDF vendeu da licença comercial de US$ 79? O sinal de compra única é só de existência do preço.",
+    "Alguém pagaria por privacidade verificável com código aberto, mesmo havendo opção grátis? Teste barato: pesquisa de palavras-chave ou página de espera (exige aprovação do Luis)."
+  ]
+}

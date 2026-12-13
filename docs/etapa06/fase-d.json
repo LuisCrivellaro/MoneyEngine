@@ -1,0 +1,119 @@
+{
+  "capturedAt": "2026-12-13",
+  "method": "me intel score sobre as 10 notas da Fase C (docs/etapa06/fase-c/*.json). Portão: nota >= 60, confiança diferente de baixa e 3 fontes independentes (domínios distintos, hipóteses fora).",
+  "ranking": [
+    {
+      "id": "b04",
+      "name": "Documentos para profissionais de beleza e saúde (anamnese, termos por procedimento, POPs)",
+      "score": 63,
+      "confidence": "media",
+      "researcherRecommendation": "investigar"
+    },
+    {
+      "id": "b01",
+      "name": "Precificação e ficha técnica para confeitaria e food (calculadora web + taxas de iFood/cartão)",
+      "score": 61,
+      "confidence": "media",
+      "researcherRecommendation": "investigar"
+    },
+    {
+      "id": "b05",
+      "name": "Kit do prestador autônomo: orçamento, contrato, recibo e fatura com Pix (pagamento único)",
+      "score": 60,
+      "confidence": "media",
+      "researcherRecommendation": "descartar"
+    },
+    {
+      "id": "b07",
+      "name": "Avaliação física para personal trainers (composição corporal e evolução)",
+      "score": 56,
+      "confidence": "media",
+      "researcherRecommendation": "investigar"
+    },
+    {
+      "id": "b02",
+      "name": "Calculadora de preço para marketplaces com tabela de taxas versionada",
+      "score": 55,
+      "confidence": "baixa",
+      "researcherRecommendation": "investigar"
+    },
+    {
+      "id": "b08",
+      "name": "Kit de ferramentas de PDF no navegador com foco em privacidade (pagamento único)",
+      "score": 55,
+      "confidence": "baixa",
+      "researcherRecommendation": "descartar"
+    },
+    {
+      "id": "b03",
+      "name": "Conversor de extratos bancários PDF para Excel/OFX/CSV (bancos brasileiros)",
+      "score": 54,
+      "confidence": "media",
+      "researcherRecommendation": "descartar"
+    },
+    {
+      "id": "b06",
+      "name": "Apuração de IR de renda variável (ações, FIIs, day trade) com importação de nota de corretagem",
+      "score": 54,
+      "confidence": "media",
+      "researcherRecommendation": "investigar"
+    },
+    {
+      "id": "b09",
+      "name": "Livro-caixa e Carnê-Leão para autônomos da saúde",
+      "score": 51,
+      "confidence": "baixa",
+      "researcherRecommendation": "descartar"
+    },
+    {
+      "id": "b10",
+      "name": "Calculadora de impacto da Reforma Tributária (IBS/CBS) para pequenos negócios e MEI",
+      "score": 46,
+      "confidence": "media",
+      "researcherRecommendation": "descartar"
+    }
+  ],
+  "gate": {
+    "finalists": ["b01", "b04", "b05"],
+    "investigar": ["b07", "b02", "b08", "b03", "b06", "b09", "b10"]
+  },
+  "finalists": [
+    {
+      "id": "b04",
+      "score": 63,
+      "confidence": "media",
+      "note": "Pagamento observado por kits e POPs na Hotmart (95 avaliações) e planos pagos de apps; contra: dado de saúde sensível (LGPD art. 11), revisão jurídica e sanitária paga antes de vender, preço baixo."
+    },
+    {
+      "id": "b01",
+      "score": 61,
+      "confidence": "media",
+      "note": "Compra comprovada de planilha (146 avaliações de compradores numa planilha de R$ 97, a mais recente visível de jan/2025), anunciantes ativos e MVP mais rápido (7 dias mais o que faltar da base da fábrica). Contra: mercado saturado, calculadora e planilhas grátis do iFood (precificação e ficha técnica), diferenciação 1/5, queixas de perda de dados antigas. [Revisto após auditoria]"
+    },
+    {
+      "id": "b05",
+      "score": 60,
+      "confidence": "media",
+      "note": "Passa no portão no limite, mas o Market Researcher recomendou não lançar como produto isolado (recibo grátis, mercado saturado). Entra como finalista pela régua e como módulo do motor de documentos de b04."
+    }
+  ],
+  "observations": [
+    "Nenhuma oportunidade passou de 64/100 (63 depois da auditoria): a evidência é moderada em todas. Nenhuma tem confiança alta.",
+    "b03 caiu de 74 (Fase A) para 54: a receita declarada na TrustMRR mudou de 73 para 15 assinaturas e o líder brasileiro (OFX Fácil) é grátis.",
+    "b06 e b09 perderam força por ferramentas oficiais gratuitas (ReVar; Carnê-Leão Web com livro-caixa).",
+    "b02 e b08 têm alternativas grátis que já fazem o núcleo (calculadoras datadas; BentoPDF e Stirling-PDF)."
+  ],
+  "hotmartReviews": {
+    "conclusion": "Avaliações do marketplace são de compradores (texto oficial do FAQ da página de produto da Hotmart). Prova que quem avaliou comprou, não quantas vendas existem.",
+    "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-precofacil-4-0-para-confeiteiras/D34442437V",
+    "capturedAt": "2026-12-13"
+  },
+  "auditCorrections": {
+    "date": "2026-12-13",
+    "source": "docs/etapa06/auditoria.json",
+    "changes": [
+      "b01: demanda 13 → 11 (compra comprovada antiga: avaliação mais recente visível de jan/2025) e diferenciação 2 → 1 (planilhas grátis de precificação e ficha técnica do iFood). Nota 64 → 61, recalculada com `me intel score`.",
+      "Finalistas do portão não mudam (b04 63, b01 61, b05 60). b04 passa a ter a maior nota."
+    ]
+  }
+}

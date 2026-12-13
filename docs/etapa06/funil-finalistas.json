@@ -1,0 +1,435 @@
+{
+  "author": "copywriter",
+  "items": [
+    {
+      "id": "b01",
+      "name": "Precificação e ficha técnica para confeitaria e food (PWA local-first)",
+      "status": "HIPÓTESE de mensagem; nada publicado sem auditoria e aprovação do Luis.",
+      "posicionamento": {
+        "propostaDeValor": "Para confeiteira e pequena cozinha que vende por WhatsApp e iFood, o app calcula o custo de cada receita e o preço por canal descontando as taxas do jeito certo (divisão por 1 menos as taxas, não soma), com pagamento único e backup do seu arquivo, contra planilha difícil de manter, app que falha ao salvar e mensalidade.",
+        "paraQuem": "Confeiteira, doceira, marmitaria e pequeno delivery, MEI ou informal, que usa caderno, Excel ou app grátis (ICP deduzido, HIPÓTESE).",
+        "contraQue": "Planilha de Excel (PreçoFácil, avaliação de 1 estrela por falta de suporte, out/2024), calculadora e planilhas grátis do iFood (precificação e ficha técnica, focadas no canal iFood), apps de R$ 14,90 a R$ 99,99 por mês com plano grátis limitado (fontes: b01, 2026-12-13). [Auditoria A01/A03: retirada a \"falha ao salvar\", queixa de 2024 já corrigida pelo concorrente]"
+      },
+      "headlines": [
+        "Preço certo por canal: a taxa se divide, não se soma.",
+        "Ficha técnica, custo por porção e preço por canal em um app com pagamento único.",
+        "Pare de somar a taxa ao preço: a conta correta é uma divisão."
+      ],
+      "ganchos": [
+        "Somar 23% ao preço do bolo não cobre a taxa: a conta é dividir por (1 menos a taxa). Veja com um bolo de custo R$ 60 (números de exemplo).",
+        "Preço do balcão, do WhatsApp, do iFood e do cartão na mesma tela, com a taxa que você informa.",
+        "Quanto custa uma fatia, de verdade? Farinha, perda no forno, gás e o seu tempo."
+      ],
+      "objecoes": [
+        {
+          "objecao": "O iFood já dá calculadora e planilhas grátis.",
+          "resposta": "Verdade: o iFood Parceiros oferece calculadora, planilha de precificação e ficha técnica gerencial grátis (blog-parceiros.ifood.com.br/planilhas, 2026-12-13). Se você vende só no iFood e a planilha resolve, use a grátis. O app junta todos os canais (balcão, WhatsApp, iFood, cartão e Pix), gera PDF de orçamento e guarda tudo no aparelho. [Auditoria A01]"
+        },
+        {
+          "objecao": "Tenho planilha que já uso.",
+          "resposta": "Se funciona, não troque. O app faz conversão de unidades, perda e rateio de custo fixo sem fórmula montada por você. Mostrar na demonstração, sem dizer que é melhor para todos."
+        },
+        {
+          "objecao": "E se eu perder meus dados?",
+          "resposta": "Os dados ficam no seu aparelho, sem servidor e sem login. No iPhone o navegador pode limpar dados de sites não instalados, então o app pede instalação na tela inicial e lembra do backup por arquivo (risco registrado em b01; HIPÓTESE de que baste, testar antes de vender). Não prometer \"mais seguro que app na nuvem\": os concorrentes já salvam na nuvem no plano grátis. [Auditoria A03]"
+        },
+        {
+          "objecao": "As taxas do iFood mudam.",
+          "resposta": "Mudam e as fontes divergem (3,2% contra 3,5%). Por isso são editáveis, datadas e com fonte; a usuária confere a taxa do próprio plano."
+        },
+        {
+          "objecao": "Vou pagar e não vender mais.",
+          "resposta": "O app não vende por você; mostra o preço mínimo que cobre custo, taxa e sua hora. Sem promessa de lucro. Direito de arrependimento de 7 dias por lei."
+        }
+      ],
+      "funil": {
+        "produtoPrincipal": {
+          "descricao": "Acesso ao app (PWA): insumos, ficha técnica, custos fixos, preço por canal, PDF de orçamento/cardápio e backup. Pagamento único.",
+          "precoSugerido": "R$ 49 único (HIPÓTESE). Faixa lida: planilhas R$ 8,99 a R$ 97 único; apps R$ 14,90 a R$ 39,90 por mês (anual R$ 99,90 a R$ 299,90); CalcFood Pro R$ 99,99 por mês. Líquido estimado após Hotmart (9,9% + R$ 2,49) cerca de R$ 41,66 antes de imposto. Testar R$ 39 contra R$ 59 só com aprovação."
+        },
+        "orderBump": {
+          "recomendado": true,
+          "oferta": "Pacote de modelos de ficha técnica já preenchidos (bolo, brigadeiro, salgado, marmita), R$ 12, desmarcado por padrão; só se o conteúdo for original e testado.",
+          "beneficioReal": "Economiza o cadastro inicial de receitas comuns."
+        },
+        "upsell": {
+          "recomendado": false,
+          "porque": "Não há versão maior real no MVP; 'plano pro' sem funcionalidade seria enfeite. Reavaliar com estoque ou pedidos, hoje fora do escopo."
+        },
+        "downsell": {
+          "recomendado": false,
+          "porque": "O principal já é barato e sem upsell não há recusa a amortecer. Parcelamento do checkout com número, valor e total (CDC art. 52) basta."
+        },
+        "crossSell": {
+          "recomendado": "depois",
+          "oferta": "Só se existir outro produto (b02 ou módulo de documentos) e só para quem comprou. Não oferecer o que não existe."
+        },
+        "assinatura": {
+          "recomendado": false,
+          "porque": "O diferencial é pagamento único contra mensalidade; assinatura contradiz a mensagem. Atualização de taxas grátis ou limite dito antes da compra (decisão do Luis)."
+        }
+      },
+      "paginaDeVendas": [
+        "1. Promessa (headline, subheadline) e CTA único",
+        "2. Para quem é e para quem não é (quem só precisa do preço no iFood pode usar a calculadora grátis)",
+        "3. O problema: soma da taxa em vez de divisão, preço no chute, com exemplo numérico",
+        "4. Como funciona em 3 passos",
+        "5. Demonstração gravada da tela",
+        "6. O que inclui e o que não inclui (sem nota fiscal e sem estoque)",
+        "7. Seus dados no seu aparelho, backup e aviso sobre iPhone",
+        "8. Taxas editáveis, datadas e com fonte",
+        "9. Comparação honesta (só fatos da Fase C)",
+        "10. Preço, direito de arrependimento de 7 dias e FAQ",
+        "11. CTA final"
+      ],
+      "demonstracao": [
+        "Instalar o PWA na tela inicial (10 s).",
+        "Cadastrar farinha (1 kg, preço) e usar 200 g numa receita: conversão automática.",
+        "Ficha técnica de bolo com rendimento e perda; custo por fatia.",
+        "Trocar canal balcão por iFood: preço sobe, fórmula divisória visível, taxa editável com data.",
+        "Gerar PDF de cardápio com nome e logotipo de exemplo.",
+        "Exportar backup e importar em outro aparelho.",
+        "Todo valor na tela é fictício e rotulado como exemplo; nada de pedido real."
+      ],
+      "entrega": "Link do app e chave de licença no e-mail do checkout (Worker de licença pendente de aprovação do Luis). Primeiro uso guiado: instalar, importar receitas de exemplo, backup de teste. Sem dado de cliente no servidor; só o e-mail de compra.",
+      "recuperacaoDeCarrinho": "PLANO apenas, sem envio, depende de aprovação do Luis e só com opt-in. 3 e-mails: 1 h (link e demonstração), 24 h (respostas sobre taxas, perda de dados, grátis do iFood e arrependimento de 7 dias), 3 dias (último lembrete). Sem desconto inventado nem contador. Descadastro em um clique.",
+      "atendimento": "Canal único (e-mail ou WhatsApp, decisão do Luis). Base: instalar PWA, backup e restauração, conversão de unidades, editar taxa. Meta de resposta em 1 dia útil (HIPÓTESE). Reembolso em 7 dias conforme CDC e Hotmart.",
+      "estrategiaOrganica": [
+        "SEO de cauda longa: como calcular o preço do bolo, como precificar no iFood sem erro, ficha técnica passo a passo (palavras principais disputadas por cerca de 580 anúncios, HIPÓTESE de que cauda longa funciona).",
+        "Carrosséis e vídeos curtos sobre dividir em vez de somar a taxa, com números fictícios identificados.",
+        "Tutoriais no YouTube e Pinterest.",
+        "Afiliados e parcerias com criadoras de confeitaria, só com autorização do Luis e aviso de publicidade."
+      ],
+      "marketingSemRosto": {
+        "formatos": [
+          "demonstrações gravadas da tela",
+          "capturas e animações de passo a passo",
+          "vídeos narrados com voz de IA identificada",
+          "carrosséis educativos",
+          "tutoriais",
+          "conteúdo educativo",
+          "estáticos",
+          "SEO",
+          "afiliados e parcerias",
+          "anúncios de resposta direta (só com aprovação e verba)"
+        ],
+        "naoRecomendado": "Avatar de IA fingindo ser confeiteira: confunde e não ajuda a vender uma calculadora."
+      },
+      "exemplosDeCriativo": [
+        {
+          "id": "b01-c1",
+          "formato": "Vídeo curto vertical, gravação de tela e voz de IA identificada (rótulo: voz sintética)",
+          "descricao": "Receita de bolo fictícia: soma errada (R$ 60 + 23% = R$ 73,80), depois a conta certa com divisão, depois preço por canal com taxa editável e data.",
+          "texto": "Gancho: 'Somar 23% ao preço do bolo dá prejuízo no iFood: veja a conta.' Narração: 'Taxa não se soma, divide-se. Custo R$ 60 e taxa de exemplo de 23% (o plano pode ter ainda 3,2% de pagamento online): 60 dividido por 0,77 dá cerca de R$ 77,92 só para cobrir custo e taxa, sem lucro. No app você usa a taxa do seu plano. Números de exemplo. Não afiliado ao iFood. Não emite nota fiscal.' CTA: link na bio. [Auditoria A08/A09/A10]"
+        },
+        {
+          "id": "b01-c2",
+          "formato": "Carrossel estático de 5 lâminas, sem rosto",
+          "descricao": "Ficha técnica fictícia de brigadeiro com rendimento e perda.",
+          "texto": "L1 'Quanto custa UM brigadeiro?' L2 'Chocolate, leite condensado, granulado e embalagem.' L3 'Rendimento 40 unidades, perda de 5%.' L4 'Custo por unidade (exemplo): R$ 0,87. Falta somar gás e sua hora.' L5 'Faça essa conta com seus preços. Pagamento único, arquivo seu. Dados de exemplo.'"
+        }
+      ],
+      "riscosDeCopy": [
+        "Não afirmar que as taxas do iFood estão corretas: são editáveis e as fontes divergem.",
+        "Não dizer 'melhor que a concorrência'; só citar queixas visíveis da Fase C.",
+        "Não prometer 'pare de perder dinheiro'; usar 'descubra o preço que cobre custo e taxa'.",
+        "Diferenciação 2/5: a página deve se apoiar em demonstração, não em adjetivo."
+      ],
+      "hipoteses": [
+        "Confeiteira troca planilha ou app grátis por PWA local-first (sem evidência).",
+        "R$ 49 converte melhor que R$ 39 ou R$ 59.",
+        "A fórmula divisória funciona como gancho orgânico."
+      ],
+      "testeAB": {
+        "hipotese": "Trocar o headline 'Seu brigadeiro dá lucro no iFood?' por 'Pare de somar a taxa do iFood' aumenta o clique no CTA porque nomeia um erro específico.",
+        "variavel": "headline",
+        "metrica": "clique no CTA sobre visitas",
+        "amostraMinima": "a definir com tráfego real; com volume baixo, teste sequencial e qualitativo (HIPÓTESE)."
+      },
+      "correcoesAuditoria": "Ajustes da sessão principal em 2026-12-13 a partir de docs/etapa06/auditoria.json: A01 (planilhas grátis do iFood na comparação), A03 (sem \"falha ao salvar\"), A08 (iFood fora das headlines e aviso de não afiliação), A09 (gancho em terceira pessoa), A10 (taxa de exemplo rotulada e sem \"3 minutos\"). Texto original no histórico do git."
+    },
+    {
+      "id": "b04",
+      "name": "Documentos para profissionais de beleza e saúde (anamnese e termos com assinatura)",
+      "status": "HIPÓTESE de mensagem. Venda só depois de revisão jurídica e sanitária e decisão do Luis (riscos LGPD art. 11 e Lei 14.063/2020 em b04). Proibido 'validade jurídica garantida' e 'LGPD compliant'.",
+      "posicionamento": {
+        "propostaDeValor": "Para esteticista, designer de sobrancelha, micropigmentadora, tatuadora e massoterapeuta, o app reúne anamnese e termo de consentimento por procedimento, com a cliente assinando na tela e PDF guardado no seu aparelho, sem ficha de papel perdida e sem mensalidade de sistema de clínica, sem prometer o que só advogado pode afirmar.",
+        "paraQuem": "Profissional autônoma ou dona de studio com 1 a 4 profissionais que usa papel, Word ou Canva (ICP deduzido, HIPÓTESE).",
+        "contraQue": "Ficha em papel ou Word, kits estáticos (Gera Contratos R$ 29,90 por documento, Fichas para Estética R$ 109,90, Kit Essencial R$ 35 lido por posição), apps por assinatura (myAnamnese v2 R$ 34,90 por mês, Ficha Prime R$ 149,90 a R$ 199,90 por ano) e sistema de clínica (Clinicnet R$ 311,25 por mês). Citar só preços lidos na Fase C."
+      },
+      "headlines": [
+        "Anamnese e termo de consentimento por procedimento, assinados no celular e guardados no seu aparelho.",
+        "Chega de ficha em papel perdida: preencha, assine e gere o PDF na hora do atendimento.",
+        "Termo por procedimento, menor de idade e uso de imagem em um só app, sem mensalidade."
+      ],
+      "ganchos": [
+        "Onde está a ficha da cliente que fez a sobrancelha em março? Se a resposta é 'numa pasta', esse vídeo é para você.",
+        "A cliente assina na tela do seu celular e o PDF sai pronto. Sem link, sem cadastro dela.",
+        "Menor de idade, uso de imagem, micropigmentação: cada termo com blocos que você ativa."
+      ],
+      "objecoes": [
+        {
+          "objecao": "Isso tem validade jurídica?",
+          "resposta": "O app não é assessoria jurídica e não garante validade em disputa. A assinatura na tela é assinatura simples (Lei 14.063/2020) e pode não bastar em documento de profissional de saúde (HIPÓTESE sem parecer). O PDF registra data, hora e hash como trilha de evidência. Ter parecer de advogado antes de vender."
+        },
+        {
+          "objecao": "E os dados da cliente, LGPD?",
+          "resposta": "No modo local ficam só no aparelho da profissional, sem servidor do produto. Ficha de saúde é dado sensível (LGPD art. 5, II e art. 11) e a responsabilidade pelo consentimento e pela guarda segura continua da profissional (HIPÓTESE jurídica, depende de advogado)."
+        },
+        {
+          "objecao": "Já tenho ficha em Word ou kit barato.",
+          "resposta": "Kits abaixo de R$ 40 existem (Fase C). O app serve a quem quer assinar na tela, achar a ficha depois e gerar PDF. Se só precisa do modelo para imprimir, o kit basta."
+        },
+        {
+          "objecao": "E se eu perder o celular?",
+          "resposta": "Backup cifrado exportável no fluxo e aviso na tela. Sem backup, a ficha do aparelho se perde (risco no iOS, fonte em b04)."
+        },
+        {
+          "objecao": "Meu termo muda por procedimento e município.",
+          "resposta": "Normas sanitárias variam. Os modelos são ponto de partida revisado por profissional contratado (aprovação do Luis) e editável; a responsabilidade final pelo conteúdo é da profissional."
+        }
+      ],
+      "funil": {
+        "produtoPrincipal": {
+          "descricao": "App com 5 a 8 fichas de anamnese, 8 a 10 termos por procedimento, assinatura na tela em modo balcão, PDF, armazenamento local cifrado e backup cifrado.",
+          "precoSugerido": "R$ 79 único (HIPÓTESE), entre kits (R$ 35 a R$ 109,90) e um ano de app (R$ 149,90 a R$ 249,90). Custo da revisão jurídica ainda não cotado; confirmar o preço depois."
+        },
+        "orderBump": {
+          "recomendado": true,
+          "oferta": "Pacote de termos adicionais por procedimento por R$ 19, só quando existirem e tiverem passado pela mesma revisão. Desmarcado por padrão.",
+          "beneficioReal": "Cobre procedimentos que o pacote base não cobre."
+        },
+        "upsell": {
+          "recomendado": "possível, fase 2",
+          "oferta": "Link ou QR de pré-preenchimento pela cliente (relay efêmero cifrado) e pacote estático de POPs, só depois de existir e de parecer sobre o papel de operador de dados.",
+          "porque": "Benefício real, mas depende de infraestrutura e de decisão jurídica. Não anunciar antes de existir."
+        },
+        "downsell": {
+          "recomendado": false,
+          "porque": "Ficha avulsa já existe a R$ 29,90; versão menor desvaloriza o app. Só parcelamento do checkout com valores explícitos, se o Luis ativar."
+        },
+        "crossSell": {
+          "recomendado": true,
+          "oferta": "Módulo prestador (orçamento, recibo, contrato curto e Pix estático, vindo de b05) por R$ 29, para quem já comprou b04.",
+          "beneficioReal": "A profissional também emite recibo e orçamento; o motor de documentos e PDF é compartilhado."
+        },
+        "assinatura": {
+          "recomendado": false,
+          "porque": "Sem custo recorrente real hoje. Se o relay existir, avaliar à parte, com preço e cancelamento claros."
+        }
+      },
+      "paginaDeVendas": [
+        "1. Promessa: ficha e termo assinados na tela e guardados no seu aparelho",
+        "2. Para quem é e para quem não é (não é sistema de clínica nem assessoria jurídica)",
+        "3. O problema: papel, pasta, ficha perdida, termo único para tudo",
+        "4. Como funciona: escolher, cliente preenche e assina, PDF",
+        "5. Demonstração do modo balcão",
+        "6. Lista honesta dos modelos incluídos (só os revisados)",
+        "7. Dados e privacidade: onde ficam, backup cifrado, aviso sobre iPhone",
+        "8. Limites: assinatura simples, não é parecer jurídico, normas variam por município",
+        "9. Comparação honesta (só fatos da Fase C)",
+        "10. Preço, direito de arrependimento de 7 dias, FAQ",
+        "11. CTA final"
+      ],
+      "demonstracao": [
+        "Instalar o PWA e cadastrar profissional fictícia (nome, registro, logotipo).",
+        "Escolher termo de micropigmentação e ativar blocos (uso de imagem, menor de idade).",
+        "Modo balcão: cliente fictícia preenche e assina na tela; mostrar só a tela, sem rosto e sem dado real.",
+        "PDF final com data, hora e hash.",
+        "Busca da ficha pelo nome e exportação do backup cifrado.",
+        "Aviso final: 'Este app não é assessoria jurídica.' Nunca gravar com ficha real."
+      ],
+      "entrega": "Link do app e chave de licença no e-mail do checkout. Primeiro uso guiado: instalar, cadastrar a profissional, backup de teste. Página com modelos incluídos e data da última revisão (só se existir). Sem dado de cliente no servidor no modo local.",
+      "recuperacaoDeCarrinho": "PLANO apenas, sem envio, depende de aprovação do Luis e de opt-in. 3 e-mails: link e demonstração; respostas sobre assinatura e dados com os limites ditos; último lembrete com arrependimento de 7 dias. Sem urgência falsa nem desconto inventado.",
+      "atendimento": "Base: instalar, backup, restaurar, ativar blocos, menor de idade. Perguntas jurídicas ou sanitárias: o suporte não dá parecer, indica advogado ou vigilância sanitária local. Registrar dúvidas recorrentes para atualizar modelos. Reembolso em 7 dias. Só prometer prazo de resposta que dê para cumprir (concorrente com queixa de suporte na Fase C).",
+      "estrategiaOrganica": [
+        "SEO educativo: o que uma ficha de anamnese de estética deve conter, com aviso de que não é aconselhamento jurídico e revisão do advogado contratado.",
+        "Tutoriais de tela: organizar fichas sem papel.",
+        "Comunidades de profissionais: só contribuir e só falar do produto com aprovação do Luis; sem spam.",
+        "Parceria com professoras e cursos (a Meta Ad Library mostra cursos usando ficha de anamnese como bônus, HIPÓTESE de espaço para parceria) e afiliados com aviso claro."
+      ],
+      "marketingSemRosto": {
+        "formatos": [
+          "demonstrações gravadas da tela do modo balcão",
+          "tutoriais passo a passo",
+          "carrosséis educativos",
+          "vídeos narrados com voz de IA identificada",
+          "estáticos (checklists)",
+          "SEO",
+          "afiliados e parcerias com cursos",
+          "conteúdo educativo"
+        ],
+        "naoRecomendado": "Anúncio de resposta direta no início (palavra disputada, ticket baixo, aquisição 5/10); só depois de medir o orgânico e com verba aprovada. Avatar de IA como 'esteticista' também não: pode induzir a erro em área regulada."
+      },
+      "exemplosDeCriativo": [
+        {
+          "id": "b04-c1",
+          "formato": "Vídeo curto, gravação de tela, legendas e voz de IA identificada",
+          "descricao": "Modo balcão do início ao fim com dados fictícios: escolher termo, cliente assina, PDF sai, tela de backup.",
+          "texto": "Gancho: 'Cliente assinou a ficha no papel. Onde ela está hoje?' Legenda: 'Aqui a cliente assina no seu celular. O PDF sai com data, hora e assinatura. Os dados ficam no seu aparelho: faça o backup. Este app não é assessoria jurídica e não garante validade em disputa.' CTA: demonstração completa no link."
+        },
+        {
+          "id": "b04-c2",
+          "formato": "Carrossel educativo de 6 lâminas",
+          "descricao": "Checklist 'o que perguntar numa anamnese de sobrancelha', sem prometer conformidade.",
+          "texto": "L1 '5 perguntas que sua ficha de sobrancelha precisa fazer.' L2 'Alergias a pigmento ou látex.' L3 'Gestação ou amamentação.' L4 'Medicação e condições de pele.' L5 'Autorização de uso de imagem, separada da ficha.' L6 'Lista de apoio; não substitui orientação de profissional de saúde nem de advogado. Modelo editável no app.'"
+        }
+      ],
+      "riscosDeCopy": [
+        "Proibido: validade jurídica garantida, LGPD compliant, aprovado pela vigilância sanitária.",
+        "A alegação '+27 mil documentos' do Gera Contratos é do site; não citar como fato.",
+        "O preço de R$ 35 do Kit Essencial foi lido por posição na listagem; não citar em comparação pública sem conferir.",
+        "Não publicar antes da revisão jurídica (risco crítico na auditoria)."
+      ],
+      "hipoteses": [
+        "Profissional paga por privacidade local e assinatura na tela, não só por ficha barata.",
+        "R$ 79 único é aceito frente a kit de R$ 35 e app de R$ 249,90 por ano.",
+        "Termo por procedimento é o argumento mais forte (kits já os têm por menos de R$ 40, então talvez não seja)."
+      ],
+      "testeAB": {
+        "hipotese": "Abrir a página com 'assinada no celular' em vez de 'termo por procedimento' aumenta o clique porque assinatura digital é o que kits estáticos não entregam.",
+        "variavel": "headline",
+        "metrica": "clique no CTA sobre visitas",
+        "amostraMinima": "a definir com tráfego real; com volume baixo, teste qualitativo em comunidade (com aprovação)."
+      },
+      "correcoesAuditoria": "Preço-hipótese único de R$ 79 também no plano de tráfego (A05, 2026-12-13)."
+    },
+    {
+      "id": "b05",
+      "name": "Kit do prestador autônomo (orçamento, recibo, contrato e Pix)",
+      "status": "Recomendação honesta: NÃO lançar como produto isolado. Recibo avulso é grátis (InfinitePay, Planilha de Fluxo, alegação dos sites), há 9 kits na Hotmart e 20 apps na App Store BR, a evidência de pagamento único é pequena (FreelaDoc 19 avaliações, Chargd 24 compras) e o ticket de R$ 25 a R$ 70 mal paga a aquisição. Concordo com o pesquisador: módulo e upgrade de b04.",
+      "posicionamento": {
+        "propostaDeValor": "Como módulo de b04: para a profissional que já usa o app para fichas, orçamento, recibo, contrato curto de serviço e cobrança por Pix copia e cola no mesmo lugar, sem outro app e sem mensalidade. Isolado (só se o Luis quiser testar): para autônomo ou MEI que cobra por Pix, os mesmos documentos em pagamento único.",
+        "paraQuem": "Módulo: compradores de b04. Isolado: autônomo ou MEI solo com celular e WhatsApp (HIPÓTESE).",
+        "contraQue": "Apps por assinatura (Criador de Recibo e Orçamento R$ 19,90 a R$ 24,90 por mês; Meu Ajudante PRO R$ 34,90 por mês), cobrança por documento (Gera Contratos R$ 29,90 o recibo) e geradores grátis só de recibo."
+      },
+      "headlines": [
+        "Orçamento, recibo e cobrança por Pix no mesmo app em que você já guarda suas fichas.",
+        "Do orçamento ao recibo, sem mensalidade e sem refazer o documento no Word.",
+        "Cobre com QR e copia e cola de Pix e emita o recibo com o valor por extenso."
+      ],
+      "ganchos": [
+        "Fechou o serviço no WhatsApp e agora precisa de orçamento, recibo e cobrança. Faça os três em um minuto.",
+        "Recibo é grátis na internet. O que não é grátis é refazer tudo toda semana.",
+        "Pix estático gerado no seu celular, sem plataforma no meio e sem tocar no dinheiro."
+      ],
+      "objecoes": [
+        {
+          "objecao": "Recibo eu faço de graça.",
+          "resposta": "Faz, e deve continuar se só precisa disso. O valor do módulo é ter orçamento, recibo, contrato curto e cobrança com histórico e dados já preenchidos."
+        },
+        {
+          "objecao": "Isso é nota fiscal?",
+          "resposta": "Não. Recibo e fatura não são NFS-e. O app não calcula imposto nem emite nota; quem contrata pessoa jurídica pode exigir RPA e retenções (risco em b05)."
+        },
+        {
+          "objecao": "O contrato vale?",
+          "resposta": "É modelo curto por ofício e não substitui advogado. Assinatura do contrato está fora do MVP. Aviso na tela e na página."
+        },
+        {
+          "objecao": "O Pix confirma sozinho?",
+          "resposta": "Não. É Pix estático com QR e copia e cola; confirmação manual ('marcar como pago'). Integração com PSP seria movimentação de dinheiro e exigiria conta e aprovação do Luis; fora do MVP."
+        },
+        {
+          "objecao": "Já existem 20 apps assim.",
+          "resposta": "Por isso não vender como produto isolado. Como módulo, evita abrir outro app. Sem alegar superioridade."
+        }
+      ],
+      "funil": {
+        "produtoPrincipal": {
+          "descricao": "Não existe como produto principal. Se o Luis decidir testar isolado: R$ 39 único (HIPÓTESE; referências: Gera Contratos R$ 29,90 recibo e R$ 39,90 a R$ 69,90 contrato, não confirmado no checkout; FreelaDoc R$ 25,90; apps R$ 19,90 a R$ 34,90 por mês).",
+          "precoSugerido": "Módulo de b04: R$ 29 único. Isolado: R$ 39 só como teste (recomendação continua sendo não lançar)."
+        },
+        "orderBump": {
+          "recomendado": true,
+          "oferta": "No checkout de b04: módulo prestador (orçamento, recibo, contrato curto e Pix estático) por R$ 29, cerca de 37% de R$ 79, desmarcado por padrão. Só quando o módulo existir.",
+          "beneficioReal": "Mesmo motor de documentos e mesmo cadastro da profissional; benefício real com custo de entrega baixo."
+        },
+        "upsell": {
+          "recomendado": false,
+          "porque": "Sem versão maior real. Modelos por ofício só com conteúdo próprio e demanda confirmada; hoje não há evidência de disposição a pagar mais de R$ 70."
+        },
+        "downsell": {
+          "recomendado": false,
+          "porque": "Preço já baixo; só parcelamento do checkout com valores explícitos, se ativado."
+        },
+        "crossSell": {
+          "recomendado": true,
+          "oferta": "Depois da compra de b04, o módulo na página de acesso e no e-mail pós-venda (só para quem comprou).",
+          "beneficioReal": "A profissional de beleza também emite recibo e orçamento de pacote."
+        },
+        "assinatura": {
+          "recomendado": false,
+          "porque": "Contradiz o pagamento único e não há custo recorrente."
+        }
+      },
+      "paginaDeVendas": [
+        "Como módulo: seção dentro da página de b04, não página própria.",
+        "1. O que o módulo adiciona",
+        "2. O que não faz: nota fiscal, imposto, confirmação de Pix, validade jurídica do contrato",
+        "3. Demonstração de 60 s",
+        "4. Preço e opção no checkout",
+        "5. FAQ curto",
+        "(Teste isolado, se aprovado: página enxuta com as mesmas seções e aviso de que o recibo avulso é grátis em outros sites.)"
+      ],
+      "demonstracao": [
+        "Orçamento fictício com 3 itens e validade, PDF e envio por WhatsApp.",
+        "Recibo com valor por extenso a partir do orçamento.",
+        "Fatura com QR e copia e cola de Pix estático (chave fictícia).",
+        "Botão 'marcar como pago' e histórico com busca.",
+        "Aviso: não emite nota fiscal nem calcula imposto."
+      ],
+      "entrega": "Como módulo: ativado no mesmo app e na mesma licença de b04, dependente de b04 estar construído e revisado. Isolado: link do PWA e chave no e-mail do checkout.",
+      "recuperacaoDeCarrinho": "PLANO apenas, sem envio, depende de aprovação do Luis e de opt-in. Como order bump, não há carrinho próprio: vale a recuperação de b04. Isolado: 2 e-mails (demonstração; último lembrete com arrependimento de 7 dias), sem urgência falsa.",
+      "atendimento": "Base de b04 mais Pix (QR não lê, chave errada), recibo (valor por extenso) e limites fiscais. Imposto ou nota fiscal: indicar contador. Reembolso em 7 dias.",
+      "estrategiaOrganica": [
+        "Como módulo, sem esforço próprio: conteúdo de b04 e e-mail pós-venda bastam.",
+        "Se testado isolado: SEO fraco (recibo e orçamento dominados por geradores grátis e apps); só cauda longa por ofício (HIPÓTESE, sem evidência de demanda)."
+      ],
+      "marketingSemRosto": {
+        "formatos": [
+          "demonstrações gravadas",
+          "tutoriais curtos",
+          "estáticos explicando orçamento, recibo e nota fiscal",
+          "SEO de cauda longa",
+          "e-mail pós-venda de b04 (com opt-in)"
+        ],
+        "naoRecomendado": "Anúncio de resposta direta para o módulo isolado: ticket baixo e mercado saturado (aquisição 4/10)."
+      },
+      "exemplosDeCriativo": [
+        {
+          "id": "b05-c1",
+          "formato": "Tutorial curto em vídeo, gravação de tela e voz de IA identificada, para quem já usa b04",
+          "descricao": "Do orçamento ao recibo em um fluxo, com dados e Pix fictícios.",
+          "texto": "Gancho: 'Fechou o serviço? Em 3 toques o orçamento vira recibo.' Narração: 'Crie o orçamento, a cliente aceita no WhatsApp e você gera o recibo com o valor por extenso. A cobrança sai com QR e copia e cola de Pix. O app não emite nota fiscal e não confirma o pagamento sozinho. Exemplo com dados fictícios.' CTA: módulo disponível dentro do app."
+        },
+        {
+          "id": "b05-c2",
+          "formato": "Estático educativo, 3 colunas",
+          "descricao": "Diferença entre orçamento, recibo e nota fiscal, sem marca de concorrente.",
+          "texto": "'Orçamento: proposta antes do serviço. Recibo: prova de que você recebeu. Nota fiscal: documento fiscal emitido conforme sua situação (MEI, empresa). Recibo não substitui nota fiscal. Confirme com seu contador.' Rodapé: 'No app: orçamento, recibo e Pix. Não emite nota fiscal.'"
+        }
+      ],
+      "riscosDeCopy": [
+        "Preços do Gera Contratos para contrato e orçamento vêm de trecho de busca; não citar em anúncio.",
+        "Não dizer 'único app com Pix': só se observou que nenhum concorrente BR de pagamento único tinha, sem varredura completa.",
+        "Não vender contrato como segurança jurídica."
+      ],
+      "hipoteses": [
+        "O módulo aumenta o ticket médio de b04 sem derrubar a conversão do principal.",
+        "A profissional de beleza emite recibo e orçamento com frequência que justifique R$ 29."
+      ],
+      "testeAB": {
+        "hipotese": "Oferecer o módulo como order bump desmarcado (R$ 29) no checkout, em vez de e-mail pós-venda, aumenta a adesão porque a decisão ocorre no momento de maior intenção.",
+        "variavel": "local da oferta (checkout contra e-mail pós-venda)",
+        "metrica": "taxa de adesão ao módulo sobre compradores de b04",
+        "amostraMinima": "só depois de volume real de b04; sem vendas, não testar."
+      }
+    }
+  ],
+  "observacoesGerais": {
+    "conformidade": "Sem depoimento, número de cliente, resultado financeiro ou escassez. Preços e queixas de concorrentes vêm das fontes da Fase C (capturadas em 2026-12-13). Os números dos criativos (R$ 60, 23%, brigadeiro) são fictícios e devem ser rotulados como exemplo.",
+    "arrependimento": "Usar só 'direito de arrependimento de 7 dias' (lei). Qualquer garantia maior é decisão do Luis e deve ser igual no checkout.",
+    "sensivel": "Publicar, enviar e-mail, contratar revisão jurídica, abrir conta de checkout e gastar com anúncio dependem do Luis. Nada foi publicado, enviado nem gravado."
+  }
+}

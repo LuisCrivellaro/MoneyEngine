@@ -13,6 +13,8 @@ import {
   TASK_STATUSES,
   TaskQueue,
 } from '../../core/src/index.ts';
+import { buildStatic } from '../../factory/src/build-static.ts';
+import type { PwaConfig } from '../../factory/src/pwa.ts';
 import { CURRENCIES, formatMoney, LedgerStore, roas, summarize } from '../../finance/src/index.ts';
 import { INTEGRATIONS, OpenBotExecutor } from '../../integrations/src/index.ts';
 import { NOTE_TYPE_NAMES, type NoteType, Vault, type VaultActor } from '../../memory/src/index.ts';
@@ -186,6 +188,7 @@ const HELP = `MoneyEngine ${VERSION} — Discover. Build. Sell. Scale.
   me openbot status | setup | install [--apply]
   me workflows list | plan <id> --param chave=valor ... [--product P] [--by orchestrator]
   me products new <slug> --name "Nome"
+  me products build <slug> [--version V]       Build estático (PWA) em products/<slug>/dist
   me integrations status [--probe]
   me finance summary --from AAAA-MM-DD --to AAAA-MM-DD [--currency BRL]
   me finance policy show
@@ -565,6 +568,26 @@ async function main(argv: string[]): Promise<number> {
     }
 
     case 'products': {
+      if (sub === 'build') {
+        const id = slug(rest[0], 'slug');
+        const dir = path.join(config.rootDir, 'products', id);
+        const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'product.json'), 'utf8')) as {
+          pwa?: PwaConfig;
+        };
+        const r = buildStatic({
+          rootDir: config.rootDir,
+          entry: `products/${id}/src/main.ts`,
+          allowedDirs: [`products/${id}/src`, 'packages/factory/src', 'packages/shared/src'],
+          publicDir: fs.existsSync(path.join(dir, 'public')) ? `products/${id}/public` : undefined,
+          outDir: path.join(dir, 'dist'),
+          version: flag(a, 'version') ?? Date.now().toString(36),
+          pwa: manifest.pwa,
+        });
+        out(
+          `Build em products/${id}/dist: ${r.modules.length} módulos, ${r.files.length} arquivos. Entrada: ${r.entryUrl}`,
+        );
+        return 0;
+      }
       if (sub !== 'new') break;
       const id = slug(rest[0], 'slug');
       if (id.startsWith('_')) throw new ValidationError('slug reservado');

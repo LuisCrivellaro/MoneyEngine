@@ -1,0 +1,201 @@
+{
+  "id": "b06",
+  "name": "Apuração de IR de renda variável (ações, FIIs, day trade) com importação de nota de corretagem",
+  "description": "Web app local no navegador que importa notas de corretagem em PDF (padrão SINACOR) e/ou a planilha de negociações da B3, calcula preço médio, lucro, prejuízo acumulado e IRRF por categoria, mostra o valor do DARF mensal e gera relatório para a declaração. Foco em quem a ferramenta oficial gratuita ainda não atende (derivativos, histórico retroativo, corretoras sem dados na B3, privacidade offline).",
+  "problem": "Investidor pessoa física precisa apurar IR todo mês (isenção de R$ 20 mil em vendas de ações, 15% swing trade, 20% day trade e FIIs, compensação de prejuízo por categoria) e declarar bens e direitos. Hoje a Receita oferece o ReVar gratuito, mas ele cobre só o mercado à vista e exige gov.br prata/ouro e consentimento na B3. Sobra espaço para quem opera opções e futuros ou precisa de histórico retroativo.",
+  "audience": "Investidores pessoa física da B3: buy and hold com várias corretoras, day traders e traders de derivativos (mini-índice, mini-dólar, opções).",
+  "icp": "Trader ou investidor ativo com operações em opções/futuros ou com notas de várias corretoras, que hoje usa planilha de Excel ou assinatura de R$ 240 a R$ 360 por ano e não confia em cálculo automático sem conferir (HIPÓTESE deduzida dos preços e produtos observados; sem entrevista).",
+  "markets": ["BR"],
+  "evidence": [
+    {
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/tradersplan/W24735944X",
+      "kind": "compra_comprovada",
+      "note": "Planilha de Excel (Guilherme Boari): R$ 147,00 único (3x R$ 49,00), 4,7 com 217 avaliações de compradores (premissa da Fase A: avaliação Hotmart é de comprador), com avaliação datada de 10/11/2026 (venda ativa). Cobre ações, opções, futuros, FIIs e ETFs, importa notas PDF de dezenas de corretoras, 1 ano de atualizações e renovação opcional de R$ 59,90. O texto diz 'atualizada para o IR 2025'. Uma avaliação de 1 estrela (24/05/2025) cita erros na tabela e suporte ruim. '+1.600 usuários no Telegram' é ALEGAÇÃO do vendedor.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.gov.br/pt-br/servicos/apurar-imposto-sobre-renda-variavel",
+      "kind": "demanda_observada",
+      "note": "EVIDÊNCIA CONTRÁRIA. ReVar da Receita Federal é gratuito. Calcula o imposto com dados enviados pela B3, gera o DARF e o resultado pode ser importado na declaração. Exige gov.br prata ou ouro e consentimento na Área do Investidor da B3. A primeira versão cobre só o mercado à vista e exclui ouro e aluguel de ativos.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.b3.com.br/pt_br/noticias/ir-2026-conheca-ferramentas-gratuitas-da-b3-que-ajudam-o-investidor-a-declarar-seus-investimentos.htm",
+      "kind": "demanda_observada",
+      "note": "EVIDÊNCIA CONTRÁRIA. Notícia da B3 de 18/03/2026: o ReVar (ações, ETFs, FIIs, BDRs) fica no e-CAC e tem botão 'Gerar DARF' com código de barras e QR Pix. Há também Relatório Consolidado gratuito na Área do Investidor (PDF ou Excel), que a B3 chama de apenas consultivo.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://makrosystem.com.br/blog/calculadora-revar-simplifica-o-ir-de-mais-de-100-mil-pessoas/",
+      "kind": "demanda_observada",
+      "note": "Segundo a B3 citada pela matéria (maio de 2025, atualizada em 05/11/2025), 114 mil pessoas físicas autorizaram o compartilhamento de dados com o ReVar. Cobre ações, FIIs, ETFs e BDRs. Derivativos (futuros, opções, termo, aluguel) ficam de fora e são 'próxima fase' anunciada, sem data.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://diariodocomercio.com.br/economia/revar-receita-federal-bolsa/",
+      "kind": "demanda_observada",
+      "note": "Matéria de 28/04/2026: o ReVar separa operações comuns e day trade, e por grupo (Geral, FII/Fiagro, Infraestrutura, Isentos). Limitações citadas: sem importação retroativa (dados só a partir do mês seguinte à autorização), custo médio informado à mão, DARF pagos digitados à mão, carteiras não suportadas recebem mensagem de erro. A Receita espera tornar o uso obrigatório quando cobrir todas as operações (risco de mudança de regra).",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://apps.apple.com/BR/app/id1480394500",
+      "kind": "intencao_de_compra",
+      "note": "Grana (IR da bolsa): 4,7 com cerca de 2,1 mil avaliações. Planos pagos públicos: Grana IR Anual R$ 239,90, Grana IR Mensal R$ 29,90, Mais Grana Anual R$ 359,00 (com otimizador). Importa da B3 e calcula ações, FIIs, ETFs, BDRs, opções e futuros, com DARF e arquivo para o programa da Receita. Teste grátis de 7 dias. Prova que há quem pague por cima do ReVar grátis.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://investidor10.com.br/assine-agora-dez-26-v2/",
+      "kind": "intencao_de_compra",
+      "note": "Investidor10 PRO (página de assinatura de dezembro de 2026): anual R$ 238,80 (12x R$ 19,90, promoção de Natal, 'de R$ 598,80'). Inclui IR de ações, FIIs, BDRs, ETFs, stocks/REITs e cripto, emissão de DARF e arquivo para importar no programa da Receita, dentro de um pacote com cursos e carteira.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://borainvestir.b3.com.br/noticias/imposto-de-renda/imposto-de-renda-2026-8-aplicativos-que-podem-salvar-sua-declaracao-na-reta-final/",
+      "kind": "intencao_de_compra",
+      "note": "Matéria do portal da B3 (IR 2026) lista concorrentes pagos: My Capital a partir de R$ 20,02/mês, Grana R$ 359/ano, Kinvo R$ 179,90/ano e IRPF Bolsa R$ 34,99/mês (lê notas de corretagem em PDF; erros exigem ajuste manual). Preços lidos na matéria, não nas páginas dos vendedores. Conclui que nenhuma ferramenta dispensa a conferência manual.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://apps.apple.com/BR/app/id1327335329",
+      "kind": "demanda_observada",
+      "note": "Kinvo: 4,5 com cerca de 19 mil avaliações. Oferece 'Resumo de Posições pra IR' no Kinvo Web. Avaliações visíveis (2021 e 2022) citam importação da B3/CEI com ordens duplicadas e sync removido. A página não mostra preços das assinaturas.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://hotmart.com/pt-br/marketplace/produtos?q=planilha+imposto+de+renda+a%C3%A7%C3%B5es+darf",
+      "kind": "demanda_observada",
+      "note": "Busca na Hotmart: a planilha acima (R$ 147,00, 217 avaliações) é o único produto de apuração com nota alta. Os demais resultados são planilhas de análise de ações e cursos. O curso 'Imposto de Renda para Investidores' custa R$ 99,99 (4,9 com 42 avaliações), mas é aula, não ferramenta.",
+      "capturedAt": "2026-12-13"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "ReVar (Receita Federal + B3)",
+      "url": "https://www.gov.br/pt-br/servicos/apurar-imposto-sobre-renda-variavel",
+      "price": 0,
+      "currency": "BRL",
+      "period": "gratuito para o cidadão",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Só mercado à vista (sem opções, futuros, termo e aluguel). Sem importação retroativa. Custo médio e DARF pagos informados à mão. Exige gov.br prata/ouro e consentimento na B3. Não aceita nota de corretagem em PDF."
+    },
+    {
+      "name": "Planilha Renda Variável e Calculadora IR (Guilherme Boari, Hotmart)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/tradersplan/W24735944X",
+      "price": 147,
+      "currency": "BRL",
+      "period": "único (licença vitalícia, 1 ano de atualizações; renovação opcional R$ 59,90)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Exige Excel para Windows (Mac só via Parallels). Avaliação de 1 estrela cita erros e suporte ruim. O texto diz 'atualizada para o IR 2025' (atualização para 2026 não confirmada)."
+    },
+    {
+      "name": "Grana (IR da bolsa automático)",
+      "url": "https://apps.apple.com/BR/app/id1480394500",
+      "price": 239.9,
+      "currency": "BRL",
+      "period": "anual (plano Grana IR Anual; mensal R$ 29,90; Mais Grana anual R$ 359,00)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Depende da importação da B3 (a página oficial diz que não precisa enviar notas). Única avaliação negativa visível é de 2021 e cita compartilhamento de dados com parceiros. Preço de mercado já na faixa de R$ 240 por ano."
+    },
+    {
+      "name": "Investidor10 PRO (ferramenta de IR dentro do pacote)",
+      "url": "https://investidor10.com.br/assine-agora-dez-26-v2/",
+      "price": 238.8,
+      "currency": "BRL",
+      "period": "anual (promoção de Natal; 12x R$ 19,90)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "O IR é um item de um pacote de carteira e cursos. O artigo do próprio site não cita notas de corretagem e depende da importação da B3."
+    },
+    {
+      "name": "Kinvo",
+      "url": "https://apps.apple.com/BR/app/id1327335329",
+      "price": null,
+      "currency": "BRL",
+      "period": "não visível na página (a matéria da B3 cita R$ 179,90 por ano)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Avaliações citam importação duplicada e sync removido. A matéria da B3 diz que a integração 'nem sempre é perfeita'."
+    },
+    {
+      "name": "IRPF Bolsa",
+      "url": "https://borainvestir.b3.com.br/noticias/imposto-de-renda/imposto-de-renda-2026-8-aplicativos-que-podem-salvar-sua-declaracao-na-reta-final/",
+      "price": 34.99,
+      "currency": "BRL",
+      "period": "mensal (lido na matéria da B3, não na página do app)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Lê notas em PDF, mas erros de importação exigem ajuste manual (segundo a matéria)."
+    },
+    {
+      "name": "My Capital",
+      "url": "https://borainvestir.b3.com.br/noticias/imposto-de-renda/imposto-de-renda-2026-8-aplicativos-que-podem-salvar-sua-declaracao-na-reta-final/",
+      "price": 20.02,
+      "currency": "BRL",
+      "period": "mensal, a partir de (varia com o número de operações; lido na matéria)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Página oficial não verificada (404 no endereço testado)."
+    }
+  ],
+  "differentiators": [
+    "HIPÓTESE: cobrir derivativos (opções e futuros) e histórico retroativo, que o ReVar não cobre hoje. Fraca: Grana e a planilha da Hotmart já cobrem derivativos.",
+    "HIPÓTESE: 100% local no navegador, sem login de corretora e sem compartilhar dado com terceiro. A planilha da Hotmart já se vende como 100% offline.",
+    "HIPÓTESE: importação de notas em PDF e conciliação com a posição da B3, apontando divergência (o ReVar tem limites de carteira e custo médio).",
+    "Relatório de bens e direitos e de renda variável pronto para a declaração, com trilha de cálculo por operação para o usuário conferir."
+  ],
+  "mvpFeatures": [
+    "Importação de notas SINACOR em PDF e da planilha de negociações da B3",
+    "Preço médio por ativo e resultado por venda, separando swing trade, day trade e FIIs",
+    "Isenção de R$ 20 mil em ações, alíquotas, IRRF e compensação de prejuízo por categoria, com vigência e fonte",
+    "Valor do DARF mensal, código e vencimento (sem emitir o DARF)",
+    "Relatório anual para a declaração com trilha de cálculo",
+    "Aviso explícito de que é apoio de cálculo e de que o usuário deve conferir"
+  ],
+  "externalDependencies": [
+    "Revisão contábil dos casos de teste (serviço externo pago, só com aprovação do Luis)",
+    "Notas de corretagem reais de exemplo, anonimizadas e com consentimento",
+    "Checkout (Hotmart): conta nova só com aprovação",
+    "Hospedagem estática gratuita (conta pendente)",
+    "Mudança de regra: expansão do ReVar para derivativos ou uso obrigatório"
+  ],
+  "risks": [
+    "Produto principal competindo com ferramenta oficial gratuita e em expansão: o ReVar já tem 114 mil usuários autorizados (B3, 2025) e a Receita espera torná-lo obrigatório quando cobrir tudo.",
+    "Responsabilidade por erro de cálculo tributário: o usuário pode pagar a menos e sofrer multa. Mitigar com casos de teste revisados por contador, aviso claro e sem prometer 'sem erro'. Avaliação de 1 estrela na planilha concorrente já reclama de erros de tabela.",
+    "Layouts de nota variam por corretora (a planilha concorrente lista três modelos de PDF). Eventos corporativos e custos rateados são fonte de erro.",
+    "Sazonalidade: a procura se concentra entre março e maio, mas o DARF é mensal, então a recorrência existe.",
+    "Mudança de lei: a MP 1303 (17,5% unificado) teria perdido a validade em 10/2025 e a Lei 15.270/2025 trata de dividendos e imposto mínimo, mas essas duas informações vieram só de resultados de busca, sem abrir a fonte oficial. Não confirmado.",
+    "Ações sensíveis, todas dependem de aprovação do Luis: revisão contábil paga, conta de checkout, teste de página de espera, contato em comunidade e anúncio."
+  ],
+  "internationalization": "Baixa. A regra de IR sobre bolsa, o DARF, a B3 e o formato SINACOR são específicos do Brasil. Só a base técnica (parser de PDF, tabela de regras com vigência) é reutilizável, e outros países pedem regra fiscal e formato de corretora novos. Nota 1 de 5.",
+  "scoreParts": {
+    "demanda": 12,
+    "margem": 12,
+    "desenvolvimento": 4,
+    "primeiraVenda": 5,
+    "aquisicao": 5,
+    "investimento": 7,
+    "diferenciacao": 2,
+    "automacao": 3,
+    "escalabilidade": 3,
+    "internacional": 1
+  },
+  "justifications": {
+    "demanda": "12/20. Compra comprovada de planilha (217 avaliações) e planos pagos públicos (Grana com cerca de 2,1 mil avaliações), mas o ReVar gratuito cobre ações, FIIs e day trade à vista e tem 114 mil usuários. A demanda paga restante é de derivativos e histórico, sem medição.",
+    "margem": "12/20. Custo marginal quase zero e preço de mercado de R$ 147 a R$ 240. Pesam a taxa Hotmart (9,9% + R$ 2,49) e o suporte de casos fiscais específicos, que come margem.",
+    "desenvolvimento": "4/10. Estimativa técnica de 18 dias, complexidade alta (parser SINACOR, eventos corporativos, regras por categoria).",
+    "primeiraVenda": "5/10. Há público que paga, mas a venda depende de confiança em cálculo fiscal e de checkout e teste ainda sem aprovação. Concorrentes têm prova social grande.",
+    "aquisicao": "5/10. A palavra-chave 'imposto de renda ações' é disputada por corretoras, B3 e apps. Canal orgânico e Hotmart são possíveis, com pico sazonal de março a maio, nada testado.",
+    "investimento": "7/10. Infraestrutura gratuita. O custo inevitável é a revisão contábil dos casos de teste (valor não cotado) e a obtenção de notas reais.",
+    "diferenciacao": "2/5. Derivativos e offline já são cobertos por Grana e pela planilha. Resta retroativo e privacidade, ambos copiáveis e sem prova de que paguem.",
+    "automacao": "3/5. Uso e entrega digitais, mas tabela fiscal, layouts de corretora e suporte a casos específicos exigem trabalho contínuo.",
+    "escalabilidade": "3/5. Novos ativos e anos são acréscimos, cada um com revisão fiscal.",
+    "internacional": "1/5. Regra e formato exclusivos do Brasil."
+  },
+  "score": 54,
+  "confidence": "media",
+  "recommendation": "investigar",
+  "openQuestions": [
+    "Quantos usuários de derivativos (opções e futuros) ou com histórico retroativo ficam sem ReVar e pagariam por uma ferramenta? Teste barato: página de espera ou conversa em comunidade (exigem aprovação do Luis).",
+    "A Receita ou a B3 vai incluir derivativos no ReVar e torná-lo obrigatório? Não achei data nas fontes lidas.",
+    "Preços não verificados nas páginas dos vendedores: Bastter (site bloqueou com Cloudflare, não contornei), Gorila, Tributei, Velotax/Velotrade, IR Trade, planos da My Capital e do Kinvo e as calculadoras gratuitas das corretoras (Itaú, Santander e Ágora bloquearam a leitura).",
+    "A MP 1303 realmente perdeu a validade e a Lei 15.270/2025 não altera ações e FIIs? Só vi resultados de busca, sem fonte oficial aberta.",
+    "A planilha concorrente foi atualizada para 2026 e continua vendendo? Vi avaliação de 10/11/2026, mas o texto diz 'IR 2025'.",
+    "Qual o custo e prazo de uma revisão contábil dos casos de teste, e quanta nota real anonimizada dá para obter?"
+  ]
+}

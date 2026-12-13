@@ -1,0 +1,251 @@
+{
+  "id": "b01",
+  "name": "Precificação e ficha técnica para confeitaria e food (calculadora web + taxas de iFood/cartão)",
+  "description": "PWA local-first em português: cadastro de insumos com conversão de unidades, ficha técnica com rendimento e perda, custos fixos e mão de obra, e preço por canal (balcão, WhatsApp, iFood, cartão e Pix) com taxas editáveis, datadas e com fonte. Gera PDF de orçamento ou cardápio com a marca da cliente e backup por arquivo.",
+  "problem": "Confeiteiras e pequenos food sellers precificam no chute e vendem no vermelho. Planilhas Excel são trabalhosas e têm suporte fraco. Apps pagos têm reclamação de falha ao salvar (Lucro na Confeitaria). Muita gente soma a taxa do iFood ao preço em vez de dividir por (1 - taxas), o que dá preço errado (a própria calculadora oficial do iFood avisa isso).",
+  "audience": "Confeiteiras, doceiras, marmitarias e pequenos delivery no Brasil, em geral MEI ou informais, que vendem por WhatsApp e iFood.",
+  "icp": "Confeiteira autônoma com 1 pessoa, que vende por encomenda e WhatsApp e às vezes iFood, hoje usa caderno, Excel ou app grátis. Aceita pagamento único de cerca de R$ 30 a R$ 100 ou assinatura de R$ 15 a R$ 40 por mês. Deduzido dos preços observados, sem entrevista (HIPÓTESE).",
+  "markets": ["BR", "ES/LatAm (hipótese, baixa prioridade)"],
+  "evidence": [
+    {
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-precofacil-4-0-para-confeiteiras/D34442437V",
+      "kind": "compra_comprovada",
+      "note": "FATO: Planilha PreçoFácil 4.5 custa R$ 97 único e tem nota 3,9 com 146 avaliações. O FAQ oficial da Hotmart diz que as avaliações são de pessoas que compraram. Há reclamação visível de 1 estrela por falta de suporte (16/10/2024). O número de vendas não aparece. A avaliação mais recente visível é de 15/01/2025 e a versão 5.0 (R$ 97, 12x de R$ 10,03) não mostra avaliações: o sinal prova que houve compra, não que haja compra recente. [Correção da auditoria A02, 2026-12-13]",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://apps.apple.com/br/app/apre%C3%A7o/id1511299559",
+      "kind": "intencao_de_compra",
+      "note": "FATO: Apreço, nota 3,9 com 144 avaliações, Pro a R$ 39,90 por mês ou R$ 299,90 por ano. A página lida não cita iFood nem ficha técnica. Planos pagos públicos, sem volume de compra. As queixas visíveis do Apreço são de 2021 e tratam de assinatura, não de perda de dados. [Correção da auditoria A03, 2026-12-13]",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://apps.apple.com/br/app/lucro-na-confeitaria/id1571185374",
+      "kind": "demanda_observada",
+      "note": "FATO: Lucro na Confeitaria, nota 3,9 com 57 avaliações, Premium R$ 20,90 por mês e R$ 199,90 por ano, com versão grátis (6 receitas e 2 produtos). Avaliações visíveis citam app que fecha ao gerar pedido e receitas que não salvam. É dor real em amostra pequena. A queixa de o app fechar e não salvar é de 24/11/2024; depois saiu a versão 3.3.3 \"Correção ao salvar o pedido\" e o plano grátis já salva na nuvem. Não é dor atual comprovada. [Correção da auditoria A03, 2026-12-13]",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=precifica%C3%A7%C3%A3o%20confeitaria&search_type=keyword_unordered",
+      "kind": "demanda_observada",
+      "note": "FATO: cerca de 580 anúncios ativos, a maioria de cursos de confeitaria. Anunciantes de ferramenta nas amostras: Ficha Técnica PRO (vários criativos desde 03/12/2026), Viniexcel (desde 17/11/2026), App Dora (desde 16/10/2026), LaLu Bolos com app (desde 30/09/2026) e um perfil que promove Takeat e FoodWise (desde 04/02/2026). Sinal de concorrência nova e de aquisição paga, não de lucro dos anunciantes.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://blog-parceiros.ifood.com.br/calculadora-de-precificacao/",
+      "kind": "interesse_presumido",
+      "note": "EVIDÊNCIA CONTRÁRIA: o blog oficial do iFood Parceiros oferece calculadora de precificação gratuita (fórmula (preço da loja + entrega + campanha + cupom) ÷ (1 − taxas totais)). Ela cobre só o canal iFood e o preço, sem ficha técnica nem custo de insumo.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.serasa.com.br/renda-extra/abrir-loja-no-ifood/",
+      "kind": "interesse_presumido",
+      "note": "FATO (fonte secundária): comissão de 12% no Plano Básico e 23% no Plano Entrega, mais 3,2% de pagamento online e mensalidade só acima de R$ 1.800 por mês. O Bling (https://blog.bling.com.br/como-precificar-no-ifood/, fev/2026) cita 3,5% e tem totais internamente inconsistentes. Taxas divergem, então precisam ser editáveis, datadas e com fonte.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://play.google.com/store/search?q=precifica%C3%A7%C3%A3o%20confeitaria&c=apps&hl=pt_BR&gl=BR",
+      "kind": "interesse_presumido",
+      "note": "EVIDÊNCIA CONTRÁRIA (saturação): 17 apps de precificação de confeitaria na busca, com notas de 3,4 a 4,9. Não aparecem downloads nem número de avaliações.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://hackceleration.com/pt/labs/melhor/sistema-para-confeitaria",
+      "kind": "interesse_presumido",
+      "note": "Comparativo de 2026, fonte secundária e de afiliado. Gestly (sistema de confeitaria): Smart R$ 19,90, Plus R$ 29,90, Pro R$ 39,90 por mês, e o Pro é preço promocional segundo a página. Saipos a partir de R$ 240,79 por mês. Confirma sistemas mais completos em faixa de preço próxima.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://apps.apple.com/us/app/id6770001554",
+      "kind": "interesse_presumido",
+      "note": "EVIDÊNCIA CONTRÁRIA no mercado em inglês: BakeCost, app de custo de receita para padeiros, é grátis (3 receitas) e o Pro é compra única. O preço do Pro não foi lido.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://blog-parceiros.ifood.com.br/planilhas",
+      "kind": "interesse_presumido",
+      "note": "CONTRAEVIDÊNCIA (FATO): o iFood oferece 17 planilhas grátis, entre elas \"Planilha de precificação\" (insumos, custos operacionais, margem e taxa do iFood) e \"Ficha técnica gerencial\", com cadastro de nome e e-mail. Cobre boa parte do núcleo da b01 para quem vende no iFood. [Correção da auditoria A01, 2026-12-13]",
+      "capturedAt": "2026-12-13"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Planilha PreçoFácil 4.5 / 5.0 (Hotmart, João Victor)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-de-precificacao-precofacil-5-0/Y95658782A",
+      "price": 97,
+      "currency": "BRL",
+      "period": "único (12x de R$ 10,03)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Excel; avaliação de 1 estrela cita falta de suporte; a mesma pessoa vende outras planilhas. Dados do cliente ficam no arquivo."
+    },
+    {
+      "name": "CalcFood Pro (Hotmart, Fabio Costa)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/calcfood-pro/R105831652M",
+      "price": 99.99,
+      "currency": "BRL",
+      "period": "mensal",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Foca em delivery e iFood (taxa, entrega, embalagem, margem). Sem avaliações visíveis. Preço alto frente aos apps de confeitaria; ponto fraco real não observado."
+    },
+    {
+      "name": "Planilha de Precificação Personalizada e Completa (Hotmart)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-de-precificacao-personalizada-e-completa-confeitaria/Q102100630B",
+      "price": 8.99,
+      "currency": "BRL",
+      "period": "único",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Planilha, preço de isca. Mostra que o piso de mercado para planilha é menor que R$ 10."
+    },
+    {
+      "name": "Planilha de Precificação para Delivery e iFood (Hotmart, Confeitaria no iFood)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/hagsxd-planilha-de-precificacao-completa-n0g76/J98418853U",
+      "price": 29.9,
+      "currency": "BRL",
+      "period": "único",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Nota 5,0 com só 2 avaliações. Planilha; taxas do iFood fixas no arquivo (20% e 30% segundo o resultado de busca, não conferido na página)."
+    },
+    {
+      "name": "Apreço Pro",
+      "url": "https://apps.apple.com/br/app/apre%C3%A7o/id1511299559",
+      "price": 39.9,
+      "currency": "BRL",
+      "period": "mensal (anual R$ 299,90)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Nota 3,9. Página lida não cita iFood nem ficha técnica. Dados na nuvem, o que dá mais dependência de conta."
+    },
+    {
+      "name": "Lucro na Confeitaria",
+      "url": "https://apps.apple.com/br/app/lucro-na-confeitaria/id1571185374",
+      "price": 20.9,
+      "currency": "BRL",
+      "period": "mensal (anual R$ 199,90; grátis até 6 receitas)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Avaliações visíveis citam fechamento do app e falha ao salvar receita e pedido."
+    },
+    {
+      "name": "Gestão Viver de Confeitaria (AEF Digital)",
+      "url": "https://apps.apple.com/BR/app/id1636351373",
+      "price": 14.9,
+      "currency": "BRL",
+      "period": "mensal (anual R$ 99,90)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Nota 4,3 com 60 avaliações. Pede estoque e vendas (sugestão de avaliador). Notas de versão citam migração para o app Gestly, do mesmo desenvolvedor."
+    },
+    {
+      "name": "Gestly (AEF Digital, plano Smart a Pro)",
+      "url": "https://hackceleration.com/pt/labs/melhor/sistema-para-confeitaria",
+      "price": 19.9,
+      "currency": "BRL",
+      "period": "mensal, plano Smart (Pro R$ 39,90 promocional); preço lido em comparativo de terceiros, não no site do Gestly",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Preço não conferido no site oficial. Teste de 14 dias grátis segundo o comparativo."
+    },
+    {
+      "name": "Calculadora de precificação do iFood Parceiros",
+      "url": "https://blog-parceiros.ifood.com.br/calculadora-de-precificacao/",
+      "price": 0,
+      "currency": "BRL",
+      "period": "grátis",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Só o canal iFood, sem ficha técnica nem insumos, e a própria página diz que não informa as taxas pagas pela loja."
+    },
+    {
+      "name": "BakeCost (Pomeranian Studio, mercado em inglês)",
+      "url": "https://apps.apple.com/us/app/id6770001554",
+      "price": 0,
+      "currency": "USD",
+      "period": "grátis com compras no app; Pro é compra única (valor não lido)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Em inglês, sem iFood. Mostra que o modelo local de pagamento único já existe fora do Brasil."
+    },
+    {
+      "name": "Planilha de precificação grátis do iFood",
+      "url": "https://blog-parceiros.ifood.com.br/materiais-gratuitos/planilha-de-precificacao/",
+      "price": 0,
+      "currency": "BRL",
+      "period": "grátis (pede nome e e-mail)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Foca no canal iFood; a página não cita taxa de cartão nem vários canais. Planilha, não app."
+    },
+    {
+      "name": "Ficha técnica gerencial grátis do iFood",
+      "url": "https://blog-parceiros.ifood.com.br/materiais-gratuitos/ficha-tecnica-gerencial/",
+      "price": 0,
+      "currency": "BRL",
+      "period": "grátis (pede nome e e-mail)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "O detalhe (rendimento, perda) não aparece na página; não verificado."
+    }
+  ],
+  "differentiators": [
+    "HIPÓTESE: PWA local-first com backup exportável, que responde à queixa de perda de dados, sem servidor e sem login. Não achei evidência de que a cliente pague por isso.",
+    "HIPÓTESE: ficha técnica com rendimento e perda ligada a preço por canal (iFood, cartão, Pix) com taxas datadas, editáveis e com fonte. A calculadora do iFood e os apps grátis cobrem partes disso, não o conjunto.",
+    "Pagamento único acessível (a faixa observada para planilhas é de R$ 8,99 a R$ 97) contra assinatura de R$ 14,90 a R$ 99,99 por mês.",
+    "PDF de orçamento ou cardápio com a marca da cliente, que outros apps já fazem."
+  ],
+  "mvpFeatures": [
+    "Cadastro de insumos com unidade, preço da embalagem e conversão de unidades",
+    "Ficha técnica com rendimento, perda e custo por porção",
+    "Custos fixos rateados e mão de obra por hora",
+    "Preço por canal com taxa editável, data e fonte, e fórmula divisória (1 − taxas)",
+    "PDF de orçamento ou cardápio com a marca da cliente",
+    "Backup por arquivo com lembrete"
+  ],
+  "externalDependencies": [
+    "Cloudflare Pages e Worker de licença (conta pendente, aprovação do Luis)",
+    "Checkout Hotmart (taxa 9,9% + R$ 2,49 por venda, segundo docs/etapa06/premissas-financeiras.json)",
+    "Páginas públicas de taxas do iFood e de cartão (dado, não API; as fontes divergem)",
+    "Comportamento de armazenamento do Safari no iOS (precisa instalar o PWA)"
+  ],
+  "risks": [
+    "Saturação: apps grátis ou baratos, calculadora oficial grátis do iFood, planilhas de R$ 8,99 e anunciantes novos. Diferenciação fraca.",
+    "Disposição de pagamento medida só em planilhas (146 compradores de uma planilha a R$ 97). Não há prova de que alguém troque por PWA.",
+    "As taxas do iFood divergem entre fontes (3,2% contra 3,5%, e totais diferentes no Bling). Erro de taxa causa dano e exige revisão periódica.",
+    "Perda de dados no navegador (Safari iOS), que é justamente a dor que o produto promete resolver.",
+    "Preço baixo: com a taxa Hotmart (9,9% + R$ 2,49), uma venda de R$ 97 deixa cerca de R$ 85 antes de imposto (cálculo meu a partir da premissa). A margem unitária é alta, mas o volume precisa ser grande.",
+    "Ações de teste de demanda (página de espera, anúncio, contato em comunidade, conta de checkout) exigem aprovação do Luis.",
+    "O próprio iFood dá planilhas grátis de precificação e de ficha técnica, além da calculadora (auditoria A01).",
+    "Compra comprovada antiga: avaliação mais recente visível de jan/2025 (auditoria A02).",
+    "Dor de perda de dados vem de queixas de 2021 a 2024, uma já corrigida; local-first troca esse risco pelo do Safari iOS (auditoria A03)."
+  ],
+  "internationalization": "Baixa. A parte técnica (estoque de insumos, ficha técnica, PDF, backup) serve em espanhol e inglês. As taxas e os apps de delivery são locais (iFood no Brasil; Rappi e Uber Eats em outros países) e cada país pediria tabela própria. A Hotmart tem produto em espanhol (https://hotmart.com/es/marketplace/productos/hagsxd-calculadora-de-costos-y-precios-ioskm/L108740238R, planilha Excel de costos y precios para repostería, exibida a R$ 109,00 na página) e há apps em inglês como o BakeCost. Mercado já ocupado nos dois. Não pesquisei concorrentes nem taxas de México, Colômbia, Chile ou Argentina.",
+  "scoreParts": {
+    "demanda": 11,
+    "margem": 13,
+    "desenvolvimento": 8,
+    "primeiraVenda": 6,
+    "aquisicao": 5,
+    "investimento": 9,
+    "diferenciacao": 1,
+    "automacao": 4,
+    "escalabilidade": 2,
+    "internacional": 2
+  },
+  "justifications": {
+    "demanda": "11/20 (era 13; rebaixada pela auditoria A02). Houve compra de planilha (146 avaliações de compradores, R$ 97), mas a mais recente visível é de jan/2025 e a versão 5.0 não mostra avaliações. Dezenas de anunciantes, sem número de vendas e com muita alternativa grátis. Planilha não prova disposição de pagar por app.",
+    "margem": "13/20. Custo marginal zero (local-first), mas o preço de mercado vai de R$ 8,99 a R$ 97 único e de R$ 14,90 a R$ 99,99 por mês, e a taxa Hotmart come cerca de 12% de uma venda de R$ 97.",
+    "desenvolvimento": "8/10. Estimativa de 7 dias em docs/etapa06/viabilidade-tecnica.json (devScore 8). PWA simples e sem backend.",
+    "primeiraVenda": "6/10. Existe público que compra planilha, mas o canal próprio não foi testado e o checkout e a página exigem aprovação.",
+    "aquisicao": "5/10. Ticket baixo e palavras como 'precificação' e 'ficha técnica' disputadas por vários anunciantes (cerca de 580 anúncios na Meta). Orgânico e marketplace são possíveis, não testados.",
+    "investimento": "9/10. Hospedagem e licença grátis ou quase, sem revisão jurídica.",
+    "diferenciacao": "1/5 (era 2; rebaixada pela auditoria A01). O iFood dá grátis calculadora, planilha de precificação e ficha técnica; Lucro na Confeitaria e BakeCost cobrem o resto. Sobram preço por vários canais, PDF e pagamento único, todos copiáveis.",
+    "automacao": "4/5. Uso e entrega digitais, mas as taxas padrão do iFood e do cartão pedem revisão periódica.",
+    "escalabilidade": "2/5. Pode virar outros nichos de food, mas o mercado é crowded e o tíquete é baixo.",
+    "internacional": "2/5. Reaproveita a base técnica, não as taxas nem os canais locais. Concorrentes em ES e EN existem."
+  },
+  "score": 61,
+  "confidence": "media",
+  "recommendation": "investigar",
+  "openQuestions": [
+    "Quantas vendas tem a PreçoFácil? As 146 avaliações dão só um piso, e não foi lida a data de cada uma. Teste barato: ver a evolução do contador de avaliações em 30 dias (leitura pública).",
+    "Alguém troca planilha ou app grátis por um PWA local-first? Teste barato: página de espera ou conversa em comunidade, ambos exigem aprovação do Luis.",
+    "Qual é a taxa vigente do iFood e do cartão por plano? Não abri página oficial de taxas (parceiros.ifood.com.br/planos deu 404); só a calculadora oficial e fontes secundárias que divergem.",
+    "Qual é o preço atual do Gestly no site oficial (o comparativo diz que o Pro é promoção)? E o do Pro do BakeCost?",
+    "Os 17 apps do Google Play têm downloads relevantes? A busca não mostrou downloads.",
+    "Qual é o preço e a nota da 'Ficha Técnica PRO' e do App Dora, que anunciam desde out e dez de 2026? Não achei as páginas deles.",
+    "Mercado em espanhol: Rappi e Uber Eats no México, taxas e concorrentes não foram pesquisados.",
+    "Hotmart: confirmar se existe algum caso em que a nota do marketplace inclua avaliação de quem não comprou (importação por app de terceiros).",
+    "Por que a confeiteira não usa a planilha grátis do iFood? Pergunta obrigatória nas entrevistas (auditoria A06)."
+  ]
+}

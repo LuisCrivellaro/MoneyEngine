@@ -1,0 +1,259 @@
+{
+  "id": "b03",
+  "name": "Conversor de extratos bancários PDF para Excel/OFX/CSV (bancos brasileiros)",
+  "description": "Web app que lê o extrato em PDF (com camada de texto) no navegador, com parser por banco e conferência de saldo (saldo inicial + movimentos = saldo final), e exporta CSV e OFX. A proposta de venda seria privacidade (nada sobe para servidor) e pagamento barato. Este diferencial é HIPÓTESE, sem prova de que alguém pague por ele.",
+  "problem": "Escritórios contábeis recebem extratos de clientes em PDF e precisam de OFX/planilha para o sistema contábil. O Domínio declara que não aceita PDF. O OFX dos bancos grandes cobre só cerca de 60 dias (fonte secundária). Parte do trabalho vira digitação manual.",
+  "audience": "Contadores e escritórios contábeis, BPO financeiro, assistentes e analistas contábeis, MEIs e pequenas empresas que conciliam por conta própria.",
+  "icp": "Escritório contábil pequeno ou analista autônomo que recebe PDF de clientes (um participante de fórum diz que cerca de 90% dos clientes mandam PDF ou papel) e usa sistema que só importa OFX (ex.: Domínio). Aceita pagar R$ 15 a R$ 50 por mês ou por pacote de páginas. É deduzido dos preços observados e dos fóruns, sem entrevista (HIPÓTESE).",
+  "markets": ["BR", "LatAm (hipótese, baixa prioridade)"],
+  "evidence": [
+    {
+      "url": "https://www.contabeis.com.br/forum/contabilidade/304299/conversao-de-extrato-bancario-em-formato-pdf-para-ofx/2",
+      "kind": "demanda_observada",
+      "note": "Fórum Contábeis, tópico aberto em 18/12/2020, com 291.746 acessos e 54 respostas (contagem do site, inclui robôs). Vários contadores indicam ferramentas. Um relata que contratou o ImporteFile. Outro diz que o Itaú só dá OFX dos últimos 60 dias. Outro diz que cerca de 90% dos clientes mandam PDF ou papel (relato pessoal, página 2 de 3).",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.contabeis.com.br/forum/contabilidade/392853/conversao-de-extratos-bancarios-em-pdf-para-ofx-e-planilhas/",
+      "kind": "demanda_observada",
+      "note": "Segundo tópico, aberto em 9/11/2023, com 107.062 acessos e 18 respostas. A maioria das respostas é divulgação de fornecedores (Detonix 'a partir de R$ 10,00', Visão Lógica, Grupo Fernandes, OFX Fácil). O moderador travou o tópico em 19/01/2026 por propaganda. Mostra demanda recorrente e canal de aquisição fechado a anúncio.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.contabeis.com.br/forum/contabilidade/396433/conversor-de-extrato-bancario-do-santander-em-pdf-para-ofx/",
+      "kind": "demanda_observada",
+      "note": "Contadora pede em 15/03/2024 conversão de extrato Santander de 110 páginas e diz que os sistemas encontrados têm mensalidade que não serve. Pede uso pontual (pay-per-use). Pode indicar espaço para pacote avulso, mas a amostra é uma pessoa.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://meuofx.com/",
+      "kind": "intencao_de_compra",
+      "note": "MeuOFX (CNPJ no rodapé): grátis com 3 páginas por semana sem conta e 10 com conta. Pro R$ 49 por mês (R$ 399 por ano à vista), 1.000 páginas. Empresas R$ 117 por mês na opção anual (R$ 1.399 por ano), 10.000 páginas. Diz ler 180+ layouts de 80+ bancos e aceitar OCR. Planos públicos, sem número de clientes.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://extratoplanilha.com.br/converter/extrato-bancario-pdf-para-ofx",
+      "kind": "intencao_de_compra",
+      "note": "Pacotes por Pix que não expiram: 50 páginas R$ 19, 200 páginas R$ 59, 1.000 páginas R$ 249 (R$ 0,25 a R$ 0,38 por página). Plano mensal Profissional: 300 páginas por R$ 39. Dá 20 páginas grátis. O PDF é processado em memória e compartilhado com um provedor de IA (declaração do site).",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://convertou.com.br/",
+      "kind": "intencao_de_compra",
+      "note": "Créditos que não expiram: R$ 14,90 por 20, R$ 34,90 por 100, R$ 99,90 por 500, R$ 249,90 por 2.000 (R$ 0,12 a R$ 0,75 por página). Diz que o processamento não usa modelos de linguagem. PDF de modelo desconhecido pode ser guardado por até 90 dias. Lista cerca de 20 bancos.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.ofxfacil.com.br/duvidas",
+      "kind": "demanda_observada",
+      "note": "OFX Fácil se diz 'completamente gratuito' (página inicial, lida com Playwright). Suporta 270 formatos de 268 instituições, incluindo Itaú, Bradesco, BB, Caixa, Nubank, Inter, Santander e C6. Diz apagar o arquivo após o download. Há API pública em /desenvolvedores. Preço da API não encontrado. Evidência CONTRÁRIA forte: o incumbente brasileiro é grátis e cobre quase tudo.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://github.com/jeanvieir4/conversor-pdf-para-ofx",
+      "kind": "demanda_observada",
+      "note": "Conversor MIT, 100% offline, sem IA, feito por contador. Cobre Sicoob, Caixa, Itaú, BB, Bradesco, Sicredi, Santander e outros. Tem 0 estrelas. Mostra que a versão local e grátis já existe, ainda que pouco divulgada.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://trustmrr.com/startup/bankstatementconvertersai",
+      "kind": "compra_comprovada",
+      "note": "Dado declarado pelo site TrustMRR, não auditado. Hoje mostra MRR US$ 195 com 15 assinaturas, receita de 30 dias US$ 1.181 e acumulado US$ 12.361. O registro da Fase A (MRR US$ 1.108, 73 assinaturas) está DESATUALIZADO ou conflita com isto. O fundador diz 'novas vendas na Dodo: US$ 1,5k MRR' (alegação), a startup está à venda por US$ 40 mil e o tráfego é todo SEO. É receita de ferramenta estrangeira, não prova demanda no Brasil.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=238",
+      "kind": "demanda_observada",
+      "note": "Central de suporte do Domínio: aceita OFX, OFC e TXT Febraban e declara que PDF e imagem não são aceitos. É a dor concreta (fato da fonte). Participação de mercado do Domínio não verificada.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://ajuda.alterdata.com.br/packupbase/tema-econtador/econtador-tudo-que-voce-precisa-saber-sobre-o-eescriture",
+      "kind": "demanda_observada",
+      "note": "O eEscriture (Alterdata eContador) importa extrato em PDF com layouts mapeados e exporta lançamentos para o sistema contábil. Prova que um ERP contábil já resolve parte do problema, só para quem usa esse sistema.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://contaazul.com/funcionalidades/conta-azul-ia/",
+      "kind": "demanda_observada",
+      "note": "Conta Azul IA lê extrato bancário (formato PDF não explicitado nessa página), documento por WhatsApp, e-mail ou upload, 'sem cobrança extra' dentro do plano. Evidência CONTRÁRIA: ERP de PME absorve o recurso. A página de conciliação lista 'importação do extrato via PDF com ajuda de IA' e planos de R$ 349,90 a R$ 929,90 por mês, sem dizer qual plano inclui.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.ledware.com.br/2026/06/13/open-finance-sistema-contabil-2026-como-funciona-beneficios-ativar/",
+      "kind": "demanda_observada",
+      "note": "Artigo de fornecedor de ERP contábil: Open Finance dispensa pedir OFX ao cliente todo mês, mas exige consentimento do cliente (renovação em geral a cada 12 meses) e nem todo ERP o tem nativo. Evidência CONTRÁRIA parcial: substitui PDF/OFX no fluxo corrente, não no atraso e no histórico.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.facilite.co/como-exportar-arquivo-ofx-dos-principais-bancos",
+      "kind": "demanda_observada",
+      "note": "Artigo de 2020 afirma que BB, Bradesco, Caixa, Itaú e Santander exportam OFX, com cerca de 60 dias de histórico. Fonte secundária e antiga. Nubank, Inter e C6 não constam aqui. Nubank aparece só no resultado de busca (PDF, OFX ou CSV), sem página aberta.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.docuclipper.com/pricing/",
+      "kind": "intencao_de_compra",
+      "note": "Referência internacional: Starter 60 páginas por US$ 29 por mês (US$ 20,30 no anual), 300 páginas por US$ 79. API US$ 199 por mês. Teste de 14 dias com 120 páginas. Mostra que existe mercado pago fora do Brasil.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://cidesp.com.br/conteudo/converter-pdf-em-ofx-gratis-guia-rapido-e-facil",
+      "kind": "hipotese",
+      "note": "Artigo de 18/05/2026 de conteúdo genérico (SEO): extrato tem CPF, conta e saldos, e recomenda cuidado ao subir PDF em conversor online. Apoia o argumento de privacidade como HIPÓTESE, pois não é pesquisa de mercado.",
+      "capturedAt": "2026-12-13"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "OFX Fácil",
+      "url": "https://www.ofxfacil.com.br/duvidas",
+      "price": 0,
+      "currency": "BRL",
+      "period": "grátis (declarado na página inicial); API paga sem preço visível",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Processa em servidor (arquivo sobe e é apagado após o download, por declaração). Não encontrei prova de conferência de saldo na interface. Preço da API não lido. Não é local."
+    },
+    {
+      "name": "MeuOFX",
+      "url": "https://meuofx.com/",
+      "price": 49,
+      "currency": "BRL",
+      "period": "mensal (Pro, 1.000 páginas; anual R$ 399)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Tem plano grátis. A página não explica o tratamento dos dados e remete à política de privacidade. Servidor e OCR. Sem clientes visíveis."
+    },
+    {
+      "name": "Extrato Planilha",
+      "url": "https://extratoplanilha.com.br/converter/extrato-bancario-pdf-para-ofx",
+      "price": 19,
+      "currency": "BRL",
+      "period": "pacote único de 50 páginas (200 páginas R$ 59; mensal 300 páginas R$ 39)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Compartilha o PDF com provedor de IA, o que fere o argumento de privacidade. Leitura por IA pode errar valores (não medido)."
+    },
+    {
+      "name": "Convertou",
+      "url": "https://convertou.com.br/",
+      "price": 14.9,
+      "currency": "BRL",
+      "period": "pacote único de 20 créditos (500 créditos R$ 99,90)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Poucos bancos listados (cerca de 20). Guarda PDF de modelo desconhecido por até 90 dias, com opção de recusar."
+    },
+    {
+      "name": "Conversor open source jeanvieir4",
+      "url": "https://github.com/jeanvieir4/conversor-pdf-para-ofx",
+      "price": 0,
+      "currency": "BRL",
+      "period": "grátis, MIT",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Instalador Windows sem assinatura, Santander com crédito e débito pouco confiáveis, OCR só em 4 bancos, 0 estrelas."
+    },
+    {
+      "name": "Alterdata eContador (eEscriture)",
+      "url": "https://ajuda.alterdata.com.br/packupbase/tema-econtador/econtador-tudo-que-voce-precisa-saber-sobre-o-eescriture",
+      "price": null,
+      "currency": "BRL",
+      "period": "não informado na página",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Só para quem usa o eContador. Exige layout mapeado."
+    },
+    {
+      "name": "Conta Azul (Conta Azul IA / conciliação)",
+      "url": "https://contaazul.com/funcionalidades/conciliacao-bancaria-2",
+      "price": 349.9,
+      "currency": "BRL",
+      "period": "mensal (plano Controle, preço mais baixo listado; a página não diz qual é anual)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "É ERP, não conversor avulso. Não sei se a leitura de PDF vale para todos os planos."
+    },
+    {
+      "name": "DocuClipper",
+      "url": "https://www.docuclipper.com/pricing/",
+      "price": 29,
+      "currency": "USD",
+      "period": "mensal (Starter, 60 páginas)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Preço em dólar bem acima do mercado brasileiro. Suporte a bancos brasileiros não conferido."
+    },
+    {
+      "name": "BankStatementConverters.ai",
+      "url": "https://bankstatementconverters.ai",
+      "price": 15,
+      "currency": "USD",
+      "period": "mensal (a partir de, 500+ páginas; moeda inferida da TrustMRR)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Não cita banco brasileiro na página lida. 'Any bank format' sem lista."
+    }
+  ],
+  "differentiators": [
+    "Processamento 100% no navegador, sem subir o extrato: hoje OFX Fácil, MeuOFX, Extrato Planilha e Convertou processam em servidor ou IA, e só o conversor MIT no GitHub é offline. Valor de venda é HIPÓTESE.",
+    "Conferência de saldo com destaque do que não bateu e grade de revisão antes de exportar.",
+    "Pagamento único ou pacote barato, contra assinatura. Já é prática de Extrato Planilha e Convertou, então não é exclusivo.",
+    "Layouts de Domínio e Alterdata prontos (TXT Febraban) são HIPÓTESE, não validada."
+  ],
+  "mvpFeatures": [
+    "Envio de um ou vários PDFs com detecção do banco e do layout",
+    "Parser para 4 ou 5 bancos (Itaú, Nubank, Inter, Bradesco, BB), com golden files",
+    "Conferência saldo inicial + movimentos = saldo final",
+    "Grade para revisar e corrigir linhas",
+    "Exportação CSV e OFX",
+    "Aviso de layout não suportado com pedido de amostra anônima"
+  ],
+  "externalDependencies": [
+    "Amostras reais de extratos com consentimento e anonimização (bloqueio para testar parsers)",
+    "Checkout (Hotmart cobra 9,9% + R$ 2,49 por venda, segundo premissas da Fase C; conta nova só com aprovação)",
+    "Hospedagem estática gratuita (limites não verificados)",
+    "pdf.js (Apache-2.0, verificado no GitHub). Biblioteca de XLSX não definida, CSV e OFX próprios"
+  ],
+  "risks": [
+    "Concorrência grátis: OFX Fácil (268 instituições, grátis, API) e conversor MIT offline. Disposição de pagar de um contador é HIPÓTESE.",
+    "Preço teto baixo: pacotes a R$ 0,12 a R$ 0,75 por página. Com taxa de R$ 2,49 por venda, tíquetes de R$ 14,90 perdem cerca de 27% só no checkout (cálculo meu a partir da taxa da Fase C).",
+    "Parsing: layouts mudam sem aviso e o custo de manter 4 a 5 parsers é contínuo. Viabilidade técnica estima 14 dias e complexidade alta.",
+    "Sem amostras reais não há como medir precisão. O parser de IA do concorrente não cobre a promessa de 100% de acerto.",
+    "LGPD e sigilo: o extrato tem CPF, conta e saldos (cidesp, 2026). A LC 105 (art. 1) obriga instituições financeiras, e o texto lido não diz se alcança contador ou software. Processar só no aparelho reduz o risco. Parecer jurídico é HIPÓTESE.",
+    "Substituição por Open Finance (exige consentimento, ERP precisa suportar) e por ERPs que leem PDF (Conta Azul IA, Alterdata).",
+    "Dado da Fase A (73 assinaturas) está desatualizado: a página hoje mostra 15 e o produto está à venda.",
+    "Canal: moderador do fórum Contábeis trava tópicos com propaganda. Todo teste, anúncio ou contato exige aprovação do Luis."
+  ],
+  "internationalization": "Baixa. Cada país tem seus layouts de banco e o mercado em inglês está ocupado (DocuClipper, BankStatementConverters.ai, conversores grátis). O núcleo (pdf.js, conferência de saldo, exportação OFX/CSV) é reaproveitável, mas os parsers não. A Fase A dava 4 de 5, o que não se sustenta.",
+  "scoreParts": {
+    "demanda": 11,
+    "margem": 10,
+    "desenvolvimento": 5,
+    "primeiraVenda": 4,
+    "aquisicao": 5,
+    "investimento": 8,
+    "diferenciacao": 2,
+    "automacao": 4,
+    "escalabilidade": 3,
+    "internacional": 2
+  },
+  "justifications": {
+    "demanda": "11/20. Há demanda recorrente (fóruns com 291 mil e 107 mil acessos) e quatro concorrentes brasileiros que cobram. Mas o líder é grátis e a receita de referência da TrustMRR hoje é US$ 195, não US$ 1.108.",
+    "margem": "10/20. Custo marginal zero no navegador, mas o teto de preço é baixo e há alternativa grátis. A taxa fixa de R$ 2,49 pesa em pacotes de R$ 15 a R$ 35.",
+    "desenvolvimento": "5/10. Viabilidade técnica estima 14 dias, complexidade alta, e depende de amostras reais que não temos.",
+    "primeiraVenda": "4/10. O comprador compara com ferramenta grátis. Não há canal próprio (fórum veda propaganda), e a primeira venda exige página, checkout e teste que dependem de aprovação.",
+    "aquisicao": "5/10. Fórum contábil e SEO existem, mas o fórum veda propaganda e há 4 ou mais concorrentes pagando por posição. É HIPÓTESE, sem teste.",
+    "investimento": "8/10. Software e hospedagem quase sem custo. O custo está nas amostras e na manutenção.",
+    "diferenciacao": "2/5. A privacidade local é a única diferença, copiável e sem prova de que alguém pague por ela. Um conversor MIT offline já existe.",
+    "automacao": "4/5. Entrega 100% digital. Suporte e atualização de layouts são recorrentes.",
+    "escalabilidade": "3/5. Mais bancos são fáceis de acrescentar, mas cada um exige parser e teste.",
+    "internacional": "2/5. Só o núcleo técnico é reaproveitável. Os layouts são por banco e por país."
+  },
+  "score": 54,
+  "confidence": "media",
+  "recommendation": "descartar",
+  "openQuestions": [
+    "Quantos clientes pagantes têm MeuOFX, Extrato Planilha, Convertou e ImporteFile? Sem isso a demanda paga no Brasil é indício, não fato.",
+    "O ImporteFile e o Detonix têm preço público? O ImporteFile foi citado em fórum, mas não achei página oficial. Detonix aparece como 'a partir de R$ 10,00' só no fórum.",
+    "Qual o preço da API do OFX Fácil e qual o limite real de uso grátis?",
+    "O Conta Azul IA lê PDF de extrato (a página aberta não diz) e em quais planos?",
+    "Qual a participação do Domínio e do Alterdata entre escritórios? Se for pequena, a dor de 'sistema que não aceita PDF' encolhe.",
+    "Nubank, Inter e C6 exportam OFX? Só consegui isso por resultado de busca, sem página aberta.",
+    "Não verifiquei o Nibo (a busca não trouxe nada sobre PDF), a Omie (só resultado de busca: o módulo OneFlow diz aceitar só OFX), o Conversor Contábil (domínio não resolveu) nem os preços da Veryfi e da ProperSoft.",
+    "Um contador paga por privacidade local ou só por preço? Teste barato: conversa em comunidade ou página de espera (exige aprovação do Luis).",
+    "Existe parecer sobre LGPD e sigilo bancário para um software que processa extrato de terceiros no aparelho do contador?"
+  ]
+}

@@ -35,4 +35,4 @@ Workflow `offer-intel` (descobrir → atualizar preços → auditar → relatór
 
 ## Dados da Etapa 06
 
-`docs/etapa06/fase-a/*.json` (lotes por fonte), `registro-fase-a.json` (consolidado), `fase-b.json` (grupos e escolhidas para análise profunda), `fase-c.json` (análise profunda).
+`docs/etapa06/fase-a/*.json` (lotes por fonte), `registro-fase-a.json` (consolidado), `fase-b.json` (grupos e escolhidas para análise profunda), `fase-c/<id>.json` (análise profunda das 10), `fase-d.json` (ranking e finalistas), `financeiro.json` (cenários das 10), `funil-finalistas.json` (Copywriter), `trafego-validacao.json` (aquisição e validação), `auditoria.json` (Auditor).

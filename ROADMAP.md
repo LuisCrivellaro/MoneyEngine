@@ -64,11 +64,20 @@ Relatório: [ETAPA_05_REPORT.md](ETAPA_05_REPORT.md). Guia: [docs/orchestration.
 - [~] Teste integrado por agentes reais (executor Claude Code): 12 de 17 etapas; resto depende do orçamento do dia e de `requeue` pelo Luis.
 - [ ] Rotina do Orchestrator no OpenBot (Luis, com o app aberto).
 
-## Etapa 06: primeiro ciclo real de mineração e validação
+## Etapa 06: mineração real de ofertas (concluída)
 
-1. Luis liga a rotina `daily-opportunities` ou inicia `offer-mining` manualmente.
-2. `offer-mining` → `market-validation` com decisão do Luis registrada.
-3. Hotmart (webhooks de compra, reembolso, chargeback) quando houver produto aprovado.
+- [x] `packages/intel` e `me intel`: régua 0-100, confiança separada, portão de finalista.
+- [x] Fases A a D: 63 oportunidades, 20 qualificadas, 10 investigadas, 3 finalistas (b04 63, b01 61, b05 60).
+- [x] Finanças (10 × 3 cenários), funil e validação dos finalistas, auditoria independente com correções.
+- [x] Relatório [ETAPA_06_REPORT.md](ETAPA_06_REPORT.md) e decisão pedida em [PRIMEIRO_PRODUTO.md](PRIMEIRO_PRODUTO.md).
+
+## Etapa 07: primeiro produto e fábrica (em andamento)
+
+- [ ] Decisão do Luis sobre o produto e a validação (fase 0).
+- [x] `packages/factory`: dinheiro, taxas versionadas, armazenamento local, backup cifrado, licença offline, PDF, i18n, PWA, build estático.
+- [x] Webhook Hotmart 2.0.0 (`packages/commerce/src/hotmart.ts`).
+- [ ] Template de produto com a fábrica, script de novo produto, E2E do build e fluxo de licença em ambiente de teste.
+- [ ] Produto aprovado: PRD, identidade, produto, demos, suporte, termos, `ETAPA_07_REPORT.md`.
 
 ## Depois
 
@@ -81,9 +90,10 @@ Relatório: [ETAPA_05_REPORT.md](ETAPA_05_REPORT.md). Guia: [docs/orchestration.
 
 ## Próximas ações
 
-1. Luis revisar a Etapa 05 (`ETAPA_05_REPORT.md`).
-2. Abrir o OpenBot, criar os 12 agentes conforme `data/openbot/CRIAR-AGENTES.md` e rodar `npm run me -- openbot install --apply`.
-3. Decidir a conta de provedor de cada agente no OpenBot (ver termos de uso em docs/openbot.md).
-4. Adicionar `CLAUDE_CLI_PATH` ao `.env` se quiser o executor Claude Code.
-5. Aprovar (ou ajustar) a política financeira antes de qualquer gasto.
-6. Decidir sobre cópia do backup do cofre fora do disco.
+1. Luis decidir o primeiro produto ([PRIMEIRO_PRODUTO.md](PRIMEIRO_PRODUTO.md)) e responder enquadramento tributário e contador.
+2. Luis revisar as Etapas 05 e 06 (`ETAPA_05_REPORT.md`, `ETAPA_06_REPORT.md`).
+3. Abrir o OpenBot, criar os 12 agentes conforme `data/openbot/CRIAR-AGENTES.md` e rodar `npm run me -- openbot install --apply`.
+4. Decidir a conta de provedor de cada agente no OpenBot (ver termos de uso em docs/openbot.md).
+5. Adicionar `CLAUDE_CLI_PATH` ao `.env` se quiser o executor Claude Code.
+6. Aprovar (ou ajustar) a política financeira antes de qualquer gasto.
+7. Decidir sobre cópia do backup do cofre fora do disco.

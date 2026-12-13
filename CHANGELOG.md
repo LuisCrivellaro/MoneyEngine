@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 (2026-12-13, não publicado)
+
+Etapa 06: mineração real de ofertas e inteligência comercial ([ETAPA_06_REPORT.md](ETAPA_06_REPORT.md), [PRIMEIRO_PRODUTO.md](PRIMEIRO_PRODUTO.md)). Início da Etapa 07 (fábrica).
+
+- `packages/intel` e `me intel score|dedupe|diff|review`: régua 0-100, confiança separada, portão de finalista; workflow `offer-intel` e rotina semanal desligada.
+- Dados em `docs/etapa06/`: 63 oportunidades (Fase A), 20 qualificadas (Fase B), 10 investigadas (Fase C), 3 finalistas (Fase D), finanças, funil, tráfego e validação, e auditoria independente (aprovada com ressalvas; achados corrigidos, nota da b01 de 64 para 61).
+- `packages/factory` (Etapa 07): dinheiro e preço com taxas, tabela de taxas versionada, armazenamento local com migrações, backup cifrado (PBKDF2 + AES-GCM), licença Ed25519 offline, PDF sem dependências, i18n, PWA e build estático (`me products build`).
+- `packages/commerce/src/hotmart.ts`: webhook da Hotmart 2.0.0 (formato conferido na documentação oficial), token em tempo constante, e-mail só como hash.
+
 ## 0.5.0 (2026-12-13, não publicado)
 
 Etapa 05: orquestração, comunicação e automação multiagentes ([ETAPA_05_REPORT.md](ETAPA_05_REPORT.md), [docs/orchestration.md](docs/orchestration.md)).

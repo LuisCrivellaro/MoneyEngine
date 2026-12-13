@@ -210,3 +210,8 @@ Formato: contexto, decisão, motivo, alternativas, consequência. Mais recente p
 
 - **Decisão:** a mineração e a análise da Etapa 06 rodaram com os agentes do MoneyEngine como subagentes do Claude Code (mesmas permissões e prompts de `agents/`), e não pelo OpenBot nem pelo executor da fila.
 - **Motivo:** o OpenBot estava fechado (abri-lo exigiria mouse e teclado do Luis, o que o pedido proíbe) e o teto diário do executor (US$ 5) estava esgotado. Os agentes não gravam no cofre nem na fila; o Orchestrator (esta sessão) consolida, registra e cita a origem de cada dado.
+
+### D-037. Fábrica de produtos local-first em `packages/factory`
+
+- **Decisão:** os produtos começam como PWA local-first (dados no aparelho do cliente, backup cifrado com senha, licença Ed25519 conferida offline) e reaproveitam `packages/factory` (dinheiro, taxas versionadas, armazenamento com migrações, backup, licença, PDF, i18n, PWA), sem framework e sem dependências. O webhook da Hotmart fica em `packages/commerce/src/hotmart.ts`, no formato 2.0.0 conferido na documentação oficial.
+- **Motivo:** a viabilidade técnica da Etapa 06 mostrou infraestrutura de R$ 0 nos planos gratuitos e custo marginal zero por cliente, o que protege o lucro em produtos de ticket baixo; sem servidor de dados, cai o risco de LGPD e de vazamento. Muda o padrão Next.js da skill de stack para os MVPs.

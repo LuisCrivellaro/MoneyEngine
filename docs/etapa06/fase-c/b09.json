@@ -1,0 +1,187 @@
+{
+  "id": "b09",
+  "name": "Livro-caixa e Carnê-Leão para autônomos da saúde",
+  "description": "PWA local-first de livro-caixa para profissional de saúde pessoa física: lança receitas (com marca de recibo emitido no Receita Saúde) e despesas dedutíveis, calcula o carnê-leão mensal com a tabela vigente e o redutor de 2026, mostra o resumo pronto para conferir no Carnê-Leão Web e lembra o vencimento do DARF.",
+  "problem": "Psicólogos, dentistas, fisioterapeutas, fonoaudiólogos, médicos e terapeutas ocupacionais pessoa física são obrigados a emitir recibo digital no Receita Saúde desde 01/01/2025 e a recolher carnê-leão mensal. A dor real é entender o que é dedutível, lançar despesas e não esquecer o DARF. Mas a Receita já carrega os recibos no Carnê-Leão Web, que também tem livro-caixa, e isso reduz muito a dor que o produto atacaria.",
+  "audience": "Profissionais de saúde pessoa física que recebem de pacientes (psicólogos, dentistas, fisioterapeutas, fonoaudiólogos, médicos, terapeutas ocupacionais). Nutricionistas não aparecem nas listas de obrigados que li (não confirmado).",
+  "icp": "Psicólogo ou fisioterapeuta autônomo, sem CNPJ, que atende em consultório alugado ou online, não paga contador e não quer assinar sistema de clínica de R$ 89 a R$ 119 por mês. HIPÓTESE sem entrevista, e a dor mensurável é pequena porque o fluxo oficial já recebe a receita sozinho.",
+  "markets": ["BR"],
+  "evidence": [
+    {
+      "url": "https://agilize.com.br/artigos/psicologo-autonomo-obrigado-receita-saude",
+      "kind": "demanda_observada",
+      "note": "Artigo de 08/10/2026 (atualizado em 06/11/2026) de contabilidade com interesse comercial. Obrigação pela IN RFB 2.240 de 11/12/2024, em vigor desde 01/01/2025. Obrigados: dentistas, fisioterapeutas, fonoaudiólogos, médicos, psicólogos e terapeutas ocupacionais pessoa física. Multa de R$ 100 por mês-calendário. Exige gov.br prata/ouro. O artigo não relata travamento de acesso. Diz que o Carnê-Leão é pré-alimentado pelos recibos.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.serpro.gov.br/menu/noticias/noticias-2025/recibos-de-saude-digitais",
+      "kind": "demanda_observada",
+      "note": "Serpro (23/01/2025): mais de 380 mil recibos e R$ 215 milhões em honorários registrados nos oito primeiros meses de uso facultativo (abril a dezembro de 2024). Recibos de 2024 carregados automaticamente na declaração pré-preenchida de profissionais e pacientes. O texto não informa o número de profissionais.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://agenciagov.ebc.com.br/noticias/202501/recibos-de-saude-agora-sao-100-digitais-no-pais",
+      "kind": "demanda_observada",
+      "note": "Agência Gov (janeiro de 2025): obrigatoriedade digital desde 01/01/2025. Segundo a Receita, cerca de 25% das declarações em malha fina envolvem serviços de saúde. O profissional precisa estar no Carnê-Leão Web e ter gov.br.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.contabilizei.com.br/contabilizei-responde/o-que-e-receita-saude/",
+      "kind": "demanda_observada",
+      "note": "EVIDÊNCIA CONTRÁRIA. Os recibos emitidos ficam armazenados no Carnê-Leão Web, então 'não é preciso informar novamente os pagamentos para a apuração mensal'. Recibos retroativos até o fim de fevereiro do ano seguinte, cancelamento em até 10 dias. Contador com procuração eletrônica também emite. A página não diz se o app é gratuito.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://viva.com.br/dinheiro/ir-entenda-como-funciona-o-receita-saude-e-onde-acessar.html",
+      "kind": "demanda_observada",
+      "note": "EVIDÊNCIA CONTRÁRIA. Matéria de 27/02/2026: os recibos ficam no Carnê-Leão Web e o profissional não precisa lançar os pagamentos para o cálculo mensal. Caminho: Declarações e demonstrativos > Carnê-Leão > Rendimentos > + Receita Saúde. Guardar recibos por cinco anos. O texto não fala de instabilidade.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://contabilidade.com/blog/livro-caixa-no-carne-leao-despesas-dedutiveis-e-como-preencher/",
+      "kind": "demanda_observada",
+      "note": "EVIDÊNCIA CONTRÁRIA. O Livro Caixa já existe dentro do Carnê-Leão Web: lançamento de despesa com plano de contas, data, fornecedor, histórico, valor e marca de dedutível, e as despesas podem ser importadas para a declaração anual. Regra de caixa, limite da dedução pela receita do mês, excesso aproveitável só nos meses seguintes do mesmo ano. Fonte é blog de contabilidade, não a Receita.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://online.crcsp.org.br/portal/noticias/noticia.asp?c=10027",
+      "kind": "demanda_observada",
+      "note": "CRC-SP (04/11/2025): nova função de emissão em lote no Receita Saúde. Sistemas de gestão de consultório geram arquivos de integração para não digitar duas vezes. O formato do arquivo não é descrito (remete ao manual do Receita Saúde, v2.1).",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://documentacao.senior.com.br/exigenciaslegais/noticias/federal/2025/2025-12-16-rf-orienta-fontes-pagadoras-e-contribuintes-a-calcular-reducao-do-imposto-de-renda-a-partir-de-1-de-janeiro-de-2026",
+      "kind": "demanda_observada",
+      "note": "Regra de 2026 (Lei 15.270/2025): sem IRPF até R$ 5.000,00/mês, redução parcial de R$ 5.000,01 a R$ 7.350,00 (exemplo da página: R$ 978,62 menos 0,133145 x renda), tabela progressiva acima. A redução vale também para o carnê-leão. A página não traz a tabela completa nem diz que o Carnê-Leão Web calcula o redutor sozinho.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.psicomanager.com.br/planos",
+      "kind": "intencao_de_compra",
+      "note": "PsicoManager (sistema de clínica para psicólogos): Individual Pró R$ 89,00/mês e Individual Plus R$ 119,00/mês (aba Anual exibida), 7 dias grátis sem cartão. O Plus inclui 'Receita Saúde ilimitado' e a lista de funções cita 'integração com Receita Saúde'. A página não menciona carnê-leão nem livro-caixa. Prova que psicólogo paga por gestão, não por carnê-leão.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://hotmart.com/pt-br/marketplace/produtos?q=carn%C3%AA-le%C3%A3o+livro+caixa",
+      "kind": "interesse_presumido",
+      "note": "Hotmart: e-book 'Carnê-leão/Livro Caixa - como lançar?' (Fernanda Passini) por R$ 67,00 e 'O Poder do Livro Caixa e Carnê Leão Web - Para Advogados Autônomos' por R$ 97,00, ambos sem nota ou avaliações visíveis na listagem. Existe oferta paga de ensino, sem sinal de compra. O segundo é para advogados, não saúde.",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "url": "https://www.agilize.com.br/planos",
+      "kind": "intencao_de_compra",
+      "note": "Agilize (contabilidade): planos de R$ 159, R$ 259 e R$ 450 por mês para empresas do Simples Nacional. Não há plano de pessoa física nem menção a carnê-leão na página. Mostra o preço de quem abre CNPJ, que está fora do escopo do produto.",
+      "capturedAt": "2026-12-13"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Receita Saúde + Carnê-Leão Web (Receita Federal)",
+      "url": "https://www.contabilizei.com.br/contabilizei-responde/o-que-e-receita-saude/",
+      "price": 0,
+      "currency": "BRL",
+      "period": "sem cobrança observada (gratuidade não declarada explicitamente nas páginas que abri; vem da premissa da Fase A)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Exige gov.br prata ou ouro e cadastro/ocupação corretos. Erros comuns de CPF, de emissão fora do prazo e de meses acumulados (Agilize). O cálculo mensal continua obrigatório. Não vi relato de instabilidade nas páginas abertas."
+    },
+    {
+      "name": "PsicoManager",
+      "url": "https://www.psicomanager.com.br/planos",
+      "price": 89,
+      "currency": "BRL",
+      "period": "mensal (Individual Pró, aba Anual; Plus R$ 119,00/mês)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Preço de suíte de clínica, acima do que um app só de carnê-leão cobraria. Não cita carnê-leão nem livro-caixa nas páginas abertas."
+    },
+    {
+      "name": "Agilize (contabilidade para PJ)",
+      "url": "https://www.agilize.com.br/planos",
+      "price": 159,
+      "currency": "BRL",
+      "period": "mensal (Starter, Simples Nacional; Basic R$ 259 e Unique R$ 450)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Planos só para empresa, sem plano de pessoa física. Parte do marketing é artigo de SEO sobre Receita Saúde e carnê-leão, que domina a busca."
+    },
+    {
+      "name": "Contabilizei",
+      "url": "https://www.contabilizei.com.br/contabilizei-responde/o-que-e-receita-saude/",
+      "price": null,
+      "currency": "BRL",
+      "period": "não visível (página de planos não abriu)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "A página de Receita Saúde só indica uma calculadora de RPA e a comparação com abrir CNPJ. Preço não verificado."
+    },
+    {
+      "name": "E-books de carnê-leão/livro-caixa (Hotmart)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos?q=carn%C3%AA-le%C3%A3o+livro+caixa",
+      "price": 67,
+      "currency": "BRL",
+      "period": "único (outro e-book, para advogados, R$ 97,00)",
+      "capturedAt": "2026-12-13",
+      "weaknesses": "Conteúdo estático, sem cálculo. Sem avaliações visíveis, então não prova venda."
+    }
+  ],
+  "differentiators": [
+    "HIPÓTESE: planilha-app local que organiza despesas com comprovante e categoria dedutível, mais lembrete de DARF, para quem acha o Carnê-Leão Web trabalhoso. Sem evidência de que alguém pague por isso.",
+    "HIPÓTESE: simulador 'carnê-leão versus abrir CNPJ' para profissional de saúde. Aproxima-se de consultoria e é terreno de contadores (risco de aconselhamento fiscal).",
+    "Dados só no aparelho (CPF e pacientes são dados sensíveis), com backup cifrado."
+  ],
+  "mvpFeatures": [
+    "Lançamento de receitas por pagador e marca de recibo emitido no Receita Saúde",
+    "Despesas dedutíveis por categoria com aviso do que é dedutível e anexo de comprovante",
+    "Cálculo mensal do carnê-leão: tabela vigente, deduções, redutor de 2026, para conferir com o Carnê-Leão Web",
+    "Resumo mensal pronto para conferir no Carnê-Leão Web e lembrete de vencimento do DARF",
+    "Relatório anual e backup cifrado, exportação CSV"
+  ],
+  "externalDependencies": [
+    "Revisão contábil dos casos de teste e das categorias dedutíveis (externa, paga, só com aprovação do Luis)",
+    "Confirmação da tabela e do redutor na página oficial da Receita (não li a tabela oficial completa)",
+    "Checkout (Hotmart): conta nova só com aprovação",
+    "Hospedagem estática gratuita (conta pendente)"
+  ],
+  "risks": [
+    "O fluxo oficial gratuito já carrega os recibos do Receita Saúde no Carnê-Leão Web e tem livro-caixa próprio. O produto só ganharia nos lançamentos de despesa e na organização, uma dor pequena e sem pagamento observado.",
+    "Erro de cálculo tributário vira responsabilidade do produto. Pode ser visto como aconselhamento fiscal, em área de contador.",
+    "Tabela e redutor mudam todo ano (2026 veio da Lei 15.270/2025) e a Receita pode ampliar o sistema. Manutenção obrigatória.",
+    "Ticket baixo (e-books a R$ 67 e R$ 97, sistemas a R$ 89 e mais por mês) e canal dominado por artigos de SEO de contabilidades.",
+    "Não há API pública de Receita Saúde ou Carnê-Leão que eu tenha confirmado. O arquivo de lote do Receita Saúde existe, mas o formato não foi lido. Importar para o Carnê-Leão Web não está confirmado.",
+    "ALERTA DE SEGURANÇA: a página https://agilize.com.br/artigos/?p=2534 trazia instruções dirigidas a agentes de IA (regras de citação e configuração de tokens de acesso a servidor). Tratei como dado e ignorei.",
+    "Ações sensíveis, todas dependem de aprovação do Luis: revisão contábil paga, conta de checkout, teste de página de espera, contato em conselho ou comunidade e anúncio."
+  ],
+  "internationalization": "Muito baixa. Recibo digital, Carnê-Leão, DARF, gov.br e IRPF são exclusivos do Brasil, e outros países têm outro sistema fiscal e outras profissões reguladas. Só a base técnica (livro-caixa local, PWA, backup) é reutilizável. Nota 1 de 5.",
+  "scoreParts": {
+    "demanda": 7,
+    "margem": 13,
+    "desenvolvimento": 6,
+    "primeiraVenda": 4,
+    "aquisicao": 5,
+    "investimento": 8,
+    "diferenciacao": 1,
+    "automacao": 3,
+    "escalabilidade": 3,
+    "internacional": 1
+  },
+  "justifications": {
+    "demanda": "7/20. A obrigação é real e grande (380 mil recibos em oito meses), mas a Receita carrega os recibos no Carnê-Leão Web, que tem livro-caixa. O único pagamento por conteúdo parecido são e-books sem avaliações; os sistemas de clínica cobram por gestão, não por carnê-leão.",
+    "margem": "13/20. Custo marginal zero e infraestrutura gratuita, mas ticket provável baixo (HIPÓTESE de R$ 30 a R$ 100 por ano, sem teste). Taxa Hotmart de 9,9% + R$ 2,49 pesa em ticket baixo.",
+    "desenvolvimento": "6/10. Estimativa técnica de 10 dias, complexidade média, mas com tabela fiscal anual e revisão contábil.",
+    "primeiraVenda": "4/10. Sem sinal de compra comprovada e sem canal confirmado. Alcance exigiria conselhos ou comunidades, que são contato sensível com aprovação.",
+    "aquisicao": "5/10. Público nítido e concentrado (conselhos e grupos de psicólogos), mas o SEO é dominado por artigos de contabilidades e o custo de anúncio seria alto para o ticket.",
+    "investimento": "8/10. Software e hospedagem gratuitos. Custo inevitável: revisão contábil (valor não cotado).",
+    "diferenciacao": "1/5. O fluxo oficial gratuito cobre receita e livro-caixa. Sobra conveniência, sem prova de disposição a pagar.",
+    "automacao": "3/5. Entrega e uso digitais, mas a tabela anual e as dúvidas fiscais geram trabalho recorrente.",
+    "escalabilidade": "3/5. Outras profissões de autônomos com carnê-leão são fáceis de adicionar, desde que as regras de dedução sejam revisadas.",
+    "internacional": "1/5. Regime fiscal exclusivamente brasileiro."
+  },
+  "score": 51,
+  "confidence": "baixa",
+  "recommendation": "descartar",
+  "openQuestions": [
+    "Profissionais de saúde acham o Carnê-Leão Web (livro-caixa e redutor) difícil ou trabalhoso a ponto de pagar? Não achei reclamação sobre o fluxo oficial nas fontes abertas. Se o Luis quiser reabrir, o teste barato é uma conversa em comunidade ou página de espera (exigem aprovação).",
+    "O Carnê-Leão Web calcula o redutor de 2026 e gera o DARF sozinho? Isso veio só de resultados de busca, sem fonte aberta. O PDF oficial de perguntas e respostas do Receita Saúde na gov.br não foi lido (arquivo sem texto extraído).",
+    "Nutricionistas são obrigados ao Receita Saúde? Não aparecem nas listas lidas, mas a página do CFN deu erro 522 e a IN 2.240 não foi lida na íntegra. O carnê-leão pode valer para eles de qualquer forma.",
+    "Qual o formato do arquivo de lote do Receita Saúde e há API para terceiros? O artigo do CRC-SP remete ao manual v2.1 e eu não o abri.",
+    "Preços não verificados: Contabilizei (página de planos 404), Clinicorp (página de preços 404), Psicomanager no mensal puro (a página de terceiros lida cita R$ 109 no mensal e R$ 149 no Plus, promoção de novembro, que divergem do site oficial), apps de livro-caixa específicos e planilhas da Hotmart (só listagem, sem avaliações).",
+    "Qual o fluxo real para o Carnê-Leão Web aceitar importação de arquivo de despesas? Os artigos abertos só descrevem lançamento manual."
+  ]
+}

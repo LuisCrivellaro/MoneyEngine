@@ -4,11 +4,11 @@ Primeira coisa a ler para retomar o trabalho técnico. O estado operacional fica
 
 ## Objetivo atual
 
-Etapa 06: escolher o primeiro produto com evidência real (mineração, análise profunda, finanças, auditoria). Depois, Etapa 07: decisão do Luis sobre o produto e fábrica reutilizável. Fila e próximos passos exatos: [AI_HANDOFF.md](AI_HANDOFF.md) seção 0.
+Etapa 07: decisão do Luis sobre o primeiro produto ([PRIMEIRO_PRODUTO.md](PRIMEIRO_PRODUTO.md)) e, enquanto isso, a fábrica reutilizável. Fila e próximos passos exatos: [AI_HANDOFF.md](AI_HANDOFF.md) seção 0.
 
 ## Etapa atual
 
-**Etapa 06 em andamento (~60%), pausada a pedido do Luis em 2026-12-13.** Prontos: `packages/intel` e `me intel` (régua 0-100, portão de finalista), Fase A (63 oportunidades reais), Fase B (20 consolidadas, 10 para análise profunda), premissas financeiras verificadas, viabilidade técnica das 10 e Fase C de 4 das 10 (`docs/etapa06/`). Falta: Fase C das outras 6, finalistas, finanças, copy, tráfego, auditoria, cofre e relatórios. Etapa 05 segue implementada, com o teste integrado em 12 de 17 etapas (depende do Luis).
+**Etapa 06 concluída em 2026-12-13** ([ETAPA_06_REPORT.md](ETAPA_06_REPORT.md)): 63 oportunidades, 10 investigadas, finalistas b04 (63), b01 (61) e b05 (60), finanças, funil, validação e auditoria aprovada com ressalvas (corrigidas). Recomendação: b01 como experimento de validação quase sem custo; b04 como segunda opção. **Etapa 07 em andamento:** nenhum produto aprovado; prontos `packages/factory`, webhook Hotmart e `me products build`. Etapa 05 segue com o teste integrado em 12 de 17 etapas (depende do Luis).
 
 ## Concluídas
 
@@ -23,13 +23,14 @@ Etapa 06: escolher o primeiro produto com evidência real (mineração, análise
 
 ## Em andamento
 
-Etapa 06 (ver acima e AI_HANDOFF seção 0). Prompts originais em `docs/prompts/`.
+Etapa 07 (ver acima e AI_HANDOFF seção 0): template de produto, E2E do build estático e fluxo de licença em ambiente de teste. Prompts originais em `docs/prompts/`.
 
 Teste integrado `run_e2e_etapa05` na fila local: a etapa 14 falhou (motivo corrigido no código) e precisa de `tasks requeue` pelo Luis; a etapa 11 e a revisão da etapa 7 aguardam o orçamento do dia seguinte; as etapas 15 a 17 vêm depois.
 
 ## Pendências
 
-Do Luis (detalhes na seção 11 do relatório):
+Do Luis:
+0. **Decidir o primeiro produto** e responder enquadramento tributário e contador ([PRIMEIRO_PRODUTO.md](PRIMEIRO_PRODUTO.md)).
 1. Reenfileirar a etapa 14 e rodar `me run --executor claude-code` até a fila esvaziar (com orçamento novo do dia).
 2. `CLAUDE_CLI_PATH` no `.env`.
 3. OpenBot: conferir os 12 agentes, `openbot install --apply`, MCPs, rotina do Orchestrator.
@@ -48,13 +49,14 @@ Técnicas:
 
 ## Decisões recentes
 
-D-027 a D-034 em [DECISIONS.md](DECISIONS.md): fila como fonte da verdade (OpenBot executa e agenda), 3 níveis de autonomia, canal humano, caminhos protegidos, Em revisão e Pausada, rotinas idempotentes, Orchestrator abre workflows, eventos de pagamento fora do cofre.
+D-035 a D-037 (intel, execução por subagentes, fábrica local-first) e D-027 a D-034 em [DECISIONS.md](DECISIONS.md): fila como fonte da verdade (OpenBot executa e agenda), 3 níveis de autonomia, canal humano, caminhos protegidos, Em revisão e Pausada, rotinas idempotentes, Orchestrator abre workflows, eventos de pagamento fora do cofre.
 
 ## Testes executados (2026-12-13)
 
 | Teste | Resultado |
 |---|---|
-| `npm run check` | passou (lint, tipos, build, testes); 184/184 ao pausar a Etapa 06 |
+| `npm run check` | passou (lint, tipos, build, testes); 215/215 ao concluir a Etapa 06 |
+| Validador do cofre | nenhum erro, 1 aviso antigo |
 | Teste integrado real (executor Claude Code) | 12 de 17 etapas + 1 revisão; parou no teto diário (US$ 5,07) |
 | Falha e recuperação (interrupção, falha de agente, dependência, duplicidade, gasto e publicação não autorizados, limite, memória) | cobertos por testes automatizados |
 | OpenBot real | não executado: app fechado |

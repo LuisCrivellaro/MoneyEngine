@@ -1,0 +1,979 @@
+{
+  "capturedAt": "2026-12-13",
+  "author": "financial-analyst",
+  "commonAssumptions": [
+    "FATO (docs/etapa06/premissas-financeiras.json): Hotmart 9,9% + R$ 2,49 por venda (990 bps + 249 centavos), página oficial lida em 2026-12-13. Taxa de parcelamento, de recorrência e de venda internacional: NÃO VERIFICADAS e não modeladas; assinaturas usam a mesma taxa em cada cobrança (HIPÓTESE).",
+    "Imposto (faixa, não dado): pessimista 15,5% (Simples Anexo V, fator r < 28%); intermediário e otimista 6% (Anexo III, só vale com fator r >= 28%, ou seja, com pró-labore compatível). O enquadramento do Luis é desconhecido. Efeito: 9,5 pontos percentuais do preço de diferença na margem. Reforma tributária (IBS/CBS) de 2027 não modelada.",
+    "Infra por venda R$ 0 (Cloudflare Pages e Worker gratuitos, segundo docs/etapa06/viabilidade-tecnica.json: infraMonthlyBRL 0 e variableCostPerCustomerBRL 0 nas 10). IA por venda R$ 0 (local-first, sem LLM em servidor). Risco: se o Worker passar do plano grátis, custa a partir de US$ 5/mês (já reservado no custo fixo pessimista).",
+    "Suporte por venda (HIPÓTESE): minutos por venda x R$ 0,50 por minuto (equivale a R$ 30/h de tempo humano, valor arbitrário, não é caixa certo). Minutos pessimista/intermediário/otimista variam por produto (ver cada cenário).",
+    "Reserva de reembolso (HIPÓTESE, sem histórico): 1000 / 600 / 300 bps do preço. O CDC art. 49 dá 7 dias de arrependimento na compra on-line (FATO). A CLI deduz a reserva do preço e mantém taxa e imposto, o que é conservador. Nas assinaturas a mesma reserva se aplica a cada cobrança (conservador).",
+    "CAC por venda (HIPÓTESE, NUNCA dado observado; são faixas de suposição para teste, não previsão): pessimista R$ 60 (tudo mídia paga), intermediário R$ 35, otimista R$ 15 (misturado com orgânico). Não usei taxa de conversão. Os mesmos valores valem para as 10 oportunidades para que a comparação mostre o efeito do preço e das deduções, e não do CAC.",
+    "Vendas por mês (HIPÓTESE uniforme, para comparabilidade, não é previsão): 5 / 15 / 40. Em assinatura são clientes novos por mês, e o lucro mensal é o de regime estável por coorte, não o caixa do mês 1.",
+    "Custo fixo mensal (HIPÓTESE): R$ 60 / R$ 40 / R$ 25 (domínio e ferramentas; o pessimista inclui R$ 30 de reserva para Worker pago, câmbio hipotético). NÃO inclui contabilidade: o Agilize Starter (Simples) aparece a R$ 159/mês em docs/etapa06/fase-c/b09.json. Com contabilidade, some R$ 159 ao custo fixo e o ponto de equilíbrio sobe muito. Não inclui pró-labore nem INSS.",
+    "Margem alvo de 20% = lucro por venda depois do CAC igual a 20% do preço (definição da CLI max-cac). Para assinatura, 20% do ticket de vida do cliente.",
+    "Ticket médio = preço. Nenhum order bump usado. Em assinatura, ticketCents = preço x meses médios pagos (meses = HIPÓTESE sem dado de churn: 2 / 4 / 8). Os 'results' de assinatura são por cliente adquirido, com todas as cobranças.",
+    "Capital de giro: prazo de repasse da Hotmart NÃO VERIFICADO. Hipótese de 30 dias. A mídia paga é gasta antes do repasse. Capital de giro de mídia = CAC x vendas/mês x (30/30): R$ 300 / R$ 525 / R$ 600 (pess./interm./otim.). Sem mídia paga a necessidade é só o custo fixo do mês.",
+    "Investimento inicial: teto de custo de IA configurado em configs/operation.json (dailyBudgetUsd = 5) x dias de desenvolvimento de viabilidade-tecnica.json, como limite superior hipotético (o gasto real é desconhecido e pode ser menor). A base da fábrica (~6 dias, uma vez, US$ 30 pelo mesmo critério) é dividida entre produtos e não está somada abaixo. Revisão jurídica, contábil e sanitária: NÃO COTADA. Câmbio não verificado, então não converti US$ para R$."
+  ],
+  "items": [
+    {
+      "id": "b01",
+      "name": "Precificação e ficha técnica para confeitaria e food",
+      "model": "único (licença local-first)",
+      "scenarios": [
+        {
+          "name": "pessimista",
+          "priceCents": 3990,
+          "ticketCents": 3990,
+          "assumptions": {
+            "priceSource": "R$ 39,90: patamar do Apreço Pro (R$ 39,90/mês) e acima da planilha delivery R$ 29,90 (Hotmart)",
+            "taxBps": 1550,
+            "refundBps": 1000,
+            "supportMinutes": 10,
+            "supportCents": 500,
+            "cacCents": 6000
+          },
+          "results": {
+            "contributionBeforeAdsCents": 1829,
+            "profitPerSaleCents": -4171,
+            "breakEvenCacCents": 1829,
+            "cacFor20pctMarginCents": 1031,
+            "breakEvenRoas": 2.18,
+            "salesPerMonth": 5,
+            "fixedMonthlyCents": 6000,
+            "operatingProfitMonthlyCents": -26855,
+            "breakEvenSalesPerMonth": null,
+            "operatingProfitMonthlyNoAdsCents": -2855,
+            "breakEvenSalesPerMonthNoAds": 4
+          }
+        },
+        {
+          "name": "intermediario",
+          "priceCents": 6700,
+          "ticketCents": 6700,
+          "assumptions": {
+            "priceSource": "R$ 67,00: ponto médio entre a planilha iFood R$ 29,90 e a PreçoFácil R$ 97 (hipótese, sem concorrente exato)",
+            "taxBps": 600,
+            "refundBps": 600,
+            "supportMinutes": 5,
+            "supportCents": 250,
+            "cacCents": 3500
+          },
+          "results": {
+            "contributionBeforeAdsCents": 4734,
+            "profitPerSaleCents": 1234,
+            "breakEvenCacCents": 4734,
+            "cacFor20pctMarginCents": 3394,
+            "breakEvenRoas": 1.42,
+            "salesPerMonth": 15,
+            "fixedMonthlyCents": 4000,
+            "operatingProfitMonthlyCents": 14510,
+            "breakEvenSalesPerMonth": 4,
+            "operatingProfitMonthlyNoAdsCents": 67010,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        },
+        {
+          "name": "otimista",
+          "priceCents": 9700,
+          "ticketCents": 9700,
+          "assumptions": {
+            "priceSource": "R$ 97: PreçoFácil 4.5/5.0 (único, 146 avaliações de compradores na Hotmart)",
+            "taxBps": 600,
+            "refundBps": 300,
+            "supportMinutes": 2,
+            "supportCents": 100,
+            "cacCents": 1500
+          },
+          "results": {
+            "contributionBeforeAdsCents": 7518,
+            "profitPerSaleCents": 6018,
+            "breakEvenCacCents": 7518,
+            "cacFor20pctMarginCents": 5578,
+            "breakEvenRoas": 1.29,
+            "salesPerMonth": 40,
+            "fixedMonthlyCents": 2500,
+            "operatingProfitMonthlyCents": 238220,
+            "breakEvenSalesPerMonth": 1,
+            "operatingProfitMonthlyNoAdsCents": 298220,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        }
+      ],
+      "workingCapital": "Repasse Hotmart não verificado (hipótese 30 dias). Mídia financiada: R$ 300 / R$ 525 / R$ 600. Sem mídia, só o custo fixo (R$ 25 a R$ 60 por mês).",
+      "initialInvestment": "7 dias de desenvolvimento x US$ 5 de teto de IA = até US$ 35 (hipótese); revisão jurídica: não necessária segundo a viabilidade técnica; domínio: hipótese R$ 40/ano.",
+      "verdict": "viável sem mídia paga. Com mídia só a R$ 67 ou mais e CAC de até ~R$ 35: lucro de R$ 12,34 por venda, margem de 18,4%, abaixo dos 20%. A R$ 39,90 é inviável com mídia (preço mínimo para CAC R$ 35 e imposto de 6%: ~R$ 51).",
+      "risks": [
+        "Mercado saturado: ~580 anúncios na Meta, calculadora grátis do iFood e planilhas de R$ 8,99 (b01.json).",
+        "Disposição de pagar provada só em planilha (R$ 97), não em PWA.",
+        "Taxas do iFood divergem entre fontes: erro causa dano.",
+        "Perda de dados no Safari iOS é a dor que o produto promete resolver."
+      ]
+    },
+    {
+      "id": "b02",
+      "name": "Calculadora de preço para marketplaces com tabela de taxas versionada",
+      "model": "assinatura mensal (a manutenção contínua da tabela justifica cobrança recorrente)",
+      "scenarios": [
+        {
+          "name": "pessimista",
+          "priceCents": 990,
+          "ticketCents": 1980,
+          "assumptions": {
+            "priceSource": "R$ 9,90/mês: perto do Vendedor Lucrativo R$ 7,90/mês (comparativo de terceiros)",
+            "months": 2,
+            "taxBps": 1550,
+            "refundBps": 1000,
+            "supportMinutes": 4,
+            "supportCents": 200,
+            "cacCents": 6000,
+            "perChargeContributionCents": 191
+          },
+          "results": {
+            "contributionBeforeAdsCents": 382,
+            "profitPerSaleCents": -5618,
+            "breakEvenCacCents": 382,
+            "cacFor20pctMarginCents": null,
+            "breakEvenRoas": 5.18,
+            "salesPerMonth": 5,
+            "fixedMonthlyCents": 6000,
+            "operatingProfitMonthlyCents": -34090,
+            "breakEvenSalesPerMonth": null,
+            "operatingProfitMonthlyNoAdsCents": -4090,
+            "breakEvenSalesPerMonthNoAds": 16
+          }
+        },
+        {
+          "name": "intermediario",
+          "priceCents": 1990,
+          "ticketCents": 7960,
+          "assumptions": {
+            "priceSource": "R$ 19,90/mês: sem concorrente exato; entre Vendedor Lucrativo R$ 7,90 e TagPrice Starter R$ 49 (hipótese)",
+            "months": 4,
+            "taxBps": 600,
+            "refundBps": 600,
+            "supportMinutes": 2,
+            "supportCents": 100,
+            "cacCents": 3500,
+            "perChargeContributionCents": 1206
+          },
+          "results": {
+            "contributionBeforeAdsCents": 4824,
+            "profitPerSaleCents": 1324,
+            "breakEvenCacCents": 4824,
+            "cacFor20pctMarginCents": 3232,
+            "breakEvenRoas": 1.65,
+            "salesPerMonth": 15,
+            "fixedMonthlyCents": 4000,
+            "operatingProfitMonthlyCents": 15860,
+            "breakEvenSalesPerMonth": 4,
+            "operatingProfitMonthlyNoAdsCents": 68360,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        },
+        {
+          "name": "otimista",
+          "priceCents": 2990,
+          "ticketCents": 23920,
+          "assumptions": {
+            "priceSource": "R$ 29,90/mês: faixa de R$ 27 a R$ 50 único das planilhas Hotmart (PrecificaPro R$ 27, Nova Regra R$ 50) tratada como mensal (hipótese)",
+            "months": 8,
+            "taxBps": 600,
+            "refundBps": 300,
+            "supportMinutes": 1,
+            "supportCents": 50,
+            "cacCents": 1500,
+            "perChargeContributionCents": 2126
+          },
+          "results": {
+            "contributionBeforeAdsCents": 17008,
+            "profitPerSaleCents": 15508,
+            "breakEvenCacCents": 17008,
+            "cacFor20pctMarginCents": 12224,
+            "breakEvenRoas": 1.41,
+            "salesPerMonth": 40,
+            "fixedMonthlyCents": 2500,
+            "operatingProfitMonthlyCents": 617820,
+            "breakEvenSalesPerMonth": 1,
+            "operatingProfitMonthlyNoAdsCents": 677820,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        }
+      ],
+      "workingCapital": "Receita entra aos poucos (uma cobrança por mês), então o CAC só se paga em 2 a 4 meses (hipótese de retenção). Mídia financiada: R$ 300 / R$ 525 / R$ 600 por mês. Repasse Hotmart não verificado.",
+      "initialInvestment": "8 dias x US$ 5 = até US$ 40 (hipótese). Manutenção da tabela (~3 h/mês, hipótese) não entra no custo fixo.",
+      "verdict": "viável sem mídia paga. Com mídia só depende de uma retenção que não foi observada: se o cliente pagar menos de ~3 meses a R$ 19,90, o CAC de R$ 35 não se paga.",
+      "risks": [
+        "Calculadoras grátis datadas (Priceva, viniensina, Tributei) derrubam a disposição de pagar.",
+        "Tabela errada causa dano.",
+        "Retenção e churn sem nenhum dado.",
+        "Taxas das fontes divergem."
+      ]
+    },
+    {
+      "id": "b03",
+      "name": "Conversor de extratos bancários PDF para Excel/OFX/CSV",
+      "model": "assinatura mensal (referência: Extrato Planilha mensal e MeuOFX)",
+      "scenarios": [
+        {
+          "name": "pessimista",
+          "priceCents": 1990,
+          "ticketCents": 3980,
+          "assumptions": {
+            "priceSource": "R$ 19,90/mês: perto do pacote Extrato Planilha R$ 19 (50 páginas) e do Convertou R$ 14,90 (20 créditos); líder OFX Fácil é grátis",
+            "months": 2,
+            "taxBps": 1550,
+            "refundBps": 1000,
+            "supportMinutes": 4,
+            "supportCents": 200,
+            "cacCents": 6000,
+            "perChargeContributionCents": 837
+          },
+          "results": {
+            "contributionBeforeAdsCents": 1674,
+            "profitPerSaleCents": -4326,
+            "breakEvenCacCents": 1674,
+            "cacFor20pctMarginCents": 878,
+            "breakEvenRoas": 2.38,
+            "salesPerMonth": 5,
+            "fixedMonthlyCents": 6000,
+            "operatingProfitMonthlyCents": -27630,
+            "breakEvenSalesPerMonth": null,
+            "operatingProfitMonthlyNoAdsCents": 2370,
+            "breakEvenSalesPerMonthNoAds": 4
+          }
+        },
+        {
+          "name": "intermediario",
+          "priceCents": 3900,
+          "ticketCents": 15600,
+          "assumptions": {
+            "priceSource": "R$ 39,00/mês: Extrato Planilha mensal com 300 páginas",
+            "months": 4,
+            "taxBps": 600,
+            "refundBps": 600,
+            "supportMinutes": 2,
+            "supportCents": 100,
+            "cacCents": 3500,
+            "perChargeContributionCents": 2697
+          },
+          "results": {
+            "contributionBeforeAdsCents": 10788,
+            "profitPerSaleCents": 7288,
+            "breakEvenCacCents": 10788,
+            "cacFor20pctMarginCents": 7668,
+            "breakEvenRoas": 1.45,
+            "salesPerMonth": 15,
+            "fixedMonthlyCents": 4000,
+            "operatingProfitMonthlyCents": 105320,
+            "breakEvenSalesPerMonth": 1,
+            "operatingProfitMonthlyNoAdsCents": 157820,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        },
+        {
+          "name": "otimista",
+          "priceCents": 4900,
+          "ticketCents": 39200,
+          "assumptions": {
+            "priceSource": "R$ 49,00/mês: MeuOFX Pro (1.000 páginas)",
+            "months": 8,
+            "taxBps": 600,
+            "refundBps": 300,
+            "supportMinutes": 1,
+            "supportCents": 50,
+            "cacCents": 1500,
+            "perChargeContributionCents": 3675
+          },
+          "results": {
+            "contributionBeforeAdsCents": 29400,
+            "profitPerSaleCents": 27900,
+            "breakEvenCacCents": 29400,
+            "cacFor20pctMarginCents": 21560,
+            "breakEvenRoas": 1.33,
+            "salesPerMonth": 40,
+            "fixedMonthlyCents": 2500,
+            "operatingProfitMonthlyCents": 1113500,
+            "breakEvenSalesPerMonth": 1,
+            "operatingProfitMonthlyNoAdsCents": 1173500,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        }
+      ],
+      "workingCapital": "Igual à b02: caixa por cobrança mensal, repasse Hotmart não verificado (hipótese 30 dias), mídia financiada R$ 300 / R$ 525 / R$ 600 por mês. Sem amostras reais de extrato não dá para testar o parser.",
+      "initialInvestment": "14 dias x US$ 5 = até US$ 70 (hipótese), a maior parte antes de qualquer venda; amostras de extrato com consentimento são um bloqueio, sem custo cotado.",
+      "verdict": "viável sem mídia paga. Os números de base e otimista dependem de reter o cliente por 4 a 8 meses, o que não foi observado, e o líder é grátis (OFX Fácil). O cenário base é frágil porque o preço, a retenção e o diferencial são hipótese.",
+      "risks": [
+        "Concorrente grátis líder (OFX Fácil) e open source MIT.",
+        "Precisão do parser e layouts que mudam.",
+        "Retenção sem dado.",
+        "Dev longo: 14 dias."
+      ]
+    },
+    {
+      "id": "b04",
+      "name": "Documentos para profissionais de beleza e saúde (anamnese, termos, POPs)",
+      "model": "único (licença local-first)",
+      "scenarios": [
+        {
+          "name": "pessimista",
+          "priceCents": 4990,
+          "ticketCents": 4990,
+          "assumptions": {
+            "priceSource": "R$ 49,90: acima do Kit Essencial Estética Pro R$ 35 e do Gera Contratos R$ 29,90 por documento",
+            "taxBps": 1550,
+            "refundBps": 1000,
+            "supportMinutes": 15,
+            "supportCents": 750,
+            "cacCents": 6000
+          },
+          "results": {
+            "contributionBeforeAdsCents": 2225,
+            "profitPerSaleCents": -3775,
+            "breakEvenCacCents": 2225,
+            "cacFor20pctMarginCents": 1227,
+            "breakEvenRoas": 2.24,
+            "salesPerMonth": 5,
+            "fixedMonthlyCents": 6000,
+            "operatingProfitMonthlyCents": -24875,
+            "breakEvenSalesPerMonth": null,
+            "operatingProfitMonthlyNoAdsCents": 5125,
+            "breakEvenSalesPerMonthNoAds": 3
+          }
+        },
+        {
+          "name": "intermediario",
+          "priceCents": 7990,
+          "ticketCents": 7990,
+          "assumptions": {
+            "priceSource": "R$ 79,90: ponto médio entre R$ 49,90 e R$ 109,90 (hipótese)",
+            "taxBps": 600,
+            "refundBps": 600,
+            "supportMinutes": 8,
+            "supportCents": 400,
+            "cacCents": 3500
+          },
+          "results": {
+            "contributionBeforeAdsCents": 5592,
+            "profitPerSaleCents": 2092,
+            "breakEvenCacCents": 5592,
+            "cacFor20pctMarginCents": 3994,
+            "breakEvenRoas": 1.43,
+            "salesPerMonth": 15,
+            "fixedMonthlyCents": 4000,
+            "operatingProfitMonthlyCents": 27380,
+            "breakEvenSalesPerMonth": 2,
+            "operatingProfitMonthlyNoAdsCents": 79880,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        },
+        {
+          "name": "otimista",
+          "priceCents": 10990,
+          "ticketCents": 10990,
+          "assumptions": {
+            "priceSource": "R$ 109,90: Fichas para Estética (Hotmart, riscado de R$ 350)",
+            "taxBps": 600,
+            "refundBps": 300,
+            "supportMinutes": 4,
+            "supportCents": 200,
+            "cacCents": 1500
+          },
+          "results": {
+            "contributionBeforeAdsCents": 8464,
+            "profitPerSaleCents": 6964,
+            "breakEvenCacCents": 8464,
+            "cacFor20pctMarginCents": 6266,
+            "breakEvenRoas": 1.3,
+            "salesPerMonth": 40,
+            "fixedMonthlyCents": 2500,
+            "operatingProfitMonthlyCents": 276060,
+            "breakEvenSalesPerMonth": 1,
+            "operatingProfitMonthlyNoAdsCents": 336060,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        }
+      ],
+      "workingCapital": "Repasse Hotmart não verificado (hipótese 30 dias). Mídia financiada R$ 300 / R$ 525 / R$ 600. Revisão profissional dos modelos antes de vender: não cotada, é caixa necessário antes da primeira venda.",
+      "initialInvestment": "11 dias x US$ 5 = até US$ 55 (hipótese). Revisão jurídica e sanitária dos modelos: NÃO COTADA (custo e prazo desconhecidos). Sem ela o produto não deve ser vendido.",
+      "verdict": "viável (condicionado à revisão jurídica e sanitária, que não foi cotada). Melhor margem entre os produtos de baixo risco técnico: no cenário intermediário o lucro é R$ 20,92 por venda após CAC de R$ 35 (26% do preço). Com R$ 49,90 e CAC de R$ 60 perde dinheiro.",
+      "risks": [
+        "Dado de saúde sensível (LGPD art. 11).",
+        "Revisão jurídica e sanitária paga e não cotada.",
+        "Preço baixo e kits na Hotmart já existentes.",
+        "Validade da assinatura desenhada é incerta."
+      ]
+    },
+    {
+      "id": "b05",
+      "name": "Kit do prestador autônomo: orçamento, contrato, recibo e fatura com Pix",
+      "model": "único (licença local-first)",
+      "scenarios": [
+        {
+          "name": "pessimista",
+          "priceCents": 2990,
+          "ticketCents": 2990,
+          "assumptions": {
+            "priceSource": "R$ 29,90: Gera Contratos por documento; FreelaDoc R$ 25,90",
+            "taxBps": 1550,
+            "refundBps": 1000,
+            "supportMinutes": 10,
+            "supportCents": 500,
+            "cacCents": 6000
+          },
+          "results": {
+            "contributionBeforeAdsCents": 1183,
+            "profitPerSaleCents": -4817,
+            "breakEvenCacCents": 1183,
+            "cacFor20pctMarginCents": 585,
+            "breakEvenRoas": 2.53,
+            "salesPerMonth": 5,
+            "fixedMonthlyCents": 6000,
+            "operatingProfitMonthlyCents": -30085,
+            "breakEvenSalesPerMonth": null,
+            "operatingProfitMonthlyNoAdsCents": -85,
+            "breakEvenSalesPerMonthNoAds": 6
+          }
+        },
+        {
+          "name": "intermediario",
+          "priceCents": 4990,
+          "ticketCents": 4990,
+          "assumptions": {
+            "priceSource": "R$ 49,90: meio da faixa de R$ 25 a R$ 70 único do ICP (deduzida de preços, sem entrevista)",
+            "taxBps": 600,
+            "refundBps": 600,
+            "supportMinutes": 5,
+            "supportCents": 250,
+            "cacCents": 3500
+          },
+          "results": {
+            "contributionBeforeAdsCents": 3399,
+            "profitPerSaleCents": -101,
+            "breakEvenCacCents": 3399,
+            "cacFor20pctMarginCents": 2401,
+            "breakEvenRoas": 1.47,
+            "salesPerMonth": 15,
+            "fixedMonthlyCents": 4000,
+            "operatingProfitMonthlyCents": -5515,
+            "breakEvenSalesPerMonth": null,
+            "operatingProfitMonthlyNoAdsCents": 46985,
+            "breakEvenSalesPerMonthNoAds": 2
+          }
+        },
+        {
+          "name": "otimista",
+          "priceCents": 6990,
+          "ticketCents": 6990,
+          "assumptions": {
+            "priceSource": "R$ 69,90: topo da faixa do ICP; sem compra observada nessa faixa",
+            "taxBps": 600,
+            "refundBps": 300,
+            "supportMinutes": 2,
+            "supportCents": 100,
+            "cacCents": 1500
+          },
+          "results": {
+            "contributionBeforeAdsCents": 5320,
+            "profitPerSaleCents": 3820,
+            "breakEvenCacCents": 5320,
+            "cacFor20pctMarginCents": 3922,
+            "breakEvenRoas": 1.31,
+            "salesPerMonth": 40,
+            "fixedMonthlyCents": 2500,
+            "operatingProfitMonthlyCents": 150300,
+            "breakEvenSalesPerMonth": 1,
+            "operatingProfitMonthlyNoAdsCents": 210300,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        }
+      ],
+      "workingCapital": "Repasse Hotmart não verificado (hipótese 30 dias). Mídia financiada R$ 300 / R$ 525 / R$ 600.",
+      "initialInvestment": "9 dias x US$ 5 = até US$ 45 (hipótese). Revisão jurídica dos modelos de contrato: NÃO COTADA. Se virar módulo da b04, o desenvolvimento é compartilhado (motor de documentos).",
+      "verdict": "viável sem mídia paga, ou como módulo da b04. Com mídia, o cenário intermediário perde R$ 1,01 por venda (CAC R$ 35 > contribuição de R$ 33,99). Preço baixo inviabiliza anúncio pago.",
+      "risks": [
+        "Market Researcher recomendou 'descartar' como produto isolado (recibo grátis, mercado saturado).",
+        "Preço baixo com taxa fixa de R$ 2,49 pesando 8% de R$ 29,90.",
+        "Contratos exigem revisão jurídica."
+      ]
+    },
+    {
+      "id": "b06",
+      "name": "Apuração de IR de renda variável com importação de nota de corretagem",
+      "model": "único anual por ano-base (licença válida por declaração; renovação anual não modelada)",
+      "scenarios": [
+        {
+          "name": "pessimista",
+          "priceCents": 9900,
+          "ticketCents": 9900,
+          "assumptions": {
+            "priceSource": "R$ 99: abaixo da planilha Boari R$ 147; ReVar (Receita + B3) é grátis",
+            "taxBps": 1550,
+            "refundBps": 1000,
+            "supportMinutes": 30,
+            "supportCents": 1500,
+            "cacCents": 6000
+          },
+          "results": {
+            "contributionBeforeAdsCents": 4646,
+            "profitPerSaleCents": -1354,
+            "breakEvenCacCents": 4646,
+            "cacFor20pctMarginCents": 2666,
+            "breakEvenRoas": 2.13,
+            "salesPerMonth": 5,
+            "fixedMonthlyCents": 6000,
+            "operatingProfitMonthlyCents": -12770,
+            "breakEvenSalesPerMonth": null,
+            "operatingProfitMonthlyNoAdsCents": 17230,
+            "breakEvenSalesPerMonthNoAds": 2
+          }
+        },
+        {
+          "name": "intermediario",
+          "priceCents": 14700,
+          "ticketCents": 14700,
+          "assumptions": {
+            "priceSource": "R$ 147: Planilha Renda Variável e Calculadora IR (Boari, Hotmart, único com 1 ano de atualização)",
+            "taxBps": 600,
+            "refundBps": 600,
+            "supportMinutes": 15,
+            "supportCents": 750,
+            "cacCents": 3500
+          },
+          "results": {
+            "contributionBeforeAdsCents": 10482,
+            "profitPerSaleCents": 6982,
+            "breakEvenCacCents": 10482,
+            "cacFor20pctMarginCents": 7542,
+            "breakEvenRoas": 1.4,
+            "salesPerMonth": 15,
+            "fixedMonthlyCents": 4000,
+            "operatingProfitMonthlyCents": 100730,
+            "breakEvenSalesPerMonth": 1,
+            "operatingProfitMonthlyNoAdsCents": 153230,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        },
+        {
+          "name": "otimista",
+          "priceCents": 23990,
+          "ticketCents": 23990,
+          "assumptions": {
+            "priceSource": "R$ 239,90: Grana anual (R$ 239,90) e Investidor10 PRO (R$ 238,80/ano)",
+            "taxBps": 600,
+            "refundBps": 300,
+            "supportMinutes": 8,
+            "supportCents": 400,
+            "cacCents": 1500
+          },
+          "results": {
+            "contributionBeforeAdsCents": 18807,
+            "profitPerSaleCents": 17307,
+            "breakEvenCacCents": 18807,
+            "cacFor20pctMarginCents": 14009,
+            "breakEvenRoas": 1.28,
+            "salesPerMonth": 40,
+            "fixedMonthlyCents": 2500,
+            "operatingProfitMonthlyCents": 689780,
+            "breakEvenSalesPerMonth": 1,
+            "operatingProfitMonthlyNoAdsCents": 749780,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        }
+      ],
+      "workingCapital": "Repasse Hotmart não verificado (hipótese 30 dias). Mídia financiada R$ 300 / R$ 525 / R$ 600. Vendas concentradas em jan-abr (sazonalidade do IR, hipótese não medida), o que exige caixa para o resto do ano.",
+      "initialInvestment": "18 dias x US$ 5 = até US$ 90 (hipótese). Revisão contábil dos casos de teste: NÃO COTADA e obrigatória, porque cálculo errado vira responsabilidade.",
+      "verdict": "viável com ressalvas: melhor economia unitária (CAC de equilíbrio de R$ 104,82 a R$ 147), mas é o produto mais caro de construir, concorre com ferramenta oficial grátis (ReVar) e tem custo de revisão contábil não cotado. Só perde com mídia no cenário pessimista (R$ 99 e CAC R$ 60).",
+      "risks": [
+        "Responsabilidade fiscal por erro de cálculo.",
+        "ReVar e planilhas gratuitas.",
+        "Suporte alto em casos específicos.",
+        "Dev de 18 dias e sazonalidade."
+      ]
+    },
+    {
+      "id": "b07",
+      "name": "Avaliação física para personal trainers",
+      "model": "único (licença local-first)",
+      "scenarios": [
+        {
+          "name": "pessimista",
+          "priceCents": 4990,
+          "ticketCents": 4990,
+          "assumptions": {
+            "priceSource": "R$ 49,90: Planilha de Avaliação Física (Excel Easy)",
+            "taxBps": 1550,
+            "refundBps": 1000,
+            "supportMinutes": 10,
+            "supportCents": 500,
+            "cacCents": 6000
+          },
+          "results": {
+            "contributionBeforeAdsCents": 2475,
+            "profitPerSaleCents": -3525,
+            "breakEvenCacCents": 2475,
+            "cacFor20pctMarginCents": 1477,
+            "breakEvenRoas": 2.02,
+            "salesPerMonth": 5,
+            "fixedMonthlyCents": 6000,
+            "operatingProfitMonthlyCents": -23625,
+            "breakEvenSalesPerMonth": null,
+            "operatingProfitMonthlyNoAdsCents": 6375,
+            "breakEvenSalesPerMonthNoAds": 3
+          }
+        },
+        {
+          "name": "intermediario",
+          "priceCents": 6700,
+          "ticketCents": 6700,
+          "assumptions": {
+            "priceSource": "R$ 67: Planilha Antropométrica (Fabio Ceschini)",
+            "taxBps": 600,
+            "refundBps": 600,
+            "supportMinutes": 5,
+            "supportCents": 250,
+            "cacCents": 3500
+          },
+          "results": {
+            "contributionBeforeAdsCents": 4734,
+            "profitPerSaleCents": 1234,
+            "breakEvenCacCents": 4734,
+            "cacFor20pctMarginCents": 3394,
+            "breakEvenRoas": 1.42,
+            "salesPerMonth": 15,
+            "fixedMonthlyCents": 4000,
+            "operatingProfitMonthlyCents": 14510,
+            "breakEvenSalesPerMonth": 4,
+            "operatingProfitMonthlyNoAdsCents": 67010,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        },
+        {
+          "name": "otimista",
+          "priceCents": 9700,
+          "ticketCents": 9700,
+          "assumptions": {
+            "priceSource": "R$ 97: Planilhas Feminina e Masculina (Karina Martins)",
+            "taxBps": 600,
+            "refundBps": 300,
+            "supportMinutes": 2,
+            "supportCents": 100,
+            "cacCents": 1500
+          },
+          "results": {
+            "contributionBeforeAdsCents": 7518,
+            "profitPerSaleCents": 6018,
+            "breakEvenCacCents": 7518,
+            "cacFor20pctMarginCents": 5578,
+            "breakEvenRoas": 1.29,
+            "salesPerMonth": 40,
+            "fixedMonthlyCents": 2500,
+            "operatingProfitMonthlyCents": 238220,
+            "breakEvenSalesPerMonth": 1,
+            "operatingProfitMonthlyNoAdsCents": 298220,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        }
+      ],
+      "workingCapital": "Repasse Hotmart não verificado (hipótese 30 dias). Mídia financiada R$ 300 / R$ 525 / R$ 600.",
+      "initialInvestment": "7 dias x US$ 5 = até US$ 35 (hipótese). Conferência das equações na fonte científica: sem custo cotado.",
+      "verdict": "viável sem mídia paga. Com mídia é igual à b01 no cenário intermediário (R$ 12,34 por venda, margem de 18,4%). A R$ 49,90 com imposto de 15,5% não paga CAC de R$ 35.",
+      "risks": [
+        "Dado de saúde de terceiros fica só no aparelho.",
+        "Muitas alternativas baratas (apps de R$ 9,90/mês).",
+        "Nenhuma compra observada para o PWA."
+      ]
+    },
+    {
+      "id": "b08",
+      "name": "Kit de ferramentas de PDF no navegador com foco em privacidade",
+      "model": "único (licença local-first)",
+      "scenarios": [
+        {
+          "name": "pessimista",
+          "priceCents": 2990,
+          "ticketCents": 2990,
+          "assumptions": {
+            "priceSource": "R$ 29,90: sem âncora direta em BRL; menos que um mês do iLovePDF (R$ 35); BentoPDF (AGPL grátis) e Stirling-PDF (grátis)",
+            "taxBps": 1550,
+            "refundBps": 1000,
+            "supportMinutes": 4,
+            "supportCents": 200,
+            "cacCents": 6000
+          },
+          "results": {
+            "contributionBeforeAdsCents": 1483,
+            "profitPerSaleCents": -4517,
+            "breakEvenCacCents": 1483,
+            "cacFor20pctMarginCents": 885,
+            "breakEvenRoas": 2.02,
+            "salesPerMonth": 5,
+            "fixedMonthlyCents": 6000,
+            "operatingProfitMonthlyCents": -28585,
+            "breakEvenSalesPerMonth": null,
+            "operatingProfitMonthlyNoAdsCents": 1415,
+            "breakEvenSalesPerMonthNoAds": 5
+          }
+        },
+        {
+          "name": "intermediario",
+          "priceCents": 4990,
+          "ticketCents": 4990,
+          "assumptions": {
+            "priceSource": "R$ 49,90: hipótese, cerca de 1/4 do plano anual do iLovePDF (R$ 210)",
+            "taxBps": 600,
+            "refundBps": 600,
+            "supportMinutes": 2,
+            "supportCents": 100,
+            "cacCents": 3500
+          },
+          "results": {
+            "contributionBeforeAdsCents": 3549,
+            "profitPerSaleCents": 49,
+            "breakEvenCacCents": 3549,
+            "cacFor20pctMarginCents": 2551,
+            "breakEvenRoas": 1.41,
+            "salesPerMonth": 15,
+            "fixedMonthlyCents": 4000,
+            "operatingProfitMonthlyCents": -3265,
+            "breakEvenSalesPerMonth": 82,
+            "operatingProfitMonthlyNoAdsCents": 49235,
+            "breakEvenSalesPerMonthNoAds": 2
+          }
+        },
+        {
+          "name": "otimista",
+          "priceCents": 9900,
+          "ticketCents": 9900,
+          "assumptions": {
+            "priceSource": "R$ 99: cerca de metade do plano anual do iLovePDF (R$ 210); BentoPDF vitalício US$ 79 não convertido (câmbio não verificado)",
+            "taxBps": 600,
+            "refundBps": 300,
+            "supportMinutes": 1,
+            "supportCents": 50,
+            "cacCents": 1500
+          },
+          "results": {
+            "contributionBeforeAdsCents": 7730,
+            "profitPerSaleCents": 6230,
+            "breakEvenCacCents": 7730,
+            "cacFor20pctMarginCents": 5750,
+            "breakEvenRoas": 1.28,
+            "salesPerMonth": 40,
+            "fixedMonthlyCents": 2500,
+            "operatingProfitMonthlyCents": 246700,
+            "breakEvenSalesPerMonth": 1,
+            "operatingProfitMonthlyNoAdsCents": 306700,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        }
+      ],
+      "workingCapital": "Repasse Hotmart não verificado (hipótese 30 dias). Mídia financiada R$ 300 / R$ 525 / R$ 600. Venda internacional (US$) tem taxa e prazo não verificados.",
+      "initialInvestment": "9 dias x US$ 5 = até US$ 45 (hipótese). Sem revisão jurídica necessária.",
+      "verdict": "inviável com mídia paga no preço de R$ 49,90 (lucro de R$ 0,49 por venda, break-even de 82 vendas/mês). Viável sem mídia paga só se alguém pagar (hipótese não validada). Researcher recomendou descartar: concorrência grátis forte.",
+      "risks": [
+        "BentoPDF AGPL e Stirling-PDF grátis cobrem o núcleo.",
+        "Nenhuma prova de disposição de pagar.",
+        "Preço baixo + taxa fixa."
+      ]
+    },
+    {
+      "id": "b09",
+      "name": "Livro-caixa e Carnê-Leão para autônomos da saúde",
+      "model": "único anual por ano-base (a tabela muda todo ano; renovação anual não modelada)",
+      "scenarios": [
+        {
+          "name": "pessimista",
+          "priceCents": 3990,
+          "ticketCents": 3990,
+          "assumptions": {
+            "priceSource": "R$ 39,90: abaixo dos e-books de carnê-leão (R$ 67); Carnê-Leão Web e Receita Saúde da Receita são grátis",
+            "taxBps": 1550,
+            "refundBps": 1000,
+            "supportMinutes": 20,
+            "supportCents": 1000,
+            "cacCents": 6000
+          },
+          "results": {
+            "contributionBeforeAdsCents": 1329,
+            "profitPerSaleCents": -4671,
+            "breakEvenCacCents": 1329,
+            "cacFor20pctMarginCents": 531,
+            "breakEvenRoas": 3,
+            "salesPerMonth": 5,
+            "fixedMonthlyCents": 6000,
+            "operatingProfitMonthlyCents": -29355,
+            "breakEvenSalesPerMonth": null,
+            "operatingProfitMonthlyNoAdsCents": 645,
+            "breakEvenSalesPerMonthNoAds": 5
+          }
+        },
+        {
+          "name": "intermediario",
+          "priceCents": 6700,
+          "ticketCents": 6700,
+          "assumptions": {
+            "priceSource": "R$ 67: e-books de carnê-leão e livro-caixa (Hotmart, único)",
+            "taxBps": 600,
+            "refundBps": 600,
+            "supportMinutes": 10,
+            "supportCents": 500,
+            "cacCents": 3500
+          },
+          "results": {
+            "contributionBeforeAdsCents": 4484,
+            "profitPerSaleCents": 984,
+            "breakEvenCacCents": 4484,
+            "cacFor20pctMarginCents": 3144,
+            "breakEvenRoas": 1.49,
+            "salesPerMonth": 15,
+            "fixedMonthlyCents": 4000,
+            "operatingProfitMonthlyCents": 10760,
+            "breakEvenSalesPerMonth": 5,
+            "operatingProfitMonthlyNoAdsCents": 63260,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        },
+        {
+          "name": "otimista",
+          "priceCents": 9700,
+          "ticketCents": 9700,
+          "assumptions": {
+            "priceSource": "R$ 97: e-book de carnê-leão para advogados (Hotmart)",
+            "taxBps": 600,
+            "refundBps": 300,
+            "supportMinutes": 5,
+            "supportCents": 250,
+            "cacCents": 1500
+          },
+          "results": {
+            "contributionBeforeAdsCents": 7368,
+            "profitPerSaleCents": 5868,
+            "breakEvenCacCents": 7368,
+            "cacFor20pctMarginCents": 5428,
+            "breakEvenRoas": 1.32,
+            "salesPerMonth": 40,
+            "fixedMonthlyCents": 2500,
+            "operatingProfitMonthlyCents": 232220,
+            "breakEvenSalesPerMonth": 1,
+            "operatingProfitMonthlyNoAdsCents": 292220,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        }
+      ],
+      "workingCapital": "Repasse Hotmart não verificado (hipótese 30 dias). Mídia financiada R$ 300 / R$ 525 / R$ 600. Manutenção anual da tabela (hipótese 2 h/mês) fora do custo fixo.",
+      "initialInvestment": "10 dias x US$ 5 = até US$ 50 (hipótese). Revisão contábil dos casos de teste: NÃO COTADA.",
+      "verdict": "viável sem mídia paga, margem estreita. No cenário intermediário o lucro é R$ 9,84 por venda com CAC de R$ 35 (14,7% do preço). Researcher recomendou descartar: a ferramenta oficial gratuita cobre o fluxo.",
+      "risks": [
+        "Ferramenta oficial gratuita (Carnê-Leão Web).",
+        "Regras de 2026 a confirmar.",
+        "Suporte fiscal e custo de revisão não cotado."
+      ]
+    },
+    {
+      "id": "b10",
+      "name": "Calculadora de impacto da Reforma Tributária (IBS/CBS)",
+      "model": "único (licença local-first)",
+      "scenarios": [
+        {
+          "name": "pessimista",
+          "priceCents": 2990,
+          "ticketCents": 2990,
+          "assumptions": {
+            "priceSource": "R$ 29,90: hipótese, ~25% abaixo da única âncora paga (R$ 39,90); Receita, Omie e InfinitePay oferecem calculadoras grátis",
+            "taxBps": 1550,
+            "refundBps": 1000,
+            "supportMinutes": 20,
+            "supportCents": 1000,
+            "cacCents": 6000
+          },
+          "results": {
+            "contributionBeforeAdsCents": 683,
+            "profitPerSaleCents": -5317,
+            "breakEvenCacCents": 683,
+            "cacFor20pctMarginCents": null,
+            "breakEvenRoas": 4.38,
+            "salesPerMonth": 5,
+            "fixedMonthlyCents": 6000,
+            "operatingProfitMonthlyCents": -32585,
+            "breakEvenSalesPerMonth": null,
+            "operatingProfitMonthlyNoAdsCents": -2585,
+            "breakEvenSalesPerMonthNoAds": 9
+          }
+        },
+        {
+          "name": "intermediario",
+          "priceCents": 3990,
+          "ticketCents": 3990,
+          "assumptions": {
+            "priceSource": "R$ 39,90: Reforma Tributária Descomplicada 2026-2033 (Hotmart, único)",
+            "taxBps": 600,
+            "refundBps": 600,
+            "supportMinutes": 10,
+            "supportCents": 500,
+            "cacCents": 3500
+          },
+          "results": {
+            "contributionBeforeAdsCents": 2368,
+            "profitPerSaleCents": -1132,
+            "breakEvenCacCents": 2368,
+            "cacFor20pctMarginCents": 1570,
+            "breakEvenRoas": 1.68,
+            "salesPerMonth": 15,
+            "fixedMonthlyCents": 4000,
+            "operatingProfitMonthlyCents": -20980,
+            "breakEvenSalesPerMonth": null,
+            "operatingProfitMonthlyNoAdsCents": 31520,
+            "breakEvenSalesPerMonthNoAds": 2
+          }
+        },
+        {
+          "name": "otimista",
+          "priceCents": 5990,
+          "ticketCents": 5990,
+          "assumptions": {
+            "priceSource": "R$ 59,90: hipótese, +50% sobre a âncora de R$ 39,90 por ser ferramenta interativa; NÃO há concorrente observado nessa faixa",
+            "taxBps": 600,
+            "refundBps": 300,
+            "supportMinutes": 5,
+            "supportCents": 250,
+            "cacCents": 1500
+          },
+          "results": {
+            "contributionBeforeAdsCents": 4359,
+            "profitPerSaleCents": 2859,
+            "breakEvenCacCents": 4359,
+            "cacFor20pctMarginCents": 3161,
+            "breakEvenRoas": 1.37,
+            "salesPerMonth": 40,
+            "fixedMonthlyCents": 2500,
+            "operatingProfitMonthlyCents": 111860,
+            "breakEvenSalesPerMonth": 1,
+            "operatingProfitMonthlyNoAdsCents": 171860,
+            "breakEvenSalesPerMonthNoAds": 1
+          }
+        }
+      ],
+      "workingCapital": "Repasse Hotmart não verificado (hipótese 30 dias). Mídia financiada R$ 300 / R$ 525 / R$ 600. A janela de demanda é curta (jan/2027).",
+      "initialInvestment": "9 dias x US$ 5 = até US$ 45 (hipótese). Revisão contábil obrigatória antes de vender: NÃO COTADA. É o custo que mais pesa e o mais incerto.",
+      "verdict": "inviável com mídia paga (perde R$ 11,32 por venda no cenário intermediário e só fecha no otimista, que depende de preço sem âncora). Sem mídia paga só se a revisão contábil couber, o que não foi cotado. Researcher recomendou descartar.",
+      "risks": [
+        "Regulamentação incerta e risco de induzir a erro.",
+        "Calculadoras grátis da Receita, Omie e InfinitePay.",
+        "Suporte vira consultoria.",
+        "Janela curta."
+      ]
+    }
+  ],
+  "ranking": ["b01", "b07", "b04", "b06", "b09", "b03", "b02", "b08", "b05", "b10"],
+  "notes": [
+    "Conferido na CLI: 30 execuções de `finance max-cac` (contribuição, CAC de equilíbrio e CAC para 20%) e 4 de `finance unit` (lucro por venda e ROAS). Lucro mensal, ponto de equilíbrio e as contas de assinatura (b02 e b03) são aritmética minha sobre esses resultados, com o arredondamento da CLI; as assinaturas multiplicam a contribuição de uma cobrança por meses de vida.",
+    "Fórmulas: contribuição = preço - (preço x taxa + R$ 2,49 + preço x imposto + preço x reserva de reembolso) - suporte - infra - IA. Lucro por venda = contribuição - CAC. ROAS de equilíbrio = ticket / contribuição. CAC de 20% = contribuição - 20% do preço. Lucro mensal = vendas x lucro por venda - custo fixo. Ponto de equilíbrio = custo fixo / lucro por venda (null se o lucro por venda <= 0).",
+    "Preço mínimo para fechar a conta com CAC de R$ 35 e imposto de 6% (reembolso de 6%, suporte de R$ 2,50): ~R$ 51 (conferido por fórmula). Com CAC de R$ 60, imposto de 15,5%, reembolso de 10% e suporte de R$ 5: ~R$ 104,50. Para margem de 20% com CAC de R$ 35 e imposto de 6%: ~R$ 69. Esses valores são consequência de CAC hipotético, não limiares observados.",
+    "Em todos os 10 produtos o cenário pessimista (CAC R$ 60, imposto de 15,5%, reembolso de 10%) perde dinheiro por venda com mídia paga; nenhuma venda de preço até R$ 99 cobre CAC de R$ 60. Isso vale como alerta de teste, não como previsão de CAC.",
+    "Volume uniforme de 5 / 15 / 40 vendas por mês é só régua de comparação. Os valores absolutos do cenário otimista (por exemplo R$ 1,1 milhão por mês nas assinaturas) não são metas: dependem de CAC, retenção e demanda que ninguém mediu. O que vale são lucro por venda, CAC de equilíbrio e ponto de equilíbrio.",
+    "Custo fixo não inclui contabilidade (referência Agilize Starter R$ 159/mês no b09.json). Se o Luis tiver Simples com contador, o ponto de equilíbrio sobe: com R$ 159 a mais por mês, no cenário intermediário da b01 passa de 4 para 17 vendas/mês com mídia (ceil(15.900/1.234)) e de 1 para 4 sem mídia.",
+    "Não verificado: prazo de repasse da Hotmart, taxa de parcelamento e de recorrência, taxa internacional, taxas de Kiwify e Eduzz, enquadramento do Luis (anexo, fator r), câmbio, e reforma tributária de 2027. Taxa de conversão e retenção: nenhum dado, nada foi usado como fato.",
+    "Políticas de gasto (configs/finance-policy.json) não consultadas aqui: qualquer teste com mídia paga exige política aprovada pelo Luis e `finance check-spend`. Nada neste documento autoriza gasto."
+  ]
+}
