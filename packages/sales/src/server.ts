@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import { pipeline } from 'node:stream';
 import { HOTMART_TOKEN_HEADER } from '../../commerce/src/hotmart.ts';
 import { verifyWebhookToken } from '../../commerce/src/index.ts';
 import type { LedgerEntry } from '../../finance/src/index.ts';
@@ -14,6 +15,7 @@ import {
   createLoginToken,
   createSession,
   destroySession,
+  loginTokenUsable,
   parseCookies,
   purgeExpired,
   RateLimiter,
@@ -25,16 +27,23 @@ import {
 } from './auth.ts';
 import type { Catalog, ProductCommerce } from './catalog.ts';
 import { type DeliveryOptions, runDeliveries } from './deliveries.ts';
-import { queueEmail } from './emails.ts';
-import { adminGrant, type EngineContext, ingestSaleEvent, recordFailure, track } from './engine.ts';
+import { queueEmail, unsubscribe } from './emails.ts';
+import {
+  adminGrant,
+  type EngineContext,
+  ingestSaleEvent,
+  purgeOldFailures,
+  recordFailure,
+  track,
+} from './engine.ts';
 import { normalizeEmail, parseHotmartSale } from './hotmart-sales.ts';
-import { CSP, html, money, SECURITY_HEADERS } from './html.ts';
+import { CSP, html, money, type Raw, SECURITY_HEADERS } from './html.ts';
 import { homePage, loginPage, page, productDocsPage } from './member.ts';
 import { loadSalesPage, pageAssets, renderSalesPage } from './pages.ts';
 import { productMaps, type SimEvent, simulateHotmart } from './simulator.ts';
 import type { Env, SalesDb } from './store.ts';
 import { addTicketNote, createTicket } from './support.ts';
-import { checkoutRedirect, parseTrackingBody } from './tracking.ts';
+import { checkoutRedirect, parseTrackingBody, SAFE_UTM } from './tracking.ts';
 
 /**
  * Servidor local de vendas: páginas de venda, checkout (teste: simulado; produção: redireciona
@@ -100,7 +109,9 @@ export function createSalesServer(o: SalesServerOptions) {
     webhook: new RateLimiter(120, 60_000),
     track: new RateLimiter(120, 60_000),
     checkout: new RateLimiter(20, 60_000),
+    checkoutView: new RateLimiter(60, 60_000),
     support: new RateLimiter(5, 60 * 60_000),
+    unsubscribe: new RateLimiter(30, 15 * 60_000),
   };
   const maps = () => productMaps(o.catalog.products);
   const log = o.log ?? (() => {});
@@ -141,6 +152,8 @@ export function createSalesServer(o: SalesServerOptions) {
   }
 
   async function reprocess(actor: string) {
+    const discarded = purgeOldFailures(o.db, now());
+    if (discarded) o.db.audit(actor, 'failures_discarded', null, `${discarded} falha(s) com mais de 30 dias`);
     const open = o.db.all<{ id: string; kind: string; body: string | null }>(
       "SELECT id, kind, body FROM failures WHERE status = 'open'",
     );
@@ -172,9 +185,29 @@ export function createSalesServer(o: SalesServerOptions) {
     return { webhooks: ok, deliveries: d };
   }
 
-  const server = http.createServer(async (req, res) => {
+  // Nenhum erro pode escapar do handler: rejeição sem tratamento derruba o processo (S01).
+  const server = http.createServer((req, res) => {
+    handle(req, res).catch((e) => {
+      log(`erro fora do tratamento ${req.method}: ${(e as Error).message}`);
+      try {
+        if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end();
+      } catch {
+        res.destroy();
+      }
+    });
+  });
+
+  async function handle(req: http.IncomingMessage, res: http.ServerResponse): Promise<unknown> {
     const started = Date.now();
-    const url = new URL(req.url ?? '/', origin);
+    let url: URL;
+    try {
+      url = new URL(req.url ?? '/', origin);
+    } catch {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS });
+      res.end('requisição inválida');
+      return;
+    }
     const ip = req.socket.remoteAddress ?? 'local';
     const send = (
       status: number,
@@ -257,10 +290,12 @@ export function createSalesServer(o: SalesServerOptions) {
           'Content-Range': `bytes ${start}-${end}/${size}`,
           'Content-Length': String(end - start + 1),
         });
-        return fs.createReadStream(file, { start, end }).pipe(res);
+        pipeline(fs.createReadStream(file, { start, end }), res, () => {});
+        return;
       }
       res.writeHead(200, { ...base, 'Content-Length': String(size) });
-      fs.createReadStream(file).pipe(res);
+      // pipeline fecha a resposta se o arquivo sumir no meio da leitura (S09).
+      pipeline(fs.createReadStream(file), res, () => {});
     };
 
     try {
@@ -357,13 +392,16 @@ export function createSalesServer(o: SalesServerOptions) {
           prod.offers.find((x) => x.kind === 'main');
         if (!offer) throw new HttpError(404, 'oferta não encontrada');
         if (req.method === 'GET') {
+          // Limite também no GET: cada visita grava um evento (S07).
+          if (!limits.checkoutView.allow(ip)) throw new HttpError(429, 'muitas requisições');
+          const campaign = url.searchParams.get('utm_campaign');
           track(ctx, {
             name: 'checkout_start',
             productId: prod.productId,
             offerId: offer.id,
             valueCents: null,
             currency: null,
-            campaign: url.searchParams.get('utm_campaign'),
+            campaign: campaign && SAFE_UTM.test(campaign) ? campaign.toLowerCase() : null,
             dedupe: `chk:${crypto.randomUUID()}`,
             at: now().toISOString(),
           });
@@ -457,6 +495,37 @@ export function createSalesServer(o: SalesServerOptions) {
         return send(200, JSON.stringify(r), 'application/json');
       }
 
+      // ---------- descadastro (link assinado nos e-mails de marketing) ----------
+      if (p === '/descadastro') {
+        if (req.method !== 'GET' && req.method !== 'POST') throw new HttpError(405, 'use GET ou POST');
+        if (!limits.unsubscribe.allow(ip)) throw new HttpError(429, 'muitas requisições');
+        // POST aceita os campos no corpo (botão da página) ou na URL (descadastro em um clique, RFC 8058).
+        const f = req.method === 'POST' ? await form() : url.searchParams;
+        const r = f.get('r') ?? url.searchParams.get('r') ?? '';
+        const t = f.get('t') ?? url.searchParams.get('t') ?? '';
+        const valid = o.db.checkUnsubscribeToken(r, t);
+        const frame = (status: number, body: Raw) =>
+          send(status, page('Descadastro', o.environment, html`<main class="narrow">${body}</main>`));
+        if (!valid)
+          return frame(
+            400,
+            html`<h1>Link inválido</h1><p class="msg msg--err" role="status">Este link de descadastro não é válido. Use o link do e-mail mais recente ou responda à mensagem pedindo o descadastro.</p>`,
+          );
+        if (req.method === 'GET')
+          // GET não muda nada: leitores de e-mail abrem links sozinhos.
+          return frame(
+            200,
+            html`<h1>Parar de receber mensagens de marketing</h1><p>Você deixa de receber lembretes e ofertas. Mensagens sobre compras, acesso e suporte continuam.</p><form method="post" action="/descadastro"><input type="hidden" name="r" value="${r}"><input type="hidden" name="t" value="${t}"><button type="submit">Confirmar descadastro</button></form>`,
+          );
+        requireSameOrigin();
+        unsubscribe(o.db, r, now());
+        o.db.audit('cliente', 'descadastro', null, r.slice(0, 12));
+        return frame(
+          200,
+          html`<h1>Descadastro feito</h1><p class="msg" role="status">Pronto. Você não vai mais receber mensagens de marketing. Mensagens sobre compras, acesso e suporte continuam.</p>`,
+        );
+      }
+
       // ---------- área do cliente ----------
       if (p === '/conta' && req.method === 'GET') {
         const s = session();
@@ -523,8 +592,26 @@ export function createSalesServer(o: SalesServerOptions) {
         return redirect('/conta?ok=link');
       }
       if (p === '/conta/link' && req.method === 'GET') {
+        // GET não entra: antivírus e prévias de e-mail abrem links sozinhos e gastariam o token (S05).
         purgeExpired(o.db, now());
-        const customerId = consumeLoginToken(o.db, url.searchParams.get('t') ?? '', now());
+        const t = url.searchParams.get('t') ?? '';
+        if (!loginTokenUsable(o.db, t, now()))
+          return send(
+            400,
+            loginPage(o.environment, 'Link inválido, vencido ou já usado. Peça um novo.', true),
+          );
+        return send(
+          200,
+          page(
+            'Entrar',
+            o.environment,
+            html`<main class="narrow"><h1>Área do cliente</h1><p>Confirme para entrar. O link vale uma vez.</p><form method="post" action="/conta/link"><input type="hidden" name="t" value="${t}"><button type="submit">Entrar na área do cliente</button></form></main>`,
+          ),
+        );
+      }
+      if (p === '/conta/link' && req.method === 'POST') {
+        requireSameOrigin();
+        const customerId = consumeLoginToken(o.db, (await form()).get('t') ?? '', now());
         if (!customerId)
           return send(
             400,
@@ -707,7 +794,7 @@ export function createSalesServer(o: SalesServerOptions) {
         log(`${req.method} ${url.pathname} ${res.statusCode} ${Date.now() - started}ms`),
       );
     }
-  });
+  }
 
   return { server, ctx, processWebhook, reprocess };
 }

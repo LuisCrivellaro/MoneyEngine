@@ -32,11 +32,16 @@ export function classify(text: string, isCustomer: boolean): { category: Categor
   return { category, escalate };
 }
 
-/** Remove o que parece número de cartão ou documento antes de guardar. */
+/**
+ * Remove o que parece número de cartão, documento, telefone ou e-mail antes de guardar: o texto
+ * do ticket vai para agentes de IA (S12). O contato do cliente já está no cadastro.
+ */
 export function scrub(text: string): string {
   return text
     .replace(/\b\d(?:[ .-]?\d){12,18}\b/g, '[número removido]')
     .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, '[documento removido]')
+    .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, '[e-mail removido]')
+    .replace(/(?:\+?55\s?)?\(?\b\d{2}\)?[\s-]?9?\d{4}[\s-]?\d{4}\b/g, '[telefone removido]')
     .slice(0, 4000);
 }
 

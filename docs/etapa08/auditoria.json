@@ -1,0 +1,134 @@
+{
+  "etapa": "08",
+  "escopo": "packages/sales + CLI sales",
+  "auditor": "subagente auditor (leitura apenas)",
+  "data": "2026-12-13",
+  "veredito_original": "reprovado",
+  "criticos": 0,
+  "altos": 1,
+  "veredito_apos_correcoes": "aprovado_com_ressalvas (correções feitas pela sessão principal, com testes; reauditoria independente pendente)",
+  "achados": [
+    {
+      "id": "S01",
+      "severidade": "alta",
+      "area": "disponibilidade",
+      "descricao": "Cookie com '%' ou alvo '//' derrubava o servidor (new URL e parseCookies fora do try; rejeição sem tratamento)",
+      "status": "corrigido",
+      "evidencia_da_correcao": "server.ts: handler envolvido em catch final, URL inválida responde 400; auth.ts: parseCookies ignora valor malformado; teste 'cookie malformado e alvo inválido não derrubam o servidor (S01)'"
+    },
+    {
+      "id": "S02",
+      "severidade": "media",
+      "area": "autenticação / dados em repouso",
+      "descricao": "Link de entrada e código de ativação em claro no outbox, no painel e nos backups",
+      "status": "parcial",
+      "evidencia_da_correcao": "admin.ts maskMailSecrets: fora do teste o painel esconde link e código (teste S02). Pendente para a Etapa 09: não guardar o segredo no corpo; gerar o link só no envio."
+    },
+    {
+      "id": "S03",
+      "severidade": "media",
+      "area": "privacidade / retenção",
+      "descricao": "Corpo do webhook com dados do comprador ficava para sempre em falhas permanentes",
+      "status": "corrigido",
+      "evidencia_da_correcao": "engine.ts purgeOldFailures: falha aberta há mais de 30 dias perde o corpo e vira 'discarded'; roda no reprocessamento e em me sales deliver; teste S03"
+    },
+    {
+      "id": "S04",
+      "severidade": "media",
+      "area": "privacidade / minimização",
+      "descricao": "E-mail de quem abandonou o carrinho era gravado sem consentimento",
+      "status": "corrigido",
+      "evidencia_da_correcao": "engine.ts ingestCart: sem consentimento o carrinho fica 'no_consent' só com a referência HMAC e o e-mail não é gravado; testes S04 no motor e no carrinho. A captura do consentimento positivo continua decisão do Luis (Etapa 09)."
+    },
+    {
+      "id": "S05",
+      "severidade": "baixa",
+      "area": "autenticação",
+      "descricao": "Link de entrada consumido no GET (leitores de e-mail gastam o link; login CSRF)",
+      "status": "corrigido",
+      "evidencia_da_correcao": "server.ts: GET mostra botão, POST com origem conferida consome; consumo atômico (UPDATE ... AND used_at IS NULL); testes do servidor e E2E atualizados"
+    },
+    {
+      "id": "S06",
+      "severidade": "baixa",
+      "area": "limitação de requisições",
+      "descricao": "Limitador zerava tudo ao passar de 10.000 chaves; atrás de proxy todos compartilham o IP",
+      "status": "parcial",
+      "evidencia_da_correcao": "auth.ts RateLimiter.prune: tira chaves vencidas e as menos recentes, nunca zera em bloco (teste S06). Pendente para a Etapa 09: IP real do cabeçalho do proxy confiável."
+    },
+    {
+      "id": "S07",
+      "severidade": "baixa",
+      "area": "validação / métricas",
+      "descricao": "GET do checkout gravava evento sem limite e utm_campaign sem validação",
+      "status": "corrigido",
+      "evidencia_da_correcao": "server.ts: limite checkoutView (60/min por IP) e SAFE_UTM; teste S07"
+    },
+    {
+      "id": "S08",
+      "severidade": "baixa",
+      "area": "backup",
+      "descricao": "Backup em claro e destino sem checagem",
+      "status": "parcial",
+      "evidencia_da_correcao": "store.ts backupTargetProblem: recusa destino no cofre ou no repositório fora de data/ (teste S08). Pendente: cifra e rotação (Etapa 09, com o backup fora desta máquina)."
+    },
+    {
+      "id": "S09",
+      "severidade": "baixa",
+      "area": "tratamento de erros",
+      "descricao": "Stream de arquivo sem tratamento de erro",
+      "status": "corrigido",
+      "evidencia_da_correcao": "server.ts: stream.pipeline nos arquivos e downloads"
+    },
+    {
+      "id": "S10",
+      "severidade": "info",
+      "area": "cookies / transporte",
+      "descricao": "Sem prefixo __Host- nem HSTS",
+      "status": "pendente_etapa_09",
+      "evidencia_da_correcao": "Registrado em SECURITY.md e docs/sales.md; só se aplica com HTTPS"
+    },
+    {
+      "id": "S11",
+      "severidade": "info",
+      "area": "segredos em disco",
+      "descricao": "Modo 0o600 não vale no Windows",
+      "status": "documentado",
+      "evidencia_da_correcao": "SECURITY.md: no Windows vale a ACL do perfil; em produção os segredos vêm do ambiente"
+    },
+    {
+      "id": "S12",
+      "severidade": "info",
+      "area": "dados pessoais para agentes",
+      "descricao": "Texto do ticket chegava aos agentes com e-mail e telefone",
+      "status": "corrigido",
+      "evidencia_da_correcao": "support.ts scrub também remove e-mail e telefone (teste S12). O prompt do Customer Success já trata conteúdo de cliente como dado (CLAUDE.md e skill de suporte)."
+    },
+    {
+      "id": "S13",
+      "severidade": "info",
+      "area": "enumeração",
+      "descricao": "Diferença de tempo entre e-mail com e sem compra no pedido de link",
+      "status": "aceito",
+      "evidencia_da_correcao": "Difícil de explorar com limite de 5 por e-mail e 20 por IP; reavaliar na Etapa 09"
+    },
+    {
+      "id": "S14",
+      "severidade": "info",
+      "area": "regra de acesso",
+      "descricao": "Status 'protest' (pedido de reembolso aberto) mantém o acesso",
+      "status": "documentado",
+      "evidencia_da_correcao": "DECISIONS.md D-041: o acesso só cai com reembolso ou chargeback confirmados"
+    }
+  ],
+  "testes": {
+    "npm test (sales)": "54/54 depois das correções",
+    "npm run e2e:sales": "20/20, axe 0 em 21 telas, depois das correções"
+  },
+  "pendente": [
+    "Reauditoria independente das correções antes da Etapa 09",
+    "S02, S06, S08 e S10 na Etapa 09 (dependem de hospedagem e provedor de e-mail)",
+    "Campos exatos do payload Hotmart 2.0.0 não conferidos na fonte oficial nesta auditoria",
+    "Conteúdo de termos e privacidade não auditado (audit.compliance)"
+  ]
+}

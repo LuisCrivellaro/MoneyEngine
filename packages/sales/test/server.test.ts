@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import { generateLicenseKeys } from '../../factory/src/license.ts';
 import { rotateAdminToken } from '../src/auth.ts';
+import { setConsent, unsubscribeUrl } from '../src/emails.ts';
 import { createSalesServer } from '../src/server.ts';
 import { simulateHotmart } from '../src/simulator.ts';
 import { testCatalog, testContext } from './helpers.ts';
@@ -106,7 +108,14 @@ async function login(email: string) {
   );
   const link = mail?.body.match(/\/conta\/link\?t=([\w-]+)/)?.[1];
   assert.ok(link, 'link no outbox');
-  const l = await fetch(`${base}/conta/link?t=${link}`, { redirect: 'manual' });
+  const page = await fetch(`${base}/conta/link?t=${link}`, { redirect: 'manual' });
+  assert.equal(page.status, 200, 'GET só mostra o botão');
+  assert.match(await page.text(), /Entrar na área do cliente/);
+  const l = await fetch(`${base}/conta/link`, {
+    method: 'POST',
+    body: new URLSearchParams({ t: link }),
+    redirect: 'manual',
+  });
   assert.equal(l.status, 303);
   const cookie = (l.headers.get('set-cookie') ?? '').split(';')[0] as string;
   assert.match(l.headers.get('set-cookie') ?? '', /HttpOnly; SameSite=Strict/);
@@ -188,6 +197,12 @@ describe('servidor de vendas', () => {
     assert.match(home, /Código de ativação/);
     const reuse = await fetch(`${base}/conta/link?t=${link}`, { redirect: 'manual' });
     assert.equal(reuse.status, 400);
+    const reusePost = await fetch(`${base}/conta/link`, {
+      method: 'POST',
+      body: new URLSearchParams({ t: link }),
+      redirect: 'manual',
+    });
+    assert.equal(reusePost.status, 400);
     assert.ok(cookie.startsWith('me_s='));
   });
 
@@ -339,6 +354,71 @@ describe('servidor de vendas', () => {
     assert.equal(row?.utm_source, 'ig');
     assert.equal(row?.utm_campaign, null);
     assert.doesNotMatch(row?.id ?? '', /v1/);
+  });
+
+  it('descadastro: GET só confirma, POST assinado nega o consentimento e encerra o carrinho', async () => {
+    const ref = db.customerRef('descadastro@teste.local');
+    setConsent(db, ref, 'marketing', true, 'teste');
+    db.run(
+      "INSERT INTO carts (id, product_id, offer_code, customer_ref, status, messages, reason, created_at, updated_at, environment) VALUES ('cart_d', 'app-a', NULL, ?, 'contacted', 1, NULL, ?, ?, 'teste')",
+      ref,
+      new Date().toISOString(),
+      new Date().toISOString(),
+    );
+    const link = new URL(unsubscribeUrl(db, base, ref));
+    const consent = () =>
+      db.get<{ granted: number }>(
+        "SELECT granted FROM consents WHERE customer_ref = ? AND kind = 'marketing'",
+        ref,
+      )?.granted;
+    const get = await fetch(link);
+    assert.equal(get.status, 200);
+    assert.match(await get.text(), /Confirmar descadastro/);
+    assert.equal(consent(), 1, 'abrir o link não descadastra');
+    const bad = await fetch(`${base}/descadastro`, {
+      method: 'POST',
+      body: new URLSearchParams({ r: ref, t: '0'.repeat(40) }),
+    });
+    assert.equal(bad.status, 400);
+    assert.equal(consent(), 1);
+    const ok = await fetch(`${base}/descadastro`, {
+      method: 'POST',
+      body: new URLSearchParams({ r: ref, t: link.searchParams.get('t') ?? '' }),
+    });
+    assert.equal(ok.status, 200);
+    assert.equal(consent(), 0);
+    assert.equal(
+      db.get<{ status: string }>("SELECT status FROM carts WHERE id = 'cart_d'")?.status,
+      'opted_out',
+    );
+    // Descadastro em um clique (RFC 8058): campos na URL, corpo do provedor de e-mail.
+    const oneClick = await fetch(link, { method: 'POST', body: 'List-Unsubscribe=One-Click' });
+    assert.equal(oneClick.status, 200);
+  });
+
+  it('cookie malformado e alvo inválido não derrubam o servidor (S01)', async () => {
+    const r = await fetch(`${base}/conta`, { headers: { cookie: 'x=%; me_s=%E0%A4%A' } });
+    assert.equal(r.status, 200);
+    const status = await new Promise<number>((resolve, reject) => {
+      const u = new URL(base);
+      const rq = http.request({ host: u.hostname, port: u.port, path: '//', method: 'GET' }, (res) => {
+        res.resume();
+        resolve(res.statusCode ?? 0);
+      });
+      rq.on('error', reject);
+      rq.end();
+    });
+    assert.ok(status >= 400 && status < 500, `alvo // respondeu ${status}`);
+    assert.equal((await fetch(`${base}/`)).status, 200, 'servidor continua de pé');
+  });
+
+  it('checkout: UTM inválida não é gravada (S07)', async () => {
+    const r = await fetch(`${base}/checkout/app-a?utm_campaign=${'x'.repeat(300)}`);
+    assert.equal(r.status, 200);
+    const row = db.get<{ utm_campaign: string | null }>(
+      "SELECT utm_campaign FROM tracking_events WHERE name = 'checkout_start' ORDER BY created_at DESC, rowid DESC",
+    );
+    assert.equal(row?.utm_campaign ?? null, null);
   });
 
   it('limite de tentativas de login', async () => {

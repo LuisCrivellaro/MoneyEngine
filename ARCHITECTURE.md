@@ -1,13 +1,13 @@
 # Arquitetura
 
-Estado: Etapa 02 (fundação). Decisões e alternativas descartadas em [DECISIONS.md](DECISIONS.md).
+Estado: Etapa 08 (infraestrutura comercial em ambiente de teste). Base da Etapa 02, com acréscimos por etapa abaixo. Decisões e alternativas descartadas em [DECISIONS.md](DECISIONS.md).
 
 ## Visão em camadas
 
 ```
           Luis (aprovações, pausa, decisões)
                      │
-            CLI `me` (packages/cli)  ←── futura central web (apps/command-center)
+            CLI `me` (packages/cli)  ←── Command Center web (/admin/ do servidor de vendas)
                      │
    ┌─────────────────┼──────────────────────────────┐
    │ core            │ memory          finance      │ integrations
@@ -20,7 +20,7 @@ Estado: Etapa 02 (fundação). Decisões e alternativas descartadas em [DECISION
                   shared: erros, validação, segredos, escrita atômica, locks, config, logs
 ```
 
-Regra de dependência: `shared` não depende de ninguém; `memory`, `finance` e `core` dependem só de `shared`; `integrations` depende de `shared` e dos tipos de `finance`; `cli` junta tudo. Produtos (`products/<slug>`) podem usar `packages/`, nunca outro produto.
+Regra de dependência: `shared` não depende de ninguém; `memory`, `finance` e `core` dependem só de `shared`; `integrations` depende de `shared` e dos tipos de `finance`; `sales` depende de `commerce`, `factory`, `finance` e `shared`; `cli` junta tudo. Produtos (`products/<slug>`) podem usar `packages/`, nunca outro produto.
 
 ## Pacote único, módulos internos
 
@@ -60,6 +60,10 @@ Valores em centavos inteiros. Ledger imutável com fonte obrigatória. `summariz
 ## Integrações (packages/integrations)
 
 Contratos para checkout, entrega/área de membros, anúncios (leitura e escrita aprovada), e-mail e executor de agentes. `INTEGRATIONS` registra a situação real de cada uma; as não conectadas lançam `NotConnectedError` em vez de fingir sucesso. O executor OpenBot usa a CLI oficial do app (tarefa via stdin, códigos de saída mapeados). Comércio em [docs/commerce.md](docs/commerce.md); integrações em [docs/integrations.md](docs/integrations.md).
+
+## Vendas (packages/sales, Etapa 08)
+
+Camada comercial sobre `packages/commerce`: catálogo multi-marca, páginas de vendas, motor de pedidos idempotente (eventos fora de ordem, reembolso e chargeback finais), entregas com tentativas, área do cliente com link de uso único, e-mails preparados (envio desligado), recuperação de carrinho com consentimento, atendimento, tracking sem cookie, relatórios e o Command Center web. Banco transacional SQLite próprio por ambiente (`data/sales-<ambiente>.sqlite`), fora do Git e fora do cofre; cliente referenciado por HMAC do e-mail (D-041). Servidor HTTP do próprio Node, só em `127.0.0.1` nesta etapa. Guia: [docs/sales.md](docs/sales.md).
 
 ## Produtos (products/)
 

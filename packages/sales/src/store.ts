@@ -105,6 +105,16 @@ export class SalesDb {
     return crypto.createHmac('sha256', this.secret).update(email.trim().toLowerCase()).digest('hex');
   }
 
+  /** Assinatura do link de descadastro: só quem recebeu o e-mail consegue descadastrar a referência. */
+  unsubscribeToken(ref: string): string {
+    return crypto.createHmac('sha256', this.secret).update(`unsub:${ref}`).digest('hex').slice(0, 40);
+  }
+
+  checkUnsubscribeToken(ref: string, token: string): boolean {
+    if (!/^[a-f0-9]{64}$/.test(ref) || !/^[a-f0-9]{40}$/.test(token)) return false;
+    return crypto.timingSafeEqual(Buffer.from(this.unsubscribeToken(ref)), Buffer.from(token));
+  }
+
   all<T = Row>(sql: string, ...args: (string | number | null)[]): T[] {
     return this.db.prepare(sql).all(...args) as T[];
   }
@@ -154,6 +164,24 @@ export class SalesDb {
   close() {
     this.db.close();
   }
+}
+
+/**
+ * Confere o destino do backup (S08): ele contém e-mails em claro, então não pode cair no cofre
+ * nem em pasta do repositório que vai para o Git (só data/, ignorada, é aceita).
+ */
+export function backupTargetProblem(
+  dest: string,
+  o: { rootDir: string; brainPath?: string | undefined },
+): string | null {
+  const inside = (dir: string) => {
+    const rel = path.relative(path.resolve(dir), path.resolve(dest));
+    return rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel);
+  };
+  if (o.brainPath && inside(o.brainPath)) return 'o destino fica dentro do cofre (Obsidian)';
+  if (inside(o.rootDir) && !inside(path.join(o.rootDir, 'data')))
+    return 'o destino fica dentro do repositório, fora de data/ (iria para o Git)';
+  return null;
 }
 
 /** Segredo local de vendas (32 bytes), criado na primeira vez em data/keys (fora do git). */

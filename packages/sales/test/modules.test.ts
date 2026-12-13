@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { describe, it } from 'node:test';
+import { maskMailSecrets } from '../src/admin.ts';
+import { RateLimiter } from '../src/auth.ts';
 import { offerEconomics } from '../src/catalog.ts';
 import { queueEmail, renderEmail, setConsent, TEMPLATES } from '../src/emails.ts';
 import { FUNNELS, missingForFunnel, recommendFunnel } from '../src/funnels.ts';
@@ -173,11 +175,22 @@ describe('e-mails', () => {
         vars: {},
         dedupeKey: key,
         environment: 'teste',
+        siteUrl,
       });
+    let siteUrl: string | undefined = 'http://127.0.0.1:4180';
     assert.deepEqual({ ...q('k1'), id: undefined }, { id: undefined, status: 'blocked_no_consent' });
     setConsent(ctx.db, ref, 'marketing', true, 'formulário de teste');
     assert.equal((q('k2') as { status: string }).status, 'prepared');
     assert.deepEqual(q('k2'), { duplicate: true });
+    const body =
+      ctx.db.get<{ body: string }>("SELECT body FROM email_outbox WHERE dedupe_key = 'k2'")?.body ?? '';
+    assert.match(body, /http:\/\/127\.0\.0\.1:4180\/descadastro\?r=[a-f0-9]{64}&t=[a-f0-9]{40}/);
+    siteUrl = undefined;
+    assert.equal(
+      (q('k3') as { status: string }).status,
+      'blocked_no_unsubscribe',
+      'marketing sem link de descadastro não sai',
+    );
   });
 });
 
@@ -192,6 +205,35 @@ describe('atendimento e tracking', () => {
       scrub('cartão 4111 1111 1111 1111 cpf 123.456.789-09'),
       'cartão [número removido] cpf [documento removido]',
     );
+  });
+  it('remove e-mail e telefone antes de o ticket chegar aos agentes (S12)', () => {
+    assert.equal(
+      scrub('me chama em ana.souza+x@gmail.com ou (11) 98765-4321'),
+      'me chama em [e-mail removido] ou [telefone removido]',
+    );
+  });
+  it('fora do teste, o painel esconde link de entrada e código de ativação (S02)', () => {
+    const body =
+      'Entre: http://x/conta/link?t=abcDEF123_-xyz\nSeu código de ativação (guarde e não compartilhe):\nLIC.abc.def\nfim';
+    const m = maskMailSecrets(body);
+    assert.doesNotMatch(m, /abcDEF123|LIC\.abc/);
+    assert.match(m, /t=\[oculto\]/);
+    assert.match(m, /fim$/);
+  });
+  it('limitador nunca zera tudo ao encher (S06)', () => {
+    const old = RateLimiter.MAX_KEYS;
+    RateLimiter.MAX_KEYS = 3;
+    try {
+      const rl = new RateLimiter(1, 60_000);
+      assert.equal(rl.allow('atacado', 1000), true);
+      assert.equal(rl.allow('atacado', 1001), false);
+      for (let i = 0; i < 5; i++) rl.allow(`k${i}`, 1002 + i);
+      // Ao encher, saem as chaves mais antigas, uma a uma; as recentes continuam limitadas.
+      // (Com o clear() antigo, k2 seria apagada junto com todas e passaria de novo.)
+      for (const k of ['k2', 'k3', 'k4']) assert.equal(rl.allow(k, 1010), false, `${k} continua limitada`);
+    } finally {
+      RateLimiter.MAX_KEYS = old;
+    }
   });
   it('sugere resposta da base pelo assunto', () => {
     const kb = [

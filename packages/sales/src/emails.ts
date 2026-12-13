@@ -228,12 +228,17 @@ export function queueEmail(
     dedupeKey: string;
     environment: Env;
     now?: Date;
+    /** Origem pública do site (ex.: https://loja.exemplo): monta o link de descadastro do marketing. */
+    siteUrl?: string;
   },
 ): { id: string; status: string } | { duplicate: true } {
   if (db.get('SELECT id FROM email_outbox WHERE dedupe_key = ?', input.dedupeKey)) return { duplicate: true };
   const marketing = MARKETING.includes(input.template);
   let status = 'prepared';
+  let unsubscribe: string | undefined;
   if (marketing) {
+    unsubscribe =
+      input.customerRef && input.siteUrl ? unsubscribeUrl(db, input.siteUrl, input.customerRef) : undefined;
     const c = input.customerRef
       ? db.get<{ granted: number }>(
           'SELECT granted FROM consents WHERE customer_ref = ? AND kind = ?',
@@ -242,9 +247,12 @@ export function queueEmail(
         )
       : undefined;
     if (c?.granted !== 1) status = 'blocked_no_consent';
+    // Marketing sem link de descadastro funcionando não sai (LGPD e regras dos provedores de e-mail).
+    else if (!unsubscribe) status = 'blocked_no_unsubscribe';
   }
   const msg = renderEmail(input.template, {
     ...input.vars,
+    ...(unsubscribe ? { unsubscribeUrl: unsubscribe } : {}),
     productName: input.product.name,
     brand: input.brand,
   });
@@ -270,6 +278,33 @@ export function sendPrepared(): never {
   throw new Error(
     'Envio de e-mail desligado: integração de e-mail pendente (Etapa 09). As mensagens ficam no outbox.',
   );
+}
+
+export function unsubscribeUrl(db: SalesDb, siteUrl: string, customerRef: string): string {
+  const u = new URL('/descadastro', siteUrl);
+  u.searchParams.set('r', customerRef);
+  u.searchParams.set('t', db.unsubscribeToken(customerRef));
+  return u.href;
+}
+
+/**
+ * Descadastro: nega o consentimento de marketing e encerra os carrinhos abertos da pessoa.
+ * Mensagens transacionais (compra, acesso, suporte, reembolso) continuam.
+ */
+export function unsubscribe(db: SalesDb, customerRef: string, now = new Date()): { carts: number } {
+  return db.tx(() => {
+    setConsent(db, customerRef, 'marketing', false, 'descadastro', now);
+    const r = db.run(
+      "UPDATE carts SET status = 'opted_out', reason = 'descadastro', updated_at = ? WHERE customer_ref = ? AND status IN ('open','contacted')",
+      now.toISOString(),
+      customerRef,
+    );
+    db.run(
+      "UPDATE email_outbox SET status = 'canceled_opt_out' WHERE marketing = 1 AND status = 'prepared' AND customer_id IN (SELECT id FROM customers WHERE ref = ?)",
+      customerRef,
+    );
+    return { carts: Number(r.changes) };
+  });
 }
 
 export function setConsent(

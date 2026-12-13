@@ -71,18 +71,19 @@ describe('recuperação de carrinho', () => {
     assert.ok(m.every((x) => x.status === 'prepared' && /descadastro/.test(x.body)));
     assert.deepEqual({ ...cartStatus(ctx) }, { status: 'exhausted', messages: 2 });
   });
-  it('sem consentimento nada é preparado para envio e a sequência acaba', () => {
+  it('sem consentimento nada é preparado, o e-mail não é guardado e a sequência nem começa', () => {
     const ctx = testContext();
     send(ctx, { event: 'PURCHASE_OUT_OF_SHOPPING_CART', email: 'sem@teste.local' });
     ctx.tick(2 * H);
     assert.deepEqual(cartRecovery(ctx, { rootDir: root }), {
       prepared: 0,
-      blocked: 1,
-      closed: 1,
+      blocked: 0,
+      closed: 0,
       waiting: 0,
     });
-    assert.equal(mails(ctx)[0]?.status, 'blocked_no_consent');
+    assert.equal(mails(ctx).length, 0);
     assert.equal(cartStatus(ctx)?.status, 'no_consent');
+    assert.equal(ctx.db.get<{ n: number }>('SELECT COUNT(*) n FROM customers')?.n, 0);
     ctx.tick(30 * H);
     assert.equal(cartRecovery(ctx, { rootDir: root }).prepared, 0);
   });
@@ -112,6 +113,14 @@ describe('recuperação de carrinho', () => {
 });
 
 describe('backup do banco de vendas', () => {
+  it('recusa destino no cofre ou no repositório fora de data/ (S08)', async () => {
+    const { backupTargetProblem } = await import('../src/store.ts');
+    const o = { rootDir: path.join(root, 'repo'), brainPath: path.join(root, 'cofre') };
+    assert.match(backupTargetProblem(path.join(root, 'cofre', 'b.sqlite'), o) ?? '', /cofre/);
+    assert.match(backupTargetProblem(path.join(root, 'repo', 'docs', 'b.sqlite'), o) ?? '', /Git/);
+    assert.equal(backupTargetProblem(path.join(root, 'repo', 'data', 'backups', 'b.sqlite'), o), null);
+    assert.equal(backupTargetProblem(path.join(root, 'fora', 'b.sqlite'), o), null);
+  });
   it('copia o banco inteiro e não sobrescreve um backup existente', async () => {
     const { SalesDb } = await import('../src/store.ts');
     const crypto = await import('node:crypto');

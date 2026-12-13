@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.8.0 (2026-12-13, não publicado)
+
+Etapa 08: infraestrutura comercial e automação de vendas, só em ambiente de teste ([ETAPA_08_REPORT.md](ETAPA_08_REPORT.md), [docs/sales.md](docs/sales.md), D-041).
+
+- `packages/sales`: catálogo multi-marca (`configs/brands.json`, `products/<slug>/commerce.json`), 11 modelos de funil, gerador de página de vendas com bloqueio de publicação para campos PENDENTE, checkout de teste, webhook da Hotmart, motor de pedidos idempotente com eventos fora de ordem, entregas com tentativas e reprocessamento, área do cliente com link de uso único, 14 modelos de e-mail preparados (envio desligado), recuperação de carrinho (2 mensagens, só com consentimento), atendimento com escalonamento, tracking próprio sem cookie, relatórios e conciliação, backup do banco.
+- Descadastro: link assinado em todo e-mail de marketing (`/descadastro`, GET só confirma, POST descadastra, aceita um clique RFC 8058); marketing sem link de descadastro fica bloqueado.
+- Command Center web em `/admin/` com 12 módulos, sessão segura, CSRF e log de auditoria.
+- CLI `me sales` (check, serve, admin-token, simulate, deliver, reprocess, report, reconcile, support, status, launch, backup); só o ambiente de teste.
+- Cliente referenciado por HMAC do e-mail com segredo local (fecha o A05 da Etapa 07).
+- Workflow `product-launch` (14 passos); Orchestrator, Customer Success e Financial Analyst ligados ao `me sales`.
+- `INTEGRATION_SETUP.md`: o que configurar na Etapa 09, com links oficiais, custos e permissões mínimas; todas as integrações continuam `pending`.
+- E2E `npm run e2e:sales`: 20 cenários, axe-core 0 violações em 21 telas.
+- Auditoria independente ([docs/etapa08/auditoria.json](docs/etapa08/auditoria.json)): reprovada por 1 achado alto (S01, servidor derrubável por cookie malformado) e corrigida com testes: tratamento final no handler, link de entrada gasto só no POST, retenção de 30 dias para corpo de webhook com falha, e-mail de carrinho só com consentimento, limite no GET do checkout, poda do limitador, destino do backup conferido, e-mail e telefone removidos do texto do ticket, painel de produção sem segredos do outbox.
+
 ## 0.7.0 (2026-12-13, não publicado)
 
 Etapa 07: primeiro produto (b01, Calda, escolhida pelo Luis, D-038) e fábrica.

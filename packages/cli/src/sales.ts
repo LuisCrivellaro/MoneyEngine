@@ -8,12 +8,13 @@ import { rotateAdminToken } from '../../sales/src/auth.ts';
 import { cartRecovery } from '../../sales/src/cart.ts';
 import { type Catalog, findProduct, loadCatalog } from '../../sales/src/catalog.ts';
 import { type DeliveryOptions, runDeliveries, scheduleFeedback } from '../../sales/src/deliveries.ts';
+import { purgeOldFailures } from '../../sales/src/engine.ts';
 import { recommendFunnel } from '../../sales/src/funnels.ts';
 import { loadSalesPage, publishBlockers, renderSalesPage } from '../../sales/src/pages.ts';
 import { financialReport, type ProviderSale, reconcile } from '../../sales/src/reports.ts';
 import { createSalesServer } from '../../sales/src/server.ts';
 import { type SimEvent, simulateHotmart } from '../../sales/src/simulator.ts';
-import { loadOrCreateSecret, SalesDb } from '../../sales/src/store.ts';
+import { backupTargetProblem, loadOrCreateSecret, SalesDb } from '../../sales/src/store.ts';
 import { ticketContext } from '../../sales/src/support.ts';
 import { ValidationError } from '../../shared/src/index.ts';
 import type { CliArgs, TeamContext } from './team.ts';
@@ -295,9 +296,11 @@ export async function salesCmd(
           const r = await runDeliveries(ectx, deliveryOptions(rootDir, dataDir));
           const fb = scheduleFeedback(ectx);
           const cr = cartRecovery(ectx, { rootDir });
+          const purged = purgeOldFailures(ectx.db);
           return ctx.out(
             `Entregas: ${r.delivered} feitas, ${r.failed} com falha, ${r.waiting} esperando pessoa. Feedback preparado: ${fb}.\n` +
-              `Carrinhos: ${cr.prepared} mensagens preparadas, ${cr.blocked} sem consentimento, ${cr.closed} encerrados, ${cr.waiting} aguardando o prazo. Nada é enviado.`,
+              `Carrinhos: ${cr.prepared} mensagens preparadas, ${cr.blocked} sem consentimento, ${cr.closed} encerrados, ${cr.waiting} aguardando o prazo. Nada é enviado.` +
+              (purged ? `\nFalhas antigas descartadas (corpo apagado): ${purged}.` : ''),
           );
         }
         return ctx.out(JSON.stringify(await reprocess(flag(a, 'by') ?? 'cli')));
@@ -373,6 +376,8 @@ export async function salesCmd(
       try {
         const stamp = new Date().toISOString().replace(/[:.]/g, '-');
         const dest = path.join(dataDir, 'backups', `sales-${environment}-${stamp}.sqlite`);
+        const problem = backupTargetProblem(dest, { rootDir, brainPath: ctx.config.brainPath });
+        if (problem) throw new ValidationError(`Backup recusado: ${problem}. Ajuste MONEYENGINE_DATA_DIR.`);
         db.backup(dest);
         return ctx.out(
           `Backup gravado em ${path.relative(rootDir, dest)}. Contém dados de clientes: não copie para o Git nem para o cofre.`,
@@ -421,7 +426,7 @@ export async function salesCmd(
     }
     default:
       throw new ValidationError(
-        'Use: me sales check | serve [--port 4180] | admin-token | simulate <EVENTO> --product P --email E [--transaction T] | deliver | reprocess | report [--from --to] [--json] | reconcile --file F | support [context <ticket>] | status [--json] | launch <slug> [--json]',
+        'Use: me sales check | serve [--port 4180] | admin-token | simulate <EVENTO> --product P --email E [--transaction T] | deliver | reprocess | report [--from --to] [--json] | reconcile --file F | support [context <ticket>] | status [--json] | launch <slug> [--json] | backup',
       );
   }
 }

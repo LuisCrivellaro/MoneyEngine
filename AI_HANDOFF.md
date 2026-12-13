@@ -1,47 +1,24 @@
-# AI_HANDOFF (atualizado em 2026-12-13, limite de uso do Claude atingido)
+# AI_HANDOFF (atualizado em 2026-12-13, sexta sessão)
 
-## Etapa 08 (infraestrutura comercial): em andamento, ambiente de TESTE apenas
-Prompt: docs/prompts/ETAPA_08_PROMPT.md. Nada publicado, nenhuma conta, nenhum e-mail enviado, nenhum push de produção.
+## Etapa 08 (infraestrutura comercial): CONCLUÍDA em ambiente de TESTE
+Relatório: ETAPA_08_REPORT.md. Guia: docs/sales.md. Auditoria: docs/etapa08/auditoria.json. Nada publicado, nenhuma conta, nenhum e-mail enviado. **Não está comercialmente operacional.**
 
-### Feito (testado)
-- packages/sales:
-  - catálogo multi-marca, 11 funis, motor de pedidos idempotente, entregas e licenças, outbox de e-mail;
-  - recuperação de carrinho (cart.ts: 2 mensagens, só com consentimento);
-  - relatórios e conciliação, atendimento, tracking sem cookie;
-  - servidor local com página de vendas, checkout de teste, webhook, área do cliente e Command Center /admin;
-  - backup do banco (`me sales backup`).
-- CLI `me sales` (check, serve, admin-token, simulate, deliver, reprocess, report, reconcile, support, status, launch, backup).
-- workflows/product-launch (14 passos); prompts de customer-success, orchestrator e financial-analyst ligados ao `me sales` (agents sync feito); rotina daily-sales atualizada.
-- INTEGRATION_SETUP.md (Hotmart, hospedagem, domínio, Resend, Meta, PostHog, Supabase); registry.ts atualizado (tudo `pending`).
-- Testes: 45 unitários e de integração em packages/sales; E2E `npm run e2e:sales` 20/20 cenários, axe 0 violações em 21 telas (resultado em docs/etapa08/e2e/).
+### Feito nesta sessão
+- Auditoria de segurança refeita (subagente auditor): reprovada por S01 (cookie com '%' ou endereço '//' derrubava o servidor). Corrigidos S01, S03, S04, S05, S07, S09, S12; parciais S02, S06, S08 (resto na Etapa 09). Teste de regressão para cada correção.
+- Descadastro real (/descadastro com HMAC; GET confirma, POST descadastra; um clique RFC 8058); marketing sem link de descadastro fica bloqueado.
+- docs/sales.md, apps/command-center/README.md, ETAPA_08_REPORT.md (22 seções), D-041, README, ARCHITECTURE, ROADMAP, CHECKPOINT, CHANGELOG 0.8.0, SECURITY.md.
+- npm run check 312/312; npm run e2e:sales 20/20, axe 0.
 
-### Fila pendente (nesta ordem)
-1. Auditoria de segurança com o subagente auditor (foi interrompida pelo limite; refazer, só leitura, escopo packages/sales + CLI sales) e corrigir os achados.
-2. docs/sales.md (inclui consentimento e pixel), atualizar apps/command-center/README.md (hoje diz que não há código web).
-3. ETAPA_08_REPORT.md (22 seções da seção 25 do prompt).
-4. README, ARCHITECTURE, ROADMAP, CHECKPOINT, CHANGELOG e DECISIONS (D-041: banco transacional guarda e-mail; customerRef/buyerRef em HMAC resolve A05; sales sobre commerce; produção só na Etapa 09; aprovações na CLI).
-5. Registrar checkpoint e aprendizados no MoneyEngine Brain (não no AI Brain).
-6. `npm run check`, commit; deixar `npm run me -- sales serve` rodando localmente.
-
-### Decisões do Luis (para o fim)
-- fase 0;
-- regime tributário e contador;
-- seção 14 do comercial.md;
-- PENDENTE de termos, privacidade e fornecedor;
-- A08;
-- critério de parada (A14);
-- teto diário de IA;
-- itens da Etapa 05;
-- data e garantia da pré-venda;
-- aparelhos por licença;
-- hospedagem do servidor de vendas e domínio (INTEGRATION_SETUP.md, seção 2).
-
+### Pendente
+1. Reauditoria independente das correções (só leitura).
+2. Decisões do Luis: hospedagem e domínio (INTEGRATION_SETUP.md seção 2); origem do consentimento de marketing; fase 0; regime tributário e contador; seção 14 do comercial.md; PENDENTE de termos, privacidade e fornecedor; A08; critério de parada (A14); teto diário de IA; itens da Etapa 05; data e garantia da pré-venda; aparelhos por licença.
+3. Etapa 09 (depois das decisões): integrações reais na ordem do INTEGRATION_SETUP.md.
 
 ---
 
 # AI_HANDOFF: continuidade do MoneyEngine
 
-> Atualizado em 2026-12-13 (quinta sessão): **Etapas 06 e 07 concluídas; Etapa 08 (infraestrutura comercial) em andamento** (ver seção 0).
+> Atualizado em 2026-12-13 (sexta sessão): **Etapas 06, 07 e 08 concluídas (08 só em ambiente de teste)**; estado mais recente no topo deste arquivo.
 > Este arquivo é a fonte de continuidade para qualquer IA (Claude, ChatGPT, Codex). Leia-o inteiro antes de agir.
 > Seção "Estado atual" e "Próximos passos" refletem o último ponto salvo; confira `git log -5` para ver o commit mais recente.
 

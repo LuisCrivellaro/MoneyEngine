@@ -45,7 +45,13 @@ Cada produto em `products/<slug>` com seus próprios segredos (prefixo `PRODUCT_
 | Banco local      | arquivo SQLite em `data/`                                                       | recriável; dados financeiros reais irão para Postgres com backup do provedor |
 | Segredos         | gerenciador de senhas                                                           | —                                                                            |
 
+| Banco de vendas  | `me sales backup` → `data/backups/` (recusa destino no cofre ou no repositório fora de `data/`) | copiar o arquivo de volta para `data/sales-<ambiente>.sqlite` junto com `data/keys/sales-secret.bin` (sem o segredo, as referências dos clientes não batem) |
+
 Pendente (decisão do Luis): cópia do backup do cofre fora do disco local.
+
+## Vendas (Etapa 08)
+
+Controles e auditoria em [docs/sales.md](docs/sales.md) e [docs/etapa08/auditoria.json](docs/etapa08/auditoria.json). Regras de retenção: corpo de webhook com falha é apagado depois de 30 dias; e-mail de quem abandonou o carrinho só é guardado com consentimento de marketing. Segredos locais (`data/keys/`) usam modo 600, que no Windows não tem efeito: a proteção é a permissão da pasta do perfil do usuário. Antes de expor o servidor (Etapa 09): HTTPS com HSTS e cookie `__Host-`, segredos vindos do ambiente da hospedagem, IP real lido só do proxy confiável, link de entrada gerado no envio (não guardado no corpo do e-mail), backup cifrado e com rotação fora desta máquina.
 
 ## Conformidade comercial
 

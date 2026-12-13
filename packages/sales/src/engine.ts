@@ -346,6 +346,8 @@ function ingestCart(
       'marketing',
     );
     if (optedOut && optedOut.granted === 0) status = 'opted_out';
+    // Sem consentimento de marketing não há por que falar com a pessoa: o e-mail não é guardado (S04).
+    else if (status === 'open' && optedOut?.granted !== 1) status = 'no_consent';
   }
   // Um carrinho aberto por pessoa e produto: abandonos repetidos não geram novas mensagens.
   const open = ref
@@ -527,6 +529,23 @@ export function formatCents(cents: number, currency: string): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency })
     .format(cents / 100)
     .replace(/ /g, ' ');
+}
+
+/** Prazo para guardar o corpo de um webhook que falhou (contém dados do comprador). */
+export const FAILURE_BODY_RETENTION_DAYS = 30;
+
+/**
+ * Retenção (S03): falha aberta há mais de FAILURE_BODY_RETENTION_DAYS perde o corpo e vira
+ * 'discarded'. O erro e a referência ficam para auditoria; o dado pessoal sai.
+ */
+export function purgeOldFailures(db: SalesDb, now = new Date()): number {
+  const limit = new Date(now.getTime() - FAILURE_BODY_RETENTION_DAYS * 86_400_000).toISOString();
+  const r = db.run(
+    "UPDATE failures SET body = NULL, status = 'discarded', updated_at = ? WHERE status = 'open' AND created_at < ?",
+    now.toISOString(),
+    limit,
+  );
+  return Number(r.changes);
 }
 
 /** Registra uma falha de processamento para reprocessar depois (corpo guardado só no banco). */

@@ -1,29 +1,39 @@
-# Central de comando (web): planejada
+# Command Center (web)
 
-**Não há código aqui de propósito.** Hoje a central de comando é a CLI (`npm run me -- …`, em `packages/cli`). Uma interface web só faz sentido quando houver dados reais para mostrar; antes disso seria painel decorativo.
+**Desde a Etapa 08 existe uma versão web**, servida pelo servidor de vendas em `/admin/` (código em `packages/sales/src/admin.ts`). Esta pasta não tem código: o painel mora no pacote de vendas porque lê o mesmo banco transacional e usa as mesmas regras de sessão. A CLI (`npm run me -- …`) continua sendo o canal principal para aprovar, pausar e decidir.
 
-## O que a CLI já cobre
+Ambiente atual: **TESTE**, no seu computador (`127.0.0.1`). Nenhum número vem de venda real.
 
-| Necessidade                    | Comando                                                     |
-| ------------------------------ | ----------------------------------------------------------- |
-| Estado geral                   | `status`                                                    |
-| Aprovações pendentes e decisão | `approvals list`, `approvals approve/reject <id> --by luis` |
-| Fila                           | `tasks list/show/cancel/requeue/recover`                    |
-| Pausar tudo                    | `ops pause --by luis --reason "…"` / `ops resume --by luis` |
-| Planejar trabalho              | `workflows plan <id>`                                       |
-| Agentes e integrações          | `agents list/show`, `integrations status --probe`           |
-| Resultado financeiro           | `finance summary`                                           |
-| Memória                        | `brain context/search/recall/read/new/set/checkpoint`       |
+## Como abrir
 
-## Quando construir a web
+```bash
+npm run me -- sales serve          # http://127.0.0.1:4180/admin/
+npm run me -- sales admin-token    # token de entrada (aparece uma vez; o anterior deixa de valer)
+```
 
-Gatilho: primeiro produto com vendas reais **ou** mais de um executor de agentes rodando em paralelo.
+## Módulos (12)
 
-Escopo inicial (só leitura do mesmo banco, mais aprovar/rejeitar e pausar):
+| Módulo | Caminho | O que mostra ou faz |
+|---|---|---|
+| Dashboard | `/admin/` | Produtos publicados, vendas com acesso ativo, receita bruta, taxas e reembolsos, custos, lucro operacional |
+| Produtos | `/admin/produtos` | Catálogo, ofertas, preços, funil, bloqueios para publicar |
+| Vendas | `/admin/vendas` | Pedidos e eventos recebidos (duplicados e fora de ordem marcados) |
+| Clientes | `/admin/clientes` | Clientes (e-mail mascarado na lista), acessos, liberação manual com motivo |
+| Marketing | `/admin/marketing` | Funil por evento próprio, UTMs, carrinhos |
+| E-mails | `/admin/emails` | Outbox: preparados e bloqueados por falta de consentimento (envio desligado) |
+| Atendimento | `/admin/atendimento` | Tickets, escalonamentos, notas |
+| Entregas e falhas | `/admin/entregas` | Entregas, falhas e botão de reprocessar |
+| Financeiro | `/admin/financeiro` | Bruta, taxas, reembolsos, chargebacks, líquida, valores em garantia |
+| Agentes | `/admin/agentes` | Fila, execuções e custo de IA do dia (lidos da fila do MoneyEngine) |
+| Configurações | `/admin/configuracoes` | Integrações (todas `pending`), ambiente, política financeira |
+| Auditoria | `/admin/auditoria` | Quem fez o quê: liberações, reprocessamentos, entradas no painel |
 
-1. Aprovações pendentes com contexto e botão aprovar/rejeitar.
-2. Fila por status e agente; tarefas com erro.
-3. Resultado financeiro do período (bruto, líquido, margem, lucro) por produto, com "sem dados" quando não houver.
-4. Alertas abertos do cofre.
+Ações que mudam dados (liberar acesso, reprocessar, nota de atendimento, sair) usam POST com token CSRF. Liberações, reprocessamentos, downloads e entradas no painel (inclusive as que falharam) ficam no log de auditoria. Aprovar gastos, publicar ou mexer em dinheiro **não** existe no painel: continua só na CLI, pelo canal humano (`requireHuman`).
 
-Stack provável: Next.js + React + Tailwind + shadcn/ui, rodando localmente (sem exposição à internet) até haver autenticação. Nenhum número exibido sem fonte no banco.
+## Segurança
+
+Sessão em cookie `HttpOnly` e `SameSite=Strict`, token guardado só em hash, comparação em tempo constante, limite de tentativas de entrada, CSRF em todo POST, conferência de origem. Detalhes em [docs/sales.md](../../docs/sales.md#segurança).
+
+## Antes de pôr na internet (Etapa 09)
+
+HTTPS obrigatório, hospedagem decidida pelo Luis, token novo gerado no servidor e, se houver mais de uma pessoa usando, contas individuais em vez de token único.

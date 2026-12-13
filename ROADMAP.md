@@ -80,9 +80,13 @@ Relatório: [ETAPA_05_REPORT.md](ETAPA_05_REPORT.md). Guia: [docs/orchestration.
 - [x] Calda: PRD, identidade, app, demos reais, base de suporte, termos e privacidade preliminares, auditoria independente com correções, [ETAPA_07_REPORT.md](ETAPA_07_REPORT.md).
 - [ ] Validação comercial (≥ 5 pré-vendas), chave de produção, textos revisados: dependem do Luis.
 
-## Etapa 08: infraestrutura comercial e automação de vendas (em andamento)
+## Etapa 08: infraestrutura comercial e automação de vendas (concluída em ambiente de teste)
 
-Escopo em [docs/prompts/ETAPA_08_PROMPT.md](docs/prompts/ETAPA_08_PROMPT.md). Tudo em ambiente de teste, sem conta, cobrança, e-mail real ou publicação.
+[ETAPA_08_REPORT.md](ETAPA_08_REPORT.md), guia [docs/sales.md](docs/sales.md), D-041. `packages/sales`: páginas de vendas, 11 funis, checkout de teste, webhook, motor de pedidos idempotente, entregas, área do cliente, 14 e-mails preparados, recuperação de carrinho com consentimento e descadastro, atendimento, tracking sem cookie, relatórios e Command Center web com 12 módulos. E2E 20/20, axe 0. Nada publicado, nenhuma conta, nenhum e-mail enviado: **não está comercialmente operacional**.
+
+## Etapa 09: integrações reais (aguarda decisões do Luis)
+
+Domínio, Hotmart, hospedagem do servidor de vendas (recomendação: Cloudflare Workers + D1, que exige adaptar o banco), e-mail transacional, teste real de compra pelo Luis. Passo a passo em [INTEGRATION_SETUP.md](INTEGRATION_SETUP.md).
 
 ## Depois
 
@@ -90,11 +94,11 @@ Escopo em [docs/prompts/ETAPA_08_PROMPT.md](docs/prompts/ETAPA_08_PROMPT.md). Tu
 - Conexão Hotmart, página de vendas (Cloudflare) e receptor de webhooks, com aprovação.
 - Orçamento, limite de prejuízo e CAC aprovados; primeira campanha; análise de lucro real.
 - Migração da fila e do ledger para Postgres/Supabase quando houver vendas ou várias máquinas.
-- Central de comando web quando houver dados reais.
 - Expansão para outros mercados só com produto lucrativo no Brasil.
 
 ## Próximas ações
 
+0. Luis decidir hospedagem e domínio do servidor de vendas e avaliar o sistema local (`npm run me -- sales serve`; roteiro na seção 20 do [ETAPA_08_REPORT.md](ETAPA_08_REPORT.md)).
 1. Luis avaliar a Calda ([products/b01-confeitaria/HANDOFF.md](products/b01-confeitaria/HANDOFF.md)), autorizar ou não a fase 0 e responder enquadramento tributário e contador.
 2. Luis revisar as Etapas 05 e 06 (`ETAPA_05_REPORT.md`, `ETAPA_06_REPORT.md`).
 3. Abrir o OpenBot, criar os 12 agentes conforme `data/openbot/CRIAR-AGENTES.md` e rodar `npm run me -- openbot install --apply`.

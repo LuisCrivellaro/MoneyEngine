@@ -305,6 +305,7 @@ async function main() {
       ?.body.match(/http\S+\/conta\/link\?t=[\w-]+/)?.[0];
     check(link, 'link de acesso no outbox');
     await member.goto(link);
+    await member.getByRole('button', { name: 'Entrar na área do cliente' }).click();
     await member.waitForURL(`${BASE}/conta`);
     check((await member.locator('main').innerText()).includes('Acesso liberado'), 'produto liberado na área');
     check(

@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-13T20:49:08.836Z",
+  "data": "2026-12-13T23:56:01.832Z",
   "ambiente": "teste (banco e chaves temporários)",
   "navegador": "Microsoft Edge sem janela (playwright-core)",
   "passos": [
@@ -43,7 +43,7 @@
       "n": 7,
       "passo": "Criação do pedido",
       "ok": true,
-      "detalhe": "pedido HP-TESTE-D416FB17BD, origem e2e-dez"
+      "detalhe": "pedido HP-TESTE-D7325EE8C6, origem e2e-dez"
     },
     {
       "n": 8,
@@ -115,7 +115,7 @@
       "n": 19,
       "passo": "Registro de logs",
       "ok": true,
-      "detalhe": "70 linhas sem e-mail nem token; auditoria de login e reprocessamento"
+      "detalhe": "71 linhas sem e-mail nem token; auditoria de login e reprocessamento"
     },
     {
       "n": 20,

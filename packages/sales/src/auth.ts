@@ -72,8 +72,7 @@ export function createLoginToken(db: SalesDb, customerId: string, now = new Date
   return t;
 }
 
-/** Consome o link: vale uma vez e só dentro do prazo. */
-export function consumeLoginToken(db: SalesDb, token: string, now = new Date()): string | null {
+function validLoginToken(db: SalesDb, token: string, now: Date): { h: string; customerId: string } | null {
   if (!/^[\w-]{40,60}$/.test(token)) return null;
   const h = hashToken(token);
   const row = db.get<{ customer_id: string; expires_at: string; used_at: string | null }>(
@@ -81,8 +80,24 @@ export function consumeLoginToken(db: SalesDb, token: string, now = new Date()):
     h,
   );
   if (!row || row.used_at || row.expires_at <= now.toISOString()) return null;
-  db.run('UPDATE login_tokens SET used_at = ? WHERE token_hash = ?', now.toISOString(), h);
-  return row.customer_id;
+  return { h, customerId: row.customer_id };
+}
+
+/** Confere o link sem gastá-lo (a página do GET mostra só o botão de entrar). */
+export const loginTokenUsable = (db: SalesDb, token: string, now = new Date()) =>
+  validLoginToken(db, token, now) !== null;
+
+/** Consome o link: vale uma vez e só dentro do prazo. Só no POST (S05: leitores de e-mail abrem links). */
+export function consumeLoginToken(db: SalesDb, token: string, now = new Date()): string | null {
+  const v = validLoginToken(db, token, now);
+  if (!v) return null;
+  // Só um pedido consegue marcar o token como usado, mesmo com dois cliques simultâneos.
+  const r = db.run(
+    'UPDATE login_tokens SET used_at = ? WHERE token_hash = ? AND used_at IS NULL',
+    now.toISOString(),
+    v.h,
+  );
+  return Number(r.changes) === 1 ? v.customerId : null;
 }
 
 export const sameToken = (a: string, b: string) => {
@@ -108,6 +123,7 @@ export function checkAdminToken(dataDir: string, token: string): boolean {
 
 /** Limite de requisições em memória (janela deslizante simples por chave). */
 export class RateLimiter {
+  static MAX_KEYS = 10_000;
   private readonly hits = new Map<string, number[]>();
   private readonly max: number;
   private readonly windowMs: number;
@@ -122,9 +138,22 @@ export class RateLimiter {
       return false;
     }
     list.push(now);
-    this.hits.set(key, list);
-    if (this.hits.size > 10_000) this.hits.clear();
+    this.hits.delete(key);
+    this.hits.set(key, list); // reinsere: a ordem do Map fica do menos para o mais recente
+    if (this.hits.size > RateLimiter.MAX_KEYS) this.prune(now);
     return true;
+  }
+
+  /**
+   * Nunca zera tudo (S06): zerar deixaria quem gera muitas chaves furar o limite das outras.
+   * Tira as chaves sem tentativa recente e, se ainda faltar espaço, as menos recentes.
+   */
+  private prune(now: number) {
+    for (const [k, list] of this.hits) if (!list.some((t) => now - t < this.windowMs)) this.hits.delete(k);
+    for (const k of this.hits.keys()) {
+      if (this.hits.size <= RateLimiter.MAX_KEYS) break;
+      this.hits.delete(k);
+    }
   }
 }
 
@@ -132,7 +161,12 @@ export function parseCookies(header: string | undefined): Record<string, string>
   const out: Record<string, string> = {};
   for (const part of (header ?? '').split(';')) {
     const i = part.indexOf('=');
-    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    if (i <= 0) continue;
+    try {
+      out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    } catch {
+      // Valor malformado (ex.: '%' solto) é ignorado: não pode derrubar o servidor (S01).
+    }
   }
   return out;
 }

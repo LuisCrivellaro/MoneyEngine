@@ -113,11 +113,16 @@ export function cartRecovery(ctx: EngineContext, opts: { rootDir: string }): Car
       dedupeKey: `cart:${c.id}:${c.messages + 1}`,
       environment: ctx.environment,
       now,
+      siteUrl: new URL(ctx.memberUrl).origin,
     });
     if ('duplicate' in r) continue;
-    if (r.status === 'blocked_no_consent') {
-      // Sem consentimento a sequência acaba aqui: nada de tentar de novo depois.
-      close(c.id, 'no_consent', 'sem consentimento de marketing');
+    if (r.status !== 'prepared') {
+      // Sem consentimento (ou sem link de descadastro) a sequência acaba aqui: nada de tentar de novo.
+      close(
+        c.id,
+        'no_consent',
+        r.status === 'blocked_no_consent' ? 'sem consentimento de marketing' : r.status,
+      );
       res.blocked++;
       continue;
     }

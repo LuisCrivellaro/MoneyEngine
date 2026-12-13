@@ -4,11 +4,11 @@ Primeira coisa a ler para retomar o trabalho técnico. O estado operacional fica
 
 ## Objetivo atual
 
-Etapa 08: infraestrutura comercial e automação de vendas ([docs/prompts/ETAPA_08_PROMPT.md](docs/prompts/ETAPA_08_PROMPT.md)), tudo em ambiente de teste. Fila e próximos passos exatos: [AI_HANDOFF.md](AI_HANDOFF.md) seção 0.
+Etapa 08 concluída em ambiente de teste ([ETAPA_08_REPORT.md](ETAPA_08_REPORT.md)). Próximo: decisões do Luis (hospedagem e domínio, fase 0, tributação) e depois a Etapa 09 (integrações reais, [INTEGRATION_SETUP.md](INTEGRATION_SETUP.md)).
 
 ## Etapa atual
 
-**Etapa 06 concluída em 2026-12-13** ([ETAPA_06_REPORT.md](ETAPA_06_REPORT.md)): 63 oportunidades, 10 investigadas, finalistas b04 (63), b01 (61) e b05 (60), finanças, funil, validação e auditoria aprovada com ressalvas (corrigidas). Recomendação: b01 como experimento de validação quase sem custo; b04 como segunda opção. **Etapa 07 concluída em 2026-12-13** ([ETAPA_07_REPORT.md](ETAPA_07_REPORT.md)): app Calda funcional, auditoria independente aprovada com ressalvas (0 críticos, 0 altos; 10 achados corrigidos, 1 parcial), E2E 14/14, base de suporte, template de produto com a fábrica. **Não validado comercialmente**; nada publicado nem vendido. **Etapa 08 em andamento.** Etapa 05 segue com o teste integrado em 12 de 17 etapas (depende do Luis).
+**Etapa 06 concluída em 2026-12-13** ([ETAPA_06_REPORT.md](ETAPA_06_REPORT.md)): 63 oportunidades, 10 investigadas, finalistas b04 (63), b01 (61) e b05 (60), finanças, funil, validação e auditoria aprovada com ressalvas (corrigidas). Recomendação: b01 como experimento de validação quase sem custo; b04 como segunda opção. **Etapa 07 concluída em 2026-12-13** ([ETAPA_07_REPORT.md](ETAPA_07_REPORT.md)): app Calda funcional, auditoria independente aprovada com ressalvas (0 críticos, 0 altos; 10 achados corrigidos, 1 parcial), E2E 14/14, base de suporte, template de produto com a fábrica. **Não validado comercialmente**; nada publicado nem vendido. **Etapa 08 concluída em 2026-12-13, só em ambiente de teste** ([ETAPA_08_REPORT.md](ETAPA_08_REPORT.md), [docs/sales.md](docs/sales.md)): páginas de vendas, checkout de teste, webhook, pedidos, entregas, área do cliente, e-mails preparados, carrinho com consentimento e descadastro, atendimento, tracking sem cookie, Command Center web; E2E 20/20; auditoria reprovada por 1 achado alto e corrigida com testes. **Não está comercialmente operacional.** Etapa 05 segue com o teste integrado em 12 de 17 etapas (depende do Luis).
 
 ## Concluídas
 
@@ -23,13 +23,14 @@ Etapa 08: infraestrutura comercial e automação de vendas ([docs/prompts/ETAPA_
 
 ## Em andamento
 
-Etapa 08 (infraestrutura comercial). A Calda fica disponível para avaliação: `me products build b01-confeitaria` + `me products serve b01-confeitaria` (guia em [products/b01-confeitaria/HANDOFF.md](products/b01-confeitaria/HANDOFF.md)). Prompts originais em `docs/prompts/`.
+Nada em execução. Servidor de vendas para avaliação: `npm run me -- sales serve` (http://127.0.0.1:4180, token do painel com `npm run me -- sales admin-token`). A Calda fica disponível para avaliação: `me products build b01-confeitaria` + `me products serve b01-confeitaria` (guia em [products/b01-confeitaria/HANDOFF.md](products/b01-confeitaria/HANDOFF.md)). Prompts originais em `docs/prompts/`.
 
 Teste integrado `run_e2e_etapa05` na fila local: a etapa 14 falhou (motivo corrigido no código) e precisa de `tasks requeue` pelo Luis; a etapa 11 e a revisão da etapa 7 aguardam o orçamento do dia seguinte; as etapas 15 a 17 vêm depois.
 
 ## Pendências
 
 Do Luis:
+00. **Decidir hospedagem e domínio do servidor de vendas** (INTEGRATION_SETUP.md seção 2; recomendação Cloudflare Workers + D1) e de onde vem o consentimento de marketing; avaliar o sistema local (roteiro na seção 20 do ETAPA_08_REPORT.md).
 0. **Avaliar a Calda**, autorizar ou não a fase 0 de validação, responder enquadramento tributário e contador, preencher os PENDENTE de termos e privacidade e decidir o A08 (licença no backup). O Luis pediu para deixar essas decisões para o fim das etapas.
 1. Reenfileirar a etapa 14 e rodar `me run --executor claude-code` até a fila esvaziar (com orçamento novo do dia).
 2. `CLAUDE_CLI_PATH` no `.env`.
@@ -38,6 +39,7 @@ Do Luis:
 5. Aprovar a política financeira; decidir integrações com conta ou pagamento.
 
 Técnicas:
+- Reauditoria independente das correções da Etapa 08; S02, S06, S08 e S10 ficam para a Etapa 09 ([docs/etapa08/auditoria.json](docs/etapa08/auditoria.json)).
 - ~~Escrita negada do Copywriter em `products/`~~ Corrigido em 2026-12-13: a causa era a regra `Write(./products/**)`, que o Claude Code nunca casa (ele confere toda gravação contra regras `Edit(caminho)`). Agentes só com `Write` (Copywriter, Creative Producer) ficavam sem permissão de gravar; `claudeAllowedTools` agora gera `Edit(...)`, com teste em `packages/core/test/team.test.ts`.
 - ~~Cache explícito de pesquisa~~ Feito: `me research hn|appstore|reviews` com cache local de 24h (`data/research-cache/`, `--fresh`, `--max-age-hours`), mostrando a data da coleta original.
 - ~~Tipos de tarefa na matriz de capacidades~~ Feito: `me tools matrix` e a nota do cofre têm a coluna "Tipos de tarefa".
@@ -49,13 +51,15 @@ Técnicas:
 
 ## Decisões recentes
 
-D-040 (E2E separado do `npm test`, taxa fixa por pedido, revogação que só cresce), D-038 e D-039 (Calda; app instalado), D-035 a D-037 (intel, execução por subagentes, fábrica local-first) e D-027 a D-034 em [DECISIONS.md](DECISIONS.md): fila como fonte da verdade (OpenBot executa e agenda), 3 níveis de autonomia, canal humano, caminhos protegidos, Em revisão e Pausada, rotinas idempotentes, Orchestrator abre workflows, eventos de pagamento fora do cofre.
+D-041 (vendas: banco transacional próprio, cliente em HMAC, produção só na Etapa 09, descadastro e entrada só no POST, retenção mínima), D-040 (E2E separado do `npm test`, taxa fixa por pedido, revogação que só cresce), D-038 e D-039 (Calda; app instalado), D-035 a D-037 (intel, execução por subagentes, fábrica local-first) e D-027 a D-034 em [DECISIONS.md](DECISIONS.md): fila como fonte da verdade (OpenBot executa e agenda), 3 níveis de autonomia, canal humano, caminhos protegidos, Em revisão e Pausada, rotinas idempotentes, Orchestrator abre workflows, eventos de pagamento fora do cofre.
 
 ## Testes executados (2026-12-13)
 
 | Teste | Resultado |
 |---|---|
-| `npm run check` | passou (lint, tipos, build, testes); 258/258 em 2026-12-13 |
+| `npm run check` | passou (lint, tipos, build, testes); 312/312 em 2026-12-13 |
+| `npm run e2e:sales` (Edge sem janela) | 20/20 cenários do prompt, axe 0 em 21 telas, depois das correções da auditoria |
+| Auditor independente da Etapa 08 | reprovado (1 alto) → corrigido com testes; reauditoria pendente ([docs/etapa08/auditoria.json](docs/etapa08/auditoria.json)) |
 | `npm run e2e:calda` (Edge sem janela) | 14/14 passos: fluxo completo, backup e restauração, licença adulterada e válida, offline, cancelamento, endereço malformado, desktop |
 | axe-core 4.14.1 na Calda (dentro do E2E) | 0 violações WCAG 2.2 AA em 25 verificações (11 telas em claro e escuro, onboarding, termos e privacidade) |
 | Auditor independente | aprovado com ressalvas, 0 críticos, 0 altos ([docs/etapa07/auditoria.json](docs/etapa07/auditoria.json)) |
@@ -67,6 +71,6 @@ D-040 (E2E separado do `npm test`, taxa fixa por pedido, revogação que só cre
 
 ## Próximos passos
 
-1. Etapa 08 (na fila, em execução).
-2. Decisões do Luis (pendência 0), deixadas para o fim a pedido dele.
+1. Decisões do Luis (pendências 00 e 0), deixadas para o fim a pedido dele.
+2. Etapa 09: integrações reais na ordem de INTEGRATION_SETUP.md, com aprovação.
 3. Fechar o teste integrado da Etapa 05 (pendência 1).

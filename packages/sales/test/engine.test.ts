@@ -3,7 +3,8 @@ import { describe, it } from 'node:test';
 import { generateLicenseKeys, verifyLicense } from '../../factory/src/license.ts';
 import { parseProductCommerce } from '../src/catalog.ts';
 import { revokedList, runDeliveries, scheduleFeedback } from '../src/deliveries.ts';
-import { adminGrant, ingestSaleEvent, shouldApply } from '../src/engine.ts';
+import { setConsent } from '../src/emails.ts';
+import { adminGrant, ingestSaleEvent, purgeOldFailures, recordFailure, shouldApply } from '../src/engine.ts';
 import { parseHotmartSale } from '../src/hotmart-sales.ts';
 import { financialReport, reconcile } from '../src/reports.ts';
 import { productMaps, type SimInput, simulateHotmart } from '../src/simulator.ts';
@@ -286,6 +287,7 @@ describe('motor de pedidos', () => {
 
   it('abandono de carrinho: dedup por pessoa, sem contato e conversão', () => {
     const ctx = testContext();
+    setConsent(ctx.db, ctx.db.customerRef('l@teste.local'), 'marketing', true, 'teste');
     const a = send(ctx, { event: 'PURCHASE_OUT_OF_SHOPPING_CART', email: 'l@teste.local' });
     const b = send(ctx, { event: 'PURCHASE_OUT_OF_SHOPPING_CART', email: 'l@teste.local' });
     assert.equal(a.outcome === 'cart' && a.status, 'open');
@@ -299,6 +301,45 @@ describe('motor de pedidos', () => {
     );
     const again = send(ctx, { event: 'PURCHASE_OUT_OF_SHOPPING_CART', email: 'l@teste.local' });
     assert.equal(again.outcome === 'cart' && again.status, 'already_customer');
+  });
+
+  it('abandono sem consentimento não guarda o e-mail (S04)', () => {
+    const ctx = testContext();
+    const r = send(ctx, { event: 'PURCHASE_OUT_OF_SHOPPING_CART', email: 'anonimo@teste.local' });
+    assert.equal(r.outcome === 'cart' && r.status, 'no_consent');
+    assert.equal(ctx.db.get<{ n: number }>('SELECT COUNT(*) n FROM customers')?.n, 0);
+    assert.doesNotMatch(JSON.stringify(ctx.db.all('SELECT * FROM carts')), /anonimo@/);
+  });
+
+  it('falha antiga perde o corpo do webhook e vira descartada (S03)', () => {
+    const ctx = testContext();
+    recordFailure(
+      ctx.db,
+      'webhook',
+      'x1',
+      'produto desconhecido',
+      '{"buyer":{"email":"x@teste.local"}}',
+      new Date('2026-10-01T00:00:00Z'),
+    );
+    recordFailure(
+      ctx.db,
+      'webhook',
+      'x2',
+      'produto desconhecido',
+      '{"recente":true}',
+      new Date('2026-12-10T00:00:00Z'),
+    );
+    assert.equal(purgeOldFailures(ctx.db, new Date('2026-12-13T00:00:00Z')), 1);
+    const rows = ctx.db.all<{ ref: string; status: string; body: string | null }>(
+      'SELECT ref, status, body FROM failures ORDER BY ref',
+    );
+    assert.deepEqual(
+      rows.map((r) => [r.ref, r.status, r.body === null]),
+      [
+        ['x1', 'discarded', true],
+        ['x2', 'open', false],
+      ],
+    );
   });
 
   it('conciliação aponta faltas e divergências', () => {

@@ -94,6 +94,13 @@ function monthRange(now = new Date()) {
   return { from, to };
 }
 
+/**
+ * Fora do teste, o painel não mostra link de entrada nem código de ativação: quem vê o outbox
+ * não pode entrar como o cliente (S02). No teste eles aparecem para a avaliação local.
+ */
+export const maskMailSecrets = (body: string) =>
+  body.replace(/([?&]t=)[\w-]+/g, '$1[oculto]').replace(/(código de ativação[^\n]*\n)[^\n]+/gi, '$1[oculto]');
+
 const maskEmail = (e: string) => e.replace(/^(.{2})[^@]*(@.*)$/, '$1***$2');
 const n = (db: SalesDb, sql: string, ...a: (string | number)[]) => db.get<{ n: number }>(sql, ...a)?.n ?? 0;
 
@@ -383,7 +390,7 @@ export function emails(v: AdminView, selected: string | null): string {
       v,
       'emails',
       'E-mail preparado',
-      html`<p><a href="/admin/emails">← Outbox</a></p><p>${m.template} · ${m.status} · ${fmtDate(m.created_at)}</p><h2>${m.subject}</h2><pre class="mail">${m.body}</pre>`,
+      html`<p><a href="/admin/emails">← Outbox</a></p><p>${m.template} · ${m.status} · ${fmtDate(m.created_at)}</p><h2>${m.subject}</h2><pre class="mail">${v.env === 'teste' ? m.body : maskMailSecrets(m.body)}</pre>`,
     );
   }
   const list = v.db.all<{

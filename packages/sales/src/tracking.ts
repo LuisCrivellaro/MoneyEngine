@@ -15,7 +15,9 @@ import type { Catalog, Offer, ProductCommerce } from './catalog.ts';
 
 export const CLIENT_EVENTS = ['page_view', 'cta_click'] as const;
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
-const SAFE = /^[\w.-]{1,100}$/;
+/** Valor de UTM aceito: letras, números, ponto, hífen e sublinhado, até 100 caracteres. */
+export const SAFE_UTM = /^[\w.-]{1,100}$/;
+const SAFE = SAFE_UTM;
 
 export interface TrackingInput {
   id: string;

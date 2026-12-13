@@ -51,9 +51,11 @@ MoneyEngine/
 │   ├── core/          registro de agentes, fila de tarefas (SQLite), runner, workflows
 │   ├── finance/       ledger imutável, resumo financeiro, guarda de orçamento
 │   ├── integrations/  contratos (checkout, entrega, anúncios, e-mail, executor) e situação de cada integração
+│   ├── commerce/      eventos de pagamento, webhook da Hotmart, licenças
+│   ├── sales/         vendas (Etapa 08): páginas, pedidos, entregas, área do cliente, e-mails, Command Center web
 │   └── cli/           comando `me`: a central de comando atual
 ├── products/_template/        modelo de produto (cada produto isolado em products/<slug>)
-├── apps/command-center/       interface web futura (só documentação por enquanto)
+├── apps/command-center/       guia do Command Center web (o código fica em packages/sales)
 ├── docs/                      protocolos, modelo de dados, comércio, fábrica de produtos
 ├── tests/                     testes de estrutura e proteção de arquivos sensíveis
 └── data/, logs/               locais e ignorados pelo Git
@@ -154,6 +156,8 @@ npm run me -- browse <url> --screenshot data/evidence/x.png
 npm run me -- creative render --template assets/creative-templates/oferta-simples.html --formats meta-feed-square --out data/creative/teste
 npm run me -- audit code --target packages         # Semgrep sem telemetria
 npm run me -- central                              # central de comando (Etapa 05)
+npm run me -- sales serve                          # vendas em TESTE: página, área do cliente e /admin/ (Etapa 08)
+npm run e2e:sales                                  # 20 cenários de venda no navegador
 npm run me -- tasks show <taskId>                  # envelope de 18 campos
 npm run me -- workflows status <runId>
 npm run me -- routines list                        # rotinas (todas desligadas)
@@ -208,8 +212,8 @@ Resumo; política completa em [SECURITY.md](SECURITY.md).
 | CLI `me` (central de comando)                                                         | **Implementada**                                                                |
 | OpenBot (executor, setup, install, status)                                           | **Implementado e testado com CLI simulado**; app fechado; agentes não criados   |
 | Hotmart, Supabase, Cloudflare, anúncios, e-mail, analytics, redes sociais, n8n        | **Pendentes**: só contratos e documentação                                      |
-| Página de vendas, checkout, entrega, área de membros, recuperação de carrinho, upsell | **Pendentes** ([docs/commerce.md](docs/commerce.md))                            |
-| Central de comando web                                                                | **Pendente** ([apps/command-center](apps/command-center/README.md))             |
+| Vendas (Etapa 08): página de vendas, checkout de teste, webhook, pedidos, entrega, área do cliente, e-mails preparados, recuperação de carrinho, atendimento, tracking sem cookie, relatórios | **Implementados e testados só em ambiente de TESTE** (E2E 20/20, axe 0); nada publicado, nenhum e-mail enviado ([docs/sales.md](docs/sales.md), [relatório](ETAPA_08_REPORT.md)) |
+| Command Center web (12 módulos)                                                        | **Implementado** em `/admin/` do servidor de vendas, só local ([apps/command-center](apps/command-center/README.md)) |
 | CI no GitHub Actions                                                                  | **Definido**; roda só depois de um push                                         |
 
 ## Limitações conhecidas
@@ -236,7 +240,7 @@ Resumo; versão completa em [ROADMAP.md](ROADMAP.md).
 5. **Etapa 05** (implementada; teste integrado em 12 de 17 etapas): orquestração multiagentes ([relatório](ETAPA_05_REPORT.md)).
 6. **Etapa 06** (concluída): primeiro ciclo real de mineração e validação ([relatório](ETAPA_06_REPORT.md)).
 7. **Etapa 07** (concluída, com decisões do Luis pendentes): primeiro produto, Calda, e fábrica de produtos ([relatório](ETAPA_07_REPORT.md)).
-8. **Etapa 08** (em andamento): infraestrutura comercial e automação de vendas, sem conexão real.
+8. **Etapa 08** (concluída em ambiente de teste): infraestrutura comercial e automação de vendas, sem conexão real ([relatório](ETAPA_08_REPORT.md)). **A operação não está comercialmente operacional**: pagamento, hospedagem, domínio e e-mail ainda não estão conectados.
 9. Tráfego com orçamento e limite de prejuízo aprovados; análise de lucro real.
 10. Central de comando web e migração para Postgres quando o volume pedir.
 
