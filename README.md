@@ -153,6 +153,12 @@ npm run me -- research appstore "termo" --json     # pesquisa em API pública, c
 npm run me -- browse <url> --screenshot data/evidence/x.png
 npm run me -- creative render --template assets/creative-templates/oferta-simples.html --formats meta-feed-square --out data/creative/teste
 npm run me -- audit code --target packages         # Semgrep sem telemetria
+npm run me -- central                              # central de comando (Etapa 05)
+npm run me -- tasks show <taskId>                  # envelope de 18 campos
+npm run me -- workflows status <runId>
+npm run me -- routines list                        # rotinas (todas desligadas)
+npm run me -- tick                                 # planeja rotinas vencidas (seguro para agendador)
+npm run me -- improve scan                         # melhoria contínua
 ```
 
 ## Configuração do ambiente
@@ -188,10 +194,12 @@ Resumo; política completa em [SECURITY.md](SECURITY.md).
 | Memória Obsidian (ler, buscar, lembrar, registrar, checkpoint, locks)                 | **Implementada e testada**                                                      |
 | Fila de tarefas, aprovação humana, pausa, recuperação, anti-loop                      | **Implementada e testada**                                                      |
 | Runner e despacho (`me run`) com teto de custo, limite por agente e devolução no limite de uso | **Implementado e testado**; chamada real ao Claude Code feita, conta estava no limite |
-| 12 agentes (prompts, skills, guarda, subagentes do Claude Code)                      | **Definidos e testados**; 12 testes práticos como subagentes (Etapa 04); nenhuma execução pela fila ainda |
+| 12 agentes (prompts, skills, guarda, subagentes do Claude Code)                      | **Definidos e testados**; executaram trabalho real pela fila no teste integrado da Etapa 05 (executor Claude Code) |
 | Ferramentas da Etapa 04 (`me research`, `browse`, `creative`, `audit`, `tools`; MCPs Playwright e Context7; 46 skills) | **Implementadas e testadas** com evidência; catálogo em `configs/tools.json` |
 | Protocolo de comunicação (delegar, mensagem, resultado padronizado, duplicidade)     | **Implementado e testado**                                                      |
-| 11 workflows (incluindo o ciclo comercial de 16 etapas)                              | **Definidos e testados** com dados de teste; nunca executados por agentes reais |
+| 13 workflows (fluxos 01 a 09, ciclo comercial, validação, suporte, `e2e-drill`)       | **Definidos e testados**; `e2e-drill` rodou 12 de 17 etapas com agentes reais |
+| Orquestração da Etapa 05 (revisão cruzada, pausa por tarefa, 3 níveis de autonomia, canal humano, rotinas, `tick`, central, melhoria contínua) | **Implementada e testada** ([docs/orchestration.md](docs/orchestration.md)); rotinas desligadas |
+| Eventos de pagamento (`packages/commerce`) e recomendação por produto                | **Implementados e testados** só em sandbox; integração Hotmart pendente |
 | Política financeira, CAC máximo, checagem de gasto, reconciliação                    | **Implementados e testados**; política em rascunho (nenhum gasto autorizado)    |
 | Biblioteca de 100 ângulos de anúncio                                                 | **Criada**                                                                      |
 | Modelo financeiro (ledger, resumo, indicadores, guarda de orçamento)                  | **Implementado e testado**; sem dados reais                                     |
@@ -205,7 +213,9 @@ Resumo; política completa em [SECURITY.md](SECURITY.md).
 
 ## Limitações conhecidas
 
-- Nenhum agente executou trabalho real pela fila: falta conferir os agentes no OpenBot (só pelo app) ou configurar `CLAUDE_CLI_PATH` para o executor Claude Code.
+- Agentes rodaram pela fila só com o executor Claude Code; o OpenBot ainda não foi verificado com o app aberto. Rotinas dependem do computador ligado.
+- A guarda de ferramentas vale no Claude Code; no OpenBot a proteção é o modo "Ask first".
+- O teto diário de IA pode passar alguns centavos (a CLI do Claude para depois de ultrapassar o orçamento da chamada).
 - O feed de avaliações da App Store é intermitente; o fallback é ler a página pública (`me browse`).
 - Ferramentas com conta ou pagamento (APIs de anúncios, Firecrawl, ElevenLabs, IA de imagem/vídeo) estão pendentes: veja `npm run me -- tools list`.
 - O OpenBot não informa custo por execução; esse custo aparece como "não informado" no relatório.
@@ -222,10 +232,11 @@ Resumo; versão completa em [ROADMAP.md](ROADMAP.md).
 2. **Etapa 02** (concluída): fundação e arquitetura.
 3. **Etapa 03** (concluída, com pendências do Luis): equipe de 12 agentes, protocolos, OpenBot e controles financeiros.
 4. **Etapa 04** (concluída, com pendências do Luis): skills, MCPs e ferramentas por agente ([relatório](ETAPA_04_REPORT.md)).
-5. **Etapa 05**: primeiro ciclo real de mineração e validação, com decisão do Luis.
-6. Primeiro produto, funil e conexão Hotmart (com aprovação).
-7. Tráfego com orçamento e limite de prejuízo aprovados; análise de lucro real.
-8. Central de comando web e migração para Postgres quando o volume pedir.
+5. **Etapa 05** (implementada; teste integrado em 12 de 17 etapas): orquestração multiagentes ([relatório](ETAPA_05_REPORT.md)).
+6. **Etapa 06**: primeiro ciclo real de mineração e validação, com decisão do Luis.
+7. Primeiro produto, funil e conexão Hotmart (com aprovação).
+8. Tráfego com orçamento e limite de prejuízo aprovados; análise de lucro real.
+9. Central de comando web e migração para Postgres quando o volume pedir.
 
 ## Licença
 

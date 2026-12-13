@@ -61,7 +61,7 @@ Relatório: [ETAPA_05_REPORT.md](ETAPA_05_REPORT.md). Guia: [docs/orchestration.
 - [x] Workflows 01 a 09 e roteiro `e2e-drill`; Orchestrator inicia workflows.
 - [x] Rotinas desligadas, `me tick`, central, logs, melhoria contínua.
 - [x] Eventos de pagamento com deduplicação (sandbox) e recomendação financeira.
-- [x] Teste integrado executado por agentes reais (executor Claude Code).
+- [~] Teste integrado por agentes reais (executor Claude Code): 12 de 17 etapas; resto depende do orçamento do dia e de `requeue` pelo Luis.
 - [ ] Rotina do Orchestrator no OpenBot (Luis, com o app aberto).
 
 ## Etapa 06: primeiro ciclo real de mineração e validação

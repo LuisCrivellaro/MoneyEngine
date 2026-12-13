@@ -88,12 +88,13 @@ export async function dispatchOnce(
     const agentName = executor.name === 'openbot' ? def.runtime.openbotName : def.id;
     let outcome = 'failed';
     try {
+      const budget = Math.min(opts.limits.execution.maxBudgetUsdPerTask, Math.max(share, 0));
       const res = await executor.run(agentName, renderTaskMessage(task, opts.workerId), {
         timeoutMs: opts.timeoutMs,
         idempotencyKey: `${task.id}:${task.attempts}`,
         agentId: def.id,
         maxTurns: def.runtime.maxTurns,
-        maxBudgetUsd: Math.min(opts.limits.execution.maxBudgetUsdPerTask, Math.max(share, 0)),
+        maxBudgetUsd: budget,
         allowedTools: claudeAllowedTools(def),
       });
       report.costUsd += res.costUsd ?? 0;
@@ -104,7 +105,21 @@ export async function dispatchOnce(
         report.released.push(task.id);
         report.stoppedBy = limited;
         outcome = 'rate_limited';
-      } else if (after.status === 'succeeded') {
+      } else if (
+        res.status === 'failed' &&
+        /error_max_budget_usd/.test(res.output) &&
+        budget < opts.limits.execution.maxBudgetUsdPerTask &&
+        after.status === 'running' &&
+        after.leaseOwner === opts.workerId
+      ) {
+        // Cortada pela sobra do teto DIÁRIO (não pelo teto da tarefa): devolve sem gastar tentativa.
+        limited = `teto diário de IA quase no fim (sobra US$ ${budget.toFixed(2)} por execução)`;
+        queue.release(task.id, opts.workerId, limited, RATE_LIMIT_DELAY_SECONDS);
+        report.released.push(task.id);
+        report.stoppedBy = limited;
+        outcome = 'budget_exhausted';
+      } else if (after.status === 'succeeded' || after.status === 'in_review') {
+        // Entrega registrada; com revisor, segue para revisão (a tarefa do revisor é aberta no próximo despacho).
         outcome = 'succeeded';
         report.succeeded.push(task.id);
       } else if (after.status === 'running' && after.leaseOwner === opts.workerId) {

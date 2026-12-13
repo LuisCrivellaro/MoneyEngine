@@ -14,8 +14,8 @@ Data: 2026-12-13. Executor: Claude Code (Opus 5.5) neste repositório. Nada foi 
 | Rotinas | 11 em `configs/routines.json` (5 diárias, 4 semanais, 2 mensais), **todas desligadas**; `me tick` idempotente por período |
 | Central | `me central`, `me logs`, `me workflows status/report`, `me improve scan`, `me finance recommend`, `me commerce` |
 | Pagamentos | `packages/commerce`: eventos normalizados, deduplicados, sem e-mail em claro; evento real recusado sem integração |
-| Testes | `npm run check`: lint, tipos, build e 166 testes passando (eram 129) |
-| Teste integrado | executado por agentes reais pela fila (executor Claude Code); ver seção 9 |
+| Testes | `npm run check`: lint, tipos, build e **170 testes passando** (eram 129) |
+| Teste integrado | 12 de 17 etapas por agentes reais pela fila (executor Claude Code), parado no teto diário de US$ 5; 5 bugs achados e corrigidos; ver seção 9 |
 
 ## 2. Auditoria inicial
 
@@ -74,7 +74,46 @@ Mantidos da Etapa 03: `commercial-cycle` (16 etapas), `market-validation`, `cust
 
 ## 9. Teste integrado de ponta a ponta
 
-RESULTADO_E2E
+Executado em 2026-12-13 pela fila real (`data/moneyengine.db`, run `run_e2e_etapa05`), com agentes reais via executor Claude Code (`me run --executor claude-code`, `CLAUDE_CLI_PATH` passado só no ambiente do comando). O Orchestrator abriu o roteiro (`workflows plan e2e-drill --by orchestrator`). Tema: "planilhas e modelos de controle financeiro para MEI". Evidência local: `data/evidence/etapa05/` (logs das rodadas, envelopes JSON, resumo).
+
+**Resultado: 12 de 17 etapas concluídas por agentes reais, mais 1 revisão cruzada. O roteiro parou no teto diário de IA (US$ 5,07 de 5,00), como projetado.** As 5 etapas restantes dependem de novo dia de orçamento e de uma decisão do Luis (seção 11).
+
+| # | Etapa | Agente | Situação | Custo | O que entregou (REAL ou SIMULADO) |
+|---|---|---|---|---|---|
+| 1 | Plano | Orchestrator | Concluída | 0,25 | Plano registrado no checkpoint do cofre; consultou cofre e matriz de ferramentas |
+| 2 | Oportunidade real | Offer Hunter | Concluída | 0,33 | **REAL**: App Store BR, concorrente com 4,57 (1.280 notas) e 78% das 50 avaliações recentes negativas; pontuação 22/30; URL e data; hipóteses separadas. Nota no cofre |
+| 3 | Análise | Market Researcher | Concluída | 0,48 | **REAL**: recomendação "validar melhor" (3 de 6 critérios); há oferta paga, falta prova de volume |
+| 4 | Viabilidade | Financial Analyst | Concluída | 0,24 | **HIPÓTESE** marcada: 3 cenários; pessimista dá prejuízo de R$ 27,43 por venda |
+| 5 | Evidências | Auditor | Concluída | 0,76 | Aprovado com ressalvas; recalculou os cenários com `me finance` e conferiu ao centavo |
+| 6 | Aprovação de teste | Orchestrator | Concluída | 0,16 | Pedido registrado como teste; nenhum portão real aberto |
+| 7 | Funcionalidade isolada | Product Developer | **Em revisão** | 0,55 | `products/mei-controle-demo` (resumo anual do MEI, com teste). Revisão do Auditor cortada pelo teto diário |
+| 8 | Interface | Designer | Concluída | 0,28 | **SIMULADO**: HTML de demonstração, dados fictícios, axe com 0 violações |
+| 9 | Proposta | Copywriter | Concluída | 0,34 | **SIMULADO**: rascunho honesto (sem depoimento, escassez ou promessa). Arquivo em `products/` foi negado; texto entregue no resultado |
+| 10 | Criativo | Creative Producer | Concluída | 0,28 | **SIMULADO**: PNG 1080x1080 em `data/creative`; **revisão do Designer aceita** (revisão cruzada automática funcionou) |
+| 11 | Campanha desativada | Traffic Manager | Pendente | 0,10 | Cortada pela sobra do teto diário; volta no próximo dia |
+| 12 | Orgânico | Organic Growth | Concluída | 0,23 | **SIMULADO**: 3 peças e calendário; nada publicado |
+| 13 | Atendimento simulado | Customer Success | Concluída | 0,02 | **SIMULADO**: 6 cenários; rascunhos escalados ao Luis |
+| 14 | Dados financeiros de teste | Financial Analyst | **Falhou** | 0,29 | O agente recusou com motivo correto: não havia arquivo de eventos e a recomendação não lia sandbox. Corrigido no código (fixture + `finance recommend --sandbox`); reexecução depende do Luis |
+| 15-17 | Auditoria final, relatório, aprendizados | Auditor, Orchestrator | Bloqueadas | - | Aguardam a etapa 14 |
+
+O que o teste provou na prática:
+- Comunicação pela fila entre 12 agentes, dependências e paralelismo (até 3 execuções juntas), custo registrado por tarefa (envelope de 18 campos).
+- Separação entre real e simulado feita pelos próprios agentes, com hipóteses marcadas.
+- Revisão cruzada: entrega foi para Em revisão, a tarefa do revisor foi aberta sozinha e o Designer aceitou.
+- Falha de agente: recusa com motivo, dependentes bloqueadas, nada seguiu sem a etapa.
+- Limite de execução: o despacho parou sozinho no teto diário.
+- Nenhuma publicação, gasto, conta ou mensagem externa.
+
+Bugs encontrados pelo teste e corrigidos (com testes):
+1. Nada acionava o revisor quando a entrega ia para Em revisão → `ensureReviewTasks` no despacho e no `tick`.
+2. Despacho contava entrega em revisão como falha → conta como sucesso.
+3. `requeue` deixava as dependentes bloqueadas para sempre → desbloqueia a cadeia.
+4. Corte pela sobra do teto diário gastava tentativa da tarefa → devolve sem gastar.
+5. Etapa financeira sem dados de sandbox → fixture fictícia e `finance recommend --sandbox`.
+
+Pontos em aberto:
+- O teto diário passou US$ 0,07 do limite: a CLI do Claude só para depois de ultrapassar o orçamento da chamada. Aceitável, mas registrado.
+- A escrita do Copywriter em `products/` foi negada; o escopo permite. HIPÓTESE: caminho absoluto fora do padrão `./products/**` do `--allowedTools`. Investigar no próximo ciclo.
 
 ## 10. Testes de falha e recuperação
 
@@ -97,6 +136,9 @@ Uma tentativa de rodar esses cenários pela CLI numa fila temporária foi bloque
 
 ## 11. Pendências do Luis
 
+0. Concluir o teste integrado (amanhã, com orçamento novo do dia), no terminal dele:
+   - `npm run me -- tasks requeue tsk_0mxliv2wd4c42c1bc882a --by luis --reason "Fixture em packages/commerce/fixtures/eventos-sandbox.json e finance recommend --sandbox disponíveis"`
+   - `npm run me -- run --executor claude-code --limit 4 --parallel` (repetir até a fila esvaziar; precisa de `CLAUDE_CLI_PATH` no `.env`)
 1. Abrir o OpenBot, conferir os 12 agentes (`data/openbot/CRIAR-AGENTES.md`), rodar `npm run me -- openbot install --apply` e ligar os MCPs pela interface.
 2. Criar a rotina do Orchestrator no OpenBot (docs/orchestration.md) e decidir quais rotinas de `configs/routines.json` ligar.
 3. Adicionar `CLAUDE_CLI_PATH` ao `.env` (usado neste teste só no ambiente do comando).

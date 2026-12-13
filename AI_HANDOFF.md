@@ -1,6 +1,6 @@
 # AI_HANDOFF: continuidade do MoneyEngine
 
-> Atualizado em 2026-12-13 durante a **Etapa 05 (orquestração, comunicação e automação multiagentes)**.
+> Atualizado em 2026-12-13, fim da sessão da **Etapa 05 (orquestração, comunicação e automação multiagentes)**: implementada e validada; teste integrado em 12 de 17 etapas (falta orçamento do dia seguinte e um requeue do Luis).
 > Este arquivo é a fonte de continuidade para qualquer IA (Claude, ChatGPT, Codex). Leia-o inteiro antes de agir.
 > Seção "Estado atual" e "Próximos passos" refletem o último ponto salvo; confira `git log -5` para ver o commit mais recente.
 
@@ -20,7 +20,7 @@
 | 02 Fundação (fila, memória, CLI `me`, finanças) | concluída |
 | 03 Equipe de 12 agentes, protocolo, OpenBot, executores | concluída |
 | 04 Skills, MCPs e ferramentas | concluída (`ETAPA_04_REPORT.md`) |
-| **05 Orquestração multiagentes** | **em andamento** (ver seção 6) |
+| **05 Orquestração multiagentes** | **implementada; teste integrado 12/17** (ver seção 7) |
 | 06 Mineração real de oportunidades para o 1º produto | próxima |
 
 ## 3. Prompt original da tarefa em execução (Etapa 05, resumo fiel)
@@ -81,18 +81,29 @@ Missão: transformar Brain + 12 agentes + skills/MCPs numa operação integrada,
 - `workflows/`: offer-mining, product-development, funnel-creation, creative-production, campaign-management, organic-growth, sales, financial-analysis, continuous-improvement reescritos conforme os fluxos 01-09; novo `e2e-drill` (17 etapas, 12 agentes, sem ação sensível). Mantidos: commercial-cycle, market-validation, customer-support.
 - Agentes: `design.review` (designer) e `copy.organic` (copywriter); `agents sync` rodado.
 
-**Testes novos:** `packages/core/test/orchestration.test.ts`, `packages/commerce/test/commerce.test.ts`, `packages/finance/test/recommend.test.ts`, bloco "Etapa 05" em `packages/cli/test/cli.test.ts` (31 testes novos passaram isolados).
+**Testes novos:** `packages/core/test/orchestration.test.ts`, `packages/commerce/test/commerce.test.ts`, `packages/finance/test/recommend.test.ts`, blocos "Etapa 05" em `packages/cli/test/cli.test.ts` e em `packages/integrations/test/team.test.ts`.
 
 **Bug encontrado e corrigido:** Product Developer tinha escopo de escrita em `packages/` inteiro e podia alterar guarda, fila e limites → `PROTECTED_PATHS`. `tasks cancel/add` assumiam `--by luis` por padrão → agora exigem `--by` e canal humano.
 
-## 7. Pendente (ordem de execução)
+## 7. Estado ao fim da sessão de 2026-12-13 e pendências (ordem de execução)
 
-1. Confirmar `npm run check` verde e commitar (ver `git log`).
-2. **Teste integrado real:** `npm run me -- workflows plan e2e-drill --param tema="..."` (exige terminal do Luis por causa do canal humano; em sessão de IA sem TTY, planejar pela API `planWorkflow` num script ou com `MONEYENGINE_...` não existe bypass: usar Node script de teste que chama a biblioteca, registrando `createdBy: 'luis'` só em teste, ou pedir ao Luis). Executar cada etapa com agentes reais (subagentes do Claude Code ou `me run --executor claude-code` com `CLAUDE_CLI_PATH`; OpenBot quando aberto), registrar resultados com `me tasks complete`, revisões com `me tasks review`.
-3. Testes de falha: interrupção/retomada, falha de agente, dependência indisponível, duplicada, gasto e publicação não autorizados, limite de execução, recuperação de memória (`me brain recall`). Vários já cobertos por testes automatizados; documentar evidência real.
-4. `docs/autonomy.md`, `docs/routines.md`, atualizar `docs/agent-protocol.md`, `docs/openbot.md` (rotinas e routine flows), README, CLAUDE.md, AGENTS.md, ARCHITECTURE.md, ROADMAP.md, CHECKPOINT.md, DECISIONS.md (D-027+), CHANGELOG (0.5.0).
-5. `ETAPA_05_REPORT.md` com evidências; checkpoint e aprendizados no MoneyEngine Brain.
-6. Commit + push finais; atualizar este arquivo e `CONTINUATION_PROMPT.md`.
+**Feito e validado:** tudo da seção 6, mais (achado pelo teste integrado real, cada um com teste):
+- `ensureReviewTasks` (queue.ts): entrega "Em revisão" abre a tarefa do agente revisor (idempotente por tentativa), chamada no despacho e no `tick`.
+- Despacho conta entrega em revisão como sucesso; corte pela sobra do teto diário devolve a tarefa sem gastar tentativa (dispatch.ts).
+- `requeue` desbloqueia a cadeia de dependentes bloqueadas por falha.
+- `finance recommend --sandbox` + fixture `packages/commerce/fixtures/eventos-sandbox.json`; eventos guardam o ledger planejado.
+- `workflows plan --by orchestrator` (exceção explícita na fila só para `planWorkflow` do Orchestrator).
+- Docs: `docs/orchestration.md`, DECISIONS D-027 a D-034, CHANGELOG 0.5.0, README, ROADMAP, ARCHITECTURE, AGENTS, CLAUDE.md, CHECKPOINT.md, protocolo e skill de tarefas, `ETAPA_05_REPORT.md`.
+- `npm run check`: **170/170**, lint, tipos e build. Checkpoint e aprendizado registrados no MoneyEngine Brain.
+
+**Teste integrado (`run_e2e_etapa05`, fila local `data/moneyengine.db`, fora do git):** 12 de 17 etapas concluídas por agentes reais (executor Claude Code), parado no teto diário de US$ 5 (gasto US$ 5,07). Estado: etapa 7 (feature) Em revisão com tarefa do Auditor pendente; etapa 11 (campanha) pendente; etapa 14 (finance-test, `tsk_0mxliv2wd4c42c1bc882a`) Falhou; 15 a 17 bloqueadas. Detalhes e tabela na seção 9 do relatório.
+
+**Pendências, em ordem:**
+1. (Luis, terminal dele, dia seguinte) `npm run me -- tasks requeue tsk_0mxliv2wd4c42c1bc882a --by luis --reason "Fixture e finance recommend --sandbox disponíveis"`, depois repetir `npm run me -- run --executor claude-code --limit 4 --parallel` até a fila esvaziar (precisa de `CLAUDE_CLI_PATH`). Uma IA sem terminal interativo **não** consegue fazer o requeue (canal humano) e não deve contornar isso.
+2. Depois que as etapas 15 a 17 rodarem: atualizar a seção 9 do relatório com o resultado final, CHECKPOINT.md e este arquivo; commit e push.
+3. Investigar a escrita negada do Copywriter em `products/` (hipótese: caminho absoluto fora do padrão `./products/**` do `--allowedTools`; ver `claudeAllowedTools` em packages/core/src/agent-files.ts).
+4. Opcional: cache explícito de pesquisa em `me research` (hoje o reuso é pelo cofre).
+5. Etapa 06: primeiro ciclo real `offer-mining` → `market-validation` (oportunidade MEI, 22/30, "validar melhor").
 
 ## 8. Pendências que dependem do Luis
 
@@ -101,7 +112,23 @@ Missão: transformar Brain + 12 agentes + skills/MCPs numa operação integrada,
 - Aprovar `configs/finance-policy.json`; ligar rotinas em `configs/routines.json`.
 - Contas/integrações (Hotmart, anúncios, e-mail): só com aprovação.
 
-## 9. Como validar
+## 9. Ferramentas e tecnologias usadas nesta sessão
+
+Claude Code (Opus 5.5) com Bash/PowerShell, Node 24 + TypeScript, `node:test`, biome, tsc, SQLite (`node:sqlite`), CLI `me`, executor Claude Code (`claude -p --agent`), subagentes dos 12 agentes, MoneyEngine Brain (`me brain`). OpenBot não foi aberto (app fechado; não interferir no computador do Luis).
+
+## 10. Bugs conhecidos e limitações
+
+- Teto diário pode passar alguns centavos (a CLI do Claude para depois de ultrapassar o orçamento da chamada).
+- Escrita do Copywriter em `products/` negada no teste (ver pendência 3).
+- Guarda de ferramentas só vale no Claude Code; no OpenBot a defesa é "Ask first" e ausência de credenciais.
+- Rotinas dependem do computador ligado; nenhuma ligada.
+- Nenhuma integração externa conectada: a operação **não** está pronta para produção comercial.
+
+## 11. Repositório
+
+https://github.com/LuisCrivellaro/MoneyEngine, branch `main`. Último commit: ver `git log -1` (esta versão do arquivo entra no commit "Etapa 05: relatório, documentação e handoff").
+
+## 12. Como validar
 
 ```bash
 npm run check                 # lint, tipos, testes, build

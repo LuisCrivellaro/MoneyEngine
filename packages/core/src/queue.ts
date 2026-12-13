@@ -1027,6 +1027,7 @@ export class TaskQueue {
               reviewOf: t.id,
               objective: `Revisar o resultado de ${t.id} (npm run me -- tasks show ${t.id}) contra os critérios de aceite. Decidir com: npm run me -- tasks review ${t.id} --by ${reviewer} --accept --note "o que conferiu" (ou --reject --note "o que falta"). Depois concluir esta tarefa.`,
               ...(t.inputs.runId ? { runId: t.inputs.runId } : {}),
+              ...(t.inputs.step ? { step: `revisao-${String(t.inputs.step)}` } : {}),
             },
             expectedResult: 'Decisão de revisão registrada na entrega',
             acceptanceCriteria: [

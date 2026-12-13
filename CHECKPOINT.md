@@ -1,69 +1,64 @@
 # CHECKPOINT
 
-Primeira coisa a ler para retomar o trabalho técnico. O estado operacional fica no cofre (`00 - Command Center/CHECKPOINT.md`).
+Primeira coisa a ler para retomar o trabalho técnico. O estado operacional fica no cofre (`00 - Command Center/CHECKPOINT.md`). Continuidade entre IAs: [AI_HANDOFF.md](AI_HANDOFF.md).
 
 ## Objetivo atual
 
-Equipe de 12 agentes equipada (Etapa 04) e pronta para o primeiro ciclo real `offer-mining` → `market-validation`.
+Operação multiagentes integrada (Etapa 05) e pronta para o primeiro ciclo real `offer-mining` → `market-validation` (Etapa 06).
 
 ## Etapa atual
 
-**Etapa 04: ferramentas, skills e MCPs. Concluída em 2026-12-13, com pendências do Luis.** Etapas 02 e 03 estão no commit `82a1be4` (sem push). Nada da Etapa 04 foi commitado.
+**Etapa 05: orquestração, comunicação e automação multiagentes. Implementada em 2026-12-13; teste integrado em 12 de 17 etapas (parado no teto diário de IA).** Tudo commitado e enviado ao GitHub (`main`), com autorização do Luis.
 
 ## Concluídas
 
-- Etapa 01: MoneyEngine Brain.
-- Etapa 02: fundação e arquitetura ([ETAPA_02_REPORT.md](ETAPA_02_REPORT.md)).
-- Etapa 03: equipe de 12 agentes ([ETAPA_03_REPORT.md](ETAPA_03_REPORT.md)).
-- Etapa 04 ([ETAPA_04_REPORT.md](ETAPA_04_REPORT.md)):
-  - 11 skills próprias e 32 de terceiros com origem e licença;
-  - MCPs Playwright e Context7;
-  - `me research/browse/creative/audit/tools` e `finance unit/ads/utm`;
-  - catálogo `configs/tools.json` (55 ferramentas) e matriz publicada no cofre;
-  - 12 testes práticos com os agentes reais e 7 defeitos corrigidos.
+- Etapas 01 a 04 (relatórios `ETAPA_02/03/04_REPORT.md`).
+- Etapa 05 ([ETAPA_05_REPORT.md](ETAPA_05_REPORT.md), guia [docs/orchestration.md](docs/orchestration.md)):
+  - fila com Em revisão e Pausada, revisão cruzada automática, envelope de 18 campos;
+  - autonomia em 3 níveis, canal humano, caminhos protegidos;
+  - workflows 01 a 09, `e2e-drill`, Orchestrator inicia workflows;
+  - rotinas desligadas, `me tick`, `me central`, `me logs`, `me improve scan`;
+  - `packages/commerce` (eventos de pagamento com deduplicação), `finance recommend [--sandbox]`;
+  - teste integrado real: 12 etapas executadas por agentes, 5 bugs achados e corrigidos.
 
 ## Em andamento
 
-Nada.
+Teste integrado `run_e2e_etapa05` na fila local: a etapa 14 falhou (motivo corrigido no código) e precisa de `tasks requeue` pelo Luis; a etapa 11 e a revisão da etapa 7 aguardam o orçamento do dia seguinte; as etapas 15 a 17 vêm depois.
 
 ## Pendências
 
-- Luis: revisar a Etapa 04 e autorizar commit/push.
-- Luis: abrir o OpenBot e conferir os 12 agentes (em 2026-12-13 apareciam 6), depois `npm run me -- openbot setup` e `openbot install --apply`. Ligar no app os MCPs Context7 (catálogo) e Playwright (STDIO), conforme `data/openbot/CRIAR-AGENTES.md`.
-- Luis: `CLAUDE_CLI_PATH` no `.env` para o executor Claude Code.
-- Luis: aprovar ou ajustar `configs/finance-policy.json` antes de qualquer gasto.
-- Luis: decidir sobre as ferramentas que dependem de conta ou pagamento (`npm run me -- tools list`) e sobre o Gitleaks (instalação global).
-- Primeira execução real pela fila (OpenBot ou `me run --executor claude-code`): ainda não comprovada.
-- Melhoria: mostrar os tipos de tarefa por agente na matriz de capacidades (achado do Orchestrator).
+Do Luis (detalhes na seção 11 do relatório):
+1. Reenfileirar a etapa 14 e rodar `me run --executor claude-code` até a fila esvaziar (com orçamento novo do dia).
+2. `CLAUDE_CLI_PATH` no `.env`.
+3. OpenBot: conferir os 12 agentes, `openbot install --apply`, MCPs, rotina do Orchestrator.
+4. Ligar rotinas em `configs/routines.json`.
+5. Aprovar a política financeira; decidir integrações com conta ou pagamento.
+
+Técnicas:
+- Investigar a escrita negada do Copywriter em `products/` (hipótese: caminho absoluto fora do padrão do `--allowedTools`).
+- Cache explícito de pesquisa (`me research`) não implementado; o reuso hoje é pelo cofre (`brain recall`).
+- Mostrar os tipos de tarefa por agente na matriz de capacidades (achado da Etapa 04).
 
 ## Bloqueios
 
-- OpenBot fechado no fim da sessão; agentes do app não verificados.
+- OpenBot fechado; agentes do app não verificados (o teste rodou pelo executor Claude Code).
 
 ## Decisões recentes
 
-D-021 a D-026 em [DECISIONS.md](DECISIONS.md):
-
-- ferramentas locais como devDependencies exatas;
-- skills de terceiros copiadas com commit fixo e regras do MoneyEngine acima delas;
-- skill de papel pré-carregada e biblioteca sob demanda;
-- MCP só para quem navega ou consulta documentação; no OpenBot, configurado pela interface;
-- catálogo com evidência obrigatória;
-- pasta de rascunho `data/creative` para Designer e Creative Producer.
+D-027 a D-034 em [DECISIONS.md](DECISIONS.md): fila como fonte da verdade (OpenBot executa e agenda), 3 níveis de autonomia, canal humano, caminhos protegidos, Em revisão e Pausada, rotinas idempotentes, Orchestrator abre workflows, eventos de pagamento fora do cofre.
 
 ## Testes executados (2026-12-13)
 
 | Teste | Resultado |
 |---|---|
-| `npm run check` | passou: 129/129, lint, tipos e build |
-| MCP Playwright (handshake + `browser_navigate`) e Context7 (`resolve-library-id`) | passaram |
-| `me browse`, `research hn/appstore/reviews`, `creative render/narrate/video`, `audit a11y/deps/code`, `tools matrix/publish` | passaram (o feed de avaliações da Apple é intermitente) |
-| 12 testes práticos (subagentes reais do Claude Code) | 12 concluídos; defeitos corrigidos ([relatório](ETAPA_04_REPORT.md)) |
+| `npm run check` | passou (lint, tipos, build, testes) |
+| Teste integrado real (executor Claude Code) | 12 de 17 etapas + 1 revisão; parou no teto diário (US$ 5,07) |
+| Falha e recuperação (interrupção, falha de agente, dependência, duplicidade, gasto e publicação não autorizados, limite, memória) | cobertos por testes automatizados |
 | OpenBot real | não executado: app fechado |
 | AI Brain pessoal | nenhum arquivo alterado |
 
 ## Próximos passos
 
-1. Luis resolve as pendências acima.
-2. Primeiro ciclo real: `offer-mining` com o Offer Hunter, partindo do teste da Etapa 04 (planilha de controle financeiro: 24/30, falta confirmar demanda em português), depois `market-validation`.
+1. Fechar o teste integrado (pendência 1).
+2. Etapa 06: primeiro ciclo real a partir da oportunidade "controle financeiro simples para MEI" (indício, 22/30; Market Researcher recomendou validar melhor).
 3. Rotina diária do Orchestrator no OpenBot (decisão do Luis).

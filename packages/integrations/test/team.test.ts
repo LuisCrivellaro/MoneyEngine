@@ -68,6 +68,55 @@ describe('Despacho para executores', () => {
     q.close();
   });
 
+  test('entrega com revisor conta como sucesso e o próximo despacho aciona o revisor', async () => {
+    const q = new TaskQueue({ dbPath: ':memory:', agents, limits: limits() });
+    const t = q.submit(
+      {
+        agent: 'product-developer',
+        type: 'product.component',
+        title: 'Componente TESTE',
+        reviewer: 'auditor',
+      },
+      'luis',
+    );
+    const ex = new TestExecutor(q, (id, w) => {
+      q.complete(id, w, { summary: 'Componente de teste entregue', status: 'done' });
+      return { status: 'done', exitCode: 0, output: 'ok', costUsd: 0.01, turns: 2 };
+    });
+    const r = await dispatchOnce(q, agents, ex, { workerId: 'w1', limits: limits(), timeoutMs: 60_000 });
+    assert.deepEqual(r.succeeded, [t.id]);
+    assert.equal(q.get(t.id).status, 'in_review');
+    await dispatchOnce(q, agents, ex, { workerId: 'w1', limits: limits(), timeoutMs: 60_000 });
+    assert.equal(ex.calls[1]?.agent, 'auditor', 'revisor acionado no despacho seguinte');
+    q.close();
+  });
+
+  test('corte pela sobra do teto diário devolve a tarefa sem gastar tentativa', async () => {
+    const lim = limits((l) => {
+      l.execution.dailyBudgetUsd = 1.2;
+    });
+    const q = new TaskQueue({ dbPath: ':memory:', agents, limits: lim });
+    const done = q.submit({ agent: 'offer-hunter', type: 'offer.mine', title: 'Minerar TESTE A' }, 'luis');
+    q.recordUsage(done.id, { executor: 'x', costUsd: 1, turns: 1, durationMs: 1, outcome: 'succeeded' });
+    const t = q.submit({ agent: 'copywriter', type: 'copy.ad', title: 'Anúncio TESTE' }, 'luis');
+    const ex = new TestExecutor(q, () => ({
+      status: 'failed',
+      exitCode: 1,
+      output: '[error_max_budget_usd] {"total_cost_usd":0.2}',
+      costUsd: 0.2,
+    }));
+    const r = await dispatchOnce(q, agents, ex, {
+      workerId: 'w1',
+      limits: lim,
+      timeoutMs: 60_000,
+      agents: ['copywriter'],
+    });
+    assert.deepEqual(r.released, [t.id]);
+    assert.match(r.stoppedBy ?? '', /teto diário/);
+    assert.equal(q.get(t.id).attempts, 0, 'tentativa devolvida');
+    q.close();
+  });
+
   test('executor terminou sem resultado registrado: falha com nova tentativa', async () => {
     const q = new TaskQueue({ dbPath: ':memory:', agents, limits: limits() });
     const t = q.submit({ agent: 'copywriter', type: 'copy.ad', title: 'Anúncio TESTE' }, 'luis');
