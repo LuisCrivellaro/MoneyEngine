@@ -5,6 +5,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { addRevocation, licenseIdFor } from '../../commerce/src/fulfillment.ts';
+import { buyerRefFromEmail } from '../../commerce/src/hotmart.ts';
 import {
   AgentRegistry,
   loadWorkflows,
@@ -14,11 +16,14 @@ import {
   TaskQueue,
 } from '../../core/src/index.ts';
 import { buildStatic } from '../../factory/src/build-static.ts';
-import type { PwaConfig } from '../../factory/src/pwa.ts';
+import { generateLicenseKeys, signLicense } from '../../factory/src/license.ts';
+import { iconJobs, type PwaConfig } from '../../factory/src/pwa.ts';
+import { serveStatic } from '../../factory/src/serve-static.ts';
 import { CURRENCIES, formatMoney, LedgerStore, roas, summarize } from '../../finance/src/index.ts';
 import { INTEGRATIONS, OpenBotExecutor } from '../../integrations/src/index.ts';
 import { NOTE_TYPE_NAMES, type NoteType, Vault, type VaultActor } from '../../memory/src/index.ts';
 import { PermissionDeniedError } from '../../shared/src/index.ts';
+import { renderHtmlToPng } from '../../toolkit/src/browser.ts';
 import { requireHuman } from './human.ts';
 import { intel } from './intel.ts';
 import {
@@ -189,6 +194,13 @@ const HELP = `MoneyEngine ${VERSION} — Discover. Build. Sell. Scale.
   me workflows list | plan <id> --param chave=valor ... [--product P] [--by orchestrator]
   me products new <slug> --name "Nome"
   me products build <slug> [--version V]       Build estático (PWA) em products/<slug>/dist
+  me products serve <slug> [--port 4173]      Serve o build em localhost para avaliar (offline, instalação)
+  me products icons <slug> [--svg design/icon.svg]  PNGs do manifesto a partir do SVG (Edge)
+  me products license keygen <slug> [--force]  Par de chaves de TESTE (privada em data/keys, fora do git)
+  me products license issue <slug> --buyer E   Código de licença de TESTE (e-mail vira hash, não é guardado)
+      [--plan P] [--days N] [--order ID]
+  me products license revoke <slug> --lic ID   Cancela um código (lista revoked.json do app)
+      [--out arquivo]
   me integrations status [--probe]
   me finance summary --from AAAA-MM-DD --to AAAA-MM-DD [--currency BRL]
   me finance policy show
@@ -217,7 +229,7 @@ const HELP = `MoneyEngine ${VERSION} — Discover. Build. Sell. Scale.
 async function main(argv: string[]): Promise<number> {
   const a = parseArgs(argv);
   const [cmd, sub, ...rest] = a.pos;
-  if (a.flags.version || cmd === 'version') return out(VERSION);
+  if ((a.flags.version && !cmd) || cmd === 'version') return out(VERSION);
   if (!cmd || cmd === 'help' || a.flags.help) return out(HELP);
 
   switch (cmd) {
@@ -573,12 +585,14 @@ async function main(argv: string[]): Promise<number> {
         const dir = path.join(config.rootDir, 'products', id);
         const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'product.json'), 'utf8')) as {
           pwa?: PwaConfig;
+          build?: { copy?: { from: string; to: string }[] };
         };
         const r = buildStatic({
           rootDir: config.rootDir,
           entry: `products/${id}/src/main.ts`,
           allowedDirs: [`products/${id}/src`, 'packages/factory/src', 'packages/shared/src'],
           publicDir: fs.existsSync(path.join(dir, 'public')) ? `products/${id}/public` : undefined,
+          copy: (manifest.build?.copy ?? []).map((x) => ({ from: `products/${id}/${x.from}`, to: x.to })),
           outDir: path.join(dir, 'dist'),
           version: flag(a, 'version') ?? Date.now().toString(36),
           pwa: manifest.pwa,
@@ -587,6 +601,88 @@ async function main(argv: string[]): Promise<number> {
           `Build em products/${id}/dist: ${r.modules.length} módulos, ${r.files.length} arquivos. Entrada: ${r.entryUrl}`,
         );
         return 0;
+      }
+      if (sub === 'serve') {
+        const id = slug(rest[0], 'slug');
+        const port = Number(flag(a, 'port') ?? 4173);
+        await serveStatic(path.join(config.rootDir, 'products', id, 'dist'), port);
+        out(
+          `Servindo products/${id}/dist em http://localhost:${port}/ (só nesta máquina). Ctrl+C para parar.`,
+        );
+        return new Promise<number>(() => {});
+      }
+      if (sub === 'icons') {
+        const id = slug(rest[0], 'slug');
+        const dir = path.join(config.rootDir, 'products', id);
+        const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'product.json'), 'utf8')) as {
+          pwa?: PwaConfig;
+        };
+        if (!manifest.pwa) throw new ValidationError(`products/${id}/product.json sem bloco pwa`);
+        const svgFile = path.join(dir, flag(a, 'svg') ?? 'design/icon.svg');
+        if (!path.resolve(svgFile).startsWith(path.resolve(dir) + path.sep))
+          throw new ValidationError('--svg precisa ficar dentro da pasta do produto');
+        const jobs = iconJobs(fs.readFileSync(svgFile, 'utf8'), manifest.pwa.icons);
+        for (const j of jobs) {
+          await renderHtmlToPng(j.html, path.join(dir, 'public', j.file), { width: j.size, height: j.size });
+          out(`products/${id}/public/${j.file} (${j.size}x${j.size})`);
+        }
+        return 0;
+      }
+      if (sub === 'license') {
+        const action = rest[0];
+        const id = slug(rest[1], 'slug');
+        const keyFile = path.join(config.dataDir, 'keys', `${id}-teste.json`);
+        if (action === 'keygen') {
+          if (fs.existsSync(keyFile) && !a.flags.force)
+            throw new ValidationError(
+              `Já existe chave de teste para ${id}. Use --force para trocar (códigos antigos deixam de valer).`,
+            );
+          const k = await generateLicenseKeys();
+          fs.mkdirSync(path.dirname(keyFile), { recursive: true });
+          fs.writeFileSync(
+            keyFile,
+            JSON.stringify(
+              { environment: 'teste', product: id, createdAt: new Date().toISOString(), ...k },
+              null,
+              2,
+            ),
+            { mode: 0o600 },
+          );
+          out(`Chave de TESTE criada (privada em data/keys/${id}-teste.json, fora do git).`);
+          return out(`Chave pública (vai no app): ${k.publicKey}`);
+        }
+        if (action === 'issue') {
+          if (!fs.existsSync(keyFile))
+            throw new ValidationError(`Sem chave de teste: rode me products license keygen ${id}`);
+          const k = JSON.parse(fs.readFileSync(keyFile, 'utf8')) as { privateKey: string };
+          const days = flag(a, 'days');
+          const iat = Math.floor(Date.now() / 1000);
+          const lic = licenseIdFor('teste', flag(a, 'order') ?? `manual-${Date.now()}`);
+          const token = await signLicense(
+            {
+              v: 1,
+              lic,
+              product: id,
+              plan: flag(a, 'plan') ?? 'vitalicia',
+              buyerRef: buyerRefFromEmail(need(a, 'buyer')),
+              iat,
+              exp: days ? iat + Number(days) * 86_400 : null,
+            },
+            k.privateKey,
+          );
+          out(`Licença de TESTE ${lic} (só vale com a chave de teste):`);
+          return out(token);
+        }
+        if (action === 'revoke') {
+          const file = flag(a, 'out') ?? path.join(config.rootDir, 'products', id, 'public', 'revoked.json');
+          const cur = fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, 'utf8')) as unknown) : [];
+          const next = addRevocation(cur, need(a, 'lic'));
+          fs.writeFileSync(file, `${JSON.stringify(next, null, 2)}\n`);
+          return out(
+            `Licença cancelada. Lista com ${next.length} código(s): ${path.relative(config.rootDir, file) || file}`,
+          );
+        }
+        throw new ValidationError('Use: me products license keygen|issue|revoke <slug>');
       }
       if (sub !== 'new') break;
       const id = slug(rest[0], 'slug');

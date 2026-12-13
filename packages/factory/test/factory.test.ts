@@ -299,6 +299,15 @@ describe('licença assinada', () => {
     assert.equal(r3.valid === false && r3.reason, 'revogada');
     const r4 = await verifyLicense('lixo', keys.publicKey, { product: 'meu-app' });
     assert.equal(r4.valid === false && r4.reason, 'formato');
+    // Assinatura de 64 bytes: o último caractere tem 4 bits de preenchimento. Variante com os mesmos
+    // bytes (achada no teste no navegador) também é recusada: só o texto canônico vale.
+    const last = (sig as string).at(-1) as string;
+    const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+    const twin = ALPHA[(ALPHA.indexOf(last) & ~0b1111) | ((ALPHA.indexOf(last) + 1) & 0b1111)] as string;
+    const variant = `${body}.${(sig as string).slice(0, -1)}${twin}`;
+    assert.notEqual(variant, token);
+    const r5 = await verifyLicense(variant, keys.publicKey, { product: 'meu-app' });
+    assert.equal(r5.valid, false);
   });
 
   it('não assina licença com e-mail em vez de hash', async () => {
@@ -384,6 +393,49 @@ describe('pwa', () => {
     const sw = buildServiceWorker('meu-app', 'v1', ['./', './app.js']);
     assert.ok(sw.includes('"meu-app-v1"'));
     assert.ok(sw.includes('"./app.js"'));
+  });
+
+  it('service worker: cache primeiro para o app, rede primeiro para pedido sem cache, cache se offline', async () => {
+    const sw = buildServiceWorker('meu-app', 'v1', ['./', './app.js', './revoked.json']);
+    const handlers: Record<string, (e: unknown) => void> = {};
+    let online = true;
+    const cached = new Map([
+      ['https://app.test/app.js', 'app em cache'],
+      ['https://app.test/revoked.json', '["antigo"]'],
+    ]);
+    const net = new Map([
+      ['https://app.test/app.js', 'app da rede'],
+      ['https://app.test/revoked.json', '["novo"]'],
+    ]);
+    const ctx = {
+      self: {
+        location: { origin: 'https://app.test' },
+        addEventListener: (t: string, f: (e: unknown) => void) => {
+          handlers[t] = f;
+        },
+      },
+      caches: { match: async (r: { url: string }) => cached.get(r.url) },
+      fetch: async (r: { url: string }) => {
+        if (!online) throw new Error('offline');
+        return net.get(r.url);
+      },
+      Response: { error: () => 'erro' },
+      URL,
+    };
+    new Function(...Object.keys(ctx), sw)(...Object.values(ctx));
+    const ask = async (url: string, cache = 'default') => {
+      let out: Promise<unknown> | undefined;
+      handlers.fetch?.({
+        request: { url, method: 'GET', mode: 'cors', cache },
+        respondWith: (p: Promise<unknown>) => (out = p),
+      });
+      return out;
+    };
+    assert.equal(await ask('https://app.test/app.js'), 'app em cache');
+    assert.equal(await ask('https://app.test/revoked.json', 'no-store'), '["novo"]');
+    online = false;
+    assert.equal(await ask('https://app.test/revoked.json', 'no-store'), '["antigo"]');
+    assert.equal(await ask('https://outro.test/x.js'), undefined, 'outra origem passa direto');
   });
 
   it('recusa manifesto sem ícones obrigatórios e caminhos fora do escopo', () => {

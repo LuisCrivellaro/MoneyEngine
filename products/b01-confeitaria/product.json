@@ -1,0 +1,39 @@
+{
+  "id": "b01-confeitaria",
+  "name": "Calda",
+  "status": "in_development",
+  "format": "pwa",
+  "markets": ["BR"],
+  "brand": { "name": "Calda", "faceless": true, "guideNote": "design/brand.md" },
+  "commerce": {
+    "checkoutProvider": "hotmart",
+    "checkoutStatus": "pending",
+    "deliveryMode": "license",
+    "licenseEnvironment": "teste",
+    "offers": []
+  },
+  "tracking": { "status": "pending", "utmCampaignPrefix": "b01-confeitaria" },
+  "finance": { "currency": "BRL", "budgetDecisionNote": null },
+  "approvals": { "publishedBy": null, "publishApprovalTaskId": null },
+  "build": {
+    "copy": [
+      { "from": "design/tokens.css", "to": "tokens.css" },
+      { "from": "design/logo.svg", "to": "logo.svg" },
+      { "from": "design/icon.svg", "to": "icon.svg" }
+    ]
+  },
+  "pwa": {
+    "id": "b01-confeitaria",
+    "name": "Calda: preço e ficha técnica",
+    "shortName": "Calda",
+    "description": "Preço e ficha técnica para quem vende comida. Dados só no aparelho.",
+    "lang": "pt-BR",
+    "themeColor": "#FBF6EE",
+    "backgroundColor": "#FBF6EE",
+    "icons": [
+      { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+      { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+      { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ]
+  }
+}

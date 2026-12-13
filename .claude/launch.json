@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "calda",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["packages/cli/src/main.ts", "products", "serve", "b01-confeitaria", "--port", "4173"],
+      "port": 4173
+    }
+  ]
+}

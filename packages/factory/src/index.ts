@@ -10,4 +10,5 @@ export * from './money.ts';
 export * from './pdf.ts';
 export * from './pwa.ts';
 export * from './rates.ts';
+export * from './serve-static.ts';
 export * from './store.ts';

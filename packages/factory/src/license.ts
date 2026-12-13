@@ -39,7 +39,10 @@ const b64url = (bytes: Uint8Array) =>
 const fromB64url = (s: string) => {
   if (!/^[A-Za-z0-9_-]*$/.test(s)) throw new ValidationError('base64url inválido');
   const pad = s.length % 4 === 0 ? '' : '='.repeat(4 - (s.length % 4));
-  return fromBase64(s.replace(/-/g, '+').replace(/_/g, '/') + pad);
+  const bytes = fromBase64(s.replace(/-/g, '+').replace(/_/g, '/') + pad);
+  // Só a forma canônica: cada código tem um único texto válido (sem variantes nos bits de preenchimento).
+  if (b64url(bytes) !== s) throw new ValidationError('base64url inválido');
+  return bytes;
 };
 
 /** Gera o par de chaves (uma vez, pelo Luis; a privada vai para o segredo do Worker). */

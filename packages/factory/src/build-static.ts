@@ -23,6 +23,11 @@ export interface StaticBuildInput {
   allowedDirs: string[];
   /** Pasta com index.html, ícones e CSS (copiada para a raiz do build). */
   publicDir?: string;
+  /**
+   * Arquivos avulsos (relativos à raiz) copiados para o build, ex.: tokens do design. Origem e
+   * destino não podem sair do repositório nem do build.
+   */
+  copy?: { from: string; to: string }[];
   outDir: string;
   /** Versão do cache do service worker (ex.: hash curto do commit). */
   version: string;
@@ -94,6 +99,17 @@ export function buildStatic(i: StaticBuildInput): StaticBuildResult {
     const pub = path.resolve(root, i.publicDir);
     if (!fs.existsSync(pub)) throw new ValidationError(`build: publicDir não existe: ${i.publicDir}`);
     fs.cpSync(pub, out, { recursive: true });
+  }
+
+  for (const c of i.copy ?? []) {
+    const from = path.resolve(root, c.from);
+    const to = path.resolve(out, c.to);
+    if (!from.startsWith(root + path.sep) || !to.startsWith(out + path.sep))
+      throw new ValidationError(`build: cópia fora do repositório ou do build: ${c.from} -> ${c.to}`);
+    if (!fs.existsSync(from) || !fs.statSync(from).isFile())
+      throw new ValidationError(`build: arquivo para copiar não existe: ${c.from}`);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.copyFileSync(from, to);
   }
 
   const entryUrl = `./app/${toPosix(path.relative(root, path.resolve(root, i.entry))).replace(/\.ts$/, '.js')}`;

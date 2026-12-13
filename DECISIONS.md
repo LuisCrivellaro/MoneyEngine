@@ -215,3 +215,16 @@ Formato: contexto, decisão, motivo, alternativas, consequência. Mais recente p
 
 - **Decisão:** os produtos começam como PWA local-first (dados no aparelho do cliente, backup cifrado com senha, licença Ed25519 conferida offline) e reaproveitam `packages/factory` (dinheiro, taxas versionadas, armazenamento com migrações, backup, licença, PDF, i18n, PWA), sem framework e sem dependências. O webhook da Hotmart fica em `packages/commerce/src/hotmart.ts`, no formato 2.0.0 conferido na documentação oficial.
 - **Motivo:** a viabilidade técnica da Etapa 06 mostrou infraestrutura de R$ 0 nos planos gratuitos e custo marginal zero por cliente, o que protege o lucro em produtos de ticket baixo; sem servidor de dados, cai o risco de LGPD e de vazamento. Muda o padrão Next.js da skill de stack para os MVPs.
+
+### D-038. Primeiro produto: b01 (precificação e ficha técnica para confeitaria e food)
+
+- **Decisão:** o Luis escolheu a b01, a opção recomendada em [PRIMEIRO_PRODUTO.md](PRIMEIRO_PRODUTO.md), em 2026-12-13. O MVP (as funções obrigatórias do PRD) é construído e testado localmente nesta etapa e serve também como demonstração da fase 0 de validação. Nada é publicado, vendido ou anunciado sem nova aprovação: a fase 0 (página, conta Hotmart, rede social, contato com pessoas), o enquadramento tributário e o contador continuam pendentes de resposta do Luis.
+- **Motivo:** o pedido da Etapa 07 exige produto funcional, não só protótipo, e a demonstração da fase 0 precisa de algo real para mostrar. Construir localmente custa só tempo de IA e reaproveita a fábrica. O critério de validação continua valendo: escalar ou investir em aquisição só com ≥ 5 pré-vendas pagas. A b04 fica como segunda opção.
+
+### D-039. App instalado: atualização avisada, dado fresco pela rede e conta que fecha
+
+- **Contexto:** no teste no navegador da Calda (2026-12-13) apareceram três defeitos que valem para qualquer produto da fábrica: (1) o service worker respondia do cache até o pedido da lista de licenças canceladas, então reembolso e chargeback nunca chegavam ao app instalado; (2) a versão nova ficava esperando sem aviso, e correção só chegava quando a cliente fechasse o app por completo; (3) o custo por porção arredondava as partes e o total separadamente, e a conta mostrada não fechava (0,33 + 0,84 + 0,13 com total 1,29).
+- **Decisão:** (1) pedido com `cache: 'no-store' | 'no-cache' | 'reload'` vai à rede primeiro e só usa o cache sem internet; (2) `registerServiceWorker(path, onUpdate)` avisa "Nova versão pronta" e aplica com um clique, pedindo confirmação se houver edição não salva; (3) o custo por porção é a soma das partes já arredondadas para cima. A licença passou a aceitar só base64url canônico.
+- **Motivo:** cancelar acesso no reembolso é obrigação comercial; correção de cálculo precisa chegar a quem já instalou; em app de preço, a conta na tela precisa fechar centavo a centavo e nunca subestimar o custo.
+- **Alternativas:** `skipWaiting` automático (troca a versão no meio de uma edição); rede primeiro para tudo (perde o uso offline rápido); total pelo valor exato (conta não fecha na tela).
+- **Consequência:** testes do service worker simulado, da soma das partes e do base64 canônico; teste de ponta a ponta no navegador da atualização, do uso offline e do cancelamento.

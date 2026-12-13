@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">Calda</title>
+  <!-- Fundo sólido quadrado (serve como ícone "maskable": o desenho fica dentro dos 80% centrais). -->
+  <rect width="512" height="512" fill="#a3213f"/>
+  <!-- Gota de calda com furo de etiqueta de preço (recorte real, evenodd). -->
+  <path fill="#fbf6ee" fill-rule="evenodd"
+        d="M256 92 C256 92 150 214 150 316 A106 106 0 0 0 362 316 C362 214 256 92 256 92 Z
+           M256 296 a30 30 0 1 0 0.01 0 Z"/>
+</svg>

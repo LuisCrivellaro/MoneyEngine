@@ -1,6 +1,6 @@
-# Primeiro produto: decisão pendente do Luis
+# Primeiro produto: b01 escolhida pelo Luis
 
-Data: 2026-12-13. Base: [ETAPA_06_REPORT.md](ETAPA_06_REPORT.md) e [docs/etapa06/](docs/etapa06/). **Nenhum produto foi aprovado.** Este documento existe para uma única decisão: qual produto (se algum) entra em validação.
+Data: 2026-12-13. Base: [ETAPA_06_REPORT.md](ETAPA_06_REPORT.md) e [docs/etapa06/](docs/etapa06/). **Decisão do Luis (2026-12-13): b01, a opção recomendada** (D-038). Continuam pendentes: aprovação da fase 0 (página, conta, publicação, contato com pessoas), enquadramento tributário e contador. O texto abaixo é o que foi apresentado para a decisão.
 
 ## A decisão
 

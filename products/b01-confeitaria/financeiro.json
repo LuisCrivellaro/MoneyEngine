@@ -1,0 +1,453 @@
+{
+  "author": "financial-analyst",
+  "capturedAt": "2026-12-13",
+  "assumptions": [
+    "FATO (docs/etapa06/premissas-financeiras.json, lido em 2026-12-13): Hotmart 9,9% + R$ 2,49 por venda (990 bps + 249 centavos). Outras páginas oficiais ainda citam R$ 1 fixo e a faixa de 6 dígitos cai para 8,9% + R$ 2,49: vale a tabela ao vivo. Efeito da taxa fixa: o total da plataforma pesa 16,3% de R$ 39, 15,0% de R$ 49 e 13,5% de R$ 69.",
+    "FATO (premissas-financeiras.json): Simples Anexo III 1ª faixa 6% (fator r >= 28%) e Anexo V 1ª faixa 15,5% (fator r < 28%), ambas até R$ 180 mil em 12 meses. HIPÓTESE: o enquadramento do Luis é desconhecido, então uso 15,5% no pessimista e 6% nos outros dois. Não afirmo MEI nem Simples. IBS/CBS de 2027 não modelado.",
+    "FATO (configs/operation.json, execution): teto de IA dailyBudgetUsd = 5, maxBudgetUsdPerTask = 1. Esse teto é proteção, não gasto real: o gasto real de desenvolvimento é desconhecido e pode ser menor.",
+    "FATO (npm run me -- report, 2026-12-13): custo informado pela fila desde 2026-12-13 = US$ 5,07 em 12 execuções de agentes (pesquisa, auditoria e testes da Etapa 06), contra teto diário de US$ 5. Isso NÃO é gasto da fábrica. Sessões interativas podem não estar contadas. Gasto da fábrica (commit 2299d95): DESCONHECIDO, não estimei como se fosse fato. Atenção: o teto diário já está estourado hoje, o que pode atrasar a execução.",
+    "HIPÓTESE de projeto (docs/etapa06/viabilidade-tecnica.json, não medida): b01 tem 7 dias de desenvolvimento (faixa 6 a 8), mais a base da fábrica de ~6 dias, feita uma vez. Infra mensal R$ 0 com 100 e com 1.000 clientes, IA e custo variável por cliente R$ 0 (local-first, sem LLM em servidor). Cloudflare Pages grátis (500 builds/mês, 20 mil arquivos; banda NÃO documentada) e Worker de licença/webhook grátis (100 mil req/dia, KV 1.000 gravações/dia); pago a partir de US$ 5/mês. Limites a conferir antes de depender deles; conta pendente de aprovação do Luis.",
+    "ESTIMATIVA (teto, não gasto): investimento de IA = US$ 5/dia x dias. Produto b01: 7 dias = US$ 35 (30 a 40). Base da fábrica: 6 dias = US$ 30. Total US$ 65. Câmbio NÃO verificado: uso R$ 6,00 por US$ como placeholder HIPOTÉTICO (a faixa de R$ 5 a R$ 7 muda o total em +-R$ 65). Domínio R$ 40/ano (HIPÓTESE herdada de financeiro.json). Revisão jurídica: não prevista na viabilidade técnica; política de privacidade e termos não cotados.",
+    "HIPÓTESE de cenário, sem histórico: reembolso (reserva) 1000 / 700 / 300 bps (pess./interm./otim.). A janela do CDC art. 49 (7 dias) é FATO; as taxas são suposição. O intermediário usa 700 bps como em trafego-validacao.json (financeiro.json usava 600).",
+    "HIPÓTESE: suporte por venda (onboarding) = R$ 5,00 / 2,50 / 1,00 (10 / 5 / 2 min x R$ 0,50 por minuto, equivalente a R$ 30/h de tempo humano, valor arbitrário e não caixa). Infra e IA por venda: R$ 0. O intermediário R$ 2,50 reproduz o total de trafego-validacao.json (infra 0,50 + suporte 2,00).",
+    "HIPÓTESE (NUNCA dado observado): CAC por venda R$ 60 / R$ 35 / R$ 15, só faixa de teste. Nenhuma taxa de conversão foi usada como fato. Os números de CPA em trafego-validacao.json (R$ 27 a R$ 250 com CPC e conversão de premissa) também são cenário.",
+    "HIPÓTESE (régua de comparação, não previsão): 5 / 15 / 40 vendas por mês e custo fixo mensal de R$ 60 / R$ 40 / R$ 25 (domínio, ferramentas e reserva de Worker pago no pessimista), herdados de financeiro.json. Não inclui contabilidade nem pró-labore.",
+    "Comandos usados (valores em centavos; um por vez): `npm run me -- finance max-cac --price <C> --platform-fee-bps 990 --platform-fixed 249 --tax-bps <T> --refund-bps <R> --infra 0 --support <S> --ai 0 --margin-bps 2000` e `npm run me -- finance unit --price <C> --platform-fee-bps 990 --platform-fixed 249 --tax-bps <T> --refund-bps <R> --infra 0 --support <S> --cac <CAC>`. Foram 9 execuções de max-cac e 9 de unit (preço x cenário), mais 2 de max-cac para a renovação (R$ 29 e R$ 19). Parâmetros T, R, S e CAC estão em cada linha de `unit`. Lucro mensal, vendas para recuperar o investimento, escala e manutenção são aritmética minha sobre essas saídas, e não saída da CLI.",
+    "Não verificado e não modelado: prazo de repasse da Hotmart, taxa de parcelamento e de venda internacional, comissão de afiliado (se a aquisição orgânica passar por afiliados, o custo não é zero), mensalidade da Hotmart, limite de banda do Pages, limite de faturamento do MEI (de memória cerca de R$ 81 mil/ano, NÃO VERIFICADO), enquadramento do Luis, imposto de renda, pró-labore e INSS.",
+    "A política financeira (configs/finance-policy.json) estava em rascunho com valores zerados segundo trafego-validacao.json, e não a reli. Nada aqui autoriza gasto: qualquer mídia exige política aprovada pelo Luis e `finance check-spend`."
+  ],
+  "unit": {
+    "currency": "BRL",
+    "nota": "Contribuição = preço - (taxa Hotmart + imposto + reserva de reembolso) - suporte. Lucro por venda = contribuição - CAC. Os 'NoAds' tratam o CAC em caixa como R$ 0 (orgânico) e ignoram comissão de afiliado e o tempo do Luis. Margem sobre o preço, em bps, como na CLI. Todos os 9 pontos vieram de `finance max-cac` e `finance unit`.",
+    "byPrice": [
+      {
+        "priceCents": 3900,
+        "label": "R$ 39 (sensibilidade, preço de pré-venda possível)",
+        "platformFeeCents": 635,
+        "scenarios": [
+          {
+            "name": "pessimista",
+            "taxBps": 1550,
+            "refundBps": 1000,
+            "supportCents": 500,
+            "cacCents": 6000,
+            "deductionsCents": 1630,
+            "contributionBeforeAdsCents": 1770,
+            "profitPerSaleCents": -4230,
+            "profitMarginBps": -10846,
+            "breakEvenCacCents": 1770,
+            "cacFor20pctMarginCents": 990,
+            "breakEvenRoas": 2.2,
+            "operatingProfitMonthlyWithAdsCents": -27150,
+            "operatingProfitMonthlyNoAdsCents": 2850,
+            "breakEvenSalesPerMonthWithAds": null,
+            "breakEvenSalesPerMonthNoAds": 4,
+            "salesToRecoverR430WithAds": null,
+            "salesToRecoverR430NoAds": 25
+          },
+          {
+            "name": "intermediario",
+            "taxBps": 600,
+            "refundBps": 700,
+            "supportCents": 250,
+            "cacCents": 3500,
+            "deductionsCents": 1142,
+            "contributionBeforeAdsCents": 2508,
+            "profitPerSaleCents": -992,
+            "profitMarginBps": -2544,
+            "breakEvenCacCents": 2508,
+            "cacFor20pctMarginCents": 1728,
+            "breakEvenRoas": 1.56,
+            "operatingProfitMonthlyWithAdsCents": -18880,
+            "operatingProfitMonthlyNoAdsCents": 33620,
+            "breakEvenSalesPerMonthWithAds": null,
+            "breakEvenSalesPerMonthNoAds": 2,
+            "salesToRecoverR430WithAds": null,
+            "salesToRecoverR430NoAds": 18
+          },
+          {
+            "name": "otimista",
+            "taxBps": 600,
+            "refundBps": 300,
+            "supportCents": 100,
+            "cacCents": 1500,
+            "deductionsCents": 986,
+            "contributionBeforeAdsCents": 2814,
+            "profitPerSaleCents": 1314,
+            "profitMarginBps": 3369,
+            "breakEvenCacCents": 2814,
+            "cacFor20pctMarginCents": 2034,
+            "breakEvenRoas": 1.39,
+            "operatingProfitMonthlyWithAdsCents": 50060,
+            "operatingProfitMonthlyNoAdsCents": 110060,
+            "breakEvenSalesPerMonthWithAds": 2,
+            "breakEvenSalesPerMonthNoAds": 1,
+            "salesToRecoverR430WithAds": 33,
+            "salesToRecoverR430NoAds": 16
+          }
+        ]
+      },
+      {
+        "priceCents": 4900,
+        "label": "R$ 49 (preço de teste do validationPlan)",
+        "platformFeeCents": 734,
+        "scenarios": [
+          {
+            "name": "pessimista",
+            "taxBps": 1550,
+            "refundBps": 1000,
+            "supportCents": 500,
+            "cacCents": 6000,
+            "deductionsCents": 1984,
+            "contributionBeforeAdsCents": 2416,
+            "profitPerSaleCents": -3584,
+            "profitMarginBps": -7314,
+            "breakEvenCacCents": 2416,
+            "cacFor20pctMarginCents": 1436,
+            "breakEvenRoas": 2.03,
+            "operatingProfitMonthlyWithAdsCents": -23920,
+            "operatingProfitMonthlyNoAdsCents": 6080,
+            "breakEvenSalesPerMonthWithAds": null,
+            "breakEvenSalesPerMonthNoAds": 3,
+            "salesToRecoverR430WithAds": null,
+            "salesToRecoverR430NoAds": 18
+          },
+          {
+            "name": "intermediario",
+            "taxBps": 600,
+            "refundBps": 700,
+            "supportCents": 250,
+            "cacCents": 3500,
+            "deductionsCents": 1371,
+            "contributionBeforeAdsCents": 3279,
+            "profitPerSaleCents": -221,
+            "profitMarginBps": -451,
+            "breakEvenCacCents": 3279,
+            "cacFor20pctMarginCents": 2299,
+            "breakEvenRoas": 1.49,
+            "operatingProfitMonthlyWithAdsCents": -7315,
+            "operatingProfitMonthlyNoAdsCents": 45185,
+            "breakEvenSalesPerMonthWithAds": null,
+            "breakEvenSalesPerMonthNoAds": 2,
+            "salesToRecoverR430WithAds": null,
+            "salesToRecoverR430NoAds": 14,
+            "nota": "Confere com trafego-validacao.json: equilíbrio R$ 32,79 e R$ 22,99 para 20%. Com CAC de R$ 35 perde R$ 2,21 por venda."
+          },
+          {
+            "name": "otimista",
+            "taxBps": 600,
+            "refundBps": 300,
+            "supportCents": 100,
+            "cacCents": 1500,
+            "deductionsCents": 1175,
+            "contributionBeforeAdsCents": 3625,
+            "profitPerSaleCents": 2125,
+            "profitMarginBps": 4337,
+            "breakEvenCacCents": 3625,
+            "cacFor20pctMarginCents": 2645,
+            "breakEvenRoas": 1.35,
+            "operatingProfitMonthlyWithAdsCents": 82500,
+            "operatingProfitMonthlyNoAdsCents": 142500,
+            "breakEvenSalesPerMonthWithAds": 2,
+            "breakEvenSalesPerMonthNoAds": 1,
+            "salesToRecoverR430WithAds": 21,
+            "salesToRecoverR430NoAds": 12
+          }
+        ]
+      },
+      {
+        "priceCents": 6900,
+        "label": "R$ 69 (sensibilidade, preço pós-lançamento citado no validationPlan)",
+        "platformFeeCents": 932,
+        "scenarios": [
+          {
+            "name": "pessimista",
+            "taxBps": 1550,
+            "refundBps": 1000,
+            "supportCents": 500,
+            "cacCents": 6000,
+            "deductionsCents": 2692,
+            "contributionBeforeAdsCents": 3708,
+            "profitPerSaleCents": -2292,
+            "profitMarginBps": -3322,
+            "breakEvenCacCents": 3708,
+            "cacFor20pctMarginCents": 2328,
+            "breakEvenRoas": 1.86,
+            "operatingProfitMonthlyWithAdsCents": -17460,
+            "operatingProfitMonthlyNoAdsCents": 12540,
+            "breakEvenSalesPerMonthWithAds": null,
+            "breakEvenSalesPerMonthNoAds": 2,
+            "salesToRecoverR430WithAds": null,
+            "salesToRecoverR430NoAds": 12
+          },
+          {
+            "name": "intermediario",
+            "taxBps": 600,
+            "refundBps": 700,
+            "supportCents": 250,
+            "cacCents": 3500,
+            "deductionsCents": 1829,
+            "contributionBeforeAdsCents": 4821,
+            "profitPerSaleCents": 1321,
+            "profitMarginBps": 1914,
+            "breakEvenCacCents": 4821,
+            "cacFor20pctMarginCents": 3441,
+            "breakEvenRoas": 1.43,
+            "operatingProfitMonthlyWithAdsCents": 15815,
+            "operatingProfitMonthlyNoAdsCents": 68315,
+            "breakEvenSalesPerMonthWithAds": 4,
+            "breakEvenSalesPerMonthNoAds": 1,
+            "salesToRecoverR430WithAds": 33,
+            "salesToRecoverR430NoAds": 9,
+            "nota": "Único preço em que o CAC de R$ 35 dá lucro, mas a margem fica em 19,1%, abaixo dos 20%. Não há compra observada de PWA nessa faixa."
+          },
+          {
+            "name": "otimista",
+            "taxBps": 600,
+            "refundBps": 300,
+            "supportCents": 100,
+            "cacCents": 1500,
+            "deductionsCents": 1553,
+            "contributionBeforeAdsCents": 5247,
+            "profitPerSaleCents": 3747,
+            "profitMarginBps": 5430,
+            "breakEvenCacCents": 5247,
+            "cacFor20pctMarginCents": 3867,
+            "breakEvenRoas": 1.32,
+            "operatingProfitMonthlyWithAdsCents": 147380,
+            "operatingProfitMonthlyNoAdsCents": 207380,
+            "breakEvenSalesPerMonthWithAds": 1,
+            "breakEvenSalesPerMonthNoAds": 1,
+            "salesToRecoverR430WithAds": 12,
+            "salesToRecoverR430NoAds": 9
+          }
+        ]
+      }
+    ],
+    "precoMinimo": {
+      "fonte": "Conta manual (não saída da CLI), conferida nos pontos R$ 49 e R$ 69 da CLI. Base: reserva de reembolso de 7%, imposto de 6%, suporte de R$ 2,50, Hotmart 9,9% + R$ 2,49 (contribuição = 0,771 x preço - R$ 4,99).",
+      "equilibrioComCacR35": "cerca de R$ 51,90 (R$ 49 perde R$ 2,21 por venda)",
+      "margem20ComCacR35": "cerca de R$ 70,00",
+      "nota": "É consequência de um CAC hipotético, não limiar observado."
+    },
+    "ltv": "Sem dados. Pagamento único: o LTV projetado é igual à contribuição da venda (R$ 32,79 no intermediário de R$ 49). Nenhuma recompra nem retenção foi assumida. O LTV observado é 'sem dados'."
+  },
+  "scale": {
+    "base": "R$ 49, cenário intermediário (contribuição de R$ 32,79 por cliente, sem mídia). Valores em centavos, acumulados desde o lançamento. 'Lucro acumulado' é aritmética mecânica de N x contribuição: NÃO é previsão de chegar a N clientes (mercado saturado, concorrentes grátis e 0 vendas observadas).",
+    "recurringAssumptions": [
+      "HIPÓTESE: domínio R$ 3,33/mês (R$ 40/ano) e IA de manutenção R$ 12/mês (US$ 2 a câmbio hipotético de R$ 6,00, dentro do teto de US$ 1 por tarefa x 2 tarefas).",
+      "HIPÓTESE: Worker pago de US$ 5/mês (R$ 30 a R$ 6,00) só a partir de 10.000 clientes, por precaução. Pelo viabilidade-tecnica.json o plano grátis cobre até 1.000, e a licença conferida offline faz cerca de 1 requisição por compra. Limites a conferir.",
+      "HIPÓTESE (tempo humano, não é caixa): manutenção da tabela de taxas e correções de 1 / 2 / 4 / 8 horas por mês para 10 / 100 / 1.000 / 10.000 clientes, a R$ 30/h. É o custo que um pagamento único não financia.",
+      "HIPÓTESE (tempo humano): suporte contínuo da base = 2% dos clientes por mês abrem um chamado de 10 minutos (0,2 min por cliente-mês, R$ 0,10), a R$ 0,50/min. Caso pessimista: 10% x 15 min (R$ 0,75 por cliente-mês) e o dobro das horas de manutenção.",
+      "Contabilidade de referência R$ 159/mês (Agilize Starter, docs/etapa06/fase-c/b09.json): mostrada à parte. NÃO sei se o Luis precisa dela."
+    ],
+    "rows": [
+      {
+        "clients": 10,
+        "grossRevenueCents": 49000,
+        "variableCostsCents": 16210,
+        "variableBreakdown": "taxas Hotmart + imposto + reserva de reembolso R$ 137,10 + suporte de onboarding R$ 25,00",
+        "contributionCents": 32790,
+        "resultAfterInitialInvestmentCents": -10210,
+        "recurringMonthlyCashCents": 1533,
+        "recurringMonthlyHumanTimeCents": 3100,
+        "recurringMonthlyTotalNoAccountingCents": 4633,
+        "recurringMonthlyTotalWithAccountingCents": 20533,
+        "humanHoursPerMonth": 1,
+        "newSalesPerMonthToCoverNoAccounting": 2,
+        "newSalesPerMonthToCoverWithAccounting": 7,
+        "monthsFundedIfSalesStopNoAccounting": 0,
+        "monthsFundedIfSalesStopWithAccounting": 0,
+        "withPaidMediaAtCac35ResultCents": -45210,
+        "what_changes": "Não recupera nem o investimento de R$ 430 (precisa de 14 vendas). Suporte vai direto para o Luis e a manutenção cabe em 1 hora. Depende de 2 a 7 vendas novas por mês só para cobrir a rotina."
+      },
+      {
+        "clients": 100,
+        "grossRevenueCents": 490000,
+        "variableCostsCents": 162100,
+        "contributionCents": 327900,
+        "resultAfterInitialInvestmentCents": 284900,
+        "recurringMonthlyCashCents": 1533,
+        "recurringMonthlyHumanTimeCents": 7000,
+        "recurringMonthlyTotalNoAccountingCents": 8533,
+        "recurringMonthlyTotalWithAccountingCents": 24433,
+        "humanHoursPerMonth": 3.3,
+        "newSalesPerMonthToCoverNoAccounting": 3,
+        "newSalesPerMonthToCoverWithAccounting": 8,
+        "monthsFundedIfSalesStopNoAccounting": 33,
+        "monthsFundedIfSalesStopWithAccounting": 11.7,
+        "monthsFundedIfSalesStopPessimisticSupport": 9.4,
+        "withPaidMediaAtCac35ResultCents": -65100,
+        "what_changes": "O pagamento único paga a manutenção sem novas vendas por cerca de 33 meses, ou 11,7 com contador. No pessimista de suporte (10% x 15 min, contribuição de R$ 24,16) são 9,4 meses, menos que uma promessa de 12 meses de atualização. Aparecem a obrigação de declarar o prazo de atualização das taxas (auditoria A14) e o primeiro chamado recorrente (iOS apagou os dados, restaurar backup, reemitir licença)."
+      },
+      {
+        "clients": 1000,
+        "grossRevenueCents": 4900000,
+        "variableCostsCents": 1621000,
+        "contributionCents": 3279000,
+        "resultAfterInitialInvestmentCents": 3236000,
+        "recurringMonthlyCashCents": 1533,
+        "recurringMonthlyHumanTimeCents": 22000,
+        "recurringMonthlyTotalNoAccountingCents": 23533,
+        "recurringMonthlyTotalWithAccountingCents": 39433,
+        "humanHoursPerMonth": 7.3,
+        "newSalesPerMonthToCoverNoAccounting": 8,
+        "newSalesPerMonthToCoverWithAccounting": 13,
+        "monthsFundedIfSalesStopNoAccounting": 137.5,
+        "monthsFundedIfSalesStopWithAccounting": 82.1,
+        "monthsFundedIfSalesStopPessimisticSupport": 22.9,
+        "withPaidMediaAtCac35ResultCents": -264000,
+        "what_changes": "Cerca de 7 horas por mês de suporte e manutenção, o que já pesa para uma pessoa. Se o suporte for do tipo pessimista, o pagamento único financia só 23 meses de rotina. Atenção ao faturamento: 1.000 clientes em 12 meses são R$ 49 mil brutos. O limite do MEI (de memória R$ 81 mil/ano, não verificado) corresponde a cerca de 1.654 vendas de R$ 49 em 12 meses, e a 1ª faixa de 6% do Simples (R$ 180 mil, FATO) a cerca de 3.674."
+      },
+      {
+        "clients": 10000,
+        "grossRevenueCents": 49000000,
+        "variableCostsCents": 16210000,
+        "contributionCents": 32790000,
+        "resultAfterInitialInvestmentCents": 32747000,
+        "recurringMonthlyCashCents": 4533,
+        "recurringMonthlyHumanTimeCents": 124000,
+        "recurringMonthlyTotalNoAccountingCents": 128533,
+        "recurringMonthlyTotalWithAccountingCents": 144433,
+        "humanHoursPerMonth": 41.3,
+        "newSalesPerMonthToCoverNoAccounting": 40,
+        "newSalesPerMonthToCoverWithAccounting": 45,
+        "monthsFundedIfSalesStopNoAccounting": 254.8,
+        "monthsFundedIfSalesStopWithAccounting": 226.7,
+        "monthsFundedIfSalesStopPessimisticSupport": 30.1,
+        "withPaidMediaAtCac35ResultCents": -2253000,
+        "what_changes": "Cerca de 41 horas por mês só de suporte e manutenção, ou seja, pessoa dedicada ou terceirizada. Isso passa a ser negócio com contador, imposto fora da 1ª faixa do Simples (se for Simples; a alíquota efetiva de 6% deixa de valer) e talvez taxa Hotmart menor (8,9% na faixa de 6 dígitos, como se conta 'faturamento' não verificado). O Worker pode precisar do plano pago. No pessimista de suporte o pagamento único cobre só 30 meses de rotina, abaixo de uma promessa de 36 meses."
+      }
+    ],
+    "sensibilidadePreco": {
+      "nota": "Contribuição acumulada sem mídia (cenário intermediário) em R$, por N de clientes, antes do investimento e da rotina.",
+      "R$39": {
+        "10": 250.8,
+        "100": 2508,
+        "1000": 25080,
+        "10000": 250800
+      },
+      "R$49": {
+        "10": 327.9,
+        "100": 3279,
+        "1000": 32790,
+        "10000": 327900
+      },
+      "R$69": {
+        "10": 482.1,
+        "100": 4821,
+        "1000": 48210,
+        "10000": 482100
+      },
+      "R$49_pessimista": {
+        "10": 241.6,
+        "100": 2416,
+        "1000": 24160,
+        "10000": 241600
+      },
+      "R$49_otimista": {
+        "10": 362.5,
+        "100": 3625,
+        "1000": 36250,
+        "10000": 362500
+      }
+    },
+    "quandoPagamentoUnicoDeixaDeCobrir": {
+      "limitePorCliente": "Cada cliente traz R$ 32,79 de contribuição uma vez. Para sustentar uma promessa de 36 meses o orçamento pós-venda é de R$ 0,91 por cliente-mês, ou cerca de 1,8 minuto de suporte (R$ 0,50/min). No pessimista (contribuição de R$ 24,16) o limite é R$ 0,67, ou cerca de 1,3 minuto. Acima disso, mesmo com escala infinita, o pagamento único não paga a manutenção prometida. O limite não depende de N, porque o suporte é proporcional à base.",
+      "leitura": "Nas hipóteses base (0,2 min por cliente-mês) o pagamento único cobre a rotina por 33 meses com 100 clientes e por mais de 10 anos com 1.000, sem novas vendas. No pessimista de suporte (1,5 min por cliente-mês) deixa de cobrir 36 meses em qualquer N (o teto é cerca de 32 meses por cliente). Os números são hipótese: o ponto real depende da taxa de chamados, que ninguém mediu. O fator que realmente decide é a manutenção da tabela de taxas (iFood, cartão e Pix mudam), que é custo fixo de tempo sem receita atrelada. Recomendação: declarar um prazo de atualização incluído na página e no checkout (decisão do Luis).",
+      "tabelaDeTaxasEmNumeros": "Em caixa, a infra é irrelevante (R$ 15 a R$ 45 por mês). O custo que não é financiado é o tempo humano: de R$ 31 por mês (10 clientes) a R$ 1.240 por mês (10.000), a R$ 30/h arbitrário."
+    },
+    "atualizacaoAnualOpcional": {
+      "conta": "Renovação de R$ 29/ano: contribuição de R$ 19,87 (finance max-cac --price 2900 ... --support 0: Hotmart 9,9% + R$ 2,49, imposto de 6%, reserva de reembolso de 7%). Renovação de R$ 19/ano: R$ 12,16. Os percentuais abaixo são o que precisaria acontecer para cobrir a rotina (tempo humano a R$ 30/h incluído); NÃO são previsão de retenção.",
+      "adesaoNecessariaParaCobrirRotinaComR29": {
+        "10_clientes": "impossível (cerca de 280% da base)",
+        "100_clientes": "cerca de 52% da base sem contador; impossível com contador",
+        "1000_clientes": "cerca de 14% da base sem contador; cerca de 24% com contador",
+        "10000_clientes": "cerca de 8% da base sem contador; cerca de 9% com contador"
+      },
+      "adesaoNecessariaComR19": "1.000 clientes: cerca de 23%; 10.000 clientes: cerca de 13% (sem contador)",
+      "so_caixa": "Se o custo for só o caixa (R$ 184/ano), bastam cerca de 9 renovações de R$ 29 por ano.",
+      "recomendacao": "Antes de cerca de 300 a 1.000 clientes a renovação paga arredonda para pouco: a adesão exigida é alta, e há custo de complexidade (cobrança recorrente na Hotmart, suporte de cobrança, aviso claro). Faz sentido como OPÇÃO, nunca obrigatória, e só depois de haver clientes pagantes e de a pergunta ser feita a eles. Entre 1.000 e 10.000 clientes ela vira a única forma de pagar o tempo da manutenção sem depender só de novas vendas. Não assumo adesão nenhuma. O produto precisa funcionar sem renovação (taxas editáveis pela cliente), senão vira assinatura disfarçada."
+    },
+    "alertasFiscais": [
+      "FATO (premissas-financeiras.json): a alíquota de 6% vale na 1ª faixa do Simples, até R$ 180 mil em 12 meses. Ela equivale a cerca de 3.674 vendas de R$ 49 em 12 meses. Acima, a alíquota efetiva sobe e o lucro por venda cai; não modelei.",
+      "NÃO VERIFICADO: o limite anual de faturamento do MEI, de memória cerca de R$ 81 mil, equivalente a cerca de 1.654 vendas de R$ 49. Conferir com a Receita ou o contador antes de qualquer conclusão. O modelo de imposto por venda não cobre o MEI (DAS fixo).",
+      "Não afirmo o enquadramento do Luis. A diferença entre 6% e 15,5% é de 9,5 pontos percentuais do preço (R$ 4,66 a R$ 49)."
+    ]
+  },
+  "payback": {
+    "investimento": {
+      "iaTetoProdutoB01": "US$ 35 (7 dias x US$ 5; faixa US$ 30 a 40), ESTIMATIVA de teto, gasto real desconhecido",
+      "iaTetoBaseFabrica": "US$ 30 (6 dias x US$ 5), ESTIMATIVA de teto, parte em andamento, gasto real da fábrica desconhecido",
+      "casos": [
+        {
+          "nome": "so_b01_sem_a_base",
+          "centavos": 25000,
+          "composicao": "US$ 35 x R$ 6,00 + R$ 40 de domínio"
+        },
+        {
+          "nome": "base_do_calculo",
+          "centavos": 43000,
+          "composicao": "US$ 65 x R$ 6,00 + R$ 40 de domínio (b01 + base da fábrica, imputada por inteiro à b01, que é conservador)"
+        },
+        {
+          "nome": "pior_caso_com_teste_pago",
+          "centavos": 73000,
+          "composicao": "base + R$ 300 de mídia gasta sem nenhuma venda (limite de prejuízo proposto em trafego-validacao.json; precisa de aprovação do Luis)"
+        }
+      ],
+      "fora_da_conta": "Tempo do Luis, revisão jurídica, política de privacidade e termos, contabilidade (R$ 159/mês de referência), pró-labore, comissão de afiliado, e custo do protótipo/vídeo de demonstração (R$ 0 estimado)."
+    },
+    "vendasParaRecuperar": {
+      "semMidiaPaga_R49_intermediario": {
+        "R250": 8,
+        "R430": 14,
+        "R730": 23
+      },
+      "semMidiaPaga_R39_intermediario": {
+        "R250": 10,
+        "R430": 18,
+        "R730": 30
+      },
+      "semMidiaPaga_R69_intermediario": {
+        "R250": 6,
+        "R430": 9,
+        "R730": 16
+      },
+      "semMidiaPaga_R49_pessimista_otimista": {
+        "pessimista_R430": 18,
+        "otimista_R430": 12
+      },
+      "comMidiaPaga_R430": "R$ 49 pessimista e intermediário: nunca (lucro por venda <= 0). R$ 49 otimista (CAC R$ 15): 21 vendas. R$ 39 otimista: 33. R$ 69 intermediário: 33. R$ 69 otimista: 12."
+    },
+    "comparacaoComValidacao": "A aprovação da Fase 0 pede 5 a 8 pré-vendas pagas (trafego-validacao.json). Em R$ 49 elas dão R$ 163,95 a R$ 262,32 de contribuição, ou 38% a 61% do investimento-base de R$ 430. A validação prova interesse, não payback: o payback sem mídia começa em cerca de 14 vendas (R$ 430) e, com o R$ 300 do teste pago perdido, em cerca de 23.",
+    "prazo": "Não calculo em meses: não há dado de ritmo de vendas. Em 5 / 15 / 40 vendas por mês (régua) o investimento-base de R$ 430 volta em cerca de 3 / 1 / 1 mês sem mídia no intermediário de R$ 49. É só matemática da régua, não previsão."
+  },
+  "verdict": {
+    "resumo": "Sem mídia paga, a b01 a R$ 49 é matematicamente positiva por venda (contribuição de R$ 32,79 no intermediário, de R$ 24,16 a R$ 36,25 no intervalo pess.-otim.), com payback do investimento-base de R$ 430 em cerca de 14 vendas. Com mídia paga ela é DEFICITÁRIA no pessimista e no intermediário (-R$ 35,84 e -R$ 2,21 por venda, CAC R$ 60 e R$ 35) e só dá lucro no otimista (CAC R$ 15). O CAC de equilíbrio de R$ 32,79 (R$ 22,99 para 20% de margem) é uma fração estreita do que o leilão tende a cobrir segundo o cenário de CPA (R$ 27 a R$ 250, hipótese).",
+    "recomendacao": "NÃO escalar e NÃO recomendar mídia paga com o preço de R$ 49. Nada de reinvestimento a partir de faturamento: reinvestir só de lucro operacional (que hoje é zero e sem dado). Validar primeiro de forma orgânica com pré-venda de R$ 49 (a Fase 0 do validationPlan). Mídia só com política aprovada pelo Luis, preço de pelo menos cerca de R$ 52 se o CAC alvo for R$ 35 (ou cerca de R$ 70 para 20% de margem), e CPA real conferido na Hotmart abaixo de R$ 32,79. Preço de R$ 39 é pior: o CAC de equilíbrio cai para R$ 25,08 e a margem sem mídia fica em 64% mas a unidade não sustenta nenhum CAC realista. R$ 69 é o único preço em que o CAC de R$ 35 dá lucro (R$ 13,21, margem de 19,1%), mas é um preço sem compra observada de PWA e deve entrar como teste A/B de pré-venda, decidido pelo Luis.",
+    "status": "viável sem mídia paga; inviável com mídia paga a R$ 49 e R$ 39 nos cenários pessimista e intermediário; condicionado a validação (nenhuma venda de PWA observada)",
+    "bloqueios": [
+      "Decisões do Luis: preço, prazo de atualização incluído, política financeira, conta Hotmart, domínio e Cloudflare, qualquer mídia.",
+      "Teto diário de IA (US$ 5) já excedido hoje: confirmar se o desenvolvimento da b01 respeita os tetos ou se o Luis eleva."
+    ]
+  },
+  "risks": [
+    "Mercado saturado e concorrência grátis: o iFood oferece calculadora, planilha de precificação e ficha técnica grátis (auditoria A01); cerca de 580 anúncios disputam o leilão (trafego-validacao.json). Isso derruba a disposição de pagar e eleva o CAC acima do equilíbrio.",
+    "Evidência de compra antiga e de outro formato (planilha de R$ 97, avaliação mais recente de 15/01/2025; auditoria A02). Nenhuma compra de PWA foi observada. O preço de R$ 49 é hipótese.",
+    "Imposto indeterminado: 6% a 15,5% muda a contribuição em R$ 4,66 por venda, o que sozinho muda o sinal do lucro com mídia no R$ 49.",
+    "Taxa fixa Hotmart (R$ 2,49) e reserva de reembolso pesam mais em preço baixo; a pré-venda precisa cobrir a entrega mais 7 dias (CDC art. 49, auditoria A07), o que pode aumentar o reembolso real acima de 7%.",
+    "Pagamento único sem receita para a manutenção das taxas (iFood, cartão, Pix): custo de tempo crescente que ninguém paga; erro nas taxas causa dano (risco registrado).",
+    "Dependência de limites grátis da Cloudflare ainda não conferidos (banda do Pages, KV do Worker) e de conta pendente.",
+    "Teto de IA é proteção, não orçamento: o gasto real pode ser maior ou menor que o de US$ 65. O câmbio de R$ 6,00 por US$ é placeholder.",
+    "Aquisição orgânica via afiliados da Hotmart tem comissão não modelada; aquisição orgânica própria custa tempo do Luis, que não está na conta.",
+    "Perda de dados no Safari do iOS (local-first) gera suporte e reembolso; é a dor que o produto promete resolver e o risco de suporte pessimista é real."
+  ],
+  "notes": [
+    "Diferença para financeiro.json: ali o preço do intermediário era R$ 67 (lucro de R$ 12,34 por venda); agora o preço de teste é R$ 49 (lucro de -R$ 2,21 no mesmo CAC de R$ 35), e a reserva de reembolso do intermediário passou de 600 para 700 bps (alinhada a trafego-validacao.json). A ficha continua 'viável sem mídia' e fica inviável com mídia no preço de teste.",
+    "Conferência cruzada: os R$ 32,79 de equilíbrio e os R$ 22,99 para 20% reproduzem trafego-validacao.json (que usou infra R$ 0,50 + suporte R$ 2,00). A sensibilidade de imposto de trafego-validacao.json (cerca de R$ 4,65 em b01) bate com a minha: 9,5 p.p. x R$ 49 = R$ 4,66 (a CLI deu R$ 24,16 no pessimista, que também inclui reembolso e suporte maiores).",
+    "ROAS de equilíbrio: R$ 49 = 1,49 (intermediário), 2,03 (pessimista), 1,35 (otimista); R$ 39 = 1,56 / 2,20 / 1,39; R$ 69 = 1,43 / 1,86 / 1,32 (CLI, `finance unit`). Em pagamento único o ROAS é igual ao ROAS de pré-venda, sem LTV.",
+    "Não gravei nada no ledger, no cofre, na fila nem em arquivo. Tudo o que é projeção deve ficar como HIPÓTESE no cofre, nunca no ledger. Nada aqui autoriza gasto, publicação nem criação de conta.",
+    "Sugestão de registro: nota de lucratividade/relatório-financeiro com evidência 'hipotese' para estes cenários, quando o Orchestrator pedir, citando os comandos acima."
+  ]
+}

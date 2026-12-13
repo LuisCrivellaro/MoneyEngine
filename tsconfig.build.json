@@ -8,5 +8,6 @@
     "declaration": false,
     "sourceMap": false
   },
-  "include": ["packages/*/src/**/*.ts"]
+  "include": ["packages/*/src/**/*.ts"],
+  "exclude": ["packages/factory/src/browser/**"]
 }

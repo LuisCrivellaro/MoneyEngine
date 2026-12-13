@@ -23,6 +23,8 @@ function sandbox(main: string) {
   fs.mkdirSync(path.join(root, 'products/demo/public'), { recursive: true });
   fs.writeFileSync(path.join(root, 'products/demo/src/main.ts'), main);
   fs.writeFileSync(path.join(root, 'products/demo/public/index.html'), '<!doctype html><title>demo</title>');
+  fs.mkdirSync(path.join(root, 'products/demo/design'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'products/demo/design/tokens.css'), ':root{}');
   return root;
 }
 
@@ -54,10 +56,13 @@ describe('build estático de produto', () => {
       entry: 'products/demo/src/main.ts',
       allowedDirs: ['products/demo/src', 'packages/factory/src', 'packages/shared/src'],
       publicDir: 'products/demo/public',
+      copy: [{ from: 'products/demo/design/tokens.css', to: 'tokens.css' }],
       outDir,
       version: 'v1',
       pwa,
     });
+    assert.equal(fs.readFileSync(path.join(outDir, 'tokens.css'), 'utf8'), ':root{}');
+    assert.ok(fs.readFileSync(path.join(outDir, 'sw.js'), 'utf8').includes('./tokens.css'));
     assert.deepEqual(r.modules, [
       'products/demo/src/main.js',
       'packages/factory/src/money.js',
@@ -72,6 +77,28 @@ describe('build estático de produto', () => {
     );
     const mod = await import(pathToFileURL(path.join(outDir, 'app/products/demo/src/main.js')).href);
     assert.equal(mod.result.priceCents, 2000);
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+
+  it('recusa cópia de arquivo fora do repositório ou do build', () => {
+    const root = sandbox('export const x = 1;');
+    for (const copy of [
+      [{ from: '../fora.txt', to: 'a.txt' }],
+      [{ from: 'products/demo/design/tokens.css', to: '../../escapou.css' }],
+      [{ from: 'products/demo/design/nao-existe.css', to: 'a.css' }],
+    ])
+      assert.throws(
+        () =>
+          buildStatic({
+            rootDir: root,
+            entry: 'products/demo/src/main.ts',
+            allowedDirs: ['products/demo/src'],
+            outDir: path.join(root, 'products/demo/dist'),
+            version: 'v1',
+            copy,
+          }),
+        /build:/,
+      );
     fs.rmSync(root, { recursive: true, force: true });
   });
 

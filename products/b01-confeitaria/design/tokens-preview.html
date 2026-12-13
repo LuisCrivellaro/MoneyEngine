@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calda: pré-visualização dos tokens</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  main { max-width: var(--content-max); margin: 0 auto; padding: var(--space-5) var(--space-4); }
+  .row { display: grid; gap: var(--space-3); margin-block: var(--space-4); }
+  .card { background: var(--c-surface); border: var(--border-w) solid var(--c-line); border-radius: var(--radius-m); padding: var(--space-4); box-shadow: var(--shadow-1); }
+  .btn { min-height: var(--tap); padding: 0 var(--space-5); border-radius: var(--radius-m); border: 0; font: inherit; font-weight: var(--fw-bold); background: var(--c-accent); color: var(--c-accent-ink); }
+  .btn-sec { background: var(--c-surface); color: var(--c-accent); border: var(--border-w) solid var(--c-line-strong); }
+  label { display: block; font-weight: var(--fw-medium); margin-bottom: var(--space-1); }
+  input { min-height: var(--tap); width: 100%; box-sizing: border-box; padding: 0 var(--space-3); font: inherit; color: var(--c-ink); background: var(--c-surface); border: var(--border-w) solid var(--c-line-strong); border-radius: var(--radius-s); }
+  .hint { color: var(--c-ink-soft); font-size: var(--fs-sm); margin: var(--space-1) 0 0; }
+  .alert { padding: var(--space-3) var(--space-4); border-radius: var(--radius-s); border-left: 6px solid; }
+  .ok { background: var(--c-ok-bg); color: var(--c-ok); border-color: var(--c-ok); }
+  .warn { background: var(--c-warn-bg); color: var(--c-ink); border-color: var(--c-warn-line); }
+  .err { background: var(--c-err-bg); color: var(--c-err); border-color: var(--c-err); }
+  .info { background: var(--c-info-bg); color: var(--c-info); border-color: var(--c-info); }
+  .result { background: var(--c-accent-soft); color: var(--c-ink); border-radius: var(--radius-m); padding: var(--space-4); }
+  .result strong { font-family: var(--font-display); font-size: var(--fs-3xl); color: var(--c-accent); font-variant-numeric: tabular-nums; }
+  .soft { background: var(--c-surface-2); color: var(--c-ink-soft); padding: var(--space-3); border-radius: var(--radius-s); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Calda</h1>
+  <p>Pré-visualização dos tokens. Valores de exemplo, não são dados de ninguém.</p>
+
+  <div class="row card">
+    <h2>Preço por canal</h2>
+    <div>
+      <label for="custo">Custo por porção (R$)</label>
+      <input id="custo" inputmode="decimal" value="4,80">
+      <p class="hint">Calculado a partir da receita Bolo de cenoura.</p>
+    </div>
+    <div class="result">
+      <p>Preço mínimo no balcão</p>
+      <strong>R$ 8,40</strong>
+    </div>
+    <p class="soft">Taxa informada por você em 13/12/2026. Confira no seu plano.</p>
+    <div>
+      <button type="button" class="btn">Salvar receita</button>
+      <button type="button" class="btn btn-sec">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="alert ok" role="status">Backup salvo.</div>
+    <div class="alert warn" role="status">Faz 31 dias desde o último backup.</div>
+    <div class="alert err" role="alert">A senha não abriu o arquivo.</div>
+    <div class="alert info" role="status">No iPhone, instale na tela inicial para o navegador não apagar os dados.</div>
+    <p><a href="#custo">Link de exemplo</a></p>
+  </div>
+</main>
+</body>
+</html>

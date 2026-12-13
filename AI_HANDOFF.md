@@ -1,6 +1,6 @@
 # AI_HANDOFF: continuidade do MoneyEngine
 
-> Atualizado em 2026-12-13 (quarta sessão): **Etapa 06 concluída; Etapa 07 em andamento, aguardando a decisão do Luis sobre o primeiro produto** (ver seção 0).
+> Atualizado em 2026-12-13 (quinta sessão): **Etapa 06 concluída; Etapa 07 em andamento com a b01 (Calda) escolhida pelo Luis** (ver seção 0 e `products/b01-confeitaria/HANDOFF.md`).
 > Este arquivo é a fonte de continuidade para qualquer IA (Claude, ChatGPT, Codex). Leia-o inteiro antes de agir.
 > Seção "Estado atual" e "Próximos passos" refletem o último ponto salvo; confira `git log -5` para ver o commit mais recente.
 
@@ -8,10 +8,11 @@
 
 Atualizado em 2026-12-13, quarta sessão. Regra do Luis: seguir a fila de forma autônoma e contínua; encerrar só quando tudo estiver concluído e testado, ou quando o consumo de créditos chegar a 90%. Sem acesso ao consumo, fazer commits, pushes e atualizações periódicas deste arquivo. Pedir a intervenção dele só quando indispensável.
 
-**Prompts originais, palavra por palavra:** [docs/prompts/ETAPA_06_PROMPT.md](docs/prompts/ETAPA_06_PROMPT.md) e [docs/prompts/FILA_E_ETAPA_07_PROMPT.md](docs/prompts/FILA_E_ETAPA_07_PROMPT.md). Eles valem acima dos resumos abaixo.
+**Prompts originais, palavra por palavra:** [docs/prompts/ETAPA_06_PROMPT.md](docs/prompts/ETAPA_06_PROMPT.md), [docs/prompts/FILA_E_ETAPA_07_PROMPT.md](docs/prompts/FILA_E_ETAPA_07_PROMPT.md) e [docs/prompts/ETAPA_08_PROMPT.md](docs/prompts/ETAPA_08_PROMPT.md). Eles valem acima dos resumos abaixo.
 
 1. **Etapa 06: mineração real de ofertas e inteligência comercial: CONCLUÍDA** ([ETAPA_06_REPORT.md](ETAPA_06_REPORT.md)).
-2. **Etapa 07: validação e desenvolvimento do primeiro produto digital: EM ANDAMENTO.** Produto ainda **não aprovado** pelo Luis; a decisão pedida está em [PRIMEIRO_PRODUTO.md](PRIMEIRO_PRODUTO.md). Enquanto isso, só a fábrica reutilizável.
+2. **Etapa 07: validação e desenvolvimento do primeiro produto digital: EM ANDAMENTO.** O Luis escolheu a **b01 (Calda)** (D-038). App funcional e testado localmente; o ponto exato está em [products/b01-confeitaria/HANDOFF.md](products/b01-confeitaria/HANDOFF.md). Nada publicado, vendido nem anunciado: fase 0, tributação e contador seguem pendentes.
+3. **Etapa 08: infraestrutura comercial e automação de vendas: NA FILA** (começa automaticamente ao concluir a Etapa 07; prompt em `docs/prompts/ETAPA_08_PROMPT.md`). Fila e regra do Luis: execução contínua; sem acesso ao consumo de créditos, commits e atualizações periódicas deste arquivo; decisões que dependem do Luis ficam para o fim (pedido dele em 2026-12-13).
 
 ### 0.0 Estado exato
 

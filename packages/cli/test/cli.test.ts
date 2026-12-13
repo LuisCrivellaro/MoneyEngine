@@ -25,6 +25,10 @@ const me = (...args: string[]) => {
 describe('CLI me', () => {
   test('versão, ajuda e diagnóstico', () => {
     assert.match(me('--version').out, /^\d+\.\d+\.\d+/);
+    // --version depois de um comando é opção do comando (ex.: products build), não a versão da CLI.
+    const b = me('products', 'build', 'nao-existe-xyz', '--version', 'v1');
+    assert.doesNotMatch(b.out, /^\d+\.\d+\.\d+\s*$/);
+    assert.notEqual(b.code, 0);
     assert.match(me('help').out, /Discover\. Build\. Sell\. Scale\./);
     const d = me('doctor', '--strict');
     assert.equal(d.code, 0, d.out + d.err);
@@ -68,6 +72,32 @@ describe('CLI me', () => {
       fs.readFileSync(path.join(vault, '00 - Command Center', 'CHECKPOINT.md'), 'utf8'),
       /\| Auditor \| teste \|/,
     );
+  });
+  test('licenças de teste: gera chave, emite e cancela sem gravar e-mail', () => {
+    const k = me('products', 'license', 'keygen', 'demo-lic');
+    assert.equal(k.code, 0, k.err);
+    const pub = /Chave pública \(vai no app\): (\S+)/.exec(k.out)?.[1];
+    assert.ok(pub);
+    assert.equal(me('products', 'license', 'keygen', 'demo-lic').code, 2, 'não troca a chave sem --force');
+    const keyFile = fs.readFileSync(path.join(dataDir, 'keys', 'demo-lic-teste.json'), 'utf8');
+    assert.match(keyFile, /"environment": "teste"/);
+    const i = me(
+      'products',
+      'license',
+      'issue',
+      'demo-lic',
+      '--buyer',
+      'pessoa@teste.local',
+      '--order',
+      'T1',
+    );
+    assert.equal(i.code, 0, i.err);
+    assert.doesNotMatch(i.out, /pessoa@/);
+    const lic = /Licença de TESTE (\S+)/.exec(i.out)?.[1] as string;
+    const outFile = path.join(dataDir, 'revoked.json');
+    const r = me('products', 'license', 'revoke', 'demo-lic', '--lic', lic, '--out', outFile);
+    assert.equal(r.code, 0, r.err);
+    assert.deepEqual(JSON.parse(fs.readFileSync(outFile, 'utf8')), [lic]);
   });
   test('workflows e erros de uso', () => {
     assert.match(

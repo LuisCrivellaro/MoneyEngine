@@ -4,11 +4,11 @@ Primeira coisa a ler para retomar o trabalho técnico. O estado operacional fica
 
 ## Objetivo atual
 
-Etapa 07: decisão do Luis sobre o primeiro produto ([PRIMEIRO_PRODUTO.md](PRIMEIRO_PRODUTO.md)) e, enquanto isso, a fábrica reutilizável. Fila e próximos passos exatos: [AI_HANDOFF.md](AI_HANDOFF.md) seção 0.
+Etapa 07: primeiro produto, a b01 (Calda), escolhida pelo Luis (D-038), construída e testada localmente, e a fábrica reutilizável. Onde parou: [products/b01-confeitaria/HANDOFF.md](products/b01-confeitaria/HANDOFF.md). Fila e próximos passos exatos: [AI_HANDOFF.md](AI_HANDOFF.md) seção 0.
 
 ## Etapa atual
 
-**Etapa 06 concluída em 2026-12-13** ([ETAPA_06_REPORT.md](ETAPA_06_REPORT.md)): 63 oportunidades, 10 investigadas, finalistas b04 (63), b01 (61) e b05 (60), finanças, funil, validação e auditoria aprovada com ressalvas (corrigidas). Recomendação: b01 como experimento de validação quase sem custo; b04 como segunda opção. **Etapa 07 em andamento:** nenhum produto aprovado; prontos `packages/factory`, webhook Hotmart e `me products build`. Etapa 05 segue com o teste integrado em 12 de 17 etapas (depende do Luis).
+**Etapa 06 concluída em 2026-12-13** ([ETAPA_06_REPORT.md](ETAPA_06_REPORT.md)): 63 oportunidades, 10 investigadas, finalistas b04 (63), b01 (61) e b05 (60), finanças, funil, validação e auditoria aprovada com ressalvas (corrigidas). Recomendação: b01 como experimento de validação quase sem custo; b04 como segunda opção. **Etapa 07 em andamento:** b01 escolhida pelo Luis (D-038); app Calda funcional e testado no navegador (offline, atualização, licença e cancelamento, 360 px, axe 0 violações); falta suporte, demos, auditoria independente e relatório. Nada publicado nem vendido. Etapa 05 segue com o teste integrado em 12 de 17 etapas (depende do Luis).
 
 ## Concluídas
 
@@ -23,7 +23,7 @@ Etapa 07: decisão do Luis sobre o primeiro produto ([PRIMEIRO_PRODUTO.md](PRIME
 
 ## Em andamento
 
-Etapa 07 (ver acima e AI_HANDOFF seção 0): template de produto, E2E do build estático e fluxo de licença em ambiente de teste. Prompts originais em `docs/prompts/`.
+Etapa 07: app Calda em `products/b01-confeitaria` (avaliar com `me products build` + `me products serve`). Falta base de suporte, demonstrações, auditoria independente e `ETAPA_07_REPORT.md`. Correções da fábrica achadas no navegador em D-039. Prompts originais em `docs/prompts/`.
 
 Teste integrado `run_e2e_etapa05` na fila local: a etapa 14 falhou (motivo corrigido no código) e precisa de `tasks requeue` pelo Luis; a etapa 11 e a revisão da etapa 7 aguardam o orçamento do dia seguinte; as etapas 15 a 17 vêm depois.
 
@@ -55,7 +55,9 @@ D-035 a D-037 (intel, execução por subagentes, fábrica local-first) e D-027 a
 
 | Teste | Resultado |
 |---|---|
-| `npm run check` | passou (lint, tipos, build, testes); 215/215 ao concluir a Etapa 06 |
+| `npm run check` | passou (lint, tipos, build, testes); 252/252 em 2026-12-13 (Calda) |
+| Calda no navegador (in-app, Edge) | fluxo completo em 360 px e 1280 px, offline com servidor desligado, atualização com aviso, licença válida e cancelada |
+| axe-core 4.14.1 na Calda | 0 violações WCAG 2.2 AA em 12 telas e nos termos |
 | Validador do cofre | nenhum erro, 1 aviso antigo |
 | Teste integrado real (executor Claude Code) | 12 de 17 etapas + 1 revisão; parou no teto diário (US$ 5,07) |
 | Falha e recuperação (interrupção, falha de agente, dependência, duplicidade, gasto e publicação não autorizados, limite, memória) | cobertos por testes automatizados |

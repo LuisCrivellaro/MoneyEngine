@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0 (em andamento, não publicado)
+
+Etapa 07: primeiro produto (b01, Calda, escolhida pelo Luis, D-038) e fábrica.
+
+- App Calda (`products/b01-confeitaria`): onboarding, insumos, receitas com ficha técnica, preço por canal com a conta visível, PDF de orçamento e cardápio, custos fixos, backup cifrado, licença, instalação. PWA local-first, testado no navegador (360 px e desktop, offline, atualização, licença e cancelamento) e com axe-core (0 violações WCAG 2.2 AA em 12 telas).
+- Comércio: `packages/commerce/src/fulfillment.ts` (compra aprovada → licença assinada; reembolso, chargeback e cancelamento → lista de canceladas), só em ambiente de teste.
+- Fábrica: `me products icons`, `me products serve`, `me products license keygen|issue|revoke`, `build.copy` no build, `serve-static.ts`, aviso de versão nova e rede primeiro para pedido sem cache no service worker (D-039), licença só com base64url canônico.
+- Correções: `--version` depois de um comando não imprime mais a versão da CLI (engolia `me products build --version`); custo por porção agora é a soma das partes mostradas.
+- Política de privacidade e termos de uso PRELIMINARES no app, com os pontos que dependem do Luis marcados como PENDENTE.
+
 ## 0.6.0 (2026-12-13, não publicado)
 
 Etapa 06: mineração real de ofertas e inteligência comercial ([ETAPA_06_REPORT.md](ETAPA_06_REPORT.md), [PRIMEIRO_PRODUTO.md](PRIMEIRO_PRODUTO.md)). Início da Etapa 07 (fábrica).

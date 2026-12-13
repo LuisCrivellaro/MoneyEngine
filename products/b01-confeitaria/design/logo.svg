@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 144" role="img" aria-labelledby="t">
+  <title id="t">Calda</title>
+  <!-- No tema escuro do aparelho a palavra fica clara (o símbolo já contrasta nos dois). -->
+  <style>@media (prefers-color-scheme: dark) { .word { stroke: #fbf6ee; } }</style>
+  <!-- Símbolo: gota de calda com furo de etiqueta de preço. -->
+  <path fill="#a3213f" fill-rule="evenodd"        d="M60 12 C60 12 14 60 14 88 A46 46 0 0 0 106 88 C106 60 60 12 60 12 Z
+           M60 78 a12 12 0 1 0 0.01 0 Z"/>
+  <!-- Palavra "calda" desenhada com traços de linha única (sem fonte). -->
+  <g class="word" fill="none" stroke="#3b2418" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 10)">
+    <!-- c -->
+    <path d="M214.5 59.4 A32 32 0 1 0 214.5 100.6"/>
+    <!-- a -->
+    <circle cx="278" cy="80" r="32"/>
+    <path d="M310 48 V112"/>
+    <!-- l -->
+    <path d="M353 16 V112"/>
+    <!-- d -->
+    <circle cx="421" cy="80" r="32"/>
+    <path d="M453 16 V112"/>
+    <!-- a -->
+    <circle cx="521" cy="80" r="32"/>
+    <path d="M553 48 V112"/>
+  </g>
+</svg>

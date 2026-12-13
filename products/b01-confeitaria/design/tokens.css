@@ -1,0 +1,192 @@
+/*
+  Calda: tokens de design (b01, confeitaria e food). Modo claro por padrão; escuro opcional.
+  Regras: componentes só usam estas variáveis. Nada de fonte baixada: só pilhas do sistema.
+  Contraste: razão WCAG 2.x calculada por script com a fórmula de luminância relativa, claro e escuro (2026-12-13). `me audit a11y` em tokens-preview.html: 0 violações (não prova contraste sozinho).
+  Meta: texto >= 4.5:1; texto grande (>= 24 px ou 19 px negrito) e bordas de campo/foco >= 3:1.
+*/
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Cor: base (modo claro) ---------- */
+  --c-paper: #fbf6ee; /* fundo da página (papel de receita) */
+  --c-surface: #fffdf9; /* cartões, campos, diálogos */
+  --c-surface-2: #f3eadc; /* faixas, linhas alternadas, cabeçalho de tabela */
+  --c-line: #d9cbb6; /* divisor decorativo; NÃO serve como borda de campo */
+  --c-line-strong: #8a7560; /* borda de campo e ícone-botão: 4.3:1 sobre surface, 4.1:1 sobre paper */
+
+  --c-ink: #3b2418; /* texto principal (cacau): 13.5:1 sobre paper */
+  --c-ink-soft: #6b5546; /* texto secundário: 6.5:1 sobre paper, 5.8:1 sobre surface-2 */
+
+  /* ---------- Cor: marca e ação ---------- */
+  --c-accent: #a3213f; /* framboesa: botão principal, link, número-resultado. 6.9:1 sobre paper */
+  --c-accent-hover: #861a33; /* 8.8:1 sobre paper */
+  --c-accent-ink: #ffffff; /* texto sobre accent: 7.4:1 */
+  --c-accent-soft: #f8e1e5; /* fundo do cartão de resultado. ink 11.6:1; accent 5.9:1 */
+
+  /* ---------- Cor: estados (sempre com ícone ou texto, nunca só cor) ---------- */
+  --c-ok: #2f6b3a; /* 5.9:1 sobre paper */
+  --c-ok-bg: #e6f1e3; /* ok sobre ok-bg: 5.5:1 */
+  --c-warn-bg: #fcefc7; /* ink sobre warn-bg: 12.6:1 */
+  --c-warn-line: #b7791f; /* borda do aviso: 3.4:1 sobre paper */
+  --c-err: #b3261e; /* 6.1:1 sobre paper */
+  --c-err-bg: #fbe4e1; /* err sobre err-bg: 5.4:1 */
+  --c-info: #1f5f6b; /* 6.7:1 sobre paper */
+  --c-info-bg: #e1eff1; /* info sobre info-bg: 6.1:1 */
+  --c-focus: #1f5f6b; /* anel de foco: 6.7:1 sobre paper, 7.1:1 sobre surface */
+  --c-scrim: rgb(59 36 24 / 0.55); /* fundo atrás de diálogo */
+
+  /* ---------- Tipografia (pilhas do sistema; nada é baixado) ---------- */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-numeric: var(--font-body); /* use com font-variant-numeric: tabular-nums */
+
+  --fs-xs: 0.8125rem; /* 13 px: só legenda e data de fonte */
+  --fs-sm: 0.9375rem; /* 15 px: texto de apoio */
+  --fs-md: 1rem; /* 16 px: base (evita zoom automático de campo no iOS) */
+  --fs-lg: 1.1875rem; /* 19 px */
+  --fs-xl: 1.5rem; /* 24 px: título de tela */
+  --fs-2xl: 2rem; /* 32 px: número-resultado (preço) */
+  --fs-3xl: 2.5rem; /* 40 px: preço em destaque no cartão de resultado */
+
+  --lh-tight: 1.2;
+  --lh-body: 1.5;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  /* ---------- Espaçamento (múltiplos de 4) ---------- */
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-5: 1.5rem; /* 24 */
+  --space-6: 2rem; /* 32 */
+  --space-7: 3rem; /* 48 */
+  --space-8: 4rem; /* 64 */
+
+  --tap: 3rem; /* alvo de toque mínimo de projeto: 48 px (norma pede >= 44) */
+  --content-max: 40rem; /* largura de leitura/edição: 640 px */
+  --nav-h: 4rem; /* barra inferior: 64 px */
+
+  /* ---------- Forma ---------- */
+  --radius-s: 6px; /* campo, botão pequeno */
+  --radius-m: 12px; /* botão, cartão */
+  --radius-l: 20px; /* diálogo, folha inferior */
+  --radius-pill: 999px;
+  --border-w: 1.5px;
+  --notch: 10px; /* tamanho do picote (serrilha) da etiqueta de preço */
+
+  /* ---------- Sombra (quente, curta; ferramenta de conta, nada flutuante demais) ---------- */
+  --shadow-1: 0 1px 2px rgb(59 36 24 / 0.1), 0 1px 1px rgb(59 36 24 / 0.06);
+  --shadow-2: 0 4px 12px rgb(59 36 24 / 0.12), 0 1px 3px rgb(59 36 24 / 0.08);
+  --shadow-3: 0 12px 32px rgb(59 36 24 / 0.22);
+
+  /* ---------- Movimento ---------- */
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ---------- Modo escuro (opcional; segue o sistema, a usuária pode forçar em Configurações) ---------- */
+/* Razões calculadas por script (WCAG 2.x): texto >= 5.5:1 nos pares usados; borda de campo 4.9 a 5.5:1. */
+/* Duas regras com os mesmos valores: uma segue o sistema, outra é a escolha manual (data-theme="dark"). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --c-paper: #1f1612;
+    --c-surface: #2a1f19;
+    --c-surface-2: #36291f;
+    --c-line: #4a3b30;
+    --c-line-strong: #a08b76; /* 5.5:1 sobre paper, 4.9:1 sobre surface */
+    --c-ink: #f4e9db; /* 14.9:1 sobre paper */
+    --c-ink-soft: #c9b8a6; /* 9.2:1 sobre paper, 8.3:1 sobre surface */
+    --c-accent: #f28ba0; /* 7.6:1 sobre paper */
+    --c-accent-hover: #f7a8b8;
+    --c-accent-ink: #1f1612; /* 7.6:1 sobre accent */
+    --c-accent-soft: #4a1c27; /* ink 11.8:1; accent 6.0:1 */
+    --c-ok: #8fd19b;
+    --c-ok-bg: #1e3323;
+    --c-warn-bg: #3f3112;
+    --c-warn-line: #d9a441;
+    --c-err: #ff9c94;
+    --c-err-bg: #4a1e1b;
+    --c-info: #8ccbd6;
+    --c-info-bg: #1c3237;
+    --c-focus: #8ccbd6;
+    --c-scrim: rgb(0 0 0 / 0.65);
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
+    --shadow-2: 0 4px 12px rgb(0 0 0 / 0.5);
+    --shadow-3: 0 12px 32px rgb(0 0 0 / 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  --c-paper: #1f1612;
+  --c-surface: #2a1f19;
+  --c-surface-2: #36291f;
+  --c-line: #4a3b30;
+  --c-line-strong: #a08b76;
+  --c-ink: #f4e9db;
+  --c-ink-soft: #c9b8a6;
+  --c-accent: #f28ba0;
+  --c-accent-hover: #f7a8b8;
+  --c-accent-ink: #1f1612;
+  --c-accent-soft: #4a1c27;
+  --c-ok: #8fd19b;
+  --c-ok-bg: #1e3323;
+  --c-warn-bg: #3f3112;
+  --c-warn-line: #d9a441;
+  --c-err: #ff9c94;
+  --c-err-bg: #4a1e1b;
+  --c-info: #8ccbd6;
+  --c-info-bg: #1c3237;
+  --c-focus: #8ccbd6;
+  --c-scrim: rgb(0 0 0 / 0.65);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.5);
+  --shadow-3: 0 12px 32px rgb(0 0 0 / 0.6);
+}
+
+/* ---------- Base mínima compartilhada ---------- */
+html {
+  font-family: var(--font-body);
+  font-size: 100%;
+  line-height: var(--lh-body);
+  color: var(--c-ink);
+  background: var(--c-paper);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-bold);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: movimento reduzido precisa vencer qualquer regra */
+    animation-duration: 0.001ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: idem */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: idem */
+    transition-duration: 0.001ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: idem */
+    scroll-behavior: auto !important;
+  }
+}
