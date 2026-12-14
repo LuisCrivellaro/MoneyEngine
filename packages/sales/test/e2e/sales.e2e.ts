@@ -499,16 +499,24 @@ async function main() {
       'emails',
       'atendimento',
       'agentes',
+      'integracoes',
       'configuracoes',
       'auditoria',
     ]) {
       await admin.goto(`${BASE}/admin/${mod}`);
       await axe(admin, `Command Center: ${mod}`);
     }
+    await admin.goto(`${BASE}/admin/integracoes`);
+    const integ = await admin.locator('main').innerText();
+    check(
+      integ.includes('Nada aparece como conectado sem teste real') && !integ.includes('Validado em produção'),
+      'central de integrações sem conexão inventada',
+    );
+    await admin.screenshot({ path: path.join(OUT, '08-integracoes.png'), fullPage: true });
     await admin.goto(`${BASE}/admin/marketing`);
     const mk = await admin.locator('main').innerText();
     check(/Calda\s+\d+\s+\d+\s+\d+\s+3/.test(mk.replace(/\t/g, ' ')), 'funil com 3 compras');
-    return 'dashboard, vendas, financeiro e funil refletem as 3 vendas e o reembolso; axe 0 nos 12 módulos';
+    return 'dashboard, vendas, financeiro e funil refletem as 3 vendas e o reembolso; axe 0 nos 13 módulos';
   });
 
   await step(19, 'Registro de logs', async () => {

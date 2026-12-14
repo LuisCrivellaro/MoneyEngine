@@ -1,0 +1,23 @@
+{
+  "_leia": "Ativação das integrações externas. Só o Luis altera (configs/ é caminho protegido para agentes). enabled=false: a integração pode ser TESTADA (me integrations check), mas nenhum fluxo real a usa. Gastos com anúncios são bloqueados no código, não aqui.",
+  "email": {
+    "enabled": false,
+    "dailyLimit": 90,
+    "allowMarketing": false
+  },
+  "ga4": {
+    "enabled": false
+  },
+  "meta-pixel": {
+    "enabled": false
+  },
+  "meta-ads": {
+    "enabled": false
+  },
+  "hotmart-api": {
+    "enabled": false
+  },
+  "ops-alerts": {
+    "enabled": false
+  }
+}

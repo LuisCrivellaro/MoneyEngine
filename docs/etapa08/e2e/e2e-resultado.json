@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-13T23:56:01.832Z",
+  "data": "2026-12-14T01:51:29.852Z",
   "ambiente": "teste (banco e chaves temporários)",
   "navegador": "Microsoft Edge sem janela (playwright-core)",
   "passos": [
@@ -43,7 +43,7 @@
       "n": 7,
       "passo": "Criação do pedido",
       "ok": true,
-      "detalhe": "pedido HP-TESTE-D7325EE8C6, origem e2e-dez"
+      "detalhe": "pedido HP-TESTE-7A8B36BA10, origem e2e-dez"
     },
     {
       "n": 8,
@@ -109,13 +109,13 @@
       "n": 18,
       "passo": "Atualização do dashboard",
       "ok": true,
-      "detalhe": "dashboard, vendas, financeiro e funil refletem as 3 vendas e o reembolso; axe 0 nos 12 módulos"
+      "detalhe": "dashboard, vendas, financeiro e funil refletem as 3 vendas e o reembolso; axe 0 nos 13 módulos"
     },
     {
       "n": 19,
       "passo": "Registro de logs",
       "ok": true,
-      "detalhe": "71 linhas sem e-mail nem token; auditoria de login e reprocessamento"
+      "detalhe": "73 linhas sem e-mail nem token; auditoria de login e reprocessamento"
     },
     {
       "n": 20,
@@ -199,6 +199,10 @@
     },
     {
       "tela": "Command Center: agentes",
+      "violacoes": 0
+    },
+    {
+      "tela": "Command Center: integracoes",
       "violacoes": 0
     },
     {

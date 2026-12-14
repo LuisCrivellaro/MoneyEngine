@@ -158,6 +158,34 @@ button.secondary {
   background: var(--ok-bg);
   color: var(--ok);
 }
+.badge--warn {
+  background: var(--warn-bg);
+  color: var(--ink);
+  border: 1px solid var(--warn-line);
+}
+.badge--neutral {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.integ dl {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0.5rem 0;
+}
+.integ dt {
+  font-weight: 600;
+}
+.integ dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 40rem) {
+  .integ dl {
+    grid-template-columns: 1fr;
+  }
+}
 .badge--off {
   background: var(--err-bg);
   color: var(--err);

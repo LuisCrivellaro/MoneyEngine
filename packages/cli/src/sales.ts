@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseFinancePolicy } from '../../finance/src/index.ts';
-import { INTEGRATIONS } from '../../integrations/src/index.ts';
+import { INTEGRATIONS, loadIntegrationSettings } from '../../integrations/src/index.ts';
 import type { OpsSnapshot } from '../../sales/src/admin.ts';
 import { rotateAdminToken } from '../../sales/src/auth.ts';
 import { cartRecovery } from '../../sales/src/cart.ts';
@@ -213,7 +213,9 @@ export async function salesCmd(
         catalog: cat(),
         environment,
         baseUrl,
-        hotmartToken: testHottok(dataDir),
+        hotmartToken: environment === 'teste' ? testHottok(dataDir) : null,
+        hotmartRealToken: process.env.HOTMART_WEBHOOK_HOTTOK?.trim() || null,
+        integrationSettings: loadIntegrationSettings(rootDir),
         delivery: deliveryOptions(rootDir, dataDir),
         ops: () => {
           try {

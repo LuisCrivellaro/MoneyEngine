@@ -20,11 +20,11 @@ import { generateLicenseKeys, signLicense } from '../../factory/src/license.ts';
 import { iconJobs, type PwaConfig } from '../../factory/src/pwa.ts';
 import { serveStatic } from '../../factory/src/serve-static.ts';
 import { CURRENCIES, formatMoney, LedgerStore, roas, summarize } from '../../finance/src/index.ts';
-import { INTEGRATIONS, OpenBotExecutor } from '../../integrations/src/index.ts';
 import { NOTE_TYPE_NAMES, type NoteType, Vault, type VaultActor } from '../../memory/src/index.ts';
 import { PermissionDeniedError } from '../../shared/src/index.ts';
 import { renderHtmlToPng } from '../../toolkit/src/browser.ts';
 import { requireHuman } from './human.ts';
+import { integrationsCmd } from './integrations.ts';
 import { intel } from './intel.ts';
 import {
   central,
@@ -48,16 +48,7 @@ import {
   slug,
   ValidationError,
 } from './support.ts';
-import {
-  agentsSync,
-  executorFor,
-  finance,
-  openbot,
-  report,
-  run,
-  type TeamContext,
-  tasksProtocol,
-} from './team.ts';
+import { agentsSync, finance, openbot, report, run, type TeamContext, tasksProtocol } from './team.ts';
 import { audit, browse, creative, financeExtra, research, tools } from './tools.ts';
 
 interface Args {
@@ -209,7 +200,7 @@ const HELP = `MoneyEngine ${VERSION} — Discover. Build. Sell. Scale.
   me sales deliver (entregas, feedback e recuperação de carrinho) | reprocess | status [--json] | report [--from --to] [--json]
   me sales backup  (cópia consistente do banco em data/backups; contém dados de clientes)
   me sales reconcile --file vendas.json | support [context <ticket>] | launch <slug> [--json]
-  me integrations status [--probe]
+  me integrations status|check|env-example|send-emails|conversions|sync-hotmart|meta-insights|alerts
   me finance summary --from AAAA-MM-DD --to AAAA-MM-DD [--currency BRL]
   me finance policy show
   me finance max-cac --price C [--platform-fee-bps N] [--platform-fixed C] [--tax-bps N] [--refund-bps N]
@@ -724,24 +715,8 @@ async function main(argv: string[]): Promise<number> {
       return 0;
     }
 
-    case 'integrations': {
-      for (const i of INTEGRATIONS) out(`${i.id.padEnd(12)} ${i.status.padEnd(9)} ${i.purpose}`);
-      if (a.flags.probe) {
-        try {
-          const c = await executorFor(team, 'claude-code').isAvailable();
-          out(`\nClaude Code: ${c.available ? 'disponível' : 'indisponível'} (${c.detail})`);
-        } catch (err) {
-          out(`\nClaude Code: ${(err as Error).message}`);
-        }
-        try {
-          const r = await new OpenBotExecutor({ cliPath: config.openbotCliPath }).isAvailable();
-          out(`\nOpenBot: ${r.available ? 'disponível' : 'indisponível'} (${r.detail})`);
-        } catch (err) {
-          out(`\nOpenBot: ${(err as Error).message}`);
-        }
-      }
-      return 0;
-    }
+    case 'integrations':
+      return integrationsCmd(team, sub ?? '', a, rest);
 
     case 'finance': {
       const extra = financeExtra(team, sub, a);

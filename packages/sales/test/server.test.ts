@@ -303,6 +303,7 @@ describe('servidor de vendas', () => {
       'entregas',
       'financeiro',
       'agentes',
+      'integracoes',
       'configuracoes',
       'auditoria',
     ]) {

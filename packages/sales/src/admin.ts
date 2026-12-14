@@ -1,6 +1,8 @@
+import { DEFAULT_SETTINGS, type IntegrationSettings } from '../../integrations/src/settings.ts';
 import { type Catalog, offerEconomics } from './catalog.ts';
 import { FUNNELS } from './funnels.ts';
 import { fmtDate, html, money, type Raw, raw } from './html.ts';
+import { checkHistory, integrationAlerts, integrationCenter, queueSummary } from './integrations.ts';
 import { page } from './member.ts';
 import { loadSalesPage, publishBlockers } from './pages.ts';
 import { financialReport, funnelCounts } from './reports.ts';
@@ -38,6 +40,10 @@ export interface AdminView {
   ops: OpsSnapshot | null;
   /** Custos lançados no ledger financeiro (anúncio, IA, infraestrutura) para o período. */
   extraLedger: () => import('../../finance/src/index.ts').LedgerEntry[];
+  /** Ativação das integrações (configs/integrations.json). */
+  integrationSettings?: IntegrationSettings;
+  /** Variáveis de ambiente: só os NOMES presentes são usados, nunca os valores. */
+  processEnv?: NodeJS.ProcessEnv;
 }
 
 const NAV: [string, string][] = [
@@ -51,6 +57,7 @@ const NAV: [string, string][] = [
   ['entregas', 'Entregas e falhas'],
   ['financeiro', 'Financeiro'],
   ['agentes', 'Agentes'],
+  ['integracoes', 'Integrações'],
   ['configuracoes', 'Configurações'],
   ['auditoria', 'Auditoria'],
 ];
@@ -126,8 +133,19 @@ export function dashboard(v: AdminView, notice: string | null): string {
     "SELECT COUNT(*) n FROM email_outbox WHERE status = 'prepared' AND environment = ?",
     v.env,
   );
+  const settingsNow = v.integrationSettings ?? DEFAULT_SETTINGS;
   if (prepared)
-    alerts.push(`${prepared} e-mail(s) preparados e não enviados (envio desligado até a Etapa 09).`);
+    alerts.push(
+      settingsNow.email.enabled
+        ? `${prepared} e-mail(s) preparados aguardando envio (me integrations send-emails).`
+        : `${prepared} e-mail(s) preparados e não enviados (envio desligado em configs/integrations.json).`,
+    );
+  for (const a of integrationAlerts(
+    v.db,
+    v.env,
+    integrationCenter(v.db, v.env, settingsNow, v.processEnv ?? {}),
+  ))
+    if (a.level === 'erro') alerts.push(`Integração: ${a.message}`);
   if (v.ops?.paused.paused) alerts.push(`Operação pausada por ${v.ops.paused.by}: ${v.ops.paused.reason}.`);
   if (v.ops?.awaiting.length)
     alerts.push(`${v.ops.awaiting.length} decisão(ões) esperando o Luis (Agentes).`);
@@ -674,7 +692,7 @@ export function settings(v: AdminView): string {
           )
         : html`<p class="empty">Indisponível.</p>`
     }
-    <p class="small">Integração só vira "conectada" depois de teste real (INTEGRATION_SETUP.md, Etapa 09).</p>
+    <p class="small">Situação ao vivo, testes e reconexão em <a href="/admin/integracoes">Integrações</a>. Esta tabela é o registro com evidência (status histórico).</p>
     <h2>Limites de execução</h2>${o ? html`<pre class="mail">${JSON.stringify(o.limits, null, 2)}</pre>` : ''}
     <h2>Orçamentos</h2><p>Política financeira: ${o?.financePolicyApproved ? 'aprovada pelo Luis' : 'não aprovada: nenhum gasto de negócio autorizado'}.</p>
     <h2>Segurança</h2><ul>
@@ -683,6 +701,113 @@ export function settings(v: AdminView): string {
       <li>Limite de requisições em login, webhook, tracking e suporte.</li>
       <li>Permissões e aprovações: canal humano da CLI (<code>approvals</code>, <code>ops pause</code>); nada é aprovado por esta tela.</li>
     </ul>`,
+  );
+}
+
+const CATEGORY_LABEL: Record<string, string> = {
+  vendas: 'Vendas e pagamentos',
+  infraestrutura: 'Infraestrutura',
+  comunicacao: 'Comunicação e relacionamento',
+  rastreamento: 'Rastreamento e análise',
+  anuncios: 'Anúncios (somente leitura)',
+  ia_automacao: 'IA e automação',
+};
+const NEED_LABEL: Record<string, string> = {
+  obrigatoria: 'obrigatória',
+  opcional: 'opcional',
+  futura: 'etapa futura',
+};
+const badgeClass = (st: string) =>
+  ['connected', 'validated_test', 'validated_production'].includes(st)
+    ? 'badge badge--ok'
+    : ['auth_expired', 'connection_error'].includes(st)
+      ? 'badge badge--off'
+      : st === 'available_for_test'
+        ? 'badge badge--warn'
+        : 'badge badge--neutral';
+
+export function integrations(v: AdminView, notice: string | null): string {
+  const settings = v.integrationSettings ?? DEFAULT_SETTINGS;
+  const rows = integrationCenter(v.db, v.env, settings, v.processEnv ?? {});
+  const alerts = integrationAlerts(v.db, v.env, rows);
+  const q = queueSummary(v.db, v.env);
+  const count = (pred: (s: string) => boolean) => rows.filter((r) => pred(r.view.status)).length;
+  const ok = count((s) => ['connected', 'validated_test', 'validated_production'].includes(s));
+  const cats = [...new Set(rows.map((r) => r.info.category))];
+  const card = (r: (typeof rows)[number]) => {
+    const i = r.info;
+    const last = r.view.lastCheck;
+    const testable = i.probe === 'api' || i.probe === 'local';
+    const reconnect = r.view.status === 'auth_expired' || r.view.status === 'connection_error';
+    const envList = [...i.envVars, ...(i.optionalEnv ?? [])];
+    return html`<section class="card integ" aria-labelledby="int-${i.id}">
+      <h3 id="int-${i.id}">${i.name}</h3>
+      <p><span class="${badgeClass(r.view.status)}">${r.view.label}</span>${r.view.stale ? html` <span class="badge badge--warn">teste com mais de 7 dias</span>` : ''}</p>
+      <dl>
+        <dt>Finalidade</dt><dd>${i.purpose}</dd>
+        <dt>Necessidade</dt><dd>${NEED_LABEL[i.need]}</dd>
+        <dt>Autenticação</dt><dd>${r.view.auth}</dd>
+        <dt>Última sincronização</dt><dd>${r.lastSync ? fmtDate(r.lastSync) : 'nunca'}</dd>
+        <dt>Último teste</dt><dd>${last ? html`${fmtDate(last.at)}: ${last.ok ? 'passou' : 'falhou'} (${last.detail})` : 'nenhum'}</dd>
+        <dt>Uso em fluxo real</dt><dd>${r.enabled === null ? 'não se aplica' : r.enabled ? 'ativado pelo Luis' : 'desligado (configs/integrations.json)'}</dd>
+        <dt>Configuração necessária</dt><dd>${
+          envList.length
+            ? html`<ul>${envList.map(
+                (e) =>
+                  html`<li><code>${e}</code>: ${r.present.includes(e) ? 'definida' : i.envVars.includes(e) ? 'ausente' : 'ausente (opcional)'}</li>`,
+              )}</ul>`
+            : 'nenhuma variável'
+        }</dd>
+        <dt>Permissões necessárias</dt><dd>${i.permissions.length ? i.permissions.join('; ') : '-'}</dd>
+        <dt>Dependências</dt><dd>${i.dependencies.length ? i.dependencies.join('; ') : '-'}</dd>
+        <dt>Erros identificados</dt><dd>${last && !last.ok ? last.detail : r.view.missing.length ? `faltam ${r.view.missing.join(', ')}` : 'nenhum'}</dd>
+        <dt>Como testar</dt><dd>${i.test}</dd>
+        <dt>Reconexão</dt><dd>${i.reconnect}</dd>
+      </dl>
+      ${
+        testable && !r.view.missing.length
+          ? html`<form method="post" action="/admin/integracoes/testar" class="inline-form"><input type="hidden" name="csrf" value="${v.csrf}"><input type="hidden" name="id" value="${i.id}"><button type="submit">${reconnect ? 'Reconectar e testar' : 'Testar conexão'}</button></form>`
+          : html`<p class="small">${i.probe === 'webhook' ? 'Teste pelo painel da Hotmart (evento de teste).' : i.probe === 'none' ? 'Sem adaptador nesta etapa.' : 'Defina as variáveis no .env e reinicie o servidor para testar.'}</p>`
+      }
+    </section>`;
+  };
+  return shell(
+    v,
+    'integracoes',
+    'Integrações',
+    html`<p>Nada aparece como conectado sem teste real registrado. Credenciais ficam só no <code>.env</code> do servidor; esta tela mostra apenas os nomes das variáveis. Ativar uma integração em fluxo real é decisão do Luis (<code>configs/integrations.json</code>).</p>
+    <div class="kpis">
+      ${kpi('Com teste positivo', String(ok), `de ${rows.length} integrações`)}
+      ${kpi('Disponíveis para teste', String(count((s) => s === 'available_for_test')))}
+      ${kpi('Com erro', String(count((s) => s === 'auth_expired' || s === 'connection_error')))}
+      ${kpi('Sem configuração', String(count((s) => s === 'not_connected' || s === 'config_pending')))}
+    </div>
+    <h2>Alertas</h2>
+    ${alerts.length ? html`<ul class="alerts">${alerts.map((a) => html`<li>[${a.level}] ${a.message}</li>`)}</ul>` : html`<p class="empty">Nenhum alerta.</p>`}
+    <h2>Filas</h2>
+    ${table(
+      ['Fila', 'Situação', 'Quantidade'],
+      [
+        ['E-mails', 'preparados (outbox)', String(q.prepared)],
+        ...q.emails.map((e) => ['E-mails', e.status, String(e.n)]),
+        ...q.conversions.map((c) => [`Conversões (${c.integration})`, c.status, String(c.n)]),
+      ],
+      '',
+    )}
+    ${cats.map((c) => html`<h2>${CATEGORY_LABEL[c] ?? c}</h2>${rows.filter((r) => r.info.category === c).map(card)}`)}
+    <h2>Histórico de testes</h2>
+    ${table(
+      ['Data', 'Integração', 'Resultado', 'Detalhe', 'Quem'],
+      checkHistory(v.db, v.env).map((h) => [
+        fmtDate(h.at),
+        h.integration,
+        h.ok ? 'passou' : 'falhou',
+        h.detail,
+        h.actor,
+      ]),
+      'Nenhum teste registrado ainda.',
+    )}`,
+    notice,
   );
 }
 

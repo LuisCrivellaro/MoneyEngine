@@ -82,6 +82,18 @@ CREATE TABLE IF NOT EXISTS sessions (
   expires_at TEXT NOT NULL, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS login_tokens (
   token_hash TEXT PRIMARY KEY, role TEXT NOT NULL, customer_id TEXT, expires_at TEXT NOT NULL, used_at TEXT);
+CREATE TABLE IF NOT EXISTS integration_checks (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, integration TEXT NOT NULL, ok INTEGER NOT NULL, outcome TEXT NOT NULL,
+  detail TEXT NOT NULL, at TEXT NOT NULL, actor TEXT NOT NULL, environment TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_integration_checks ON integration_checks(integration, environment, id);
+CREATE TABLE IF NOT EXISTS email_sends (
+  outbox_id TEXT PRIMARY KEY REFERENCES email_outbox(id), status TEXT NOT NULL, attempts INTEGER NOT NULL,
+  next_attempt_at TEXT, last_error TEXT, provider_id TEXT, sent_at TEXT, updated_at TEXT NOT NULL, environment TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS conversion_jobs (
+  id TEXT PRIMARY KEY, integration TEXT NOT NULL, kind TEXT NOT NULL, dedupe_key TEXT NOT NULL UNIQUE,
+  payload TEXT NOT NULL, status TEXT NOT NULL, attempts INTEGER NOT NULL, next_attempt_at TEXT NOT NULL,
+  last_error TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, environment TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_conversion_jobs ON conversion_jobs(status, next_attempt_at);
 CREATE TABLE IF NOT EXISTS audit_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL,
   ref TEXT, detail TEXT);

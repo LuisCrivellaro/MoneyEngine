@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { ValidationError } from '../../shared/src/index.ts';
 import { type Catalog, findOffer, findProduct, HOTMART_FEE, type ProductCommerce } from './catalog.ts';
+import { type ConversionTarget, queueConversions } from './conversions.ts';
 import { queueEmail } from './emails.ts';
 import type { SaleEvent, SaleStatus } from './hotmart-sales.ts';
 import { type Env, newKey, type SalesDb } from './store.ts';
@@ -25,6 +26,8 @@ export interface EngineContext {
   /** Endereço público da área do cliente (para os e-mails). */
   memberUrl: string;
   now?: () => Date;
+  /** Plataformas de conversão ativadas (configs/integrations.json). Vazio: nada é enfileirado. */
+  conversions?: readonly ConversionTarget[];
 }
 
 export type IngestOutcome =
@@ -258,6 +261,32 @@ export function ingestSaleEvent(ctx: EngineContext, ev: SaleEvent, rawBody: stri
       'active',
     );
     let access: 'granted' | 'revoked' | 'unchanged' = 'unchanged';
+    const conversion = (kind: 'purchase' | 'refund') => {
+      if (!ctx.conversions?.length) return;
+      const consent = ctx.db.get<{ granted: number }>(
+        'SELECT granted FROM consents WHERE customer_ref = ? AND kind = ?',
+        customer.ref,
+        'marketing',
+      );
+      queueConversions(
+        ctx.db,
+        ctx.environment,
+        ctx.conversions,
+        {
+          kind,
+          orderKey,
+          occurredAt: ev.occurredAt,
+          valueCents: ev.grossCents,
+          currency: ev.currency,
+          productId: product.productId,
+          productName: product.name,
+          pageUrl: `${new URL(ctx.memberUrl).origin}/p/${product.productId}/`,
+          campaign,
+          emailIfConsented: consent?.granted === 1 ? ev.email : null,
+        },
+        now,
+      );
+    };
     const mail = (template: Parameters<typeof queueEmail>[1]['template'], vars = {}) =>
       queueEmail(ctx.db, {
         template,
@@ -295,6 +324,7 @@ export function ingestSaleEvent(ctx: EngineContext, ev: SaleEvent, rawBody: stri
         dedupe: `${orderKey}:purchase`,
         at: now,
       });
+      conversion('purchase');
     } else if (!ACCESS.includes(status) && active) {
       revokeAccess(ctx, orderId, product, status, now);
       access = 'revoked';
@@ -311,6 +341,7 @@ export function ingestSaleEvent(ctx: EngineContext, ev: SaleEvent, rawBody: stri
           dedupe: `${orderKey}:${status}`,
           at: now,
         });
+      if (status === 'refunded' || status === 'chargeback') conversion('refund');
     } else if (!active) {
       if (status === 'pending') mail('payment_pending');
       if (status === 'canceled' || status === 'expired')

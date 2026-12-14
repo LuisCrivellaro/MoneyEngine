@@ -6,6 +6,9 @@ import { pipeline } from 'node:stream';
 import { HOTMART_TOKEN_HEADER } from '../../commerce/src/hotmart.ts';
 import { verifyWebhookToken } from '../../commerce/src/index.ts';
 import type { LedgerEntry } from '../../finance/src/index.ts';
+import { ProbeUnavailable, runProbe } from '../../integrations/src/probes.ts';
+import type { CheckRecord } from '../../integrations/src/registry.ts';
+import type { IntegrationSettings } from '../../integrations/src/settings.ts';
 import { ValidationError } from '../../shared/src/index.ts';
 import * as admin from './admin.ts';
 import {
@@ -38,6 +41,7 @@ import {
 } from './engine.ts';
 import { normalizeEmail, parseHotmartSale } from './hotmart-sales.ts';
 import { CSP, html, money, type Raw, SECURITY_HEADERS } from './html.ts';
+import { recordCheck, recordWebhookEvidence } from './integrations.ts';
 import { homePage, loginPage, page, productDocsPage } from './member.ts';
 import { loadSalesPage, pageAssets, renderSalesPage } from './pages.ts';
 import { productMaps, type SimEvent, simulateHotmart } from './simulator.ts';
@@ -58,8 +62,19 @@ export interface SalesServerOptions {
   catalog: Catalog;
   environment: Env;
   baseUrl: string;
-  /** Token esperado no cabeçalho X-HOTMART-HOTTOK. null = webhook desligado (503). */
+  /** Token local de teste (simulador) no cabeçalho X-HOTMART-HOTTOK. null = sem token local. */
   hotmartToken: string | null;
+  /**
+   * Hottok real da Hotmart (HOTMART_WEBHOOK_HOTTOK). O primeiro evento aceito com ele vira
+   * evidência na central de integrações. Sem nenhum dos dois tokens, o webhook fica desligado (503).
+   */
+  hotmartRealToken?: string | null;
+  /** Ativação das integrações (configs/integrations.json). */
+  integrationSettings?: IntegrationSettings;
+  /** Variáveis de ambiente para a central (só nomes presentes são mostrados). */
+  processEnv?: NodeJS.ProcessEnv;
+  /** Teste de conexão (padrão: runProbe com a raiz do projeto). Injetável nos testes. */
+  probe?: (id: string) => Promise<CheckRecord>;
   delivery: DeliveryOptions;
   ops?: () => admin.OpsSnapshot | null;
   extraLedger?: () => LedgerEntry[];
@@ -99,6 +114,10 @@ export function createSalesServer(o: SalesServerOptions) {
     environment: o.environment,
     memberUrl: `${o.baseUrl}/conta`,
     now,
+    conversions: [
+      ...(o.integrationSettings?.ga4.enabled ? (['ga4'] as const) : []),
+      ...(o.integrationSettings?.['meta-pixel'].enabled ? (['meta-pixel'] as const) : []),
+    ],
   };
   const secure = o.baseUrl.startsWith('https://');
   const origin = new URL(o.baseUrl).origin;
@@ -112,14 +131,19 @@ export function createSalesServer(o: SalesServerOptions) {
     checkoutView: new RateLimiter(60, 60_000),
     support: new RateLimiter(5, 60 * 60_000),
     unsubscribe: new RateLimiter(30, 15 * 60_000),
+    integrationProbe: new RateLimiter(10, 60_000),
   };
   const maps = () => productMaps(o.catalog.products);
   const log = o.log ?? (() => {});
 
   async function processWebhook(headers: Record<string, string | undefined>, body: string) {
-    if (!o.hotmartToken) throw new HttpError(503, 'webhook não configurado neste ambiente');
-    if (!verifyWebhookToken(headers[HOTMART_TOKEN_HEADER], o.hotmartToken))
+    const real = o.hotmartRealToken || null;
+    if (!o.hotmartToken && !real) throw new HttpError(503, 'webhook não configurado neste ambiente');
+    const given = headers[HOTMART_TOKEN_HEADER];
+    const isReal = !!real && verifyWebhookToken(given, real);
+    if (!isReal && !(o.hotmartToken && verifyWebhookToken(given, o.hotmartToken)))
       throw new HttpError(401, 'token inválido');
+    if (isReal) recordWebhookEvidence(o.db, o.environment, now().toISOString());
     let ev: ReturnType<typeof parseHotmartSale>;
     try {
       ev = parseHotmartSale(body, maps());
@@ -309,6 +333,17 @@ export function createSalesServer(o: SalesServerOptions) {
       if (mm) return serveFile(path.join(ASSETS, mm[1] as string));
 
       // ---------- vitrine e páginas de venda ----------
+      // ---------- monitor de disponibilidade (sem dado sensível) ----------
+      if (p === '/saude') {
+        if (req.method !== 'GET') throw new HttpError(405, 'use GET');
+        o.db.get('SELECT 1');
+        return send(
+          200,
+          JSON.stringify({ ok: true, environment: o.environment, at: now().toISOString() }),
+          'application/json',
+        );
+      }
+
       if (req.method === 'GET' && p === '/') {
         const list = o.catalog.products.filter((x) => o.environment === 'teste' || x.status === 'published');
         return send(
@@ -710,6 +745,8 @@ export function createSalesServer(o: SalesServerOptions) {
           csrf: s.csrf,
           ops: o.ops?.() ?? null,
           extraLedger: o.extraLedger ?? (() => []),
+          integrationSettings: o.integrationSettings,
+          processEnv: o.processEnv ?? process.env,
         };
         const notice = url.searchParams.get('ok');
         if (req.method === 'POST') {
@@ -725,6 +762,23 @@ export function createSalesServer(o: SalesServerOptions) {
             return redirect(
               `/admin/entregas?ok=${encodeURIComponent(`Reprocessado: ${r.webhooks} evento(s); entregas ${r.deliveries.delivered} ok, ${r.deliveries.failed} com falha.`)}`,
             );
+          }
+          if (p === '/admin/integracoes/testar') {
+            const id = f.get('id') ?? '';
+            if (!limits.integrationProbe.allow('admin'))
+              throw new HttpError(429, 'muitos testes seguidos; espere um minuto');
+            let msg: string;
+            try {
+              const rec = await (
+                o.probe ?? ((x: string) => runProbe(x, { rootDir: o.rootDir, env: o.processEnv }))
+              )(id);
+              recordCheck(o.db, o.environment, rec, 'luis');
+              msg = rec.ok ? `${id}: teste passou.` : `${id}: teste falhou (${rec.detail}).`;
+            } catch (e) {
+              if (!(e instanceof ProbeUnavailable)) throw e;
+              msg = e.message;
+            }
+            return redirect(`/admin/integracoes?ok=${encodeURIComponent(msg)}`);
           }
           if (p === '/admin/clientes/liberar') {
             adminGrant(ctx, {
@@ -766,6 +820,7 @@ export function createSalesServer(o: SalesServerOptions) {
           entregas: () => admin.deliveriesPage(view, notice),
           financeiro: () => admin.finance(view, url.searchParams),
           agentes: () => admin.agents(view),
+          integracoes: () => admin.integrations(view, notice),
           configuracoes: () => admin.settings(view),
           auditoria: () => admin.audit(view),
         };

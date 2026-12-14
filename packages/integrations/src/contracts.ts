@@ -89,14 +89,20 @@ export interface AdsWriter {
 export interface EmailMessage {
   to: string;
   subject: string;
-  html: string;
+  html?: string;
+  text?: string;
+  /** Ex.: List-Unsubscribe e List-Unsubscribe-Post (RFC 8058) nos e-mails de marketing. */
+  headers?: Record<string, string>;
   kind: 'transactional' | 'marketing';
 }
 
 export interface EmailSender {
   readonly name: string;
   /** Marketing exige opt-in e aprovação (send_email). Transacional (entrega, recibo) segue o fluxo da venda. */
-  send(message: EmailMessage, ctx: { approvalTaskId?: string }): Promise<{ messageId: string }>;
+  send(
+    message: EmailMessage,
+    ctx: { approvalTaskId?: string; idempotencyKey?: string },
+  ): Promise<{ messageId: string }>;
 }
 
 // ---------------- Executor de agentes ----------------
