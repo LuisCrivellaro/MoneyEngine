@@ -60,3 +60,12 @@ Proibido: depoimentos inventados, prova de resultado fabricada, cópia indevida 
 ## Reportar problema
 
 Registrar no cofre como `erro` (sem dados sensíveis) e avisar o Luis.
+
+## Integrações externas (Etapa 09)
+
+- Credenciais só no `.env` do servidor; a central e a CLI mostram apenas nomes de variáveis.
+- Logs e detalhes de teste passam por `redact` (credenciais, Bearer/Basic, parâmetros de token e e-mails).
+- Uso real de cada integração só com `configs/integrations.json` ligado pelo Luis.
+- Gasto, saldo, campanha, reembolso e cupom por API são bloqueados no código.
+- O teste de conexão pelo painel exige sessão, CSRF, mesma origem e limite de requisições.
+- Detalhes em [docs/integrations.md](docs/integrations.md).

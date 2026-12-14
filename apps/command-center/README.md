@@ -34,6 +34,10 @@ Ações que mudam dados (liberar acesso, reprocessar, nota de atendimento, sair)
 
 Sessão em cookie `HttpOnly` e `SameSite=Strict`, token guardado só em hash, comparação em tempo constante, limite de tentativas de entrada, CSRF em todo POST, conferência de origem. Detalhes em [docs/sales.md](../../docs/sales.md#segurança).
 
-## Antes de pôr na internet (Etapa 09)
+## Integrações (Etapa 09)
+
+O módulo **Integrações** mostra cada integração com finalidade, status (os 8 da Etapa 09), autenticação, última sincronização, último teste, variáveis exigidas (só o nome e se está definida), permissões, dependências, erros, como testar e como reconectar. O botão "Testar conexão" faz a chamada real ao provedor e registra o resultado; nada aparece como conectado sem esse registro. Alertas e filas (e-mails e conversões) ficam no topo.
+
+## Antes de pôr na internet
 
 HTTPS obrigatório, hospedagem decidida pelo Luis, token novo gerado no servidor e, se houver mais de uma pessoa usando, contas individuais em vez de token único.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.0 (2026-12-14, não publicado)
+
+Etapa 09: conexão de contas e integrações externas, sem conexão operacional ([ETAPA_09_REPORT.md](ETAPA_09_REPORT.md), [SETUP_INTEGRATIONS.md](SETUP_INTEGRATIONS.md), D-042).
+
+- Central de integrações no Command Center (13º módulo) e `me integrations status|check|env-example|send-emails|conversions|sync-hotmart|meta-insights|alerts`.
+- Adaptadores: Resend, Hotmart API (OAuth, sandbox), Meta (CAPI e leitura de anúncios), GA4 (Measurement Protocol).
+- `http.ts`: tempo limite, nova tentativa segura, Retry-After, controle de taxa, disjuntor, redact.
+- Filas `email_sends` e `conversion_jobs`; `integration_checks`; alertas; `GET /saude`; evidência automática do hottok real.
+- `configs/integrations.json` (tudo desligado); bloqueio de operações financeiras.
+- O id `analytics` virou `ga4`; `integrations status --probe` virou `integrations check`; `INTEGRATION_SETUP.md` aponta para `SETUP_INTEGRATIONS.md`.
+- 345 testes (eram 312); E2E 20/20 com axe em 22 telas.
+
 ## 0.8.0 (2026-12-13, não publicado)
 
 Etapa 08: infraestrutura comercial e automação de vendas, só em ambiente de teste ([ETAPA_08_REPORT.md](ETAPA_08_REPORT.md), [docs/sales.md](docs/sales.md), D-041).

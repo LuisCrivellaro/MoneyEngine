@@ -4,11 +4,11 @@ Primeira coisa a ler para retomar o trabalho técnico. O estado operacional fica
 
 ## Objetivo atual
 
-Etapa 08 concluída em ambiente de teste ([ETAPA_08_REPORT.md](ETAPA_08_REPORT.md)). Próximo: decisões do Luis (hospedagem e domínio, fase 0, tributação) e depois a Etapa 09 (integrações reais, [INTEGRATION_SETUP.md](INTEGRATION_SETUP.md)).
+Etapa 09 concluída tecnicamente ([ETAPA_09_REPORT.md](ETAPA_09_REPORT.md)): central de integrações, adaptadores, filas e bloqueio financeiro, testados contra servidores locais. **Nenhuma integração externa conectada**: depende das contas e credenciais do Luis, na ordem de [SETUP_INTEGRATIONS.md](SETUP_INTEGRATIONS.md). A Etapa 10 não foi iniciada.
 
 ## Etapa atual
 
-**Etapa 06 concluída em 2026-12-13** ([ETAPA_06_REPORT.md](ETAPA_06_REPORT.md)): 63 oportunidades, 10 investigadas, finalistas b04 (63), b01 (61) e b05 (60), finanças, funil, validação e auditoria aprovada com ressalvas (corrigidas). Recomendação: b01 como experimento de validação quase sem custo; b04 como segunda opção. **Etapa 07 concluída em 2026-12-13** ([ETAPA_07_REPORT.md](ETAPA_07_REPORT.md)): app Calda funcional, auditoria independente aprovada com ressalvas (0 críticos, 0 altos; 10 achados corrigidos, 1 parcial), E2E 14/14, base de suporte, template de produto com a fábrica. **Não validado comercialmente**; nada publicado nem vendido. **Etapa 08 concluída em 2026-12-13, só em ambiente de teste** ([ETAPA_08_REPORT.md](ETAPA_08_REPORT.md), [docs/sales.md](docs/sales.md)): páginas de vendas, checkout de teste, webhook, pedidos, entregas, área do cliente, e-mails preparados, carrinho com consentimento e descadastro, atendimento, tracking sem cookie, Command Center web; E2E 20/20; auditoria reprovada por 1 achado alto e corrigida com testes. **Não está comercialmente operacional.** Etapa 05 segue com o teste integrado em 12 de 17 etapas (depende do Luis).
+**Etapa 06 concluída em 2026-12-13** ([ETAPA_06_REPORT.md](ETAPA_06_REPORT.md)): 63 oportunidades, 10 investigadas, finalistas b04 (63), b01 (61) e b05 (60), finanças, funil, validação e auditoria aprovada com ressalvas (corrigidas). Recomendação: b01 como experimento de validação quase sem custo; b04 como segunda opção. **Etapa 07 concluída em 2026-12-13** ([ETAPA_07_REPORT.md](ETAPA_07_REPORT.md)): app Calda funcional, auditoria independente aprovada com ressalvas (0 críticos, 0 altos; 10 achados corrigidos, 1 parcial), E2E 14/14, base de suporte, template de produto com a fábrica. **Não validado comercialmente**; nada publicado nem vendido. **Etapa 08 concluída em 2026-12-13, só em ambiente de teste** ([ETAPA_08_REPORT.md](ETAPA_08_REPORT.md), [docs/sales.md](docs/sales.md)): páginas de vendas, checkout de teste, webhook, pedidos, entregas, área do cliente, e-mails preparados, carrinho com consentimento e descadastro, atendimento, tracking sem cookie, Command Center web; E2E 20/20; auditoria reprovada por 1 achado alto e corrigida com testes. **Não está comercialmente operacional.** **Etapa 09 concluída tecnicamente em 2026-12-14** ([ETAPA_09_REPORT.md](ETAPA_09_REPORT.md), D-042): 17 integrações mapeadas, central com os 8 status, testes 345/345, E2E 20/20; conectados de verdade só cofre e GitHub. Etapa 05 segue com o teste integrado em 12 de 17 etapas (depende do Luis).
 
 ## Concluídas
 
@@ -23,14 +23,14 @@ Etapa 08 concluída em ambiente de teste ([ETAPA_08_REPORT.md](ETAPA_08_REPORT.m
 
 ## Em andamento
 
-Nada em execução. Servidor de vendas para avaliação: `npm run me -- sales serve` (http://127.0.0.1:4180, token do painel com `npm run me -- sales admin-token`). A Calda fica disponível para avaliação: `me products build b01-confeitaria` + `me products serve b01-confeitaria` (guia em [products/b01-confeitaria/HANDOFF.md](products/b01-confeitaria/HANDOFF.md)). Prompts originais em `docs/prompts/`.
+Nada em execução. Central de integrações: `npm run me -- integrations status` ou Command Center > Integrações. Servidor de vendas para avaliação: `npm run me -- sales serve` (http://127.0.0.1:4180, token do painel com `npm run me -- sales admin-token`). A Calda fica disponível para avaliação: `me products build b01-confeitaria` + `me products serve b01-confeitaria` (guia em [products/b01-confeitaria/HANDOFF.md](products/b01-confeitaria/HANDOFF.md)). Prompts originais em `docs/prompts/`.
 
 Teste integrado `run_e2e_etapa05` na fila local: a etapa 14 falhou (motivo corrigido no código) e precisa de `tasks requeue` pelo Luis; a etapa 11 e a revisão da etapa 7 aguardam o orçamento do dia seguinte; as etapas 15 a 17 vêm depois.
 
 ## Pendências
 
 Do Luis:
-00. **Decidir hospedagem e domínio do servidor de vendas** (INTEGRATION_SETUP.md seção 2; recomendação Cloudflare Workers + D1) e de onde vem o consentimento de marketing; avaliar o sistema local (roteiro na seção 20 do ETAPA_08_REPORT.md).
+00. **Seguir SETUP_INTEGRATIONS.md**: hospedagem e domínio (seção 3; recomendação Cloudflare Workers + D1) e de onde vem o consentimento de marketing; avaliar o sistema local (roteiro na seção 20 do ETAPA_08_REPORT.md).
 0. **Avaliar a Calda**, autorizar ou não a fase 0 de validação, responder enquadramento tributário e contador, preencher os PENDENTE de termos e privacidade e decidir o A08 (licença no backup). O Luis pediu para deixar essas decisões para o fim das etapas.
 1. Reenfileirar a etapa 14 e rodar `me run --executor claude-code` até a fila esvaziar (com orçamento novo do dia).
 2. `CLAUDE_CLI_PATH` no `.env`.

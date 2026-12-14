@@ -244,3 +244,18 @@ Formato: contexto, decisão, motivo, alternativas, consequência. Mais recente p
 - **Motivo:** dado de cliente e de pagamento precisa de banco com transação, idempotência e auditoria, não de nota; HMAC com segredo impede reverter a referência sem o servidor; separar ambientes evita que teste vire número de venda.
 - **Alternativas:** Supabase desde já (exige conta e não muda o desenho; fica para quando houver hospedagem); guardar só o hash do e-mail (impede entregar e atender); painel web com aprovações (duplicaria o canal humano sem autenticação forte).
 - **Consequência:** a hospedagem escolhida na Etapa 09 precisa de disco persistente ou de migração do SQLite para um banco em servidor (Cloudflare D1 ou Postgres); o segredo de vendas precisa de backup junto com o banco, senão as referências deixam de bater.
+
+### D-042. Integrações: status só com teste real, ativação separada da credencial e financeiro bloqueado no código
+
+- **Contexto:** a Etapa 09 pediu uma central de integrações com 8 status, resiliência e segurança, mas sem conta, credencial, gasto nem publicação. O Luis adiou a decisão de hospedagem.
+- **Decisão:**
+  1. O status mostrado é **calculado**, nunca digitado: variáveis presentes (só nomes) + último teste real registrado em `integration_checks`. Sem teste, no máximo "Disponível para teste". Credencial removida derruba o status.
+  2. Ter credencial não liga nada: o uso em fluxo real (enviar e-mail, enviar conversão, sincronizar) depende de `configs/integrations.json`, que só o Luis muda, e tudo começa desligado.
+  3. Operações financeiras (gasto, saldo, campanha, reembolso e cupom pela API) são recusadas no código (`blockFinancial`, `BlockedAdsWriter`), mesmo com credencial.
+  4. Um cliente HTTP comum (`http.ts`) concentra tempo limite, nova tentativa só quando repetir é seguro, Retry-After, controle de taxa, disjuntor por integração e `redact`.
+  5. Envio de e-mail e de conversões são filas no banco de vendas, com idempotência e espera crescente: a venda nunca espera um provedor.
+  6. GA4 recebe só identificadores derivados do pedido. Meta recebe compra só com consentimento de marketing, com e-mail em hash, e o corpo é apagado depois do envio.
+  7. Os testes usam um servidor HTTP local que imita as respostas documentadas (lidas nas páginas oficiais em 2026-12-13), nunca o serviço real.
+- **Motivo:** evitar qualquer "conectado" sem prova; separar ter credencial de decidir usar; impedir gasto por erro de código ou por agente.
+- **Alternativas:** SDKs oficiais (dependência de produção, contra a regra do projeto); status manual no catálogo (é o que permitia declarar conexão sem prova); worker separado para as filas (exige hospedagem, que está adiada).
+- **Consequência:** a CLI e o servidor precisam do `.env` carregado no processo; filas automáticas exigem rotina ligada pelo Luis; o `.env.example` vem de `me integrations env-example`, porque a regra de permissão bloqueia a leitura de `.env.*`.

@@ -84,9 +84,9 @@ Relatório: [ETAPA_05_REPORT.md](ETAPA_05_REPORT.md). Guia: [docs/orchestration.
 
 [ETAPA_08_REPORT.md](ETAPA_08_REPORT.md), guia [docs/sales.md](docs/sales.md), D-041. `packages/sales`: páginas de vendas, 11 funis, checkout de teste, webhook, motor de pedidos idempotente, entregas, área do cliente, 14 e-mails preparados, recuperação de carrinho com consentimento e descadastro, atendimento, tracking sem cookie, relatórios e Command Center web com 12 módulos. E2E 20/20, axe 0. Nada publicado, nenhuma conta, nenhum e-mail enviado: **não está comercialmente operacional**.
 
-## Etapa 09: integrações reais (aguarda decisões do Luis)
+## Etapa 09: conexão de contas e integrações (concluída tecnicamente; conexão real depende do Luis)
 
-Domínio, Hotmart, hospedagem do servidor de vendas (recomendação: Cloudflare Workers + D1, que exige adaptar o banco), e-mail transacional, teste real de compra pelo Luis. Passo a passo em [INTEGRATION_SETUP.md](INTEGRATION_SETUP.md).
+[ETAPA_09_REPORT.md](ETAPA_09_REPORT.md), D-042. Central de integrações (Command Center > Integrações e `me integrations`), 8 status derivados de teste real, adaptadores Resend, Hotmart API (sandbox), Meta (CAPI e leitura de anúncios) e GA4, filas de e-mail e conversões com idempotência, nova tentativa e alertas, bloqueio de operações financeiras. Conectados de verdade: cofre e GitHub. O resto depende das contas e credenciais da ordem de [SETUP_INTEGRATIONS.md](SETUP_INTEGRATIONS.md).
 
 ## Depois
 
@@ -98,7 +98,7 @@ Domínio, Hotmart, hospedagem do servidor de vendas (recomendação: Cloudflare 
 
 ## Próximas ações
 
-0. Luis decidir hospedagem e domínio do servidor de vendas e avaliar o sistema local (`npm run me -- sales serve`; roteiro na seção 20 do [ETAPA_08_REPORT.md](ETAPA_08_REPORT.md)).
+0. Luis seguir [SETUP_INTEGRATIONS.md](SETUP_INTEGRATIONS.md) na ordem: hospedagem e domínio, Hotmart, webhook, Resend, teste real de compra. Avaliar o sistema local (`npm run me -- sales serve`; roteiro na seção 20 do [ETAPA_08_REPORT.md](ETAPA_08_REPORT.md)).
 1. Luis avaliar a Calda ([products/b01-confeitaria/HANDOFF.md](products/b01-confeitaria/HANDOFF.md)), autorizar ou não a fase 0 e responder enquadramento tributário e contador.
 2. Luis revisar as Etapas 05 e 06 (`ETAPA_05_REPORT.md`, `ETAPA_06_REPORT.md`).
 3. Abrir o OpenBot, criar os 12 agentes conforme `data/openbot/CRIAR-AGENTES.md` e rodar `npm run me -- openbot install --apply`.

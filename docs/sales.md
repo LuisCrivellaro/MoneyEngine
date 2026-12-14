@@ -1,6 +1,6 @@
 # Sistema de vendas (Etapa 08)
 
-**Situação: funciona só em ambiente de TESTE, no seu computador.** Nenhuma conta criada, nada publicado, nenhum e-mail enviado, nenhuma cobrança. Produção começa na Etapa 09, com as integrações de [INTEGRATION_SETUP.md](../INTEGRATION_SETUP.md) conectadas e aprovadas pelo Luis. Código em `packages/sales`; CLI em `packages/cli/src/sales.ts`; decisões em [DECISIONS.md](../DECISIONS.md) (D-041).
+**Situação: funciona só em ambiente de TESTE, no seu computador.** Nenhuma conta criada, nada publicado, nenhum e-mail enviado, nenhuma cobrança. Produção depende das integrações de [SETUP_INTEGRATIONS.md](../SETUP_INTEGRATIONS.md) conectadas e aprovadas pelo Luis (código pronto na Etapa 09, [docs/integrations.md](integrations.md)). Código em `packages/sales`; CLI em `packages/cli/src/sales.ts`; decisões em [DECISIONS.md](../DECISIONS.md) (D-041).
 
 ## Como rodar
 
@@ -36,7 +36,7 @@ Página de vendas ─► Checkout (teste: simulado; produção: Hotmart com off/
 | Webhook | `hotmart-sales.ts`, `server.ts` | Converte o evento da Hotmart em `SaleEvent`. Token errado: 401. Corpo inválido: vira falha registrada, sem efeito. |
 | Motor | `engine.ts` | Idempotência por provedor + id do evento; eventos fora de ordem (ver abaixo); acesso só com pagamento confirmado pelo webhook ou liberação administrativa registrada. |
 | Entregas | `deliveries.ts` | Fila com tentativas. Falha fica visível no painel e é reprocessável (`me sales reprocess`). Reembolso revoga a licença (lista de revogação que só cresce). |
-| E-mails | `emails.ts` | 14 modelos. Tudo fica **preparado** no outbox; o envio está desligado até a Etapa 09. |
+| E-mails | `emails.ts` | 14 modelos. Tudo fica **preparado** no outbox. O envio real (Resend) existe desde a Etapa 09, mas está desligado em `configs/integrations.json` até o Luis ligar (`me integrations send-emails`). |
 | Carrinho | `cart.ts` | Recuperação de carrinho com no máximo 2 mensagens (ver abaixo). |
 | Atendimento | `support.ts` | Tickets da área do cliente, categoria automática, escalonamento (reembolso, cobrança, dado pessoal) e contexto do pedido para o Customer Success. |
 | Relatórios | `reports.ts` | Receita bruta, taxas, reembolsos, chargebacks, líquida; valores em garantia aparecem como "a receber", não como saldo. Conciliação com a lista de vendas da plataforma. |
@@ -110,6 +110,6 @@ Resumo do que está no código. Resultado da auditoria em [docs/etapa08/auditori
 - **Painel em produção** esconde link de entrada e código de ativação no outbox.
 - Segredos em `data/keys/` (fora do Git, permissão 600). Nenhuma credencial real existe nesta etapa.
 
-## O que falta para produção (Etapa 09)
+## O que falta para produção
 
-Hospedagem e domínio (decisão do Luis; ver [INTEGRATION_SETUP.md](../INTEGRATION_SETUP.md) seção 2), conta e produto na Hotmart, token real do webhook, provedor de e-mail com domínio verificado (SPF/DKIM), origem do consentimento de marketing, banner de cookies se o pixel for ligado, termos e privacidade revisados, banco em servidor (o SQLite local não serve para hospedagem sem disco persistente) e backup automático fora desta máquina.
+O código de conexão está pronto (Etapa 09). Falta: hospedagem e domínio (decisão do Luis; ver [SETUP_INTEGRATIONS.md](../SETUP_INTEGRATIONS.md) seção 3), conta e produto na Hotmart, token real do webhook, provedor de e-mail com domínio verificado (SPF/DKIM), origem do consentimento de marketing, banner de cookies se o pixel for ligado, termos e privacidade revisados, banco em servidor (o SQLite local não serve para hospedagem sem disco persistente) e backup automático fora desta máquina.

@@ -1,18 +1,43 @@
-# AI_HANDOFF (atualizado em 2026-12-13, sexta sessão)
+# AI_HANDOFF (atualizado em 2026-12-14, sétima sessão)
 
-## Etapa 08 (infraestrutura comercial): CONCLUÍDA em ambiente de TESTE
-Relatório: ETAPA_08_REPORT.md. Guia: docs/sales.md. Auditoria: docs/etapa08/auditoria.json. Nada publicado, nenhuma conta, nenhum e-mail enviado. **Não está comercialmente operacional.**
+## Etapa 09 (conexão de contas e integrações): CONCLUÍDA TECNICAMENTE, sem conexão operacional
+Prompt palavra por palavra: docs/prompts/ETAPA_09_PROMPT.md. Relatório: ETAPA_09_REPORT.md. Guia do Luis: SETUP_INTEGRATIONS.md. Guia técnico: docs/integrations.md. Decisão: D-042.
 
-### Feito nesta sessão
-- Auditoria de segurança refeita (subagente auditor): reprovada por S01 (cookie com '%' ou endereço '//' derrubava o servidor). Corrigidos S01, S03, S04, S05, S07, S09, S12; parciais S02, S06, S08 (resto na Etapa 09). Teste de regressão para cada correção.
-- Descadastro real (/descadastro com HMAC; GET confirma, POST descadastra; um clique RFC 8058); marketing sem link de descadastro fica bloqueado.
-- docs/sales.md, apps/command-center/README.md, ETAPA_08_REPORT.md (22 seções), D-041, README, ARCHITECTURE, ROADMAP, CHECKPOINT, CHANGELOG 0.8.0, SECURITY.md.
-- npm run check 312/312; npm run e2e:sales 20/20, axe 0.
+### Feito
+- packages/integrations:
+  - http.ts: retry seguro, Retry-After, taxa, disjuntor, redact;
+  - adaptadores Resend, Hotmart API (OAuth, sandbox), Meta (CAPI e insights), GA4;
+  - probes.ts: teste real de conexão;
+  - settings.ts + configs/integrations.json: tudo desligado; bloqueio financeiro;
+  - registry.ts com 17 integrações e deriveConnection (8 status).
+- packages/sales:
+  - tabelas integration_checks, email_sends e conversion_jobs;
+  - integrations.ts: outbox real, fila de conversões, alertas, notifyOps;
+  - conversions.ts;
+  - GET /saude;
+  - evidência do hottok real;
+  - Command Center > Integrações (13º módulo).
+- CLI: me integrations status|check|env-example|send-emails|conversions|sync-hotmart|meta-insights|alerts.
+- Testes:
+  - npm run check 345/345;
+  - npm run e2e:sales 20/20 (axe em 22 telas);
+  - me integrations check --all: Obsidian e GitHub PASSOU; OpenBot FALHOU (app fechado); o resto não testado por falta de credencial.
+- Servidor de vendas reiniciado com o código novo (aba de terminal "servidor de vendas", 127.0.0.1:4180).
+
+### Conectado de verdade
+Só o cofre e o GitHub. Nenhuma conta foi criada e nenhuma credencial foi usada.
 
 ### Pendente
-1. Reauditoria independente das correções (só leitura).
-2. Decisões do Luis: hospedagem e domínio (INTEGRATION_SETUP.md seção 2); origem do consentimento de marketing; fase 0; regime tributário e contador; seção 14 do comercial.md; PENDENTE de termos, privacidade e fornecedor; A08; critério de parada (A14); teto diário de IA; itens da Etapa 05; data e garantia da pré-venda; aparelhos por licença.
-3. Etapa 09 (depois das decisões): integrações reais na ordem do INTEGRATION_SETUP.md.
+1. Luis seguir SETUP_INTEGRATIONS.md na ordem:
+   - OBRIGATÓRIAS: hospedagem e domínio; Hotmart; webhook; Resend; teste real de compra;
+   - OPCIONAIS: Hotmart API; GA4; alertas;
+   - FUTURAS: Meta, anúncios, WhatsApp.
+2. .env.example: a regra de permissão proíbe ler .env.*. O Luis copia a saída de `npm run me -- integrations env-example`.
+3. Depois da hospedagem decidida: adaptar o banco (D1 é assíncrono), deploy com aprovação, banner de consentimento antes de pixel no navegador.
+4. Rotinas para send-emails, conversions e alerts --notify (ligar só com o Luis).
+5. Reauditoria independente (Etapa 08 + central nova).
+6. Pendências antigas do Luis (CHECKPOINT): fase 0, tributação, termos, Etapa 05.
+7. **Etapa 10 não iniciada**: só com ordem do Luis.
 
 ---
 

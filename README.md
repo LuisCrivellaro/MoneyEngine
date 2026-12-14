@@ -148,7 +148,8 @@ npm run me -- approvals list
 npm run me -- approvals approve <taskId> --by luis
 npm run me -- ops pause --by luis --reason "revisão"
 npm run me -- products new <slug> --name "Nome"
-npm run me -- integrations status --probe
+npm run me -- integrations status                 # central de integrações (Etapa 09)
+npm run me -- integrations check --all             # teste real de conexão, só onde há credencial
 npm run me -- finance summary --from 2026-12-01 --to 2026-12-31
 npm run me -- tools matrix                         # o que cada agente pode usar (Etapa 04)
 npm run me -- research appstore "termo" --json     # pesquisa em API pública, com fonte e data
@@ -213,7 +214,8 @@ Resumo; política completa em [SECURITY.md](SECURITY.md).
 | OpenBot (executor, setup, install, status)                                           | **Implementado e testado com CLI simulado**; app fechado; agentes não criados   |
 | Hotmart, Supabase, Cloudflare, anúncios, e-mail, analytics, redes sociais, n8n        | **Pendentes**: só contratos e documentação                                      |
 | Vendas (Etapa 08): página de vendas, checkout de teste, webhook, pedidos, entrega, área do cliente, e-mails preparados, recuperação de carrinho, atendimento, tracking sem cookie, relatórios | **Implementados e testados só em ambiente de TESTE** (E2E 20/20, axe 0); nada publicado, nenhum e-mail enviado ([docs/sales.md](docs/sales.md), [relatório](ETAPA_08_REPORT.md)) |
-| Command Center web (12 módulos)                                                        | **Implementado** em `/admin/` do servidor de vendas, só local ([apps/command-center](apps/command-center/README.md)) |
+| Command Center web (13 módulos)                                                        | **Implementado** em `/admin/` do servidor de vendas, só local ([apps/command-center](apps/command-center/README.md)) |
+| Integrações (Etapa 09): central com 8 status, adaptadores Resend, Hotmart API, Meta e GA4, filas de e-mail e conversões, alertas | **Implementadas e testadas contra servidores locais**; nenhuma integração externa conectada (faltam contas e credenciais do Luis: [SETUP_INTEGRATIONS.md](SETUP_INTEGRATIONS.md)) |
 | CI no GitHub Actions                                                                  | **Definido**; roda só depois de um push                                         |
 
 ## Limitações conhecidas
@@ -241,8 +243,9 @@ Resumo; versão completa em [ROADMAP.md](ROADMAP.md).
 6. **Etapa 06** (concluída): primeiro ciclo real de mineração e validação ([relatório](ETAPA_06_REPORT.md)).
 7. **Etapa 07** (concluída, com decisões do Luis pendentes): primeiro produto, Calda, e fábrica de produtos ([relatório](ETAPA_07_REPORT.md)).
 8. **Etapa 08** (concluída em ambiente de teste): infraestrutura comercial e automação de vendas, sem conexão real ([relatório](ETAPA_08_REPORT.md)). **A operação não está comercialmente operacional**: pagamento, hospedagem, domínio e e-mail ainda não estão conectados.
-9. Tráfego com orçamento e limite de prejuízo aprovados; análise de lucro real.
-10. Central de comando web e migração para Postgres quando o volume pedir.
+9. **Etapa 09** (concluída tecnicamente, sem conexão operacional): central de integrações, adaptadores e filas ([relatório](ETAPA_09_REPORT.md), [guia do Luis](SETUP_INTEGRATIONS.md)). Conectados de verdade só cofre e GitHub.
+10. Tráfego com orçamento e limite de prejuízo aprovados; análise de lucro real.
+11. Central de comando web e migração para Postgres quando o volume pedir.
 
 ## Licença
 
