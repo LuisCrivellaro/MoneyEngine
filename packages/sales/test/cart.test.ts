@@ -125,13 +125,16 @@ describe('backup do banco de vendas', () => {
     const { SalesDb } = await import('../src/store.ts');
     const crypto = await import('node:crypto');
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bkp-'));
-    const db = new SalesDb(path.join(dir, 'a.sqlite'), crypto.randomBytes(32));
+    const key = crypto.randomBytes(32);
+    const db = new SalesDb(path.join(dir, 'a.sqlite'), key);
+    const ref = db.customerRef('restore@teste.local');
     db.audit('teste', 'backup', null, 'linha de teste');
     const dest = path.join(dir, 'backups', 'b.sqlite');
     db.backup(dest);
     assert.throws(() => db.backup(dest), /já existe/);
     db.close();
-    const copy = new SalesDb(dest, crypto.randomBytes(32));
+    const copy = new SalesDb(dest, key);
+    assert.equal(copy.customerRef('restore@teste.local'), ref);
     assert.equal(copy.get<{ n: number }>('SELECT COUNT(*) n FROM audit_log')?.n, 1);
     copy.close();
   });

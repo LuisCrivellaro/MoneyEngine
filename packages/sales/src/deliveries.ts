@@ -94,20 +94,21 @@ export async function runDeliveries(ctx: EngineContext, opts: DeliveryOptions) {
       } else {
         status = 'waiting_human';
       }
-      ctx.db.tx(() => {
-        ctx.db.run(
-          'UPDATE deliveries SET status = ?, attempts = attempts + 1, last_error = NULL, payload = ?, updated_at = ? WHERE id = ?',
+      const saved = ctx.db.tx(() => {
+        const change = ctx.db.run(
+          "UPDATE deliveries SET status = ?, attempts = attempts + 1, last_error = NULL, payload = ?, updated_at = ? WHERE id = ? AND status IN ('queued','failed') AND EXISTS (SELECT 1 FROM entitlements e WHERE e.order_id=deliveries.order_id AND e.status='active')",
           status,
           JSON.stringify(payload),
           now,
           r.id,
         );
+        if (!change.changes) return false;
         ctx.db.run(
           "UPDATE failures SET status = 'resolved', updated_at = ? WHERE kind = 'delivery' AND ref = ? AND status = 'open'",
           now,
           r.id,
         );
-        if (status === 'waiting_human') return;
+        if (status === 'waiting_human') return true;
         const base = {
           customerId: r.customer_id,
           customerRef: r.ref,
@@ -141,17 +142,20 @@ export async function runDeliveries(ctx: EngineContext, opts: DeliveryOptions) {
           dedupe: `${r.order_id}:delivery`,
           at: now,
         });
+        return true;
       });
+      if (!saved) continue;
       if (status === 'waiting_human') result.waiting++;
       else result.delivered++;
     } catch (e) {
       const msg = (e as Error).message;
-      ctx.db.run(
-        "UPDATE deliveries SET status = 'failed', attempts = attempts + 1, last_error = ?, updated_at = ? WHERE id = ?",
+      const failed = ctx.db.run(
+        "UPDATE deliveries SET status = 'failed', attempts = attempts + 1, last_error = ?, updated_at = ? WHERE id = ? AND status IN ('queued','failed') AND EXISTS (SELECT 1 FROM entitlements e WHERE e.order_id=deliveries.order_id AND e.status='active')",
         msg.slice(0, 300),
         now,
         r.id,
       );
+      if (!failed.changes) continue;
       recordFailure(ctx.db, 'delivery', r.id, msg, null);
       result.failed++;
     }
@@ -167,8 +171,7 @@ export function revokedList(ctx: EngineContext, appId: string): string[] {
       appId,
       ctx.environment,
     )
-    .map((r) => r.lic)
-    .slice(-10_000);
+    .map((r) => r.lic);
 }
 
 /** Feedback pós-compra: 7 dias depois da entrega, uma vez, se o acesso continua ativo. */

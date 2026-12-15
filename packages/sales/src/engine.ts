@@ -148,14 +148,31 @@ export function ingestSaleEvent(ctx: EngineContext, ev: SaleEvent, rawBody: stri
     const customer = upsertCustomer(ctx, ev.email, product.locale, now);
     const offer = findOffer(product, ev.offerCode);
     const orderKey = `${ev.provider}:${ev.orderId}`;
-    const cur = ctx.db.get<{ id: string; status: SaleStatus; status_at: string; customer_id: string }>(
-      'SELECT id, status, status_at, customer_id FROM orders WHERE provider = ? AND provider_order_id = ? AND environment = ?',
+    const cur = ctx.db.get<{
+      id: string;
+      status: SaleStatus;
+      status_at: string;
+      customer_id: string;
+      product_id: string;
+      currency: string;
+      gross_cents: number;
+    }>(
+      'SELECT id, status, status_at, customer_id, product_id, currency, gross_cents FROM orders WHERE provider = ? AND provider_order_id = ? AND environment = ?',
       ev.provider,
       ev.orderId,
       ctx.environment,
     );
     if (cur && cur.customer_id !== customer.id)
       throw new ValidationError('pedido já pertence a outro cliente');
+    if (cur && (cur.product_id !== ev.productId || cur.currency !== ev.currency))
+      throw new ValidationError('produto ou moeda divergente');
+    if (status === 'approved' && ev.grossCents <= 0)
+      throw new ValidationError('aprovação sem valor positivo');
+    if ((status === 'complete' || status === 'protest') && (!cur || !ACCESS.includes(cur.status))) {
+      throw new ValidationError('aguardando aprovação anterior para conciliação');
+    }
+    if (cur && (status === 'refunded' || status === 'chargeback') && ev.grossCents === 0)
+      ev = { ...ev, grossCents: cur.gross_cents };
     if (cur && !shouldApply(cur.status, cur.status_at, status, ev.occurredAt)) {
       record('stale', status);
       return { outcome: 'stale', orderId: cur.id, kept: cur.status } as const;
@@ -298,7 +315,7 @@ export function ingestSaleEvent(ctx: EngineContext, ev: SaleEvent, rawBody: stri
         dedupeKey: `${orderKey}:${template}`,
         environment: ctx.environment,
       });
-    if (ACCESS.includes(status) && !active) {
+    if (status === 'approved' && !active) {
       grantAccess(ctx, {
         orderId,
         customerId: customer.id,

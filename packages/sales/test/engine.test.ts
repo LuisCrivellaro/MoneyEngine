@@ -413,3 +413,25 @@ describe('catálogo', () => {
     );
   });
 });
+
+it('eventos sem aprovação não liberam nem faturam; reenvio após aprovação funciona', () => {
+  const ctx = testContext();
+  const order = { transaction: 'HP-TEST-10', email: 'check@teste.local' };
+  for (const event of ['PURCHASE_COMPLETE', 'PURCHASE_PROTEST'] as const)
+    assert.throws(() => send(ctx, { ...order, event }), /aprovação anterior/);
+  assert.equal(ctx.db.all('SELECT * FROM entitlements').length, 0);
+  assert.equal(ctx.db.all('SELECT * FROM sales_ledger').length, 0);
+  send(ctx, { ...order, event: 'PURCHASE_APPROVED' });
+  send(ctx, { ...order, event: 'PURCHASE_COMPLETE' });
+  assert.equal(ctx.db.all('SELECT * FROM entitlements').length, 1);
+});
+it('reembolso durante a assinatura impede a entrega e o envio', async () => {
+  const ctx = testContext();
+  const order = { transaction: 'HP-TEST-11', email: 'check@teste.local' };
+  send(ctx, { ...order, event: 'PURCHASE_APPROVED' });
+  const pending = runDeliveries(ctx, opts);
+  send(ctx, { ...order, event: 'PURCHASE_REFUNDED' });
+  assert.equal((await pending).delivered, 0);
+  assert.equal(ctx.db.all("SELECT * FROM email_outbox WHERE template='access_granted'").length, 0);
+  assert.equal(ctx.db.all("SELECT * FROM deliveries WHERE status='delivered'").length, 0);
+});

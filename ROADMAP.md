@@ -1,3 +1,13 @@
+# Retomada local · 15/12/2026
+
+Esta seção prevalece sobre os registros históricos abaixo. Base b860809, branch continuidade/homologacao-calda. **NO-GO**. A fila recebida está em docs/prompts/retomada, na ordem 09, 10, 11 e 12. As versões 09 e 10 diferem das usadas na implementação anterior. A etapa 13 exige autorização própria.
+
+Instalação em cópia nova: Node 24, npm ci, npm run me -- status, npm run me -- doctor --strict. Para os testes de navegador, Edge ou MONEYENGINE_BROWSER_PATH e ME_E2E_TEMP=1. Execute npm run check, npm run e2e:calda e npm run e2e:sales. Não sobrescreva data/ de outra instalação. A cópia local não inclui a memória original, as identidades de agentes ou o banco operacional da outra máquina. Restaurar apenas MoneyEngine Brain e definir MONEYENGINE_BRAIN_PATH localmente antes de registrar aprendizados. Nunca importar o cofre pessoal. Ver .env.example e SETUP_INTEGRATIONS.md. Nenhum segredo no Git.
+
+Primeiro checkpoint: correções de pedidos e entrega, persistência das revogações, endpoint /apps/<appId>/revoked.json, chave de teste efêmera no E2E da Calda e cenários financeiros. Pendem a consolidação do painel e o reteste de homologação. Produto Calda, ambiente de teste, vendas e campanhas desligadas. Não ativar rotinas, criar contas ou gastar.
+
+---
+
 # Roadmap
 
 Estado em 2026-12-13. Cada etapa só começa com aprovação do Luis. Datas não são prometidas.

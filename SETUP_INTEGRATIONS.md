@@ -74,7 +74,7 @@ Custo fixo mínimo para vender: **o domínio** (A CONFERIR). Todo o resto tem pl
      - PURCHASE_OUT_OF_SHOPPING_CART.
   4. Copiar o hottok para `HOTMART_WEBHOOK_HOTTOK` no `.env` e reiniciar o servidor.
 - **Como testar:**
-  1. Enviar o "evento de teste" pelo painel da Hotmart. O servidor aceita, e a central registra a evidência sozinha: o primeiro webhook autenticado com o hottok real vira "Validado em ambiente de testes" (ou "Validado em produção", no ambiente de produção).
+  1. Enviar o "evento de teste" pelo painel da Hotmart. O servidor aceita, e a central registra a evidência sozinha: o primeiro evento suportado, autenticado com o hottok real e processado sem erro vira "Validado em ambiente de testes" (ou "Validado em produção", no ambiente de produção).
   2. Fazer o teste de compra real da seção 7.
 - **Como o código se protege:**
   - hottok errado recebe 401;

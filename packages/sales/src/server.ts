@@ -31,7 +31,7 @@ import {
   sessionCookie,
 } from './auth.ts';
 import type { Catalog, ProductCommerce } from './catalog.ts';
-import { type DeliveryOptions, runDeliveries } from './deliveries.ts';
+import { type DeliveryOptions, revokedList, runDeliveries } from './deliveries.ts';
 import { queueEmail, unsubscribe } from './emails.ts';
 import {
   adminGrant,
@@ -147,7 +147,7 @@ export function createSalesServer(o: SalesServerOptions) {
     const isReal = !!real && verifyWebhookToken(given, real);
     if (!isReal && !(o.hotmartToken && verifyWebhookToken(given, o.hotmartToken)))
       throw new HttpError(401, 'token inválido');
-    if (isReal) recordWebhookEvidence(o.db, o.environment, now().toISOString());
+
     let ev: ReturnType<typeof parseHotmartSale>;
     try {
       ev = parseHotmartSale(body, maps());
@@ -165,6 +165,7 @@ export function createSalesServer(o: SalesServerOptions) {
     let r: ReturnType<typeof ingestSaleEvent>;
     try {
       r = ingestSaleEvent(ctx, ev, body);
+      if (isReal) recordWebhookEvidence(o.db, o.environment, now().toISOString());
     } catch (e) {
       recordFailure(o.db, 'webhook', `${ev.provider}:${ev.eventId}`, (e as Error).message, body);
       throw e instanceof ValidationError
@@ -331,6 +332,15 @@ export function createSalesServer(o: SalesServerOptions) {
       const m = (re: RegExp) => p.match(re);
       let mm: RegExpMatchArray | null;
 
+      const revocationPath = /^\/apps\/([a-z0-9-]+)\/revoked\.json$/.exec(p);
+      if (
+        req.method === 'GET' &&
+        revocationPath &&
+        o.catalog.products.some((x) => x.delivery.appId === revocationPath[1])
+      ) {
+        res.setHeader('Cache-Control', 'no-store');
+        return send(200, JSON.stringify(revokedList(ctx, revocationPath[1] as string)), 'application/json');
+      }
       // ---------- arquivos comuns ----------
       mm = req.method === 'GET' ? m(/^\/p\/_\/(sales\.css|sales\.js|app\.css)$/) : null;
 

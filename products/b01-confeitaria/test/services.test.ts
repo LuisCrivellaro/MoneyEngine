@@ -91,6 +91,7 @@ describe('AppService', () => {
     // revogação chega depois da ativação
     assert.equal((await a.activate(good)).ok, true);
     const st = await a.updateRevocations(['lic_teste_0001', 'invalido com espaço']);
+    assert.equal((await a.activate(good)).ok, false);
     assert.deepEqual(st, { licensed: false, reason: 'revogada' });
     // uma cópia velha da lista (cache, rede instável) não desfaz o cancelamento
     assert.deepEqual(await a.updateRevocations([]), { licensed: false, reason: 'revogada' });

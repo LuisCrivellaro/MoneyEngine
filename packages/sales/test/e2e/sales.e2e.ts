@@ -23,7 +23,10 @@ import { SalesDb } from '../../src/store.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..', '..', '..');
 const PRODUCT = 'b01-confeitaria';
-const OUT = path.join(ROOT, 'docs', 'etapa08', 'e2e');
+const OUT =
+  process.env.ME_E2E_TEMP === '1'
+    ? fs.mkdtempSync(path.join(os.tmpdir(), 'sales-e2e-'))
+    : path.join(ROOT, 'docs', 'etapa08', 'e2e');
 const AXE = path.join(ROOT, 'node_modules', 'axe-core', 'axe.min.js');
 
 type Step = { n: number; passo: string; ok: boolean; detalhe?: string };
@@ -503,6 +506,11 @@ async function main() {
     const doc = await member.goto(`${BASE}/conta/produto/${PRODUCT}`);
     check(doc?.status() === 404, 'guia fechado após reembolso');
     const revoked = revokedList({ db, catalog, environment: 'teste', memberUrl: '' }, PRODUCT);
+    const response = await fetch(BASE + '/apps/' + PRODUCT + '/revoked.json');
+    check(
+      response.ok && JSON.stringify(await response.json()) === JSON.stringify(revoked),
+      'lista pública sincronizada',
+    );
     const v = await verifyLicense(licToken, keys.publicKey, { product: PRODUCT, revoked: new Set(revoked) });
     check(!v.valid && v.reason === 'revogada', 'licença na lista de revogação');
     return 'acesso encerrado na área, guia fechado e licença revogada';

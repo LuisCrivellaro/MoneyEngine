@@ -14,15 +14,18 @@ import type http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { buyerRefFromEmail } from '../../../../packages/commerce/src/hotmart.ts';
-import { signLicense } from '../../../../packages/factory/src/license.ts';
+import { generateLicenseKeys, signLicense } from '../../../../packages/factory/src/license.ts';
 import { serveStatic } from '../../../../packages/factory/src/serve-static.ts';
 import { launchBrowser } from '../../../../packages/toolkit/src/browser.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..', '..', '..');
 const PRODUCT = 'b01-confeitaria';
 const DIR = path.join(ROOT, 'products', PRODUCT);
-const DIST = path.join(DIR, 'dist');
-const DEMO = path.join(DIR, 'demo');
+const DIST = fs.mkdtempSync(path.join(os.tmpdir(), 'calda-build-'));
+const DEMO =
+  process.env.ME_E2E_TEMP === '1'
+    ? fs.mkdtempSync(path.join(os.tmpdir(), 'calda-e2e-'))
+    : path.join(DIR, 'demo');
 const PORT = 4179;
 const BASE = `http://localhost:${PORT}/`;
 
@@ -64,6 +67,15 @@ async function main() {
     },
   );
   check(b.status === 0, `build falhou: ${b.stdout}${b.stderr}`);
+  fs.cpSync(path.join(DIR, 'dist'), DIST, { recursive: true });
+  const k = await generateLicenseKeys();
+  const config = path.join(DIST, 'app', 'products', PRODUCT, 'src', 'config.js');
+  fs.writeFileSync(
+    config,
+    fs
+      .readFileSync(config, 'utf8')
+      .replace(/LICENSE_PUBLIC_KEY = '[^']+'/, "LICENSE_PUBLIC_KEY = '" + k.publicKey + "'"),
+  );
   fs.writeFileSync(path.join(DIST, 'revoked.json'), '[]\n');
   // axe-core servido pelo próprio servidor (a CSP do app bloqueia script injetado); apagado no fim.
   fs.copyFileSync(path.join(ROOT, 'node_modules/axe-core/axe.min.js'), path.join(DIST, '__axe.js'));
@@ -222,44 +234,35 @@ async function main() {
     return 'senha errada recusada; receita de volta';
   });
 
-  const keyFile = path.join(ROOT, 'data', 'keys', `${PRODUCT}-teste.json`);
   const lic = `e2e${Date.now().toString(36)}`;
-  if (fs.existsSync(keyFile)) {
-    await step('ativa licença de TESTE', async () => {
-      const k = JSON.parse(fs.readFileSync(keyFile, 'utf8')) as { privateKey: string };
-      const token = await signLicense(
-        {
-          v: 1,
-          lic,
-          product: PRODUCT,
-          plan: 'vitalicia',
-          buyerRef: buyerRefFromEmail('cliente-e2e@teste.local'),
-          iat: Math.floor(Date.now() / 1000),
-          exp: null,
-        },
-        k.privateKey,
-      );
-      await page.goto(`${BASE}#/ajustes/licenca`);
-      // Troca um caractere da assinatura por outro SEMPRE diferente (trocar por um fixo falhava
-      // quando o original já era aquele caractere).
-      const at = token.length - 10;
-      const forged = `${token.slice(0, at)}${token[at] === 'A' ? 'B' : 'A'}${token.slice(at + 1)}`;
-      await label('Código de licença').fill(forged);
-      await btn('Ativar').click();
-      await page.locator('.form-error:not([hidden]), .field__error:not([hidden])').first().waitFor();
-      check(!(await mainText()).includes('Licença ativa'), 'código adulterado não pode ativar');
-      await label('Código de licença').fill(token);
-      await btn('Ativar').click();
-      await page.getByText('Licença ativa neste aparelho.').waitFor();
-      await shot('05-licenca.png');
-      return 'adulterado recusado; válido ativo';
-    });
-  } else
-    steps.push({
-      passo: 'ativa licença de TESTE',
-      ok: true,
-      detalhe: 'PULADO: sem data/keys (rode me products license keygen)',
-    });
+  await step('ativa licença de TESTE', async () => {
+    const token = await signLicense(
+      {
+        v: 1,
+        lic,
+        product: PRODUCT,
+        plan: 'vitalicia',
+        buyerRef: buyerRefFromEmail('cliente-e2e@teste.local'),
+        iat: Math.floor(Date.now() / 1000),
+        exp: null,
+      },
+      k.privateKey,
+    );
+    await page.goto(`${BASE}#/ajustes/licenca`);
+    // Troca um caractere da assinatura por outro SEMPRE diferente (trocar por um fixo falhava
+    // quando o original já era aquele caractere).
+    const at = token.length - 10;
+    const forged = `${token.slice(0, at)}${token[at] === 'A' ? 'B' : 'A'}${token.slice(at + 1)}`;
+    await label('Código de licença').fill(forged);
+    await btn('Ativar').click();
+    await page.locator('.form-error:not([hidden]), .field__error:not([hidden])').first().waitFor();
+    check(!(await mainText()).includes('Licença ativa'), 'código adulterado não pode ativar');
+    await label('Código de licença').fill(token);
+    await btn('Ativar').click();
+    await page.getByText('Licença ativa neste aparelho.').waitFor();
+    await shot('05-licenca.png');
+    return 'adulterado recusado; válido ativo';
+  });
 
   await step('funciona sem internet (servidor desligado)', async () => {
     await new Promise<void>((ok) => server.close(() => ok()));
@@ -268,19 +271,16 @@ async function main() {
     check((await mainText()).includes('Brigadeiro'), 'app offline deveria abrir com os dados');
     return 'abriu do cache com os dados';
   });
-
-  if (fs.existsSync(keyFile)) {
-    await step('licença cancelada (reembolso) chega ao app instalado', async () => {
-      fs.writeFileSync(path.join(DIST, 'revoked.json'), `${JSON.stringify([lic])}\n`);
-      server = await serveStatic(DIST, PORT);
-      await page.reload();
-      await page.waitForTimeout(1500);
-      await page.goto(`${BASE}#/ajustes/licenca`);
-      await page.getByText('Este código foi cancelado').waitFor();
-      check((await mainText()).includes('modo demonstração'), 'deveria voltar ao modo demonstração');
-      return 'volta ao modo demonstração, dados preservados';
-    });
-  } else server = await serveStatic(DIST, PORT);
+  await step('licença cancelada (reembolso) chega ao app instalado', async () => {
+    fs.writeFileSync(path.join(DIST, 'revoked.json'), `${JSON.stringify([lic])}\n`);
+    server = await serveStatic(DIST, PORT);
+    await page.reload();
+    await page.waitForTimeout(1500);
+    await page.goto(`${BASE}#/ajustes/licenca`);
+    await page.getByText('Este código foi cancelado').waitFor();
+    check((await mainText()).includes('modo demonstração'), 'deveria voltar ao modo demonstração');
+    return 'volta ao modo demonstração, dados preservados';
+  });
 
   await step(
     'acessibilidade WCAG 2.2 AA (axe-core) nas 11 telas (claro e escuro) e nos 2 documentos',

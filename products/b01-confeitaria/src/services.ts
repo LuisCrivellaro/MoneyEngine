@@ -41,7 +41,7 @@ export const licenses: CollectionSpec<LicenseDoc> = {
     if (typeof r.token !== 'string' || r.token.length > 4_000)
       throw new ValidationError('Código de licença inválido');
     const revoked = Array.isArray(r.revoked)
-      ? r.revoked.filter((x): x is string => typeof x === 'string').slice(0, 10_000)
+      ? r.revoked.filter((x): x is string => typeof x === 'string')
       : [];
     const code = r.token.trim();
     return {
@@ -218,6 +218,8 @@ export class AppService {
     token: string,
     revoked: ReadonlySet<string> = new Set(),
   ): Promise<{ ok: true } | { ok: false; message: string }> {
+    const previous = await this.store.get(licenses, 'main');
+    revoked = new Set([...(previous?.revoked ?? []), ...revoked]);
     const clean = token.replace(/\s+/g, '');
     if (!clean) return { ok: false, message: 'Cole o código de licença.' };
     if (clean.length > 4_000) return { ok: false, message: LICENSE_MESSAGES.formato as string };
@@ -243,7 +245,7 @@ export class AppService {
     const doc = await this.store.get(licenses, 'main');
     if (doc && Array.isArray(list)) {
       const fresh = list.filter((x): x is string => typeof x === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(x));
-      const revoked = [...new Set([...doc.revoked, ...fresh])].slice(-10_000);
+      const revoked = [...new Set([...doc.revoked, ...fresh])];
       await this.store.put(licenses, { ...doc, revoked, checkedOnlineAt: this.now().toISOString() });
     }
     return this.licenseState();
