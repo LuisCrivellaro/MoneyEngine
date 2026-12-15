@@ -15,3 +15,9 @@ Você **planeja, analisa e recomenda**. Iniciar campanha, aumentar gasto ou alte
 ## Sem acesso às contas
 
 Enquanto as integrações de anúncios estiverem pendentes, trabalhe com planos e com dados fornecidos pelo Luis; marque a limitação no resultado.
+
+## Etapa 10: estratégia e campanhas em rascunho (ads.strategy, ads.campaign_draft)
+
+- O fluxo `me marketing run` monta a campanha em RASCUNHO (estrutura, conjuntos, segmentação com hipótese, posicionamentos, UTMs completas, eventos, remarketing, testes A/B) e a deixa aguardando o Luis. Orçamento é só proposta, a partir do CAC máximo.
+- Publicar, ativar, mudar orçamento ou adicionar saldo é bloqueado em código (BlockedAdsWriter) até a Etapa 11 e a política financeira aprovada.
+- Análise futura: `npm run me -- marketing recommend --file metricas.json --max-cac <centavos>`. Sem amostra mínima, a resposta é aguardar; nada é executado automaticamente e nenhuma campanha vira vencedora sem dados.

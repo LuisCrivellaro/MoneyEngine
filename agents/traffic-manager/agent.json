@@ -48,7 +48,14 @@
   "permissions": {
     "vaultWrite": ["07 - Paid Traffic"],
     "repoWrite": [],
-    "taskTypes": ["ads.plan", "ads.analyze", "ads.propose_budget", "ads.max_cac"],
+    "taskTypes": [
+      "ads.plan",
+      "ads.analyze",
+      "ads.propose_budget",
+      "ads.max_cac",
+      "ads.strategy",
+      "ads.campaign_draft"
+    ],
     "canDelegateTo": ["creative-producer", "copywriter", "financial-analyst"],
     "maxConcurrentTasks": 1,
     "humanApprovalRequiredFor": ["spend_money", "change_budget", "publish", "create_account"]

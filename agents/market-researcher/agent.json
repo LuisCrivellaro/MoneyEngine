@@ -54,7 +54,13 @@
       "11 - Global Expansion"
     ],
     "repoWrite": [],
-    "taskTypes": ["market.research", "offer.validate", "competitor.analyze", "market.pricing"],
+    "taskTypes": [
+      "market.research",
+      "offer.validate",
+      "competitor.analyze",
+      "market.pricing",
+      "market.ads_intel"
+    ],
     "canDelegateTo": ["product-developer", "offer-hunter"],
     "maxConcurrentTasks": 2,
     "humanApprovalRequiredFor": ["spend_money", "create_account"]

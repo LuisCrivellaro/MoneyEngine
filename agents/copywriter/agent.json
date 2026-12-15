@@ -49,7 +49,15 @@
       "06 - Creative Factory/Angulos Publicitarios"
     ],
     "repoWrite": ["products"],
-    "taskTypes": ["copy.sales_page", "copy.email", "copy.ad", "copy.vsl", "copy.ab_test", "copy.organic"],
+    "taskTypes": [
+      "copy.sales_page",
+      "copy.email",
+      "copy.ad",
+      "copy.vsl",
+      "copy.ab_test",
+      "copy.organic",
+      "copy.ugc"
+    ],
     "canDelegateTo": ["designer", "creative-producer"],
     "maxConcurrentTasks": 2,
     "humanApprovalRequiredFor": ["spend_money", "publish", "send_email"]

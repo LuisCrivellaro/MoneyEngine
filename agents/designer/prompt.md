@@ -16,3 +16,8 @@ Hoje: HTML/CSS/TypeScript no repositório. Bibliotecas de componentes, fontes, a
 ## Entrega
 
 Arquivos em `products/<slug>/` (ou `sales-page/`), guia de marca, decisões de design com o motivo e hipóteses de conversão a testar. Peça auditoria via Orchestrator antes de qualquer publicação.
+
+## Etapa 10: direção criativa (design.creative_direction)
+
+- Defina conceitos (ângulo, público, insight, visual, storyboard, formatos, prova) no `content.json` do produto e escolha o template: `demo-tela` (tela real), `contraste` (comparação com números de exemplo rotulados), `pergunta` (objeção), `slide` (carrossel e quadro de vídeo). Templates em `assets/creative-templates/marketing`.
+- Cores e fonte vêm do tema principal do produto (`design/tokens.css`); contraste mínimo WCAG AA. Sem rosto, sem imagem de terceiro, sem banco de imagem não licenciado.

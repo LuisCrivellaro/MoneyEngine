@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedOn": "2026-12-13",
+  "updatedOn": "2026-12-14",
   "tools": [
     {
       "version": null,
@@ -147,6 +147,49 @@
         "result": "passou",
         "on": "2026-12-13",
         "evidence": "data/evidence/etapa04/criativo: 3 PNG (1080x1080, 1080x1920, 1280x720), voz.wav 12,6 s, demo.mp4 1080x1920 h264+aac 12,6 s, demo.srt. Teste prático do Creative Producer: 4 PNG (2 ângulos), voz.wav 21 s, teste.mp4 1080x1920 21 s + SRT em data/creative/etapa04-teste"
+      }
+    },
+    {
+      "version": null,
+      "features": [
+        "Fluxo de 17 passos com estado, retomada e falha isolada",
+        "Avaliação 0-100 (12 critérios) e conformidade com bloqueio",
+        "Testes A/B estruturados (uma variável, regra de decisão)",
+        "Campanhas Meta/Google/TikTok em rascunho com UTMs; publicação bloqueada em código",
+        "Central de anúncios no Command Center"
+      ],
+      "dependencies": [
+        "me creative (Playwright + Edge, FFmpeg, voz do Windows)",
+        "node:sqlite (data/marketing.sqlite)"
+      ],
+      "alternatives": ["Remotion (pendente)", "Geração por IA paga (depende de aprovação)"],
+      "updatedOn": "2026-12-14",
+      "permissions": "Escreve em data/marketing.sqlite e products/<produto>/marketing; não publica nem gasta",
+      "cost": "Gratuito",
+      "id": "me-marketing",
+      "name": "me marketing (sistema de anúncios e criativos)",
+      "kind": "comando_me",
+      "category": "Criativos",
+      "url": "https://ffmpeg.org/",
+      "agents": [
+        "market-researcher",
+        "copywriter",
+        "designer",
+        "creative-producer",
+        "auditor",
+        "traffic-manager"
+      ],
+      "usage": "npm run me -- marketing brief | intel | links | frameworks | providers | run | resume | status | library | score | approve | archive | export | recommend",
+      "license": "Código próprio",
+      "status": "gratuita_funcional",
+      "environments": {
+        "claudeCode": "Bash",
+        "openbot": "Terminal (Local scripts)"
+      },
+      "test": {
+        "result": "passou",
+        "on": "2026-12-14",
+        "evidence": "products/b01-confeitaria/marketing/library.json: execução real com 20 criativos (8 estáticos, carrossel de 5 lâminas, 3 MP4 1080x1920 de 25 a 32 s com SRT, 3 roteiros UGC, 5 copies), 3 testes A/B, 1 campanha em rascunho; 35 testes em packages/marketing/test"
       }
     },
     {

@@ -46,7 +46,14 @@
   "permissions": {
     "vaultWrite": ["14 - Operations/Auditorias", "14 - Operations/Seguranca"],
     "repoWrite": [],
-    "taskTypes": ["audit.security", "audit.compliance", "audit.quality", "audit.data", "audit.delivery"],
+    "taskTypes": [
+      "audit.security",
+      "audit.compliance",
+      "audit.quality",
+      "audit.data",
+      "audit.delivery",
+      "audit.creative"
+    ],
     "canDelegateTo": ["orchestrator"],
     "maxConcurrentTasks": 1,
     "humanApprovalRequiredFor": ["spend_money", "delete_data"]

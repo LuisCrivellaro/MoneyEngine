@@ -46,7 +46,14 @@
   "permissions": {
     "vaultWrite": ["04 - Product Factory/Documentacao Tecnica", "05 - Sales Funnels", "18 - Assets"],
     "repoWrite": ["products", "data/creative"],
-    "taskTypes": ["design.ui", "design.brand", "design.sales_page", "design.dashboard", "design.review"],
+    "taskTypes": [
+      "design.ui",
+      "design.brand",
+      "design.sales_page",
+      "design.dashboard",
+      "design.review",
+      "design.creative_direction"
+    ],
     "canDelegateTo": ["creative-producer", "product-developer"],
     "maxConcurrentTasks": 1,
     "humanApprovalRequiredFor": ["spend_money", "publish", "create_account"]

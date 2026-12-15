@@ -45,6 +45,12 @@ Geração de imagem, vídeo e voz será instalada na Etapa 04. Enquanto isso, en
 
 Lista de criativos com versão e hipótese, notas no cofre, arquivos produzidos (se houver) e o que ainda depende de ferramenta. Nada é publicado por você.
 
+## Etapa 10: produção pelo fluxo de anúncios
+
+- Produza com `npm run me -- marketing run <produto>` (render local: Playwright para imagens, FFmpeg e voz do Windows para vídeo, SRT). Sem provedor pago aprovado, vídeo com pessoa ou IA generativa fica como roteiro e storyboard, marcado como não renderizado.
+- Falha de um criativo é isolada e fica no registro; retome com `me marketing resume <execução>`. Teto de custo em `configs/marketing.json` (0 sem aprovação).
+- Ferramentas e situação: `npm run me -- marketing providers`.
+
 ## Competências
 - Roteiros visuais e ganchos para feed, stories e reels
 - Variações sistemáticas para teste

@@ -1,7 +1,7 @@
 {
   "product": "b01-confeitaria",
-  "exportedAt": "2026-12-15T02:16:49.473Z",
-  "run": "run_20261215021618_e9c6fd",
+  "exportedAt": "2026-12-15T02:30:23.564Z",
+  "run": "run_20261215022952_d7eeff",
   "note": "Gerado por me marketing run. Nada publicado; campanhas em rascunho aguardando o Luis. Notas são heurísticas, não previsão de vendas.",
   "steps": [
     {
@@ -407,7 +407,12 @@
         "Tela de preços do Calda",
         "CTA"
       ],
-      "formats": ["meta-feed-portrait", "meta-stories-reels", "carousel-portrait", "tiktok-in-feed"],
+      "formats": [
+        "meta-feed-portrait",
+        "meta-stories-reels",
+        "carousel-portrait",
+        "tiktok-in-feed"
+      ],
       "proof": "Conta conferida na auditoria da Etapa 07; números rotulados como exemplo."
     },
     {
@@ -426,7 +431,10 @@
         "Tela de preços por canal",
         "CTA"
       ],
-      "formats": ["meta-feed-portrait", "meta-stories-reels"],
+      "formats": [
+        "meta-feed-portrait",
+        "meta-stories-reels"
+      ],
       "proof": "Captura real do app com dados de exemplo (E2E da Etapa 07)."
     },
     {
@@ -438,8 +446,15 @@
       "audience": "Confeiteira que monta orçamento por encomenda",
       "insight": "Custo por porção com perda e rendimento é o recurso que sustenta o preço.",
       "visual": "Tela real da ficha técnica (03-ficha-tecnica.png) com título em pergunta.",
-      "storyboard": ["Pergunta: quanto custa uma fatia?", "Tela da ficha técnica", "Custo por porção", "CTA"],
-      "formats": ["meta-feed-square"],
+      "storyboard": [
+        "Pergunta: quanto custa uma fatia?",
+        "Tela da ficha técnica",
+        "Custo por porção",
+        "CTA"
+      ],
+      "formats": [
+        "meta-feed-square"
+      ],
       "proof": "Função da ficha técnica existente no MVP (comercial.md seção 4)."
     },
     {
@@ -451,8 +466,15 @@
       "audience": "Quem vende por delivery e conhece as planilhas grátis do iFood Parceiros",
       "insight": "A objeção mais forte (A01) é a planilha grátis; responder de frente, dizendo para quem ela basta, gera confiança.",
       "visual": "Pergunta grande com barra framboesa, resposta em texto corrido, aviso de não afiliação.",
-      "storyboard": ["Pergunta da objeção", "Resposta: para quem basta", "Para quem o Calda serve", "CTA"],
-      "formats": ["meta-feed-portrait"],
+      "storyboard": [
+        "Pergunta da objeção",
+        "Resposta: para quem basta",
+        "Para quem o Calda serve",
+        "CTA"
+      ],
+      "formats": [
+        "meta-feed-portrait"
+      ],
       "proof": "comercial.md seção 6 (A01), blog do iFood Parceiros lido em 2026-12-13."
     },
     {
@@ -470,7 +492,10 @@
         "Paga uma vez, backup em arquivo",
         "CTA"
       ],
-      "formats": ["meta-feed-portrait", "meta-stories-reels"],
+      "formats": [
+        "meta-feed-portrait",
+        "meta-stories-reels"
+      ],
       "proof": "comercial.md seções 4 e 5; limites (sem sincronização, sem estoque) ditos na copy."
     }
   ],
@@ -586,9 +611,21 @@
       "stage": "frio",
       "hypothesis": "Quem se interessa por confeitaria e doces por encomenda inclui quem vende e calcula preço; o público amplo com sugestões de interesse deixa o algoritmo achar quem interage com demonstração.",
       "audience": "Brasil, 20 a 55 anos, sem filtro de gênero; sugestões de interesse: confeitaria, bolos caseiros, doces para vender, empreendedorismo",
-      "signals": ["confeitaria", "bolos caseiros", "doces para vender", "empreendedorismo"],
-      "exclusions": ["compradores (evento Purchase, quando o pixel estiver conectado)"],
-      "placements": ["Feed do Instagram", "Reels", "Stories", "Feed do Facebook"],
+      "signals": [
+        "confeitaria",
+        "bolos caseiros",
+        "doces para vender",
+        "empreendedorismo"
+      ],
+      "exclusions": [
+        "compradores (evento Purchase, quando o pixel estiver conectado)"
+      ],
+      "placements": [
+        "Feed do Instagram",
+        "Reels",
+        "Stories",
+        "Feed do Facebook"
+      ],
       "source": {
         "ref": "docs/etapa06/fase-c/b01.json (audience, icp) e docs/etapa06/trafego-validacao.json",
         "capturedAt": "2026-12-13",
@@ -602,9 +639,20 @@
       "stage": "frio",
       "hypothesis": "Quem vende por delivery sente a diferença de taxa entre canais; o argumento da divisão da taxa deve render mais aqui que no público geral.",
       "audience": "Brasil, 20 a 55 anos; sugestões de interesse: delivery de comida, marmitas, food service, pequenas empresas",
-      "signals": ["delivery de comida", "marmitas", "food service", "pequenas empresas"],
-      "exclusions": ["compradores"],
-      "placements": ["Feed do Instagram", "Reels", "Stories"],
+      "signals": [
+        "delivery de comida",
+        "marmitas",
+        "food service",
+        "pequenas empresas"
+      ],
+      "exclusions": [
+        "compradores"
+      ],
+      "placements": [
+        "Feed do Instagram",
+        "Reels",
+        "Stories"
+      ],
       "source": {
         "ref": "docs/etapa06/fase-c/b01.json (audience) e intel.json (anúncios com dor de taxa do delivery, 2026-12-14)",
         "capturedAt": "2026-12-14",
@@ -618,9 +666,19 @@
       "stage": "quente",
       "hypothesis": "Quem visitou a página ou viu metade do vídeo de demonstração já entendeu o produto; a decisão pende para o modelo (sem conta, pagamento único) e para as objeções.",
       "audience": "Visitantes da página de vendas (14 dias) e quem assistiu a 50% dos vídeos (30 dias)",
-      "signals": ["PageView da página de vendas (exige Meta Pixel conectado)", "ThruPlay/50% de vídeo"],
-      "exclusions": ["compradores (Purchase)", "quem iniciou checkout há menos de 1 dia"],
-      "placements": ["Feed do Instagram", "Stories", "Reels"],
+      "signals": [
+        "PageView da página de vendas (exige Meta Pixel conectado)",
+        "ThruPlay/50% de vídeo"
+      ],
+      "exclusions": [
+        "compradores (Purchase)",
+        "quem iniciou checkout há menos de 1 dia"
+      ],
+      "placements": [
+        "Feed do Instagram",
+        "Stories",
+        "Reels"
+      ],
       "source": {
         "ref": "products/b01-confeitaria/comercial.md seção 8 (funil)",
         "capturedAt": "2026-12-13",
@@ -652,7 +710,10 @@
         "message": "Objeção da planilha grátis (e4, v3)."
       }
     ],
-    "exclusions": ["Compradores (Purchase)", "Quem pediu reembolso"],
+    "exclusions": [
+      "Compradores (Purchase)",
+      "Quem pediu reembolso"
+    ],
     "frequencyCap": "Acompanhar frequência: acima de 3 em 7 dias com queda de CTR é fadiga (configs/marketing.json); trocar o criativo em vez de aumentar o alcance.",
     "notes": "Depende do Meta Pixel/API de Conversões conectado (SETUP_INTEGRATIONS.md seção 6) e de banner de consentimento. A lista de clientes por e-mail só com consentimento de marketing."
   },
@@ -871,7 +932,9 @@
       "status": "em_avaliacao",
       "version": 1,
       "file": "products/b01-confeitaria/marketing/assets/video/v1-demo-preco-canal.mp4",
-      "extraFiles": ["products/b01-confeitaria/marketing/assets/video/v1-demo-preco-canal.srt"],
+      "extraFiles": [
+        "products/b01-confeitaria/marketing/assets/video/v1-demo-preco-canal.srt"
+      ],
       "rendered": true,
       "notRenderedWhy": null,
       "score": 99,
@@ -904,7 +967,9 @@
       "status": "em_avaliacao",
       "version": 1,
       "file": "products/b01-confeitaria/marketing/assets/video/v3-tres-jeitos.mp4",
-      "extraFiles": ["products/b01-confeitaria/marketing/assets/video/v3-tres-jeitos.srt"],
+      "extraFiles": [
+        "products/b01-confeitaria/marketing/assets/video/v3-tres-jeitos.srt"
+      ],
       "rendered": true,
       "notRenderedWhy": null,
       "score": 97,
@@ -1201,7 +1266,9 @@
       "status": "em_avaliacao",
       "version": 1,
       "file": "products/b01-confeitaria/marketing/assets/video/v2-somar-ou-dividir.mp4",
-      "extraFiles": ["products/b01-confeitaria/marketing/assets/video/v2-somar-ou-dividir.srt"],
+      "extraFiles": [
+        "products/b01-confeitaria/marketing/assets/video/v2-somar-ou-dividir.srt"
+      ],
       "rendered": true,
       "notRenderedWhy": null,
       "score": 95,
@@ -1353,7 +1420,7 @@
           "hypothesis": "Para público frio, o ângulo educativo (somar contra dividir) prende mais que a demonstração direta, porque a conta errada é um problema que a pessoa ainda não sabe que tem.",
           "objective": "CTR do link no público t1",
           "audience": "t1-confeitaria",
-          "createdAt": "2026-12-15T02:16:49.287Z",
+          "createdAt": "2026-12-15T02:30:23.375Z",
           "version": 1,
           "status": "planejada",
           "baseCreative": "b01-confeitaria/e2-preco-canal--meta-feed-portrait",
@@ -1371,7 +1438,7 @@
           "hypothesis": "Para público frio, o ângulo educativo (somar contra dividir) prende mais que a demonstração direta, porque a conta errada é um problema que a pessoa ainda não sabe que tem.",
           "objective": "CTR do link no público t1",
           "audience": "t1-confeitaria",
-          "createdAt": "2026-12-15T02:16:49.287Z",
+          "createdAt": "2026-12-15T02:30:23.375Z",
           "version": 1,
           "status": "planejada",
           "baseCreative": "b01-confeitaria/e1-taxa-divide--meta-feed-portrait",
@@ -1409,7 +1476,7 @@
           "hypothesis": "Vídeo curto de demonstração com a tela real gera mais cliques que o estático do mesmo conceito, porque mostra o app funcionando; na amostra da Ad Library, a concorrência usa vídeo.",
           "objective": "CTR do link no público t1",
           "audience": "t1-confeitaria",
-          "createdAt": "2026-12-15T02:16:49.287Z",
+          "createdAt": "2026-12-15T02:30:23.376Z",
           "version": 1,
           "status": "planejada",
           "baseCreative": "b01-confeitaria/e2-preco-canal--meta-feed-portrait",
@@ -1427,7 +1494,7 @@
           "hypothesis": "Vídeo curto de demonstração com a tela real gera mais cliques que o estático do mesmo conceito, porque mostra o app funcionando; na amostra da Ad Library, a concorrência usa vídeo.",
           "objective": "CTR do link no público t1",
           "audience": "t1-confeitaria",
-          "createdAt": "2026-12-15T02:16:49.287Z",
+          "createdAt": "2026-12-15T02:30:23.376Z",
           "version": 1,
           "status": "planejada",
           "baseCreative": "b01-confeitaria/v1-demo-preco-canal",
@@ -1465,7 +1532,7 @@
           "hypothesis": "No público de delivery, responder à objeção da planilha grátis converte melhor que o argumento da ficha técnica, porque essa é a objeção mais forte registrada (A01).",
           "objective": "Taxa de conversão do clique em início de checkout no público t2",
           "audience": "t2-delivery",
-          "createdAt": "2026-12-15T02:16:49.287Z",
+          "createdAt": "2026-12-15T02:30:23.376Z",
           "version": 1,
           "status": "planejada",
           "baseCreative": "b01-confeitaria/e3-fatia--meta-feed-square",
@@ -1483,7 +1550,7 @@
           "hypothesis": "No público de delivery, responder à objeção da planilha grátis converte melhor que o argumento da ficha técnica, porque essa é a objeção mais forte registrada (A01).",
           "objective": "Taxa de conversão do clique em início de checkout no público t2",
           "audience": "t2-delivery",
-          "createdAt": "2026-12-15T02:16:49.287Z",
+          "createdAt": "2026-12-15T02:30:23.376Z",
           "version": 1,
           "status": "planejada",
           "baseCreative": "b01-confeitaria/e4-planilha--meta-feed-portrait",
@@ -1522,16 +1589,33 @@
             "stage": "frio",
             "hypothesis": "Quem se interessa por confeitaria e doces por encomenda inclui quem vende e calcula preço; o público amplo com sugestões de interesse deixa o algoritmo achar quem interage com demonstração.",
             "audience": "Brasil, 20 a 55 anos, sem filtro de gênero; sugestões de interesse: confeitaria, bolos caseiros, doces para vender, empreendedorismo",
-            "signals": ["confeitaria", "bolos caseiros", "doces para vender", "empreendedorismo"],
-            "exclusions": ["compradores (evento Purchase, quando o pixel estiver conectado)"],
-            "placements": ["Feed do Instagram", "Reels", "Stories", "Feed do Facebook"],
+            "signals": [
+              "confeitaria",
+              "bolos caseiros",
+              "doces para vender",
+              "empreendedorismo"
+            ],
+            "exclusions": [
+              "compradores (evento Purchase, quando o pixel estiver conectado)"
+            ],
+            "placements": [
+              "Feed do Instagram",
+              "Reels",
+              "Stories",
+              "Feed do Facebook"
+            ],
             "source": {
               "ref": "docs/etapa06/fase-c/b01.json (audience, icp) e docs/etapa06/trafego-validacao.json",
               "capturedAt": "2026-12-13",
               "kind": "hipotese"
             }
           },
-          "placements": ["Feed do Instagram", "Reels", "Stories", "Feed do Facebook"],
+          "placements": [
+            "Feed do Instagram",
+            "Reels",
+            "Stories",
+            "Feed do Facebook"
+          ],
           "optimizationEvent": "Purchase (API de Conversões)",
           "ads": [
             {
@@ -1563,16 +1647,31 @@
             "stage": "frio",
             "hypothesis": "Quem vende por delivery sente a diferença de taxa entre canais; o argumento da divisão da taxa deve render mais aqui que no público geral.",
             "audience": "Brasil, 20 a 55 anos; sugestões de interesse: delivery de comida, marmitas, food service, pequenas empresas",
-            "signals": ["delivery de comida", "marmitas", "food service", "pequenas empresas"],
-            "exclusions": ["compradores"],
-            "placements": ["Feed do Instagram", "Reels", "Stories"],
+            "signals": [
+              "delivery de comida",
+              "marmitas",
+              "food service",
+              "pequenas empresas"
+            ],
+            "exclusions": [
+              "compradores"
+            ],
+            "placements": [
+              "Feed do Instagram",
+              "Reels",
+              "Stories"
+            ],
             "source": {
               "ref": "docs/etapa06/fase-c/b01.json (audience) e intel.json (anúncios com dor de taxa do delivery, 2026-12-14)",
               "capturedAt": "2026-12-14",
               "kind": "hipotese"
             }
           },
-          "placements": ["Feed do Instagram", "Reels", "Stories"],
+          "placements": [
+            "Feed do Instagram",
+            "Reels",
+            "Stories"
+          ],
           "optimizationEvent": "Purchase (API de Conversões)",
           "ads": [
             {
@@ -1604,16 +1703,30 @@
             "stage": "quente",
             "hypothesis": "Quem visitou a página ou viu metade do vídeo de demonstração já entendeu o produto; a decisão pende para o modelo (sem conta, pagamento único) e para as objeções.",
             "audience": "Visitantes da página de vendas (14 dias) e quem assistiu a 50% dos vídeos (30 dias)",
-            "signals": ["PageView da página de vendas (exige Meta Pixel conectado)", "ThruPlay/50% de vídeo"],
-            "exclusions": ["compradores (Purchase)", "quem iniciou checkout há menos de 1 dia"],
-            "placements": ["Feed do Instagram", "Stories", "Reels"],
+            "signals": [
+              "PageView da página de vendas (exige Meta Pixel conectado)",
+              "ThruPlay/50% de vídeo"
+            ],
+            "exclusions": [
+              "compradores (Purchase)",
+              "quem iniciou checkout há menos de 1 dia"
+            ],
+            "placements": [
+              "Feed do Instagram",
+              "Stories",
+              "Reels"
+            ],
             "source": {
               "ref": "products/b01-confeitaria/comercial.md seção 8 (funil)",
               "capturedAt": "2026-12-13",
               "kind": "hipotese"
             }
           },
-          "placements": ["Feed do Instagram", "Stories", "Reels"],
+          "placements": [
+            "Feed do Instagram",
+            "Stories",
+            "Reels"
+          ],
           "optimizationEvent": "Purchase (API de Conversões)",
           "ads": [
             {
@@ -1652,7 +1765,11 @@
         "utm": "utm_source=<plataforma>&utm_medium=paid&utm_campaign=<campanha>&utm_content=<criativo>&utm_term=<publico>",
         "notes": "As UTMs chegam ao pedido pelo tracking da Etapa 08 (origem da venda)."
       },
-      "tests": ["ab_d1463a3452", "ab_e8050c764f", "ab_c4aafe3bce"],
+      "tests": [
+        "ab_d1463a3452",
+        "ab_e8050c764f",
+        "ab_c4aafe3bce"
+      ],
       "remarketing": [
         "Visitou a página e não comprou: PageView da página de vendas sem Purchase (14 dias)",
         "Iniciou o checkout e não comprou: InitiateCheckout sem Purchase, depois de 1 dia (7 dias)",
@@ -1670,7 +1787,7 @@
         "Política financeira (configs/finance-policy.json) não aprovada: orçamento é só proposta.",
         "Publicação bloqueada no código até a Etapa 11 (BlockedAdsWriter)."
       ],
-      "createdAt": "2026-12-15T02:16:49.338Z"
+      "createdAt": "2026-12-15T02:30:23.426Z"
     }
   ],
   "costCents": 0
