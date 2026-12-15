@@ -17,6 +17,7 @@ import { type SimEvent, simulateHotmart } from '../../sales/src/simulator.ts';
 import { backupTargetProblem, loadOrCreateSecret, SalesDb } from '../../sales/src/store.ts';
 import { ticketContext } from '../../sales/src/support.ts';
 import { ValidationError } from '../../shared/src/index.ts';
+import { openMarketing } from './marketing.ts';
 import type { CliArgs, TeamContext } from './team.ts';
 
 /**
@@ -217,6 +218,7 @@ export async function salesCmd(
         hotmartRealToken: process.env.HOTMART_WEBHOOK_HOTTOK?.trim() || null,
         integrationSettings: loadIntegrationSettings(rootDir),
         delivery: deliveryOptions(rootDir, dataDir),
+        marketing: openMarketing(dataDir),
         ops: () => {
           try {
             return opsSnapshot(ctx);

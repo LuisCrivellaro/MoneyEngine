@@ -237,7 +237,12 @@ export function scoreCreative(
   // 8. Originalidade
   {
     let max = 0;
-    for (const ct of input.competitorTexts ?? []) max = Math.max(max, similarity(all, ct));
+    // Compara o todo e cada parte: um gancho copiado não se dilui no resto do texto.
+    const parts = [all, input.hook, input.headline, input.body, ...(input.onScreen ?? [])].filter(
+      (p): p is string => Boolean(p && p.trim().split(/\s+/).length >= 4),
+    );
+    for (const ct of input.competitorTexts ?? [])
+      for (const p of parts) max = Math.max(max, similarity(p, ct));
     const s = max >= 0.6 ? 0 : max >= 0.3 ? 50 : 100;
     if (max >= 0.6)
       violations.push({

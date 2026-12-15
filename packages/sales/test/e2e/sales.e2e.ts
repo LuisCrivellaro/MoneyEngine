@@ -496,6 +496,7 @@ async function main() {
       'produtos',
       'clientes',
       'marketing',
+      'anuncios',
       'emails',
       'atendimento',
       'agentes',

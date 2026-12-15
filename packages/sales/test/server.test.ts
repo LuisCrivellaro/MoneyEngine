@@ -298,6 +298,7 @@ describe('servidor de vendas', () => {
       'vendas',
       'clientes',
       'marketing',
+      'anuncios',
       'emails',
       'atendimento',
       'entregas',

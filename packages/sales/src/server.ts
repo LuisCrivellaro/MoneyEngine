@@ -9,8 +9,10 @@ import type { LedgerEntry } from '../../finance/src/index.ts';
 import { ProbeUnavailable, runProbe } from '../../integrations/src/probes.ts';
 import type { CheckRecord } from '../../integrations/src/registry.ts';
 import type { IntegrationSettings } from '../../integrations/src/settings.ts';
+import type { MarketingStore } from '../../marketing/src/store.ts';
 import { ValidationError } from '../../shared/src/index.ts';
 import * as admin from './admin.ts';
+import { ASSET_TYPES, adsCenter, adsPost, creativeFilePath } from './admin-ads.ts';
 import {
   checkAdminToken,
   clearCookie,
@@ -77,6 +79,8 @@ export interface SalesServerOptions {
   probe?: (id: string) => Promise<CheckRecord>;
   delivery: DeliveryOptions;
   ops?: () => admin.OpsSnapshot | null;
+  /** Banco de marketing (Etapa 10) para a central de anúncios. */
+  marketing?: MarketingStore | null;
   extraLedger?: () => LedgerEntry[];
   log?: (line: string) => void;
   now?: () => Date;
@@ -747,6 +751,7 @@ export function createSalesServer(o: SalesServerOptions) {
           extraLedger: o.extraLedger ?? (() => []),
           integrationSettings: o.integrationSettings,
           processEnv: o.processEnv ?? process.env,
+          marketing: o.marketing ?? null,
         };
         const notice = url.searchParams.get('ok');
         if (req.method === 'POST') {
@@ -806,7 +811,51 @@ export function createSalesServer(o: SalesServerOptions) {
               `/admin/atendimento?t=${encodeURIComponent(ticket)}&ok=${encodeURIComponent('Nota registrada.')}`,
             );
           }
+          if (p === '/admin/anuncios/acao' || p === '/admin/anuncios/editar') {
+            try {
+              return redirect(adsPost(view, p, f, now()));
+            } catch (e) {
+              if (e instanceof HttpError) throw e;
+              throw new HttpError(400, (e as Error).message);
+            }
+          }
           throw new HttpError(404, 'não encontrado');
+        }
+        if (p === '/admin/anuncios/arquivo') {
+          // Arquivo de criativo: o cliente informa só id e índice; o caminho vem do banco e
+          // precisa ficar dentro de products/<produto>/marketing.
+          const c = o.marketing?.creative(url.searchParams.get('id') ?? '');
+          const idx = Number(url.searchParams.get('i') ?? '0');
+          const file = c && Number.isInteger(idx) && idx >= 0 ? creativeFilePath(o.rootDir, c, idx) : null;
+          if (!file) throw new HttpError(404, 'arquivo não encontrado');
+          const size = fs.statSync(file).size;
+          const headers: Record<string, string | number> = {
+            ...SECURITY_HEADERS,
+            'Content-Security-Policy': CSP,
+            'Content-Type': ASSET_TYPES[path.extname(file)] ?? 'application/octet-stream',
+            'Cache-Control': 'private, no-store',
+            'Accept-Ranges': 'bytes',
+          };
+          if (url.searchParams.get('download') === '1')
+            headers['Content-Disposition'] =
+              `attachment; filename="${path.basename(file).replace(/[^\w.-]/g, '_')}"`;
+          const m = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range ?? ''));
+          if (m && (m[1] || m[2])) {
+            const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+            const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+            if (start >= size || start > end) {
+              res.writeHead(416, { ...headers, 'Content-Range': `bytes */${size}` });
+              return res.end();
+            }
+            res.writeHead(206, {
+              ...headers,
+              'Content-Range': `bytes ${start}-${end}/${size}`,
+              'Content-Length': end - start + 1,
+            });
+            return pipeline(fs.createReadStream(file, { start, end }), res, () => {});
+          }
+          res.writeHead(200, { ...headers, 'Content-Length': size });
+          return pipeline(fs.createReadStream(file), res, () => {});
         }
         const mod = p.replace(/^\/admin\/?/, '').replace(/\/$/, '');
         const pages: Record<string, () => string> = {
@@ -815,6 +864,7 @@ export function createSalesServer(o: SalesServerOptions) {
           vendas: () => admin.sales(view),
           clientes: () => admin.customers(view, url.searchParams.get('c'), notice),
           marketing: () => admin.marketing(view),
+          anuncios: () => adsCenter(view, url.searchParams, notice),
           emails: () => admin.emails(view, url.searchParams.get('m')),
           atendimento: () => admin.support(view, url.searchParams.get('t'), notice),
           entregas: () => admin.deliveriesPage(view, notice),

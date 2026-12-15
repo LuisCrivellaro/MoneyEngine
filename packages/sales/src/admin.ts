@@ -44,6 +44,8 @@ export interface AdminView {
   integrationSettings?: IntegrationSettings;
   /** Variáveis de ambiente: só os NOMES presentes são usados, nunca os valores. */
   processEnv?: NodeJS.ProcessEnv;
+  /** Banco de marketing (Etapa 10): criativos, campanhas em rascunho, execuções. */
+  marketing?: import('../../marketing/src/store.ts').MarketingStore | null;
 }
 
 const NAV: [string, string][] = [
@@ -52,6 +54,7 @@ const NAV: [string, string][] = [
   ['vendas', 'Vendas'],
   ['clientes', 'Clientes'],
   ['marketing', 'Marketing'],
+  ['anuncios', 'Central de anúncios'],
   ['emails', 'E-mails'],
   ['atendimento', 'Atendimento'],
   ['entregas', 'Entregas e falhas'],
@@ -62,7 +65,7 @@ const NAV: [string, string][] = [
   ['auditoria', 'Auditoria'],
 ];
 
-function shell(
+export function shell(
   v: AdminView,
   current: string,
   title: string,
@@ -83,14 +86,14 @@ function shell(
   );
 }
 
-function table(headers: string[], rows: (string | Raw | null | undefined)[][], empty: string): Raw {
+export function table(headers: string[], rows: (string | Raw | null | undefined)[][], empty: string): Raw {
   if (!rows.length) return html`<p class="empty">${empty}</p>`;
   return html`<div class="table-wrap"><table><thead><tr>${headers.map((h) => html`<th scope="col">${h}</th>`)}</tr></thead><tbody>${rows.map(
     (r) => html`<tr>${r.map((c) => html`<td>${c ?? '-'}</td>`)}</tr>`,
   )}</tbody></table></div>`;
 }
 
-const kpi = (label: string, value: string, note = '') =>
+export const kpi = (label: string, value: string, note = '') =>
   html`<div class="kpi"><p class="kpi__label">${label}</p><p class="kpi__value">${value}</p>${note ? html`<p class="kpi__note">${note}</p>` : ''}</div>`;
 
 function monthRange(now = new Date()) {

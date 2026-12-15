@@ -657,15 +657,16 @@ const STEP_IMPL: Record<StepKey, (c: Ctx) => Promise<string>> = {
     const pack = loadPack(c.deps.rootDir, c.product);
     const cfg = c.deps.config;
     const tests: AbTest[] = [];
+    const skipped: string[] = [];
     for (const t of (pack?.abTests ?? []).slice(0, cfg.variations.maxTestsPerCampaign)) {
       const res = (pid: string) => {
         const row = c.deps.store.get<CreativeRow>(
-          'SELECT * FROM creatives WHERE product = ? AND (id = ? OR id LIKE ?) ORDER BY id LIMIT 1',
+          "SELECT * FROM creatives WHERE product = ? AND (id = ? OR id LIKE ?) AND status NOT IN ('reprovado', 'arquivado') ORDER BY id LIMIT 1",
           c.product,
           `${c.product}/${pid}`,
           `${c.product}/${pid}--%`,
         );
-        if (!row) throw new Error(`teste A/B: criativo ${pid} não existe`);
+        if (!row) throw new Error(`teste A/B: criativo ${pid} não existe ou foi reprovado`);
         const m = JSON.parse(row.meta) as Record<string, string>;
         const value =
           t.variable === 'hook'
@@ -675,22 +676,28 @@ const STEP_IMPL: Record<StepKey, (c: Ctx) => Promise<string>> = {
               : row.title;
         return { creativeId: row.id, value };
       };
-      tests.push(
-        planAbTest(
-          {
-            product: c.product,
-            platform: t.platform,
-            variable: t.variable,
-            control: res(t.control),
-            challengers: t.challengers.map(res),
-            hypothesis: t.hypothesis,
-            objective: t.objective,
-            audience: t.audience,
-            now: c.now(),
-          },
-          cfg,
-        ),
-      );
+      try {
+        tests.push(
+          planAbTest(
+            {
+              product: c.product,
+              platform: t.platform,
+              variable: t.variable,
+              control: res(t.control),
+              challengers: t.challengers.map(res),
+              hypothesis: t.hypothesis,
+              objective: t.objective,
+              audience: t.audience,
+              now: c.now(),
+            },
+            cfg,
+          ),
+        );
+      } catch (e) {
+        // Falha isolada: só esse teste fica fora, com registro.
+        skipped.push(`${t.control}: ${(e as Error).message}`);
+        c.deps.store.log(c.runId, 'aviso', c.actor, 'teste_ab_fora', (e as Error).message);
+      }
     }
     const total = tests.reduce((a, t) => a + t.arms.length, 0);
     if (total > cfg.variations.maxVariationsPerRun)
@@ -720,7 +727,7 @@ const STEP_IMPL: Record<StepKey, (c: Ctx) => Promise<string>> = {
       'testes',
       tests.map((t) => t.id),
     );
-    return `${tests.length} teste(s) A/B, ${total} variações (uma variável por teste)`;
+    return `${tests.length} teste(s) A/B, ${total} variações (uma variável por teste)${skipped.length ? `; fora: ${skipped.join('; ')}` : ''}`;
   },
   async campanhas(c) {
     const brief = c.kv<ProductBrief>('brief');
