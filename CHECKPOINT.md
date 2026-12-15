@@ -1,4 +1,16 @@
-# Retomada local · 15/12/2026
+## Retomada autorizada · 15/12/2026
+
+O titular confirmou a identidade Git e autorizou commit e pull, sem push. A pausa de uso foi suspensa. A única referência remota encontrada foi main em b860809, ancestral dos dois commits locais. Brain verificado com 58 notas e fila calda-12-1 em 13/13. Seguir as correções do [roteiro](docs/prompts/retomada/ETAPA_12_1_CONTINUACAO.md). **NO-GO.**
+
+# Etapa 12.1 · 15/12/2026
+
+Estado: executada localmente, **NO-GO**, sem commit (decisão do titular). Ver [ETAPA_12_1_REPORT.md](ETAPA_12_1_REPORT.md).
+
+- Mudou: `packages/memory/src/portable.ts`, `packages/cli/src/brain-portable.ts` (instalar, verificar, exportar, restaurar a memória), endurecimento do `Vault` contra junções e vínculos, `config.ts` (cofre instalado como padrão, externo tem precedência), diagnóstico do Claude Code (`claude-code.ts`, `probes.ts`), `resources/brain`, novos docs `ENVIRONMENT_SETUP.md`, `HUMAN_ACTIONS_REQUIRED.md`, D-045.
+- Testes: `npm run check` 420/420; `ME_E2E_TEMP=1` e2e Calda 14/14 e vendas 20/20; ensaio `calda-12-1` 13/13.
+- Próximo: login do Claude CLI pelo titular, corrigir 3 achados médios do Auditor, revisão do diff pelo titular.
+
+## Retomada local · 15/12/2026 (anterior)
 
 Esta seção prevalece sobre os registros históricos abaixo. Base b860809, branch continuidade/homologacao-calda. **NO-GO**. A fila recebida está em docs/prompts/retomada, na ordem 09, 10, 11 e 12. As versões 09 e 10 diferem das usadas na implementação anterior. A etapa 13 exige autorização própria.
 

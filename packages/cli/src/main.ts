@@ -23,6 +23,7 @@ import { CURRENCIES, formatMoney, LedgerStore, roas, summarize } from '../../fin
 import { NOTE_TYPE_NAMES, type NoteType, Vault, type VaultActor } from '../../memory/src/index.ts';
 import { PermissionDeniedError } from '../../shared/src/index.ts';
 import { renderHtmlToPng } from '../../toolkit/src/browser.ts';
+import { portableBrain } from './brain-portable.ts';
 import { requireHuman } from './human.ts';
 import { integrationsCmd } from './integrations.ts';
 import { intel } from './intel.ts';
@@ -42,7 +43,6 @@ import { salesCmd } from './sales.ts';
 import {
   createLogger,
   type FmValueLike,
-  findSecrets,
   loadConfig,
   MoneyEngineError,
   oneOf,
@@ -92,6 +92,9 @@ const out = (s = ''): 0 => {
 const json = (v: unknown): 0 => out(JSON.stringify(v, null, 2));
 
 const config = loadConfig();
+// A central e os comandos da CLI consultam o mesmo cofre ativo. Não grava no .env.
+if (config.brainPath) process.env.MONEYENGINE_BRAIN_PATH = config.brainPath;
+if (config.claudeCliPath) process.env.CLAUDE_CLI_PATH = config.claudeCliPath;
 const VERSION = JSON.parse(fs.readFileSync(path.join(config.rootDir, 'package.json'), 'utf8'))
   .version as string;
 const logger = createLogger('cli', { logDir: config.logDir });
@@ -152,6 +155,9 @@ const HELP = `MoneyEngine ${VERSION} — Discover. Build. Sell. Scale.
   me status                                   Estado geral (cofre, fila, aprovações, pausa)
   me doctor [--strict]                        Verifica ambiente e configuração
 
+  me brain install | verify                   Instala a base local ou verifica a cópia existente
+  me brain export [--include "pasta/nota.md"] Exporta a base e as notas selecionadas
+  me brain restore --file pacote.me-brain.json Restaura só em pasta nova
   me brain context                            Estado atual e fase (CHECKPOINT/MASTER_CONTEXT)
   me brain search "termos" [--type T] [--limit N]
   me brain recall "tema"                      Decisões, aprendizados, erros e estratégias sobre o tema
@@ -292,15 +298,7 @@ async function main(argv: string[]): Promise<number> {
       } catch (err) {
         checks.push(['Banco local (SQLite)', false, (err as Error).message]);
       }
-      const envFile = path.join(config.rootDir, '.env');
-      if (fs.existsSync(envFile)) {
-        const secrets = findSecrets(fs.readFileSync(envFile, 'utf8'));
-        checks.push([
-          '.env fora do Git',
-          true,
-          secrets.length ? `${secrets.length} segredo(s) local(is) — ok, .env é ignorado` : 'sem segredos',
-        ]);
-      }
+      // O diagnóstico não precisa ler conteúdo de credenciais.
       for (const [name, ok, detail] of checks) out(`${ok ? 'OK  ' : 'FALHA'} ${name}: ${detail}`);
       const failed = checks.filter((c) => !c[1]).length;
       return failed && a.flags.strict ? 1 : 0;
@@ -308,7 +306,13 @@ async function main(argv: string[]): Promise<number> {
 
     case 'brain': {
       const actorId = flag(a, 'agent');
+      if (actorId === 'luis') requireHuman(actorId, config.limits.approval.approvers, 'Memória');
       switch (sub) {
+        case 'install':
+        case 'restore':
+        case 'export':
+        case 'verify':
+          return portableBrain(team, sub, a);
         case 'context': {
           const c = vault().context();
           out('Estado atual:');

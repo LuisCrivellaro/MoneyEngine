@@ -1,3 +1,27 @@
+## Retomada autorizada · 15/12/2026
+
+O titular confirmou a identidade Git e autorizou commit e pull, sem push. A pausa de uso foi suspensa. A única referência remota encontrada foi main em b860809, ancestral dos dois commits locais. Brain verificado com 58 notas e fila calda-12-1 em 13/13. Seguir as correções do [roteiro](docs/prompts/retomada/ETAPA_12_1_CONTINUACAO.md). **NO-GO.**
+
+# Etapa 12.1 executada localmente · 15/12/2026 (sessão Claude Code)
+
+Esta seção prevalece sobre todas as abaixo. Relatório: [ETAPA_12_1_REPORT.md](ETAPA_12_1_REPORT.md). Ações do titular: [HUMAN_ACTIONS_REQUIRED.md](HUMAN_ACTIONS_REQUIRED.md). Instalação: [ENVIRONMENT_SETUP.md](ENVIRONMENT_SETUP.md). **NO-GO.**
+
+- Feito: portabilidade testada (10 testes) e endurecida (nota editada só sai com `--include`); diagnóstico do Claude Code separa instalação, login e invocação; OpenBot preparado sem `--apply`; ensaio `calda-12-1` 13/13 pela fila isolada (1–3 por subagente genérico com a definição do papel, 4–13 pelo tipo nativo `.claude/agents`); aprendizado registrado no Brain local; `npm run check` 420/420; e2e Calda 14/14 e vendas 20/20; mídias decodificadas e medidas.
+- **Não commitado, por instrução do titular nesta sessão: não fazer commit, push nem pull sem nova ordem dele.** Ao commitar no futuro, o titular pediu que não haja linha de coautoria do Claude, e a identidade Git desta máquina precisa ser confirmada com ele.
+- Pendente técnico: 3 achados médios do Auditor (fórmula da peça/copy sem imposto, sensibilidade R$ 29/39/97, rascunho de suporte não salvo). `gh` ausente.
+- Pendente humano: login do Claude CLI, decisão sobre a memória, preço/termos, Hotmart, hospedagem, domínio, e-mail, contabilidade, OpenBot.
+
+## Registro do início da 12.1 (Codex)
+
+Esta seção era a vigente antes da sessão acima. A branch de trabalho é `continuidade/homologacao-calda`. Preservar `91e809e` e `1678301`, sobre a base `b860809`. **NO-GO.** A autorização é local para a Etapa 12.1, sem push, merge, gasto, publicação ou Etapa 13. O pedido integral está em [ETAPA_12_1.md](docs/prompts/retomada/ETAPA_12_1.md).
+
+- Não localizamos o cofre original entre os materiais autorizados. Reconstrução parcial a partir do Git em `resources/brain` mais modelos e perfis gerados. `npm run setup` instalou 58 notas na pasta ignorada `data/MoneyEngine Brain` e confirmou 12 definições sincronizadas, 15 workflows de catálogo, acesso ao SQLite e Node 24.22.1. O caminho configurado explicitamente tem prioridade. Nunca sobrescrever nem importar cofre pessoal.
+- `npm run typecheck`, `brain recall "Calda"` e `node packages/cli/test/e2e/ensaio.ts status` funcionaram. A fila do ensaio estava vazia. Seu roteiro foi preparado, sem comprovação de execução dos agentes. Claude Code 2.1.314 foi detectado no perfil local sem login. OpenBot não localizado. Não confundir definição, acesso, login e execução.
+- Próximo trabalho em ordem de segurança. Testar a transferência e o isolamento usando dados temporários, corrigir o diagnóstico de autenticação do Claude Code e rever os escopos de escrita. Validar ferramentas, preparar o OpenBot sem ativá-lo e executar o ensaio pela fila com os papéis reais. Auditar a Calda, a mineração, as mídias, os cenários, as integrações e as 13 etapas. Repetir regressão, atualizar a documentação requerida, revisar o diff inclusive novos arquivos e só então concluir o commit local.
+- Os resultados 409, 14 e 20 pertencem à revisão anterior. Não os apresentar como validação deste trabalho. Manter separadas as suítes. Há material de implementação ainda em revisão na árvore local. Usar esta cópia de trabalho, pois o GitHub e o ZIP anterior não contêm esta etapa completa.
+
+## Registro anterior a 12.1
+
 # Retomada local · 15/12/2026
 
 Esta seção prevalece sobre os registros históricos abaixo. Base b860809, branch continuidade/homologacao-calda. **NO-GO**. A fila recebida está em docs/prompts/retomada, na ordem 09, 10, 11 e 12. As versões 09 e 10 diferem das usadas na implementação anterior. A etapa 13 exige autorização própria.

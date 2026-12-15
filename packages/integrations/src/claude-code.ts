@@ -78,20 +78,83 @@ export class ClaudeCodeExecutor implements AgentExecutor {
     });
   }
 
-  async isAvailable(): Promise<{ available: boolean; detail: string }> {
-    if (!fs.existsSync(this.claudePath)) return { available: false, detail: 'Claude Code não encontrado' };
-    const r = await new Promise<{ code: number; out: string }>((resolve) => {
-      const child = spawn(this.claudePath, ['--version'], { windowsHide: true });
+  /** Executa um subcomando de diagnóstico sem custo (sobrescrito nos testes). */
+  protected probe(args: string[]): Promise<{ code: number; out: string }> {
+    return new Promise((resolve) => {
+      const child = spawn(this.claudePath, args, {
+        windowsHide: true,
+        stdio: ['ignore', 'pipe', 'ignore'],
+        env: { ...process.env, MONEYENGINE_EXECUTOR: 'claude-code' },
+      });
       let out = '';
+      const timer = setTimeout(() => child.kill(), 20_000);
       child.stdout.on('data', (d) => {
         out += d;
       });
-      child.on('close', (code) => resolve({ code: code ?? 1, out }));
-      child.on('error', (e) => resolve({ code: 127, out: e.message }));
+      child.on('close', (code) => {
+        clearTimeout(timer);
+        resolve({ code: code ?? 1, out });
+      });
+      child.on('error', (e) => {
+        clearTimeout(timer);
+        resolve({ code: 127, out: e.message });
+      });
     });
-    return r.code === 0
-      ? { available: true, detail: r.out.trim() }
-      : { available: false, detail: `código ${r.code}` };
+  }
+
+  /**
+   * Lê só o indicador `loggedIn` de `claude auth status`. Qualquer outro campo (conta, e-mail,
+   * organização) é descartado e nunca chega a logs ou à central. `null` = não foi possível confirmar.
+   */
+  static loggedInFrom(out: string): boolean | null {
+    try {
+      const v = JSON.parse(out.trim()) as unknown;
+      if (v && typeof v === 'object' && typeof (v as { loggedIn?: unknown }).loggedIn === 'boolean')
+        return (v as { loggedIn: boolean }).loggedIn;
+    } catch {
+      // saída não estruturada: login não confirmado
+    }
+    return null;
+  }
+
+  /**
+   * Separa três fatos: instalado (`--version`), identidade (`auth status`, só o indicador de login) e
+   * invocação real (só a fila comprova, ao concluir uma tarefa). `--version` não prova login.
+   */
+  async isAvailable(): Promise<{
+    available: boolean;
+    detail: string;
+    installed: boolean;
+    loggedIn: boolean | null;
+  }> {
+    if (!fs.existsSync(this.claudePath))
+      return { available: false, detail: 'Claude Code não encontrado', installed: false, loggedIn: null };
+    const version = await this.probe(['--version']);
+    if (version.code !== 0)
+      return {
+        available: false,
+        detail: `Claude Code não respondeu (código ${version.code})`,
+        installed: false,
+        loggedIn: null,
+      };
+    const v = (version.out.trim().match(/^[\w.+-]+/)?.[0] ?? 'versão desconhecida').slice(0, 40);
+    const loggedIn = ClaudeCodeExecutor.loggedInFrom((await this.probe(['auth', 'status'])).out);
+    if (loggedIn === true)
+      return {
+        available: true,
+        detail: `${v} · login confirmado · invocação não comprovada por este teste`,
+        installed: true,
+        loggedIn,
+      };
+    return {
+      available: false,
+      detail:
+        loggedIn === false
+          ? `${v} instalado, sem login (o titular executa claude auth login no próprio terminal)`
+          : `${v} instalado, login não confirmado`,
+      installed: true,
+      loggedIn,
+    };
   }
 
   async run(agent: string, prompt: string, opts: AgentRunOptions): Promise<AgentRunResult> {

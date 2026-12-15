@@ -4,6 +4,7 @@ Instruções para qualquer agente de código (Claude Code, Cowork, OpenBot, Code
 
 ## Ao começar
 
+0. Computador novo: `npm ci` e `npm run setup` ([ENVIRONMENT_SETUP.md](ENVIRONMENT_SETUP.md)).
 1. `npm run me -- status` (estado do cofre, fila, aprovações e pausa).
 2. Ler [CHECKPOINT.md](CHECKPOINT.md).
 3. `npm run me -- brain recall "tema"` antes de pesquisar ou criar.

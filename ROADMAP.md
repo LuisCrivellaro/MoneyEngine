@@ -1,4 +1,8 @@
-# Retomada local · 15/12/2026
+# Etapa 12.1 · 15/12/2026
+
+Recuperação operacional executada localmente: memória reconstruída e portátil, 12 papéis exercitados pela fila, regressão 420/420 + 14/14 + 20/20. Status das 13 etapas em [ETAPA_12_1_REPORT.md](ETAPA_12_1_REPORT.md) e [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md). Próximo: ações humanas obrigatórias ([HUMAN_ACTIONS_REQUIRED.md](HUMAN_ACTIONS_REQUIRED.md)), nova homologação e só então a Etapa 13, com aprovação expressa.
+
+# Retomada local · 15/12/2026 (anterior)
 
 Esta seção prevalece sobre os registros históricos abaixo. Base b860809, branch continuidade/homologacao-calda. **NO-GO**. A fila recebida está em docs/prompts/retomada, na ordem 09, 10, 11 e 12. As versões 09 e 10 diferem das usadas na implementação anterior. A etapa 13 exige autorização própria.
 

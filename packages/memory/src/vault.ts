@@ -101,10 +101,13 @@ export class Vault {
   constructor(opts: VaultOptions) {
     if (!opts.root) throw new ValidationError('Caminho do cofre não configurado (MONEYENGINE_BRAIN_PATH).');
     this.root = path.resolve(opts.root);
-    if (!fs.existsSync(path.join(this.root, '00 - Command Center')))
+    if (
+      !fs.lstatSync(this.root, { throwIfNoEntry: false })?.isDirectory() ||
+      !fs.lstatSync(this.resolve('00 - Command Center'), { throwIfNoEntry: false })?.isDirectory()
+    )
       throw new NotFoundError(`Cofre MoneyEngine Brain não encontrado em ${this.root}`);
     this.actor = opts.actor ?? { id: 'system', writeScopes: 'all' };
-    this.lockDir = path.join(this.root, '.brain', 'locks');
+    this.lockDir = this.resolve('.brain/locks');
     this.lockTimeoutMs = opts.lockTimeoutMs ?? 10_000;
   }
 
@@ -116,13 +119,18 @@ export class Vault {
   /** Converte caminho relativo em absoluto, recusando qualquer coisa fora do cofre. */
   resolve(rel: string): string {
     if (typeof rel !== 'string' || !rel.trim()) throw new ValidationError('Caminho vazio');
-    if (path.isAbsolute(rel)) {
-      const abs = path.resolve(rel);
-      if (!this.isInside(abs)) throw new PermissionDeniedError(`Fora do cofre: ${rel}`);
-      return abs;
-    }
     const abs = path.resolve(this.root, rel);
     if (!this.isInside(abs)) throw new PermissionDeniedError(`Fora do cofre: ${rel}`);
+    // Não seguir junções, atalhos ou arquivos vinculados ao material de outro cofre.
+    let current = this.root;
+    for (const part of path.relative(this.root, abs).split(path.sep)) {
+      if (part.includes(':') || /[. ]$/.test(part))
+        throw new PermissionDeniedError('Componente de caminho inválido');
+      current = path.join(current, part);
+      const stat = fs.lstatSync(current, { throwIfNoEntry: false });
+      if (stat?.isSymbolicLink() || (stat?.isFile() && stat.nlink > 1))
+        throw new PermissionDeniedError('Vínculo externo ou compartilhado recusado no cofre');
+    }
     return abs;
   }
 
@@ -138,6 +146,12 @@ export class Vault {
   private resolveNote(relOrName: string): string {
     const withExt = relOrName.endsWith('.md') ? relOrName : `${relOrName}.md`;
     const direct = this.resolve(withExt);
+    if (
+      this.relative(direct)
+        .split('/')
+        .some((part) => part.startsWith('.'))
+    )
+      throw new PermissionDeniedError('Área interna do cofre');
     if (fs.existsSync(direct)) return direct;
     const target = norm(path.basename(withExt, '.md'));
     const hits = this.walk().filter((f) => f.endsWith('.md') && norm(path.basename(f, '.md')) === target);
@@ -150,10 +164,12 @@ export class Vault {
   }
 
   walk(dir = this.root, out: string[] = []): string[] {
+    if (dir !== this.root) this.resolve(dir);
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.isSymbolicLink() || e.name.startsWith('.')) continue;
       if (e.isDirectory()) {
         if (!IGNORE_DIRS.has(e.name)) this.walk(path.join(dir, e.name), out);
-      } else if (!e.name.startsWith('.')) out.push(path.join(dir, e.name));
+      } else if (e.isFile()) out.push(this.resolve(path.join(dir, e.name)));
     }
     return out;
   }
@@ -249,10 +265,13 @@ export class Vault {
   // ---------------- escrita ----------------
 
   private assertCanWrite(rel: string): void {
-    const p = toPosix(rel);
+    const p = this.relative(this.resolve(rel));
+    if (p.split('/').some((part) => part.startsWith('.')))
+      throw new PermissionDeniedError('Área interna do cofre');
     for (const f of FORBIDDEN_WRITE)
-      if (p === f || p.startsWith(`${f}/`)) throw new PermissionDeniedError(`Área protegida do cofre: ${p}`);
-    if ((HUMAN_ONLY as readonly string[]).includes(p) && this.actor.id !== 'luis')
+      if (norm(p) === norm(f) || norm(p).startsWith(`${norm(f)}/`))
+        throw new PermissionDeniedError(`Área protegida do cofre: ${p}`);
+    if (HUMAN_ONLY.some((x) => norm(x) === norm(p)) && this.actor.id !== 'luis')
       throw new PermissionDeniedError(`Só o Luis altera ${p}`);
     if (this.actor.writeScopes === 'all') return;
     const scopes = [...this.actor.writeScopes, ...COMMON_WRITE_SCOPES];

@@ -5,8 +5,8 @@ Marcar somente depois de guardar evidência e responsável. Nenhuma ação abaix
 - [x] Validar build, controles locais e fluxo de teste da Calda.
 - [x] Exercitar falha de entrega, repetição, estorno, acesso, licença e restauração em teste.
 - [x] Manter os rascunhos desativados e os limites de gasto em zero.
-- [ ] Recuperar MoneyEngine Brain exclusivo, validar origem e vincular o caminho local. Se o original tiver sido perdido, obter decisão explícita para reconstruir uma memória nova.
-- [ ] Confirmar executores, permissões mínimas e uma entrega revisada por agente essencial. Retomar a prova interrompida da Etapa 05 somente pela fila, com limite de custo autorizado.
+- [ ] Recuperar MoneyEngine Brain exclusivo, validar origem e vincular o caminho local. Se o original tiver sido perdido, obter decisão explícita para reconstruir uma memória nova. *(12.1: memória reconstruída instalada e testada; falta a decisão do titular.)*
+- [ ] Confirmar executores, permissões mínimas e uma entrega revisada por agente essencial. *(12.1: 12 entregas pela fila e auditadas em ensaio local; `claude -p` sem login e OpenBot ausente.)* Retomar a prova interrompida da Etapa 05 somente pela fila, com limite de custo autorizado.
 - [ ] Confirmar identidade do fornecedor, preço, garantia, suporte, contrato, privacidade, cookies e retenção com os responsáveis.
 - [ ] Confirmar elegibilidade da Calda na Hotmart, configurar produto privado, checkout e eventos na conta correta.
 - [ ] Homologar DNS, HTTPS, armazenamento persistente, segredo do banco, chaves de licença próprias, lista de revogações e rollback com o backend escolhido.

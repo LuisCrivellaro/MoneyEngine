@@ -173,9 +173,17 @@ export async function runProbe(id: string, deps: ProbeDeps = {}): Promise<CheckR
       case 'obsidian': {
         const p = v('MONEYENGINE_BRAIN_PATH');
         const abs = deps.rootDir ? path.resolve(deps.rootDir, p) : p;
-        if (!fs.existsSync(path.join(abs, '00 - Command Center')))
+        // Mesma regra do Vault: pasta real, sem junção ou atalho para outro cofre.
+        const dir = (p: string) => fs.lstatSync(p, { throwIfNoEntry: false })?.isDirectory() === true;
+        if (!dir(abs) || !dir(path.join(abs, '00 - Command Center')))
           throw new IntegrationError(id, 'config', 'cofre não encontrado no caminho configurado');
-        return ok('connected', 'cofre acessível');
+        const managed = fs
+          .lstatSync(path.join(abs, '.brain', 'portable.json'), { throwIfNoEntry: false })
+          ?.isFile();
+        return ok(
+          'connected',
+          managed ? 'cofre acessível (cópia local gerenciada pela instalação)' : 'cofre acessível (externo)',
+        );
       }
       case 'github': {
         const out = await new Promise<string>((resolve, reject) =>
@@ -208,7 +216,8 @@ export async function runProbe(id: string, deps: ProbeDeps = {}): Promise<CheckR
           claudePath: path.resolve(deps.rootDir ?? '.', v('CLAUDE_CLI_PATH')),
           cwd: deps.rootDir ?? '.',
         }).isAvailable();
-        if (!r.available) throw new IntegrationError(id, 'network', r.detail);
+        // Instalado sem login é falha de identidade, não de rede.
+        if (!r.available) throw new IntegrationError(id, r.installed ? 'auth' : 'config', r.detail);
         return ok('connected', `Claude Code ${r.detail}`);
       }
       default:

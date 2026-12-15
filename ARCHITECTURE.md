@@ -42,6 +42,8 @@ Nada é duplicado: uma tarefa pode apontar para notas do cofre (`inputs`), um pr
 
 `Vault` lê e escreve o cofre direto no sistema de arquivos (não precisa do Obsidian aberto). Escrita segura para vários agentes: lock por nota com arquivo `wx` em `.brain/locks/` (lock abandonado é tomado depois de 30 s), escrita atômica por temporário + rename, verificação otimista por hash, área de escrita por agente e bloqueio de segredos. O script do cofre (`.brain/me-brain.mjs`) segue o mesmo protocolo, então os dois convivem. Detalhes em [docs/memory-integration.md](docs/memory-integration.md).
 
+Portabilidade (Etapa 12.1, D-045): `portable.ts` gera os modelos por código, valida, empacota (`*.me-brain.json` com hash no nome) e instala só em pasta nova com marca `.brain/portable.json`; `packages/cli/src/brain-portable.ts` deriva os perfis de `agents/` e expõe `me brain install|verify|export|restore`. `Vault.resolve` recusa junções, atalhos, vínculos físicos e componentes inválidos. `loadConfig` usa o cofre externo configurado ou, na falta dele, a cópia instalada em `data/`.
+
 ## Orquestração (packages/core)
 
 - **AgentRegistry**: carrega e valida `agents/*/agent.json`; cada tipo de tarefa tem um único agente dono; delegação só entre agentes declarados.

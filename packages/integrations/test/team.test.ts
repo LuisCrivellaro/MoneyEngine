@@ -295,6 +295,34 @@ describe('ClaudeCodeExecutor (sem chamar o Claude)', () => {
     assert.equal((await ex.isAvailable()).available, false);
     assert.equal((await ex.run('offer-hunter', 'x', { timeoutMs: 1000 })).status, 'unreachable');
   });
+  test('--version sozinho não conta como login; só loggedIn é lido', async () => {
+    // Arquivo existente qualquer; as respostas do Claude são simuladas, nada é executado.
+    const fake = (version: { code: number; out: string }, auth: { code: number; out: string }) => {
+      class Fake extends ClaudeCodeExecutor {
+        protected override probe(args: string[]) {
+          return Promise.resolve(args[0] === '--version' ? version : auth);
+        }
+      }
+      return new Fake({ claudePath: path.join(root, 'package.json'), cwd: root }).isAvailable();
+    };
+    const v = { code: 0, out: '2.1.314 (Claude Code)\n' };
+    const loggedOut = await fake(v, { code: 1, out: '{"loggedIn": false, "authMethod": "none"}' });
+    assert.equal(loggedOut.available, false);
+    assert.equal(loggedOut.installed, true);
+    assert.equal(loggedOut.loggedIn, false);
+    assert.match(loggedOut.detail, /sem login/);
+    const secret = '{"loggedIn": true, "email": "pessoa@example.com", "orgName": "Org X"}';
+    const loggedIn = await fake(v, { code: 0, out: secret });
+    assert.equal(loggedIn.available, true);
+    assert.match(loggedIn.detail, /login confirmado · invocação não comprovada/);
+    assert.doesNotMatch(JSON.stringify(loggedIn), /pessoa@|Org X/);
+    const unknown = await fake(v, { code: 0, out: 'Logged in' });
+    assert.equal(unknown.available, false);
+    assert.equal(unknown.loggedIn, null);
+    const broken = await fake({ code: 1, out: '' }, { code: 0, out: '{"loggedIn": true}' });
+    assert.equal(broken.available, false);
+    assert.equal(broken.installed, false);
+  });
 });
 
 describe('OpenBot: preparação e instalação dos agentes', () => {

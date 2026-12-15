@@ -32,7 +32,7 @@ Operação de produtos digitais executada por agentes de IA e supervisionada pel
 
 ## Memória do projeto: MoneyEngine Brain
 
-- O cofre Obsidian da operação é a memória operacional. Caminho em `MONEYENGINE_BRAIN_PATH` no `.env` local; a liberação da pasta para o Claude Code fica em `.claude/settings.local.json`.
+- O cofre Obsidian da operação é a memória operacional. Caminho em `MONEYENGINE_BRAIN_PATH` no `.env` local (tem precedência); sem ele, vale a cópia instalada em `data/MoneyEngine Brain` por `npm run setup`. A liberação da pasta para o Claude Code fica em `.claude/settings.local.json`. Transferência só por `npm run brain:export` / `brain:restore` (pasta nova); nunca copiar `data/` ou `.env` entre contas. Ver [ENVIRONMENT_SETUP.md](ENVIRONMENT_SETUP.md).
 - **Neste projeto a memória é o MoneyEngine Brain, não o AI Brain pessoal.** Não registrar checkpoints, decisões ou aprendizados do MoneyEngine no AI Brain e não importar nada de lá (decisão do Luis em 2026-12-13). Isso vale acima da instrução global de registrar no AI Brain.
 - Use a skill `moneyengine-brain` (`.claude/skills/moneyengine-brain/SKILL.md`).
 

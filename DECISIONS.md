@@ -281,3 +281,11 @@ Formato: contexto, decisão, motivo, alternativas, consequência. Mais recente p
 ### D-044 · 15/12/2026 · Isolamento financeiro e homologação
 
 Os relatórios de vendas em teste usam o livro da própria base. A liquidação usa extratos imutáveis associados aos lançamentos, sem editar o histórico ou misturar o banco operacional real. Chaves temporárias do navegador são geradas em memória, com chave pública em cópia do build. O endpoint de revogação exige roteamento em homologação. Nenhuma alteração da autorização financeira.
+
+### D-045 · 15/12/2026 · Memória portátil única e diagnóstico separado do executor
+
+- **Decisão:** a memória operacional é uma só: a cópia local `data/MoneyEngine Brain` (fora do Git) ou, se configurado, o cofre externo em `MONEYENGINE_BRAIN_PATH`, que tem precedência e nunca é alterado pela instalação. `resources/brain` (versionado) é só a base de instalação; modelos e perfis são gerados por código a partir de `packages/memory` e `agents/`. Transferência entre computadores por pacote `*.me-brain.json` com hash no nome, filtros de conteúdo sensível, inclusão explícita de notas novas ou editadas e restauração só em pasta nova. Junções, atalhos e vínculos físicos são recusados no cofre.
+- **Diagnóstico do Claude Code:** `--version` prova instalação, `auth status` (lendo só `loggedIn`) prova identidade, e só uma tarefa concluída pela fila prova invocação. Instalado sem login é falha `auth`.
+- **Motivo:** o cofre original não foi encontrado nos locais autorizados; evitar duas fontes de verdade, vazamento de dado pessoal e diagnóstico falso de executor.
+- **Alternativas:** versionar o cofre inteiro (risco de dado sensível e conflito); copiar `data/` entre contas (leva bancos e credenciais).
+- **Consequência:** colaborador novo roda `npm run setup`; memória antiga não é inventada; notas editadas só viajam com revisão explícita.

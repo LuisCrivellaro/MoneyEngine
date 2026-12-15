@@ -10,6 +10,17 @@ secrets/
 # Dados locais de execução (fila de tarefas, ledger, logs)
 data/
 logs/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+*.me-brain.json
+.obsidian/
+.brain/
+.trash/
+*.calda
+*.pfx
+*.p12
 *.db
 *.db-journal
 *.db-wal

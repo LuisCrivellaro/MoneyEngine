@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { ConfigError } from './errors.ts';
 import { int, isRecord, oneOf, strArray } from './validate.ts';
@@ -160,14 +161,34 @@ export function loadConfig(
   if (!fs.existsSync(limitsFile)) throw new ConfigError(`Arquivo de limites ausente: ${limitsFile}`);
   const limits = overrides.limits ?? parseLimits(JSON.parse(fs.readFileSync(limitsFile, 'utf8')));
   const abs = (p: string | undefined) => (p ? path.resolve(rootDir, p) : undefined);
+  const dataDir = overrides.dataDir ?? abs(e.MONEYENGINE_DATA_DIR) ?? path.join(rootDir, 'data');
+  const installed = path.join(dataDir, 'MoneyEngine Brain');
+  const hasBrain =
+    fs.lstatSync(installed, { throwIfNoEntry: false })?.isDirectory() &&
+    fs.lstatSync(path.join(installed, '.brain'), { throwIfNoEntry: false })?.isDirectory() &&
+    fs.lstatSync(path.join(installed, '.brain', 'portable.json'), { throwIfNoEntry: false })?.isFile();
+  const localClaude = path.join(
+    os.homedir(),
+    '.local',
+    'bin',
+    process.platform === 'win32' ? 'claude.exe' : 'claude',
+  );
+  const defaultClaude =
+    env !== 'test' && e.MONEYENGINE_SKIP_DOTENV !== '1' && fs.existsSync(localClaude)
+      ? localClaude
+      : undefined;
   return {
     env,
     rootDir,
-    dataDir: overrides.dataDir ?? abs(e.MONEYENGINE_DATA_DIR) ?? path.join(rootDir, 'data'),
+    dataDir,
     logDir: overrides.logDir ?? abs(e.MONEYENGINE_LOG_DIR) ?? path.join(rootDir, 'logs'),
-    brainPath: 'brainPath' in overrides ? overrides.brainPath : abs(e.MONEYENGINE_BRAIN_PATH),
+    brainPath:
+      'brainPath' in overrides
+        ? overrides.brainPath
+        : (abs(e.MONEYENGINE_BRAIN_PATH) ?? (hasBrain ? installed : undefined)),
     openbotCliPath: 'openbotCliPath' in overrides ? overrides.openbotCliPath : abs(e.OPENBOT_CLI_PATH),
-    claudeCliPath: 'claudeCliPath' in overrides ? overrides.claudeCliPath : abs(e.CLAUDE_CLI_PATH),
+    claudeCliPath:
+      'claudeCliPath' in overrides ? overrides.claudeCliPath : (abs(e.CLAUDE_CLI_PATH) ?? defaultClaude),
     limits,
   };
 }

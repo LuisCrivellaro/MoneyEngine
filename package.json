@@ -10,6 +10,11 @@
   },
   "scripts": {
     "me": "node packages/cli/src/main.ts",
+    "setup": "npm run brain:install && npm run brain:validate && npm run me -- agents sync --check && npm run validate",
+    "brain:install": "node packages/cli/src/main.ts brain install",
+    "brain:validate": "node packages/cli/src/main.ts brain verify",
+    "brain:export": "node packages/cli/src/main.ts brain export",
+    "brain:restore": "node packages/cli/src/main.ts brain restore",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.browser.json --noEmit",
     "build": "tsc -p tsconfig.build.json",
     "lint": "biome check .",

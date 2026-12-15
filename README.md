@@ -121,7 +121,7 @@ Avaliadas e adiadas: Next.js, React, Tailwind e shadcn/ui ficam para a primeira 
 
 ## Integração com o MoneyEngine Brain (Obsidian)
 
-O cofre "MoneyEngine Brain" é a memória coletiva da operação, separado de qualquer memória pessoal. O caminho fica em `MONEYENGINE_BRAIN_PATH` no `.env` local, nunca no código.
+O cofre "MoneyEngine Brain" é a memória coletiva da operação, separado de qualquer memória pessoal. Há uma só memória operacional: o cofre externo em `MONEYENGINE_BRAIN_PATH` (`.env` local), se configurado, ou a cópia instalada em `data/MoneyEngine Brain` por `npm run setup` a partir de `resources/brain`. Transferência entre computadores com `npm run brain:export` / `brain:restore` ([ENVIRONMENT_SETUP.md](ENVIRONMENT_SETUP.md), D-045).
 
 `packages/memory` oferece: leitura, busca com filtros, `recall` (decisões, aprendizados, erros, experimentos e estratégias vencedoras/fracassadas ainda válidos), estado atual e fase, criação de notas pelos templates do cofre, atualização de propriedades e seções, e registro de checkpoint.
 
@@ -132,8 +132,9 @@ Proteções para vários agentes escrevendo ao mesmo tempo: lock por nota (`.bra
 Requisitos: Node.js 24 ou superior e Git. Obsidian só para navegar no cofre (não é necessário para a CLI).
 
 ```bash
-npm install            # só ferramentas de desenvolvimento (TypeScript, Biome, tipos do Node)
-cp .env.example .env   # e preencha MONEYENGINE_BRAIN_PATH
+npm ci                 # só ferramentas de desenvolvimento (TypeScript, Biome, tipos do Node)
+npm run setup          # instala/verifica a memória local, confere agentes e ambiente
+cp .env.example .env   # opcional: credenciais e MONEYENGINE_BRAIN_PATH de um cofre externo
 npm run me -- doctor   # verifica ambiente, agentes, workflows, cofre e banco local
 npm run check          # lint + typecheck + testes + build
 ```
