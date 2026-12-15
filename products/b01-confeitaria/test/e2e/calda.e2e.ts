@@ -74,7 +74,7 @@ async function main() {
     config,
     fs
       .readFileSync(config, 'utf8')
-      .replace(/LICENSE_PUBLIC_KEY = '[^']+'/, "LICENSE_PUBLIC_KEY = '" + k.publicKey + "'"),
+      .replace(/LICENSE_PUBLIC_KEY = '[^']+'/, `LICENSE_PUBLIC_KEY = '${k.publicKey}'`),
   );
   fs.writeFileSync(path.join(DIST, 'revoked.json'), '[]\n');
   // axe-core servido pelo próprio servidor (a CSP do app bloqueia script injetado); apagado no fim.
@@ -373,9 +373,7 @@ async function main() {
     path.join(DEMO, 'e2e-resultado.json'),
     `${JSON.stringify({ produto: PRODUCT, executadoEm: new Date().toISOString(), dados: 'fictícios', passos: steps, falhas: failed }, null, 2)}\n`,
   );
-  console.log(
-    `\n${steps.length - failed}/${steps.length} passos ok. Capturas e vídeo em products/${PRODUCT}/demo/`,
-  );
+  console.log(`\n${steps.length - failed}/${steps.length} passos ok. Capturas e vídeo em ${DEMO}`);
   process.exit(failed ? 1 : 0);
 }
 

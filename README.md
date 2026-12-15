@@ -4,7 +4,9 @@
 
 Operação de produtos digitais tocada por uma equipe de agentes de IA e supervisionada por uma pessoa. Os agentes encontram oportunidades, validam, constroem, vendem e analisam o resultado. Gasto, publicação e contato com clientes passam sempre pela aprovação humana.
 
-**Status real (Etapa 03, 2026-12-13):** fundação técnica pronta e testada; equipe de 12 agentes definida (prompts, skills, permissões, subagentes do Claude Code, instruções do OpenBot), protocolo de comunicação, controles financeiros e workflow comercial de 16 etapas testados com dados de teste. **Nenhum agente executou trabalho real ainda** (OpenBot fechado e agentes ainda não criados no app; a chamada real ao Claude Code bateu no limite de uso da conta). Nenhum produto, integração comercial ou venda. Veja [Estado das funcionalidades](#estado-das-funcionalidades).
+**Estado em 15/12/2026** · Calda em teste, produção bloqueada. Consulte [as 13 etapas](PRODUCTION_READINESS.md) e [a retomada](AI_HANDOFF.md) antes de usar os registros históricos.
+
+**Histórico da Etapa 03, 2026-12-13** fundação técnica pronta e testada; equipe de 12 agentes definida (prompts, skills, permissões, subagentes do Claude Code, instruções do OpenBot), protocolo de comunicação, controles financeiros e workflow comercial de 16 etapas testados com dados de teste. **Nenhum agente executou trabalho real ainda** (OpenBot fechado e agentes ainda não criados no app; a chamada real ao Claude Code bateu no limite de uso da conta). Nenhum produto, integração comercial ou venda. Veja [Estado das funcionalidades](#estado-das-funcionalidades).
 
 ## Sumário
 

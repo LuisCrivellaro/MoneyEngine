@@ -227,12 +227,14 @@ describe('motor de pedidos', () => {
       event: 'PURCHASE_APPROVED',
       email: 'i@teste.local',
       transaction: 'HP-9',
+      at: new Date('2026-12-12T12:00Z'),
     });
     send(ctx, {
       productId: 'kit-b',
       event: 'PURCHASE_APPROVED',
       email: 'i@teste.local',
       transaction: 'HP-10',
+      at: new Date('2026-12-12T12:00Z'),
       offerCode: 'extra',
       valueCents: 900,
       orderBumpParent: 'HP-9',

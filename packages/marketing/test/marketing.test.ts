@@ -275,6 +275,7 @@ describe('campanhas em rascunho', () => {
     const d = draft();
     assert.equal(d.status, 'rascunho');
     assert.equal(d.budget.status, 'proposta_nao_aprovada');
+    assert.ok(d.budget.plannedDailyCents * d.budget.days <= d.budget.plannedTotalCents);
     const ad = d.adsets[0]?.ads[0];
     assert.ok(ad);
     const u = new URL(ad.url);

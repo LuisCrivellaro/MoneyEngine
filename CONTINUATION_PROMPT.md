@@ -1,3 +1,7 @@
+# Retomada vigente em 15/12/2026
+
+Ler AI_HANDOFF.md e PRODUCTION_READINESS.md. Os prompts das etapas 09 a 12 chegaram em docs/prompts/retomada. Aguardar o titular para as conexões e a liberação comercial. O texto abaixo foi preservado como histórico.
+
 # PROMPT MASTER DE CONTINUIDADE: MoneyEngine, depois da Etapa 10
 
 Copie tudo abaixo e envie para a próxima IA (Claude Code de preferência, com acesso ao repositório).

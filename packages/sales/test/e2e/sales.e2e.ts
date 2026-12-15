@@ -6,17 +6,21 @@
  * Os 20 cenários da seção 23 do prompt da Etapa 08, mais acessibilidade (axe-core) nas telas.
  * Grava capturas e o resultado em docs/etapa08/e2e/. Sai com código 1 se algum passo falhar.
  */
+
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import type { AddressInfo } from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
+import { AppService } from '../../../../products/b01-confeitaria/src/services.ts';
 import { generateLicenseKeys, verifyLicense } from '../../../factory/src/license.ts';
+import { LocalStore, MemoryKV } from '../../../factory/src/store.ts';
 import { MarketingStore } from '../../../marketing/src/store.ts';
 import { launchBrowser } from '../../../toolkit/src/browser.ts';
 import { rotateAdminToken } from '../../src/auth.ts';
 import { loadCatalog } from '../../src/catalog.ts';
 import { revokedList } from '../../src/deliveries.ts';
+import { financialReport } from '../../src/reports.ts';
 import { createSalesServer } from '../../src/server.ts';
 import { simulateHotmart } from '../../src/simulator.ts';
 import { SalesDb } from '../../src/store.ts';
@@ -65,7 +69,14 @@ async function main() {
     fs.writeFileSync(keyFile, JSON.stringify({ environment: 'teste', product: PRODUCT, ...keys }));
   writeKey();
   const hookValue = `teste_${crypto.randomUUID()}`;
-  const db = new SalesDb(path.join(dataDir, 'sales-teste.sqlite'), crypto.randomBytes(32));
+  const temporaryDbKey = crypto.randomBytes(32);
+  const db = new SalesDb(path.join(dataDir, 'sales-teste.sqlite'), temporaryDbKey);
+  const app = new AppService(
+    new LocalStore(new MemoryKV(), PRODUCT, [], () => new Date()),
+    keys.publicKey,
+    () => new Date(),
+  );
+  await app.init();
   const catalog = loadCatalog(ROOT);
   const product = catalog.products.find((p) => p.productId === PRODUCT);
   check(product, 'Calda sem commerce.json');
@@ -352,6 +363,14 @@ async function main() {
       (await member.locator('textarea[readonly]').inputValue()) === licToken,
       'código de ativação na área',
     );
+    check((await app.activate(licToken)).ok, 'licença entregue ativa a Calda');
+    const item = await app.saveIngredient({
+      name: 'Farinha',
+      unit: 'kg',
+      packageQty: 1,
+      packagePriceCents: 600,
+    });
+    check(item.packagePriceCents === 600, 'cadastro de insumo após ativação');
     await axe(member, 'área do cliente: produtos');
     await member.screenshot({ path: path.join(OUT, '04-area-do-cliente.png'), fullPage: true });
     await member.getByRole('link', { name: 'Guia de uso e perguntas frequentes' }).click();
@@ -368,6 +387,30 @@ async function main() {
       `hotmart:${buyerTx}:%`,
     );
     const by = Object.fromEntries(led.map((l) => [l.category, l.amount_cents]));
+    const backupPath = path.join(dataDir, 'restore.sqlite');
+    db.backup(backupPath);
+    const copy = new SalesDb(backupPath, temporaryDbKey);
+    try {
+      const restored = copy.get<{ payload: string }>(
+        'SELECT d.payload FROM deliveries d JOIN customers c ON c.id=d.customer_id WHERE c.ref=?',
+        copy.customerRef(BUYER),
+      );
+      check(
+        restored && JSON.parse(restored.payload).token === licToken,
+        'referência e licença após restauração',
+      );
+      const report = financialReport(copy, 'teste', {
+        from: '2000-01-01',
+        to: '2099-12-31',
+        currency: 'BRL',
+      });
+      check(
+        report.total.grossRevenue === 4900 && report.total.cashIn === 0,
+        'pedido restaurado sem liquidação',
+      );
+    } finally {
+      copy.close();
+    }
     check(by.gross_revenue === 4900, 'receita bruta 4900');
     check(by.platform_fee === 734, `taxa ${by.platform_fee}`);
     return 'receita bruta R$ 49,00 e taxa R$ 7,34 (9,9% + R$ 2,49)';
@@ -506,13 +549,15 @@ async function main() {
     const doc = await member.goto(`${BASE}/conta/produto/${PRODUCT}`);
     check(doc?.status() === 404, 'guia fechado após reembolso');
     const revoked = revokedList({ db, catalog, environment: 'teste', memberUrl: '' }, PRODUCT);
-    const response = await fetch(BASE + '/apps/' + PRODUCT + '/revoked.json');
+    const response = await fetch(`${BASE}/apps/${PRODUCT}/revoked.json`);
     check(
       response.ok && JSON.stringify(await response.json()) === JSON.stringify(revoked),
       'lista pública sincronizada',
     );
     const v = await verifyLicense(licToken, keys.publicKey, { product: PRODUCT, revoked: new Set(revoked) });
     check(!v.valid && v.reason === 'revogada', 'licença na lista de revogação');
+    check(!(await app.updateRevocations(revoked)).licensed, 'reembolso bloqueia o produto');
+    check(!(await app.activate(licToken)).ok, 'sem reativação offline');
     return 'acesso encerrado na área, guia fechado e licença revogada';
   });
 
@@ -532,7 +577,7 @@ async function main() {
     await admin.goto(`${BASE}/admin/financeiro`);
     const fin = await admin.locator('main').innerText();
     check(
-      fin.includes('Saldo a receber') && fin.includes('Lucro operacional'),
+      fin.includes('Saldo a receber') && fin.includes('Lucro operacional') && fin.includes('Por criativo'),
       'financeiro com a receber separado',
     );
     await axe(admin, 'Command Center: financeiro');

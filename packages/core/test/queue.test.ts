@@ -321,3 +321,27 @@ describe('Persistência', () => {
     s2.q.close();
   });
 });
+
+describe('Homologação local sem executor externo', () => {
+  for (const agent of agents.list())
+    test(`${agent.id} recebe tarefa própria e não pode liberar gasto`, () => {
+      const { q } = setup();
+      try {
+        const type = agent.permissions.taskTypes[0];
+        assert.ok(type);
+        const input = { agent: agent.id, type, title: 'Simulação local de roteamento' };
+        const blocked = q.submit({ ...input, sensitiveActions: ['spend_money'] }, 'system');
+        assert.equal(blocked.status, 'awaiting_approval');
+        assert.throws(() => q.approve(blocked.id, agent.id), PermissionDeniedError);
+        const ready = q.submit({ ...input, title: 'Simulação sem custo' }, 'system');
+        assert.equal(ready.status, 'ready');
+        const claimed = q.claim('teste', { agents: [agent.id], limit: 2 });
+        assert.deepEqual(
+          claimed.map((x) => x.id),
+          [ready.id],
+        );
+      } finally {
+        q.close();
+      }
+    });
+});

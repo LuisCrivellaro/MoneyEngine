@@ -1,4 +1,5 @@
-import type { PeriodSummary } from './ledger.ts';
+import { ValidationError } from '../../shared/src/index.ts';
+import { formatMoney, type PeriodSummary } from './ledger.ts';
 
 /**
  * Workflow 08: recomendação por produto a partir do resultado real do período (ledger).
@@ -16,7 +17,7 @@ export interface RecommendInput {
   previous: PeriodSummary | null;
   /** Vendas aprovadas no período (número de pedidos). */
   sales: number;
-  /** Novos clientes vindos de mídia paga (para o CAC); se null, usa `sales`. */
+  /** Novos clientes vindos de mídia paga (para o CAC); null mantém o CAC desconhecido. */
   newCustomers: number | null;
   /** CAC máximo aprovado para o produto (centavos); null se ainda não definido. */
   maxCacCents: number | null;
@@ -24,6 +25,8 @@ export interface RecommendInput {
   maxLossCents: number;
   /** Amostra mínima para decidir escalar (padrão 30 vendas). */
   minSample?: number;
+  attributionClosed?: boolean;
+  reconciled?: boolean;
 }
 
 export interface RecommendOutput {
@@ -42,12 +45,19 @@ export interface RecommendOutput {
 }
 
 const bps = (part: number, total: number) => (total > 0 ? Math.round((part * 10_000) / total) : null);
-const brl = (c: number) => `R$ ${(c / 100).toFixed(2).replace('.', ',')}`;
-
 export function recommendProduct(i: RecommendInput): RecommendOutput {
   const c = i.current;
   const minSample = i.minSample ?? 30;
-  const customers = i.newCustomers ?? i.sales;
+  const brl = (centavos: number) => formatMoney(centavos, c.currency);
+  const customers = i.newCustomers ?? 0;
+  if (
+    ![customers, i.sales, i.maxLossCents, i.maxCacCents ?? 0, minSample].every(
+      (x) => Number.isSafeInteger(x) && x >= 0,
+    ) ||
+    customers > i.sales ||
+    minSample === 0
+  )
+    throw new ValidationError('Volume ou limite inválido');
   const cacCents = c.adSpend > 0 && customers > 0 ? Math.round(c.adSpend / customers) : null;
   const roas = c.adSpend > 0 ? Math.round((c.grossRevenue / c.adSpend) * 100) / 100 : null;
   const metrics = {
@@ -68,7 +78,11 @@ export function recommendProduct(i: RecommendInput): RecommendOutput {
   if (i.maxCacCents === null)
     warnings.push('CAC máximo não definido: rode `me finance max-cac` e registre na política.');
 
-  if (c.grossRevenue === 0 && c.adSpend === 0) {
+  if (c.adSpend > 0 && cacCents === null)
+    warnings.push('CAC indisponível. Confirmar novos clientes pagos sem contar recompras.');
+  if (i.attributionClosed !== true || i.reconciled !== true)
+    warnings.push('Aguardar atribuição fechada e conciliação antes de escalar.');
+  if (c.entries === 0) {
     reasons.push('Sem vendas e sem gasto no período: não há dado para decidir.');
     return { decision: 'manter', reasons, warnings, metrics };
   }
@@ -105,6 +119,13 @@ export function recommendProduct(i: RecommendInput): RecommendOutput {
     );
     return { decision: 'otimizar', reasons, warnings, metrics };
   }
+  if (c.operatingProfit <= 0) {
+    const over = -c.operatingProfit > i.maxLossCents;
+    reasons.push(
+      `Resultado operacional ${brl(c.operatingProfit)} após custos fixos. Revisar antes de ampliar.`,
+    );
+    return { decision: over ? 'pausar' : 'otimizar', reasons, warnings, metrics };
+  }
   if (cacCents !== null && i.maxCacCents !== null && cacCents > i.maxCacCents) {
     reasons.push(
       `CAC ${brl(cacCents)} acima do máximo ${brl(i.maxCacCents)}, embora a margem ainda seja positiva.`,
@@ -112,7 +133,12 @@ export function recommendProduct(i: RecommendInput): RecommendOutput {
     return { decision: 'otimizar', reasons, warnings, metrics };
   }
   const marginBps = c.contributionMarginBps ?? 0;
-  const cacOk = cacCents === null || (i.maxCacCents !== null && cacCents <= i.maxCacCents * 0.8);
+  const cacOk =
+    i.reconciled === true &&
+    i.attributionClosed === true &&
+    cacCents !== null &&
+    i.maxCacCents !== null &&
+    cacCents <= i.maxCacCents * 0.8;
   if (marginBps >= 2000 && c.operatingProfit > 0 && cacOk && i.sales >= minSample && i.maxCacCents !== null) {
     reasons.push(
       `Lucro operacional ${brl(c.operatingProfit)}, margem ${marginBps / 100}%, CAC com folga de 20% ou mais e amostra de ${i.sales} vendas.`,
@@ -126,8 +152,6 @@ export function recommendProduct(i: RecommendInput): RecommendOutput {
     reasons.push(`Margem de contribuição baixa (${marginBps / 100}%): pouca folga para custos e reembolsos.`);
     return { decision: 'otimizar', reasons, warnings, metrics };
   }
-  reasons.push(
-    `Lucro positivo (${brl(c.operatingProfit)}) e CAC dentro do limite; faltam folga ou amostra para escalar.`,
-  );
+  reasons.push(`Lucro positivo (${brl(c.operatingProfit)}). Faltam evidências ou margem para escalar.`);
   return { decision: 'manter', reasons, warnings, metrics };
 }

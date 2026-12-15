@@ -1573,7 +1573,7 @@
       },
       "status": "aguardando_aprovacao",
       "budget": {
-        "plannedDailyCents": 11243,
+        "plannedDailyCents": 11242,
         "plannedTotalCents": 78696,
         "days": 7,
         "status": "proposta_nao_aprovada",

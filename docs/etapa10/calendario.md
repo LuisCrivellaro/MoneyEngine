@@ -1,0 +1,36 @@
+# Calda • 30 dias de conteúdo em rascunho
+
+Dias relativos ao lançamento aprovado. Textos originais. Cada linha é uma hipótese editorial. As vinte primeiras também oferecem vinte títulos e textos comerciais alternativos aos de content.json. Ler título, legenda e chamada em sequência. Exemplos numéricos são fictícios. Em comunidades, publicar somente a convite e identificar a marca. E-mail exige consentimento e descadastro. Interromper conversão ao comprar, recusar ou sair da lista.
+
+| Dia | Canal e formato | Objetivo | Título | Roteiro | Legenda | Chamada |
+|---|---|---|---|---|---|---|
+|1|Instagram Reels|Descoberta|O preço de meio pacote|V4, pausar na pergunta e revelar a conta|Se o pacote de 200 g custa R$ 8,90, metade entra na receita por R$ 4,45. O Calda ajuda a registrar essa conta.|Veja a demonstração.|
+|2|TikTok vídeo|Educar|Um doce maior muda o lote|V5, comparar 30 e 25 unidades|A mesma panela rende menos quando muda o tamanho do brigadeiro. Leve o rendimento real para a ficha do Calda.|Confira o exemplo.|
+|3|Instagram arte|Consideração|O pacote encolheu?|E6, destacar peso e custo por kg|Uma embalagem menor pelo mesmo preço muda o custo por grama. Cadastre a nova quantidade no Calda.|Compare com a compra anterior.|
+|4|YouTube Shorts|Ativação|Da lista de compras ao preço|V6, percorrer três telas|Comece com uma receita frequente. No Calda você registra a compra, monta a ficha e compara preços.|Veja as três etapas.|
+|5|Blog SEO guia|Busca|Como calcular o custo por brigadeiro|Mostrar ficha, dividir custo por rendimento, citar perdas|Divida o custo da receita pelas unidades que podem ser vendidas. O Calda registra perdas e rendimento.|Conheça a ficha técnica.|
+|6|Instagram carrossel|Salvar|O chocolate na ponta do lápis|K2, mostrar pacote, fração e embalagem|Usar só parte do pacote é rotina. A ficha do Calda ajuda a separar o custo do ingrediente do preço da compra inteira.|Guarde o passo a passo.|
+|7|E-mail boletim|Consideração|Quanto rende a receita de sábado?|Comparar dois lotes, mostrar E7|Pese um doce e conte as porções prontas. Com esse rendimento na ficha, o Calda mostra o custo por unidade.|Abra o exemplo.|
+|8|Instagram arte|Descoberta|O gás entra na conta?|Mostrar caixa de custos e rateio|O gás atende várias fornadas. No Calda você pode dividir esse custo entre os produtos.|Veja como funciona o rateio.|
+|9|TikTok vídeo|Educar|A caixa também custa|Filmar apenas lista ilustrada de caixa, fita e etiqueta|O preço da embalagem muda entre uma unidade e um presente. Inclua esse custo antes de revisar o preço no Calda.|Revise uma encomenda.|
+|10|YouTube Shorts|Comparação|Do balcão ao delivery|V1, destacar taxa por canal|Um bolo pode ter preços diferentes conforme o canal. O Calda mostra a fórmula para você conferir.|Compare os canais.|
+|11|Instagram carrossel|Salvar|A fornada que rendeu menos|K3, apresentar os dois custos|Com R$ 30 de custo, 30 doces custam R$ 1 cada. Se saírem 25, são R$ 1,20 por doce. Ajuste a ficha no Calda.|Salve a conta.|
+|12|Blog SEO guia|Busca|Como atualizar uma taxa de delivery|Localizar extrato, conferir data, preencher taxa|O percentual depende do contrato. Registre no Calda a taxa que se aplica ao seu canal e a fonte consultada.|Confira a data da sua taxa.|
+|13|Instagram arte|Consideração|Pix e cartão na mesma receita|E8, explicar dois canais|O custo da massa pode ficar igual enquanto a taxa muda. No Calda você consulta o preço de cada canal.|Veja os preços lado a lado.|
+|14|E-mail tutorial|Confiança|Orçamento com o nome da confeitaria|Mostrar dados de exemplo e prévia do PDF|Depois de revisar os valores, o Calda prepara um orçamento em PDF com nome e contato do negócio.|Confira a prévia antes de enviar.|
+|15|Comunidade parceira, texto|Educar|O que anotar na próxima compra?|Listar peso, unidade, valor e data|Somos a equipe do Calda. Para atualizar uma ficha, comece pelo peso da embalagem e pelo preço pago. Manter as unidades visíveis ajuda na revisão.|Use a lista na próxima compra.|
+|16|Instagram Reels|Objeção|A planilha já resolve?|V3, listar perfis de uso|Se sua planilha cobre as taxas e o rendimento, mantenha a rotina. O Calda é uma alternativa para quem prefere preencher campos no celular.|Compare os dois caminhos.|
+|17|TikTok tutorial|Ativação|Um atalho na cozinha|Mostrar instalação e reabrir após desconectar|Depois da instalação, o Calda funciona sem internet para consultar a ficha. Faça o primeiro acesso com conexão.|Teste antes da próxima fornada.|
+|18|Instagram arte|Confiança|Onde ficam as receitas?|E5, explicar dados locais|Os dados do Calda ficam no aparelho. Antes de trocar de celular, salve o backup protegido por senha. A sincronização é manual.|Conheça os limites do app.|
+|19|Blog SEO FAQ|Objeção|Dá para trocar de aparelho?|Exportar, guardar senha separada, restaurar|Para levar os dados do Calda, use o arquivo de backup e a senha. Confira as receitas restauradas antes de apagar qualquer dado antigo.|Leia o guia de backup.|
+|20|YouTube Shorts|Consideração|Quanto colocar na primeira ficha?|E9, seguir insumo, receita e canal|Escolha um único doce. Cadastre os ingredientes e o rendimento, depois consulte a sugestão de preço no Calda.|Assista à demonstração.|
+|21|E-mail checklist|Retenção|Revisão semanal|Abrir ficha, verificar compra e taxa|O fornecedor reajustou um ingrediente? Revise o cadastro antes de fechar as próximas encomendas.|Confira uma ficha.|
+|22|Instagram Stories|Educar|Preço ou custo?|Duas telas com exemplos|Custo por unidade é o ponto de partida. As taxas do canal ainda entram no preço sugerido.|Consulte a fórmula.|
+|23|TikTok vídeo|Descoberta|Vinte por cento de quê?|V2, demonstrar base da taxa|A taxa incide sobre o preço final. Somar esse mesmo percentual ao custo dá outro resultado.|Veja a divisão.|
+|24|Comunidade parceira, oficina|Confiança|Uma receita coletiva|Identificar Calda, usar dados fictícios e responder dúvidas|Trouxemos uma ficha de brigadeiros para montar em grupo. Nenhum dado de cliente é necessário.|Experimente outros rendimentos.|
+|25|Instagram Stories|Suporte|Uma ficha parece cara?|Checar kg, g e rendimento|Um peso em kg digitado em gramas muda a conta. Confira a unidade antes de começar de novo.|Revise as unidades.|
+|26|YouTube tutorial|Retenção|Backup na prática|Salvar arquivo e restaurar em perfil de teste|Teste a restauração numa instalação separada. Mantenha uma cópia protegida fora do aparelho.|Agende a próxima cópia.|
+|27|Blog SEO artigo|Busca|Preço para encomenda de festa|Mostrar lote, caixa e taxa do cartão|Considere o rendimento do lote, a apresentação e o meio de pagamento ao preparar o orçamento.|Compare uma caixa e uma unidade.|
+|28|E-mail de feedback|Aprender|Em qual tela surgiu a dúvida?|Oferecer resposta opcional sem dados financeiros|Queremos entender se a primeira dificuldade apareceu nos insumos, na ficha ou no preço.|Responda apenas com a etapa.|
+|29|Instagram arte|Qualificar|O que o Calda faz?|Contrastar preço, estoque e emissão fiscal|O foco é ficha técnica e preço por canal. Controle de estoque e emissão fiscal ficam fora do produto.|Confira os recursos antes da compra.|
+|30|YouTube vídeo|Decisão|Um pedido do início ao fim|Recapitular cadastro, ficha, preço e orçamento|A demonstração usa números de exemplo. O preço sugerido depende dos dados que você informar.|Veja a oferta e os limites.|

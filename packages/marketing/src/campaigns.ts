@@ -98,7 +98,15 @@ export function buildCampaignDraft(i: CampaignInput): CampaignDraft {
   const totalAds = i.adsets.reduce((a, s) => a + s.ads.length, 0);
   // Teste mínimo: cada anúncio pode gastar até 3 CACs máximos antes da regra de corte.
   const total = totalAds * 3 * i.maxCacCents;
-  const daily = Math.ceil(total / days);
+  if (
+    !Number.isSafeInteger(days) ||
+    days < 1 ||
+    !Number.isSafeInteger(i.maxCacCents) ||
+    !Number.isSafeInteger(total) ||
+    !totalAds
+  )
+    throw new ValidationError('Orçamento ou prazo inválido');
+  const daily = Math.floor(total / days);
   const name = `${i.brief.slug}_${i.platform}_${i.objective}_${i.campaignSlug}`.toLowerCase();
   const landing = new URL(i.brief.landingPath, i.baseUrl).toString();
   const adsets = i.adsets.map((s, si) => ({

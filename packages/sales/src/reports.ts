@@ -1,4 +1,5 @@
 import { type Currency, type LedgerEntry, type PeriodSummary, summarize } from '../../finance/src/index.ts';
+import { ValidationError } from '../../shared/src/index.ts';
 import type { Env, SalesDb } from './store.ts';
 
 /**
@@ -19,15 +20,19 @@ interface LedgerRow {
   product_id: string | null;
   offer_id: string | null;
   campaign: string | null;
+  channel: string | null;
+  creative: string | null;
+  country: string | null;
+  details: string | null;
   source: string;
 }
 
-export function salesLedger(
-  db: SalesDb,
-  env: Env,
-): (LedgerEntry & { offerId: string | null; campaign: string | null })[] {
+export function salesLedger(db: SalesDb, env: Env) {
   return db
-    .all<LedgerRow>('SELECT * FROM sales_ledger WHERE environment = ? ORDER BY occurred_on, id', env)
+    .all<LedgerRow>(
+      `SELECT l.id,l.occurred_on,COALESCE(p.settled_on,l.settled_on) settled_on,l.category,l.amount_cents,l.currency,l.product_id,l.offer_id,l.campaign,l.source,COALESCE(p.channel,u.channel) channel,COALESCE(p.creative,u.creative) creative,COALESCE(p.country,u.country) country,COALESCE(NULLIF(p.details,'{}'),u.details) details FROM sales_ledger l LEFT JOIN statement_matches p ON p.entry_id=l.id AND p.environment=l.environment AND p.stage='paid' LEFT JOIN statement_matches u ON u.entry_id=l.id AND u.environment=l.environment AND u.stage='open' WHERE l.environment = ? ORDER BY l.occurred_on, l.id`,
+      env,
+    )
     .map((r) => ({
       id: r.id,
       occurredOn: r.occurred_on,
@@ -39,6 +44,10 @@ export function salesLedger(
       source: r.source,
       offerId: r.offer_id,
       campaign: r.campaign,
+      channel: r.channel,
+      creative: r.creative,
+      country: r.country,
+      details: r.details,
     }));
 }
 
@@ -54,24 +63,64 @@ export interface Breakdown {
 export function financialReport(
   db: SalesDb,
   env: Env,
-  opts: { from: string; to: string; currency: Currency; extra?: LedgerEntry[] },
+  opts: { from: string; to: string; currency: Currency; extra?: LedgerEntry[]; brands?: Map<string, string> },
 ) {
-  const entries = salesLedger(db, env);
-  const all: LedgerEntry[] = [...entries, ...(opts.extra ?? [])];
+  const entries = [
+    ...salesLedger(db, env),
+    ...(opts.extra ?? []).map((e) => ({
+      ...e,
+      offerId: null,
+      campaign: null,
+      creative: null,
+      channel: null,
+      country: null,
+      details: null,
+    })),
+  ];
+  if (new Set(entries.map((e) => e.id)).size !== entries.length)
+    throw new ValidationError('Lançamento duplicado entre livros');
   const period = { from: opts.from, to: opts.to, currency: opts.currency };
   const group = (keyOf: (e: (typeof entries)[number]) => string | null): Breakdown[] => {
-    const keys = [...new Set(entries.map(keyOf).filter((k): k is string => !!k))].sort();
-    return keys.map((key) => ({
-      key,
-      summary: summarize(
-        entries.filter((e) => keyOf(e) === key),
-        period,
-      ),
-    }));
+    const buckets = new Map<string, LedgerEntry[]>();
+    for (const entry of entries) {
+      const key = keyOf(entry);
+      if (!key) continue;
+      const bucket = buckets.get(key) ?? [];
+      bucket.push(entry);
+      buckets.set(key, bucket);
+    }
+    return [...buckets.keys()]
+      .sort()
+      .map((key) => ({ key, summary: summarize(buckets.get(key) ?? [], period) }));
   };
+  const total = summarize(entries, period);
+  const selected = entries.filter(
+    (e) => e.currency === period.currency && e.occurredOn >= period.from && e.occurredOn <= period.to,
+  );
+  const orders = selected.filter((e) => e.category === 'gross_revenue').length;
+  const alerts: string[] = [];
+  if (total.operatingProfit < 0) alerts.push('Prejuízo operacional. Revisar custos antes de investir.');
+  if (total.adSpend > 0 && !orders)
+    alerts.push('Mídia sem venda atribuída. Conferir a janela de atribuição.');
+  if (selected.some((e) => e.source.startsWith('estimativa')))
+    alerts.push('Há taxas estimadas. Conferir o extrato.');
+  if (orders && !total.taxes) alerts.push('Não há provisão tributária registrada. Resultado incompleto.');
   return {
     environment: env,
-    total: summarize(all, period),
+    total,
+    alerts,
+    orders,
+    ticketCents: orders ? Math.round(total.grossRevenue / orders) : null,
+    variablePerOrderCents: orders ? Math.round(total.variableCosts / orders) : null,
+    byBrand: keys(group((e) => (e.productId ? (opts.brands?.get(e.productId) ?? null) : null))),
+    byCreative: keys(group((e) => e.creative)),
+    byChannel: keys(group((e) => e.channel)),
+    byCountry: keys(group((e) => e.country)),
+    byDay: keys(group((e) => e.occurredOn)),
+    ai: selected
+      .filter((e) => e.category === 'ai_cost' && e.details)
+      .map((e) => ({ amountCents: e.amountCents, usage: JSON.parse(e.details as string) })),
+
     byProduct: keys(group((e) => e.productId)),
     byOffer: keys(group((e) => (e.offerId ? `${e.productId}/${e.offerId}` : null))),
     byCampaign: keys(group((e) => e.campaign ?? 'sem campanha')),
@@ -87,7 +136,7 @@ export function receivables(db: SalesDb, env: Env, currency: Currency) {
     db.get<{ n: number; net: number | null }>(
       `SELECT COUNT(*) AS n, SUM(o.gross_cents - COALESCE(l.amount_cents, 0)) AS net
        FROM orders o LEFT JOIN sales_ledger l ON l.id = o.provider || ':' || o.provider_order_id || ':platform_fee'
-       WHERE o.environment = ? AND o.currency = ? AND o.provider != 'admin' AND o.status IN (${statuses.map(() => '?').join(',')})`,
+       WHERE o.environment = ? AND o.currency = ? AND NOT EXISTS (SELECT 1 FROM statement_matches sm WHERE sm.environment=o.environment AND sm.entry_id=o.provider||':'||o.provider_order_id||':gross_revenue' AND sm.stage='paid') AND o.provider != 'admin' AND o.status IN (${statuses.map(() => '?').join(',')})`,
       env,
       currency,
       ...statuses,
@@ -126,6 +175,8 @@ export function reconcile(db: SalesDb, env: Env, provider: string, sales: Provid
     provider,
     env,
   );
+  if (!Array.isArray(sales) || new Set(sales.map((s) => s.orderId)).size !== sales.length)
+    throw new ValidationError('Extrato inválido ou pedido repetido');
   const mine = new Map(ours.map((o) => [o.provider_order_id, o]));
   const theirs = new Map(sales.map((s) => [s.orderId, s]));
   const missingLocally = sales.filter((s) => !mine.has(s.orderId)).map((s) => s.orderId);

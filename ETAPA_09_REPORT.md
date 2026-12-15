@@ -1,3 +1,17 @@
+## Retomada de 15/12/2026 · conexão real pendente
+
+O estado histórico abaixo é da outra instalação. Nesta cópia o diagnóstico das 17 integrações retornou 15 não conectadas, GitHub disponível para teste e social com configuração pendente. O conector GitHub confirmou a main em b860809. Não houve publicação ou envio. [Guia de configuração](SETUP_INTEGRATIONS.md) e [parecer](PRODUCTION_READINESS.md).
+
+| Plataforma | Ação do titular e acesso mínimo | Validação seguinte |
+|---|---|---|
+| [Hotmart](https://app.hotmart.com/) | Confirmar se o formato da Calda é elegível antes do cadastro. O próprio titular faz identificação, dados fiscais e bancários, define fornecedor, garantia, suporte e oferta privada. | Associar identificador e checkout. Usar o [webhook de compra](https://developers.hotmart.com/docs/es/2.0.0/webhook/purchase-webhook/) e [autenticação por cabeçalho](https://developers.hotmart.com/docs/pt-BR/tutorials/use-webhook-for-subscriptions/). Evento suportado deve ser processado antes de contar como evidência. |
+| [Cloudflare](https://dash.cloudflare.com/) | Definir domínio de homologação e autorizar apenas a zona ou projeto escolhido. | Validar DNS, certificado, rollback e endpoint persistente. Hospedar somente arquivos estáticos não executa o servidor Node com SQLite. |
+| [Resend](https://resend.com/domains) | Autorizar domínio e remetente de teste, selecionar destinatário próprio. | Verificar SPF, DKIM, DMARC e entrega de um e-mail solicitado. Nada enviado. |
+| [Meta](https://business.facebook.com/) | Identificar conta empresarial e conjunto de dados. Somente leitura de métricas quando autorizada. | Validar consentimento, eventos de teste e deduplicação. Nenhuma campanha criada na plataforma. |
+| [OpenBot e Claude Code](docs/openbot.md) | Conferir executáveis e identidades próprias antes de ligar os 12 papéis. | openbot status, teste de trabalho sem gasto, revisão de permissões e retomada da fila. |
+
+Sem projeto Supabase definido. Manter SQLite local até decidir hospedagem. Não há motivo demonstrado para n8n, WhatsApp ou coleta adicional. Custos e limites do guia anterior são referências históricas. Tarifas atuais da conta, enquadramento do software, limites e saldos dependem de confirmação. O teste local não usa saldo. Nunca enviar credenciais pelo chat. Não existe provisão de serviço em produção nesta retomada.
+
 # ETAPA 09: Conexão de contas e integrações externas (relatório)
 
 Data: 2026-12-13 a 2026-12-14. Prompt original: [docs/prompts/ETAPA_09_PROMPT.md](docs/prompts/ETAPA_09_PROMPT.md). Decisão de arquitetura: D-042. Guia do Luis: [SETUP_INTEGRATIONS.md](SETUP_INTEGRATIONS.md). Guia técnico: [docs/integrations.md](docs/integrations.md).

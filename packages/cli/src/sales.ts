@@ -1,7 +1,9 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { closedPeriod, closePosition } from '../../finance/src/closing.ts';
 import { parseFinancePolicy } from '../../finance/src/index.ts';
+import { caldaScenarios } from '../../finance/src/planning.ts';
 import { INTEGRATIONS, loadIntegrationSettings } from '../../integrations/src/index.ts';
 import type { OpsSnapshot } from '../../sales/src/admin.ts';
 import { rotateAdminToken } from '../../sales/src/auth.ts';
@@ -14,6 +16,7 @@ import { loadSalesPage, publishBlockers, renderSalesPage } from '../../sales/src
 import { financialReport, type ProviderSale, reconcile } from '../../sales/src/reports.ts';
 import { createSalesServer } from '../../sales/src/server.ts';
 import { type SimEvent, simulateHotmart } from '../../sales/src/simulator.ts';
+import { importStatement } from '../../sales/src/statement.ts';
 import { backupTargetProblem, loadOrCreateSecret, SalesDb } from '../../sales/src/store.ts';
 import { ticketContext } from '../../sales/src/support.ts';
 import { ValidationError } from '../../shared/src/index.ts';
@@ -226,14 +229,7 @@ export async function salesCmd(
             return null;
           }
         },
-        extraLedger: () => {
-          const s = ctx.ledger();
-          try {
-            return s.list({});
-          } finally {
-            s.close();
-          }
-        },
+        extraLedger: () => [], // O livro real não pertence ao ambiente de teste.
         log: (l) => process.stderr.write(`${new Date().toISOString()} ${l}\n`),
       });
       await new Promise<void>((resolve) => server.listen(port, '127.0.0.1', resolve));
@@ -312,24 +308,57 @@ export async function salesCmd(
         db.close();
       }
     }
+    case 'scenarios':
+      return ctx.out(JSON.stringify(caldaScenarios(), null, 2));
+    case 'statement': {
+      const environment = env(a);
+      const file = flag(a, 'file');
+      if (!file) throw new ValidationError('Informe --file com o extrato simulado');
+      const data = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8'));
+      const db = openSalesDb(dataDir, environment);
+      try {
+        return ctx.out(JSON.stringify(importStatement(db, environment, data)));
+      } finally {
+        db.close();
+      }
+    }
     case 'report': {
       const environment = env(a);
       const today = new Date().toISOString().slice(0, 10);
-      const from = flag(a, 'from') ?? `${today.slice(0, 7)}-01`;
-      const to = flag(a, 'to') ?? today;
+      const cadence = flag(a, 'period');
+      if (cadence && (a.flags.from || a.flags.to))
+        throw new ValidationError('Use período fechado ou datas explícitas');
+      const period = cadence ? closedPeriod(cadence) : null;
+      const from = period?.from ?? flag(a, 'from') ?? `${today.slice(0, 7)}-01`;
+      const to = period?.to ?? flag(a, 'to') ?? today;
       if (!DATE.test(from) || !DATE.test(to)) throw new ValidationError('--from/--to: AAAA-MM-DD');
       const db = openSalesDb(dataDir, environment);
       try {
-        const r = financialReport(db, environment, { from, to, currency: 'BRL' });
-        if (a.flags.json) return ctx.out(JSON.stringify(r, null, 2));
+        const currency = flag(a, 'currency') ?? 'BRL';
+        if (currency !== 'BRL' && currency !== 'USD' && currency !== 'EUR')
+          throw new ValidationError('Moeda inválida');
+        const r = financialReport(db, environment, {
+          from,
+          to,
+          currency,
+          brands: new Map(cat().products.map((p) => [p.productId, p.brandId])),
+        });
+        const position = flag(a, 'position');
+        const closing = position
+          ? closePosition(r.total, JSON.parse(fs.readFileSync(path.resolve(position), 'utf8')))
+          : null;
+        if (a.flags.json) return ctx.out(JSON.stringify({ ...r, closing }, null, 2));
+        if (closing) ctx.out(JSON.stringify(closing));
         const t = r.total;
-        ctx.out(`Vendas (${environment}) de ${from} a ${to}, BRL, em centavos:`);
+        ctx.out(`Vendas (${environment}) de ${from} a ${to}, ${currency}, em centavos:`);
         ctx.out(
           `  bruta ${t.grossRevenue} · taxas ${t.platformFees} · reembolsos ${t.refunds} · chargebacks ${t.chargebacks} · líquida ${t.netRevenue}`,
         );
         ctx.out(
           `  a receber (garantia) ${r.receivables.inWarranty.netCents} em ${r.receivables.inWarranty.orders} pedido(s): não é saldo disponível`,
         );
+        ctx.out(`  operacional ${t.operatingProfit} · caixa líquido ${t.netCashFlow}`);
+        for (const alert of r.alerts) ctx.out(alert);
         for (const b of r.byProduct)
           ctx.out(`  produto ${b.key}: bruta ${b.summary.grossRevenue}, líquida ${b.summary.netRevenue}`);
         return 0;
@@ -430,7 +459,7 @@ export async function salesCmd(
     }
     default:
       throw new ValidationError(
-        'Use: me sales check | serve [--port 4180] | admin-token | simulate <EVENTO> --product P --email E [--transaction T] | deliver | reprocess | report [--from --to] [--json] | reconcile --file F | support [context <ticket>] | status [--json] | launch <slug> [--json] | backup',
+        'Use: me sales check | serve [--port 4180] | admin-token | simulate <EVENTO> --product P --email E [--transaction T] | deliver | reprocess | scenarios | statement --file F | report [--from --to | --period daily|weekly|monthly] [--position F --currency BRL --json] [--json] | reconcile --file F | support [context <ticket>] | status [--json] | launch <slug> [--json] | backup',
       );
   }
 }

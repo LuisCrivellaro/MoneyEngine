@@ -1,3 +1,4 @@
+import { caldaScenarios } from '../../finance/src/planning.ts';
 import { DEFAULT_SETTINGS, type IntegrationSettings } from '../../integrations/src/settings.ts';
 import { type Catalog, offerEconomics } from './catalog.ts';
 import { FUNNELS } from './funnels.ts';
@@ -550,10 +551,14 @@ export function finance(v: AdminView, q: URLSearchParams): string {
   const from = DATE.test(q.get('de') ?? '') ? (q.get('de') as string) : def.from;
   const to = DATE.test(q.get('ate') ?? '') ? (q.get('ate') as string) : def.to;
   const [start, end] = [from, to].sort() as [string, string];
+  const cur = q.get('moeda');
+  const currency = cur === 'USD' || cur === 'EUR' ? cur : 'BRL';
+  const fmt = (value: number) => money(value, currency);
   const r = financialReport(v.db, v.env, {
     from: start,
     to: end,
-    currency: 'BRL',
+    currency,
+    brands: new Map(v.catalog.products.map((p) => [p.productId, p.brandId])),
     extra: v.extraLedger(),
   });
   const t = r.total;
@@ -573,61 +578,88 @@ export function finance(v: AdminView, q: URLSearchParams): string {
     ['= Lucro operacional', t.operatingProfit],
     ['Entradas de caixa liquidadas', t.cashIn],
     ['Saídas de caixa liquidadas', t.cashOut],
+    ['Fluxo líquido de caixa', t.netCashFlow],
   ];
   return shell(
     v,
     'financeiro',
     'Financeiro',
-    html`<form method="get" action="/admin/financeiro" class="inline-form"><label for="de">De</label><input id="de" name="de" type="date" value="${from}"><label for="ate">Até</label><input id="ate" name="ate" type="date" value="${to}"><button type="submit">Ver período</button></form>
+    html`<form method="get" action="/admin/financeiro" class="inline-form"><label for="de">De</label><input id="de" name="de" type="date" value="${from}"><label for="ate">Até</label><input id="ate" name="ate" type="date" value="${to}"><label for="moeda">Moeda</label><select id="moeda" name="moeda"><option>${currency}</option>${['BRL', 'USD', 'EUR'].filter((x) => x !== currency).map((x) => html`<option>${x}</option>`)}</select><button type="submit">Ver período</button></form>
     ${
-      t.entries || t.variableCosts || t.fixedCosts
+      t.entries || t.cashIn || t.cashOut
         ? table(
-            ['Linha', 'Valor (BRL)'],
-            rows.map(([a, b]) => [a, money(b)]),
+            ['Linha', currency],
+            rows.map(([a, b]) => [a, fmt(b)]),
             '',
           )
         : html`<p class="empty">Sem lançamentos no período${v.env === 'teste' ? ' (ambiente de teste)' : ''}.</p>`
     }
     <p class="small">Faturamento não é lucro. Imposto só aparece quando lançado (regime tributário: decisão pendente do Luis com contador).</p>
-    <h2>Saldo a receber</h2>${table(
+    <p>Ticket médio ${r.ticketCents === null ? 'indisponível' : fmt(r.ticketCents)} · Custo variável por venda ${r.variablePerOrderCents === null ? 'indisponível' : fmt(r.variablePerOrderCents)} · Margem de contribuição ${t.contributionMarginBps === null ? 'indisponível' : `${(t.contributionMarginBps / 100).toFixed(2)}%`}</p>
+    ${r.alerts.map((alert) => html`<p>${alert}</p>`)}
+    <h2>Saldo a receber</h2><p>Posição atual em ${currency}, independente do período selecionado.</p>${table(
       ['Situação', 'Pedidos', 'Líquido estimado', 'Observação'],
       [
         [
           'Em garantia',
           String(r.receivables.inWarranty.orders),
-          money(r.receivables.inWarranty.netCents),
+          fmt(r.receivables.inWarranty.netCents),
           r.receivables.inWarranty.note,
         ],
         [
           'Garantia encerrada',
           String(r.receivables.warrantyEnded.orders),
-          money(r.receivables.warrantyEnded.netCents),
+          fmt(r.receivables.warrantyEnded.netCents),
           r.receivables.warrantyEnded.note,
         ],
       ],
       '',
     )}
     <p class="small">Saldo disponível para saque: só com o extrato da plataforma (conciliação, Etapa 09). Saldo a receber não é dinheiro disponível.</p>
-    <h2>Por produto</h2>${table(
-      ['Produto', 'Bruta', 'Líquida', 'Margem de contribuição'],
-      r.byProduct.map((b) => [
-        b.key,
-        money(b.summary.grossRevenue),
-        money(b.summary.netRevenue),
-        money(b.summary.contributionMargin),
+    <p>Os grupos mostram apenas valores com atribuição registrada. Custos gerais entram no consolidado.</p>
+    ${Object.entries({
+      'Por produto': r.byProduct.sort((a, b) => b.summary.operatingProfit - a.summary.operatingProfit),
+      'Por marca': r.byBrand,
+      'Por oferta': r.byOffer,
+      'Por campanha': r.byCampaign,
+      'Por canal': r.byChannel,
+      'Por criativo': r.byCreative,
+      'Por país': r.byCountry,
+      'Evolução por competência': r.byDay,
+    }).map(
+      ([name, items]) =>
+        html`<h2>${name}</h2>${table(
+          ['Grupo', 'Bruta', 'Anúncios', 'Contribuição', 'Resultado atribuído'],
+          items.map(({ key, summary: x }) => [
+            key,
+            fmt(x.grossRevenue),
+            fmt(x.adSpend),
+            fmt(x.contributionMargin),
+            fmt(x.operatingProfit),
+          ]),
+          'Sem dados atribuídos neste período.',
+        )}`,
+    )}
+    <details><summary>Projeções hipotéticas da Calda em BRL</summary><p>Preço de R$ 49 em simulação. Meta de contribuição de 20% antes dos fixos. Nenhum gasto autorizado.</p>
+    ${table(
+      [
+        'Cenário',
+        'Vendas',
+        'Lucro operacional',
+        'Giro estimado',
+        'CAC alvo máximo',
+        'ROAS de equilíbrio unitário',
+      ],
+      caldaScenarios().map((x) => [
+        x.name,
+        String(x.sales),
+        money(x.operatingProfitCents),
+        money(x.workingCapitalCents),
+        money(x.maxCacCents),
+        String(x.breakEvenRoas),
       ]),
-      'Sem vendas.',
-    )}
-    <h2>Por oferta</h2>${table(
-      ['Oferta', 'Bruta', 'Líquida'],
-      r.byOffer.map((b) => [b.key, money(b.summary.grossRevenue), money(b.summary.netRevenue)]),
-      'Sem vendas.',
-    )}
-    <h2>Por campanha</h2>${table(
-      ['Campanha', 'Bruta', 'Líquida'],
-      r.byCampaign.map((b) => [b.key, money(b.summary.grossRevenue), money(b.summary.netRevenue)]),
-      'Sem vendas.',
-    )}`,
+      '',
+    )}</details>`,
   );
 }
 

@@ -1,0 +1,135 @@
+[
+  {
+    "out": "e6.png",
+    "title": "Quanto custa o quilo?",
+    "body": "Anote o preço do pacote e use a quantidade da receita em gramas.",
+    "angle": "Conversão",
+    "file": "02-insumos"
+  },
+  {
+    "out": "e7.png",
+    "title": "Quantos doces saíram?",
+    "body": "Registre o rendimento real da fornada na ficha técnica.",
+    "angle": "Rendimento",
+    "file": "03-ficha-tecnica"
+  },
+  {
+    "out": "e8.png",
+    "title": "Balcão ou delivery?",
+    "body": "Veja como a taxa de cada canal muda o preço sugerido.",
+    "angle": "Canais",
+    "file": "04-precos"
+  },
+  {
+    "out": "e9.png",
+    "title": "Primeira receita no Calda",
+    "body": "Comece cadastrando o que comprou. Depois monte a ficha.",
+    "angle": "Primeiros passos",
+    "file": "01-onboarding"
+  },
+  {
+    "out": "k2-1.png",
+    "title": "Do pacote à receita",
+    "body": "Exemplo • 200 g de chocolate por R$ 8,90. Quanto custam 100 g?",
+    "angle": "Insumos",
+    "file": "02-insumos"
+  },
+  {
+    "out": "v4-1.png",
+    "title": "Do pacote à receita",
+    "body": "Exemplo • 200 g de chocolate por R$ 8,90. Quanto custam 100 g?",
+    "angle": "Insumos",
+    "file": "02-insumos"
+  },
+  {
+    "out": "k2-2.png",
+    "title": "Metade do pacote",
+    "body": "100 g ÷ 200 g × R$ 8,90 = R$ 4,45 de chocolate na receita.",
+    "angle": "Conversão",
+    "file": "03-ficha-tecnica"
+  },
+  {
+    "out": "v4-2.png",
+    "title": "Metade do pacote",
+    "body": "100 g ÷ 200 g × R$ 8,90 = R$ 4,45 de chocolate na receita.",
+    "angle": "Conversão",
+    "file": "03-ficha-tecnica"
+  },
+  {
+    "out": "k2-3.png",
+    "title": "Ainda falta a embalagem",
+    "body": "Some os demais custos antes de calcular o preço. Veja a demonstração.",
+    "angle": "Custos",
+    "file": "04-precos"
+  },
+  {
+    "out": "v4-3.png",
+    "title": "Ainda falta a embalagem",
+    "body": "Some os demais custos antes de calcular o preço. Veja a demonstração.",
+    "angle": "Custos",
+    "file": "04-precos"
+  },
+  {
+    "out": "k3-1.png",
+    "title": "Uma receita, dois custos",
+    "body": "Exemplo • R$ 30 por 30 brigadeiros. Cada um custa R$ 1.",
+    "angle": "Porções",
+    "file": "03-ficha-tecnica"
+  },
+  {
+    "out": "v5-1.png",
+    "title": "Uma receita, dois custos",
+    "body": "Exemplo • R$ 30 por 30 brigadeiros. Cada um custa R$ 1.",
+    "angle": "Porções",
+    "file": "03-ficha-tecnica"
+  },
+  {
+    "out": "k3-2.png",
+    "title": "E se render só 25?",
+    "body": "Com os mesmos R$ 30, cada doce custa R$ 1,20. Ajuste o rendimento.",
+    "angle": "Rendimento",
+    "file": "03-ficha-tecnica"
+  },
+  {
+    "out": "v5-2.png",
+    "title": "E se render só 25?",
+    "body": "Com os mesmos R$ 30, cada doce custa R$ 1,20. Ajuste o rendimento.",
+    "angle": "Rendimento",
+    "file": "03-ficha-tecnica"
+  },
+  {
+    "out": "k3-3.png",
+    "title": "Ajuste antes de cotar",
+    "body": "Atualize a ficha e revise o preço por canal. Conheça o Calda.",
+    "angle": "Cotação",
+    "file": "04-precos"
+  },
+  {
+    "out": "v5-3.png",
+    "title": "Ajuste antes de cotar",
+    "body": "Atualize a ficha e revise o preço por canal. Conheça o Calda.",
+    "angle": "Cotação",
+    "file": "04-precos"
+  },
+  {
+    "out": "v6-1.png",
+    "title": "Da compra ao preço",
+    "body": "Cadastre o insumo na unidade de compra.",
+    "angle": "Cadastro",
+    "file": "02-insumos"
+  },
+  {
+    "out": "v6-2.png",
+    "title": "Monte a ficha",
+    "body": "Informe as quantidades usadas e quantas porções a receita rende.",
+    "angle": "Ficha técnica",
+    "file": "03-ficha-tecnica"
+  },
+  {
+    "out": "v6-3.png",
+    "title": "Compare os canais",
+    "body": "Confira a fórmula e as taxas antes de enviar o preço. Veja o Calda.",
+    "angle": "Preço",
+    "file": "04-precos"
+  }
+]

@@ -532,6 +532,8 @@ export function financeRecommend(ctx: TeamContext, a: CliArgs): number {
     current,
     previous: previous.entries ? previous : null,
     sales,
+    attributionClosed: a.flags['attribution-closed'] === true,
+    reconciled: a.flags.reconciled === true,
     newCustomers: flag(a, 'new-customers') ? Number(flag(a, 'new-customers')) : null,
     maxCacCents: flag(a, 'max-cac') ? Number(flag(a, 'max-cac')) : null,
     maxLossCents: Number(flag(a, 'max-loss') ?? ctx.config.limits.finance.defaultMaxLossCents),

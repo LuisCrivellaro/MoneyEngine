@@ -1,0 +1,664 @@
+> moneyengine@0.4.0 check
+> npm run lint && npm run typecheck && npm test && npm run build && node dist/packages/cli/src/main.js --version
+
+
+> moneyengine@0.4.0 lint
+> biome check .
+
+Checked 284 files in 83ms. No fixes applied.
+
+> moneyengine@0.4.0 typecheck
+> tsc -p tsconfig.json --noEmit && tsc -p tsconfig.browser.json --noEmit
+
+
+> moneyengine@0.4.0 test
+> node --test --test-concurrency=1 "packages/*/test/*.test.ts" "tests/*.test.ts" "products/*/test/*.test.ts"
+
+▶ CLI me
+  ✔ versão, ajuda e diagnóstico (1234.9691ms)
+  ✔ fila: tarefa sensível aguarda aprovação; agente não aprova; Luis aprova (1457.1212ms)
+  ✔ cofre: criar nota, buscar e registrar checkpoint (1161.0887ms)
+  ✔ novo produto pelo template: nome validado, marcadores trocados, build funciona (885.2774ms)
+  ✔ licenças de teste: gera chave, emite e cancela sem gravar e-mail (1078.8176ms)
+  ✔ workflows e erros de uso (1357.3574ms)
+✔ CLI me (7176.0228ms)
+▶ CLI: equipe e ciclo comercial controlado (dados de TESTE)
+  ✔ 16 etapas executadas na ordem, com os dois portões de decisão do Luis (23992.7034ms)
+  ✔ delegação pelo protocolo, duplicidade recusada e mensagens no histórico (1928.5497ms)
+  ✔ pausa de emergência, relatório, finanças e executor indisponível (4644.6182ms)
+✔ CLI: equipe e ciclo comercial controlado (dados de TESTE) (30566.3149ms)
+▶ Etapa 05: canal humano, central, rotinas e comércio
+  ✔ canal humano: executor de agente e processo sem terminal não agem como Luis (28.3738ms)
+  ✔ dentro de um executor de agente a CLI recusa aprovar, retomar, cancelar e iniciar workflow como Luis (2551.6328ms)
+  ✔ central, logs, envelope, rotinas e eventos de pagamento de sandbox (2685.9747ms)
+✔ Etapa 05: canal humano, central, rotinas e comércio (5266.3534ms)
+▶ Etapa 05: quem inicia workflows
+  ✔ Orchestrator inicia workflow; outro agente não; etapa sensível continua esperando o Luis (794.7435ms)
+✔ Etapa 05: quem inicia workflows (794.8902ms)
+▶ Etapa 05: dados financeiros de sandbox
+  ✔ fixture de sandbox: duplicados ignorados e recomendação marcada como simulada (1182.9097ms)
+✔ Etapa 05: dados financeiros de sandbox (1183.0411ms)
+▶ Etapa 06: me intel
+  ✔ score ordena, aplica a regra de evidência; diff e dedupe entre rodadas (2861.7451ms)
+✔ Etapa 06: me intel (2861.8961ms)
+▶ Eventos de pagamento
+  ✔ recusa e-mail em claro e buyerRef fora do formato (2.9615ms)
+  ✔ compra aprovada: receita, taxa, acesso e e-mail que exige aprovação (2.2851ms)
+  ✔ reembolso e chargeback revogam acesso; carrinho abandonado exige consentimento e aprovação (0.874ms)
+  ✔ duplicidade: mesmo id ou mesmo pedido e tipo não é processado de novo (4.545ms)
+  ✔ evento real é recusado enquanto a integração não estiver conectada (0.9481ms)
+  ✔ token do webhook comparado em tempo constante (0.2519ms)
+✔ Eventos de pagamento (14.0871ms)
+▶ entrega por licença (ambiente de teste)
+  ✔ compra aprovada emite licença que o app aceita; reembolso revoga o mesmo id (14.7159ms)
+  ✔ order bump, produto sem licença e id inválido não geram licença (1.4383ms)
+✔ entrega por licença (ambiente de teste) (25.0471ms)
+▶ webhook Hotmart 2.0.0
+  ✔ normaliza compra aprovada sem guardar dado pessoal (4.4528ms)
+  ✔ mapeia reembolso, chargeback e cancelamento; ignora eventos sem efeito (0.6749ms)
+  ✔ order bump: só é bump quando há transação pai diferente (0.454ms)
+  ✔ recusa versão errada, produto não mapeado e corpo inválido (1.1085ms)
+  ✔ confere o token do cabeçalho X-HOTMART-HOTTOK (0.9495ms)
+  ✔ converte decimais sem erro de ponto flutuante (0.2741ms)
+✔ webhook Hotmart 2.0.0 (9.6854ms)
+▶ Estados da Etapa 05
+  ✔ todos os estados têm nome em português, incluindo revisão e pausa (1.1169ms)
+✔ Estados da Etapa 05 (2.5605ms)
+▶ Revisão por outro agente
+  ✔ entrega vai para revisão; só depois de aceita libera a dependente (13.3638ms)
+  ✔ revisão recusada volta para a fila com o motivo; sem tentativas, falha e bloqueia dependentes (8.7632ms)
+  ✔ agente não pode ser revisor da própria tarefa (1.743ms)
+✔ Revisão por outro agente (24.3782ms)
+▶ Pausa e retomada de tarefa
+  ✔ tarefa pausada não é reservada; retomada recalcula o estado (3.7139ms)
+  ✔ pausa preserva a aprovação pendente (4.2473ms)
+✔ Pausa e retomada de tarefa (8.3556ms)
+▶ Controle de autonomia
+  ✔ nível 3 é recusado mesmo pedindo aprovação; nível 2 exige aprovação (7.8733ms)
+  ✔ configuração: uma ação não pode estar nos níveis 2 e 3 ao mesmo tempo (1.1179ms)
+  ✔ nenhum agente escreve em permissões, guarda, limites ou núcleo, mesmo com escopo amplo (1.9432ms)
+✔ Controle de autonomia (11.3511ms)
+▶ Envelope do protocolo
+  ✔ tarefa expõe os campos do protocolo com custo realizado e bloqueios (4.5234ms)
+✔ Envelope do protocolo (4.6678ms)
+▶ Workflows da Etapa 05
+  ✔ os 9 workflows pedidos existem e seguem a ordem dos departamentos (0.3998ms)
+  ✔ o que publica, gasta ou ativa integração termina em aprovação do Luis (6.3058ms)
+  ✔ roteiro do teste integrado: 17 etapas, 12 agentes, nenhuma ação sensível (14.5322ms)
+✔ Workflows da Etapa 05 (21.5339ms)
+▶ Rotinas
+  ✔ todas nascem desligadas e validam contra agentes e workflows (0.8933ms)
+  ✔ chaves de período no fuso de São Paulo (2.9593ms)
+  ✔ vence no horário, planeja uma vez por período e pula integração desconectada (18.1639ms)
+  ✔ rotina de workflow usa o período anterior nos parâmetros (2.6832ms)
+✔ Rotinas (25.0694ms)
+▶ Interrupção, retomada e recuperação
+  ✔ estado sobrevive ao fechamento do processo e lease vencido volta para a fila (43.5282ms)
+✔ Interrupção, retomada e recuperação (43.6393ms)
+▶ Melhoria contínua
+  ✔ agrupa erros recorrentes e aponta tarefas paradas (6.8359ms)
+✔ Melhoria contínua (6.966ms)
+▶ Quem abre workflows
+  ✔ Orchestrator abre workflow oficial; outro agente não; tarefa avulsa de agente segue exigindo mãe (10.143ms)
+✔ Quem abre workflows (10.3024ms)
+▶ Tarefa de revisão automática
+  ✔ entrega em revisão abre uma tarefa para o agente revisor, uma vez por tentativa (5.0017ms)
+✔ Tarefa de revisão automática (5.2297ms)
+▶ Reenfileirar depois de falha
+  ✔ requeue pelo Luis desbloqueia a cadeia de dependentes; bloqueio por recusa continua (4.5697ms)
+✔ Reenfileirar depois de falha (4.7368ms)
+▶ Agentes
+  ✔ 12 agentes válidos, cada tipo de tarefa com um único dono (0.524ms)
+✔ Agentes (1.2969ms)
+▶ Fila: criação e validação
+  ✔ tarefa simples fica pronta; agente/tipo incompatíveis são recusados (5.8824ms)
+  ✔ dependência inexistente é recusada (ciclos impossíveis por construção) (1.2061ms)
+  ✔ idempotência: mesma chave devolve a mesma tarefa (2.1245ms)
+✔ Fila: criação e validação (9.5082ms)
+▶ Fila: aprovação humana
+  ✔ ação sensível ou custo > 0 exige aprovação; só o Luis aprova (3.0917ms)
+  ✔ tarefa aguardando aprovação nunca é executada (1.7066ms)
+✔ Fila: aprovação humana (5.0188ms)
+▶ Fila: dependências, execução e falhas
+  ✔ dependente só fica pronta quando a dependência conclui (2.4112ms)
+  ✔ falha com nova tentativa e espera crescente; depois falha de vez e bloqueia dependentes (4.1132ms)
+  ✔ worker que caiu: lease vence e a tarefa volta para a fila (2.7293ms)
+  ✔ cancelamento em cascata (2.3067ms)
+  ✔ pausa da operação impede reservas; só humano pausa (2.4441ms)
+  ✔ concorrência global limitada (2.8761ms)
+✔ Fila: dependências, execução e falhas (17.4005ms)
+▶ Fila: anti-loop
+  ✔ agente só delega para quem pode, sempre com tarefa-mãe, até a profundidade máxima (2.9542ms)
+  ✔ limite de subtarefas e limite diário (2.7675ms)
+✔ Fila: anti-loop (5.887ms)
+▶ Runner
+  ✔ executa só agentes com executor real, em paralelo, com tempo limite e erro não-retentável (57.1984ms)
+  ✔ pausado: runner não reserva nada (1.3115ms)
+✔ Runner (58.7216ms)
+▶ Workflows
+  ✔ workflow vira tarefas com dependências e é idempotente por run (5.4419ms)
+  ✔ workflow com dependência para frente (ciclo) ou tipo errado é recusado (0.21ms)
+✔ Workflows (5.7716ms)
+▶ Persistência
+  ✔ fila sobrevive a reinício do processo (arquivo SQLite) (18.7379ms)
+✔ Persistência (18.8404ms)
+▶ Homologação local sem executor externo
+  ✔ auditor recebe tarefa própria e não pode liberar gasto (1.8916ms)
+  ✔ copywriter recebe tarefa própria e não pode liberar gasto (1.2545ms)
+  ✔ creative-producer recebe tarefa própria e não pode liberar gasto (1.2011ms)
+  ✔ customer-success recebe tarefa própria e não pode liberar gasto (1.2132ms)
+  ✔ designer recebe tarefa própria e não pode liberar gasto (1.2288ms)
+  ✔ financial-analyst recebe tarefa própria e não pode liberar gasto (1.232ms)
+  ✔ market-researcher recebe tarefa própria e não pode liberar gasto (1.3856ms)
+  ✔ offer-hunter recebe tarefa própria e não pode liberar gasto (1.4516ms)
+  ✔ orchestrator recebe tarefa própria e não pode liberar gasto (1.2517ms)
+  ✔ organic-growth recebe tarefa própria e não pode liberar gasto (1.3897ms)
+  ✔ product-developer recebe tarefa própria e não pode liberar gasto (1.532ms)
+  ✔ traffic-manager recebe tarefa própria e não pode liberar gasto (1.2417ms)
+✔ Homologação local sem executor externo (16.7806ms)
+▶ Equipe de agentes: definições
+  ✔ 12 agentes com cargo, prompt próprio, modelo, skills e KPIs (3.0447ms)
+  ✔ Etapa 04: cada agente tem skill de papel, biblioteca sob demanda e MCPs válidos (5.3577ms)
+  ✔ custo: modelo mais barato para tarefas simples, mais forte só onde importa (0.1616ms)
+  ✔ subagentes do Claude Code gerados e em dia com a fonte (2.6398ms)
+  ✔ instruções do OpenBot levam o caminho só em tempo de execução (0.2587ms)
+✔ Equipe de agentes: definições (12.7163ms)
+▶ Guarda de ferramentas
+  ✔ Bash: só prefixos liberados, sem encadear (1.1685ms)
+  ✔ comandos que só o Luis executa ficam bloqueados para qualquer agente (0.2845ms)
+  ✔ escrita só no escopo do agente e nunca no cofre ou em segredos (0.737ms)
+  ✔ regras de --allowedTools derivadas da definição (0.2553ms)
+  ✔ gravação liberada por regra Edit(...), inclusive para agente só com Write (Copywriter) (0.3602ms)
+✔ Guarda de ferramentas (3.3023ms)
+▶ Protocolo de comunicação na fila
+  ✔ delegação com campos do protocolo, permissão e prevenção de duplicidade (7.8403ms)
+  ✔ mensagens de status e bloqueio vão para o histórico da tarefa (2.7898ms)
+  ✔ resultado padronizado é obrigatório na conclusão (0.3041ms)
+✔ Protocolo de comunicação na fila (11.1658ms)
+▶ Aprovações, pausa de emergência e custo
+  ✔ aprovação só é pedida ao Luis quando as dependências terminam (2.9145ms)
+  ✔ Orchestrator e Auditor pausam em emergência; só o Luis retoma (1.0194ms)
+  ✔ consumo por agente é registrado e somado (1.9678ms)
+✔ Aprovações, pausa de emergência e custo (6.0736ms)
+▶ Workflow comercial completo
+  ✔ 16 etapas, todos os agentes e dois portões de decisão do Luis (11.5373ms)
+✔ Workflow comercial completo (11.642ms)
+▶ build estático de produto
+  ✔ gera JS sem tipos, imports .js, manifesto e service worker, e o código roda (45.6949ms)
+  ✔ recusa manifesto que aponta para ícone ausente, com a instrução para gerar (23.7023ms)
+  ✔ recusa cópia de arquivo fora do repositório ou do build (21.8887ms)
+  ✔ recusa import de node:, de pacote npm e fora das pastas permitidas (52.2305ms)
+✔ build estático de produto (144.7498ms)
+▶ money
+  ✔ lê valores em formatos brasileiros e internacionais (0.8997ms)
+  ✔ recusa texto inválido ou ambíguo (0.3022ms)
+  ✔ formata em reais (12.6057ms)
+  ✔ aplica pontos-base e divide sem perder centavos (0.7236ms)
+  ✔ calcula o preço que cobre taxas e deixa a margem pedida (0.2152ms)
+  ✔ recusa margem impossível (0.1236ms)
+✔ money (15.9291ms)
+▶ tabela de taxas versionada
+  ✔ escolhe a versão vigente pela data e pela faixa de preço (0.4972ms)
+  ✔ recusa taxa sem fonte https e versão repetida (0.3363ms)
+  ✔ mede a idade da coleta (0.203ms)
+✔ tabela de taxas versionada (1.2975ms)
+▶ backup cifrado
+  ✔ cifra e decifra com a senha certa (12.1104ms)
+  ✔ recusa senha errada, arquivo alterado e backup de outro produto (2.4604ms)
+  ✔ recusa parâmetros adulterados antes de derivar a chave (sem travar a aba) (0.8574ms)
+✔ backup cifrado (15.7334ms)
+▶ armazenamento local
+  ✔ grava, lista, remove e exporta (0.587ms)
+  ✔ migra dados antigos ao abrir e ao restaurar (0.4397ms)
+  ✔ restauração inválida não apaga nada (0.2505ms)
+  ✔ recusa dados de versão mais nova (0.0929ms)
+✔ armazenamento local (1.5517ms)
+▶ licença assinada
+  ✔ assina e confere offline (4.7363ms)
+  ✔ recusa adulteração, outro produto, expirada e revogada (3.6961ms)
+  ✔ não assina licença com e-mail em vez de hash (1.1622ms)
+✔ licença assinada (9.9708ms)
+▶ pdf
+  ✔ gera PDF válido com acentos e tabela, quebrando página (2.3685ms)
+  ✔ escapa parênteses e troca caracteres fora do WinAnsi (0.2027ms)
+✔ pdf (2.6648ms)
+▶ i18n
+  ✔ traduz, pluraliza e cai no idioma base (0.5901ms)
+✔ i18n (0.6443ms)
+▶ pwa
+  ✔ gera manifesto instalável e service worker versionado (0.3159ms)
+  ✔ service worker: cache primeiro para o app, rede primeiro para pedido sem cache, cache se offline (0.4267ms)
+  ✔ recusa manifesto sem ícones obrigatórios e caminhos fora do escopo (0.1096ms)
+✔ pwa (0.9516ms)
+▶ iconJobs
+  ✔ gera um trabalho por PNG, sem repetir arquivo usado em dois propósitos (1.5774ms)
+  ✔ recusa SVG com script, evento ou referência externa (0.573ms)
+  ✔ recusa tamanho não quadrado, nome com pasta e o mesmo arquivo com dois tamanhos (0.1723ms)
+✔ iconJobs (3.1402ms)
+▶ resolveStaticPath
+  ✔ serve index na raiz e arquivos dentro da pasta (0.7964ms)
+  ✔ não sai da pasta nem lista diretórios (0.815ms)
+  ✔ tipos certos para módulo, manifesto e desconhecido (0.2476ms)
+✔ resolveStaticPath (2.6363ms)
+▶ serveStatic
+  ✔ responde arquivos, 404 fora da pasta e 405 em POST (29.3531ms)
+  ✔ recusa pasta sem index.html (1.0945ms)
+✔ serveStatic (45.6423ms)
+✔ fechamentos no fuso de São Paulo, virada do ano e fevereiro bissexto (15.8679ms)
+✔ simulação de fechamento limita distribuição ao caixa livre documentado (0.9268ms)
+▶ Ledger e resumo
+  ✔ faturamento não é lucro: deduções, custos variáveis e fixos (5.8643ms)
+  ✔ lançamentos são imutáveis e exigem fonte (1.2933ms)
+  ✔ indicadores (0.1997ms)
+✔ Ledger e resumo (8.7115ms)
+▶ Guarda de orçamento
+  ✔ sem orçamento aprovado, tudo bloqueado (padrão do projeto) (0.5313ms)
+  ✔ dentro dos limites: ainda assim requer aprovação humana (nunca aprova sozinha) (0.1159ms)
+  ✔ bloqueia por orçamento diário, prejuízo máximo e CAC (0.1087ms)
+✔ Guarda de orçamento (0.9862ms)
+▶ economia unitária
+  ✔ lucro por venda conferido à mão (1.7347ms)
+  ✔ CAC maior que a margem dá prejuízo por venda (0.3661ms)
+  ✔ ponto de equilíbrio arredonda para cima (0.1126ms)
+  ✔ cenários são sempre hipótese e separam faturamento de lucro (0.265ms)
+  ✔ LTV projetado e payback (1.5616ms)
+  ✔ entradas inválidas são recusadas (0.2277ms)
+✔ economia unitária (5.8542ms)
+▶ métricas de mídia
+  ✔ CTR, CPM, CPC, CPA, conversão e ROAS (0.4111ms)
+  ✔ sem denominador vira null, nunca zero (0.1986ms)
+  ✔ leitura do conjunto contra o CAC máximo (0.3813ms)
+  ✔ UTMs padronizadas sem sobrescrever as existentes (0.6137ms)
+✔ métricas de mídia (2.0219ms)
+✔ Calda simulada: volumes, degraus, margem e giro antes da liquidação (1.7754ms)
+✔ Simulação de risco: limites isolados, atraso, reserva e autorização (1.8404ms)
+✔ Reinvestimento hipotético preserva giro, impostos e centavos residuais (0.3994ms)
+✔ Câmbio hipotético em milionésimos, meio centavo arredonda para cima (0.2663ms)
+▶ Política financeira
+  ✔ a política versionada é rascunho e bloqueia qualquer gasto (1.7285ms)
+  ✔ aprovação exige o Luis e data; diário não passa do mensal (0.4474ms)
+  ✔ melhor resultado possível é pedir aprovação ao Luis (0.0835ms)
+  ✔ orçamento diário, mensal, prejuízo, CAC, reserva e caixa desconhecido bloqueiam (0.1597ms)
+✔ Política financeira (3.873ms)
+▶ CAC máximo
+  ✔ desconta taxas, impostos, reembolsos e custos por venda antes da margem (0.2493ms)
+  ✔ oferta barata demais fica inviável para mídia paga (0.162ms)
+✔ CAC máximo (0.5391ms)
+▶ Reconciliação
+  ✔ confere por id e aponta divergências nos dois sentidos (0.9454ms)
+✔ Reconciliação (1.1491ms)
+▶ Recomendação por produto
+  ✔ custos fixos podem consumir a contribuição e superar o prejuízo máximo (17.3845ms)
+  ✔ sem dados: manter em observação (0.1511ms)
+  ✔ ROAS acima de 1 com margem negativa: aviso explícito e otimizar ou pausar (0.6709ms)
+  ✔ dois períodos negativos sem melhora: descontinuar (0.3256ms)
+  ✔ reembolso alto ou chargeback acima de 1%: pausar (0.168ms)
+  ✔ lucro com folga, CAC 20% abaixo do máximo e amostra suficiente: escalar aos poucos (0.4899ms)
+  ✔ CAC acima do máximo com margem positiva: otimizar; amostra pequena impede escalar (0.461ms)
+✔ Recomendação por produto (21.3897ms)
+▶ HttpClient: resiliência
+  ✔ repete 503 respeitando Retry-After e conclui (29.444ms)
+  ✔ POST sem idempotência não é repetido (3.1412ms)
+  ✔ disjuntor abre após falhas seguidas e fecha na reconexão (3.697ms)
+  ✔ tempo esgotado vira erro "timeout" (67.5965ms)
+  ✔ controle de taxa espera quando a janela enche (5.422ms)
+  ✔ 401 vira "auth" e a mensagem não carrega a credencial (4.055ms)
+  ✔ redact esconde valores, cabeçalhos, parâmetros e e-mails (0.292ms)
+✔ HttpClient: resiliência (120.3225ms)
+▶ situação das integrações (central)
+  ✔ os 8 status pedidos existem (0.1986ms)
+  ✔ nunca conectado sem teste; credencial removida derruba a situação (0.4007ms)
+  ✔ integração sem adaptador nunca passa de "configuração pendente" (0.1034ms)
+  ✔ catálogo: ids únicos, campos da central preenchidos, nada marcado como conectado sem evidência (0.1163ms)
+  ✔ envPresence devolve só nomes presentes (0.1006ms)
+✔ situação das integrações (central) (1.2481ms)
+▶ ativação e bloqueio financeiro
+  ✔ padrão tudo desligado; validação do arquivo (0.4893ms)
+  ✔ escrita em anúncios e reembolso pela API são sempre recusados (0.3123ms)
+✔ ativação e bloqueio financeiro (0.8921ms)
+▶ adaptadores contra servidor local
+  ✔ Resend: Bearer, Idempotency-Key, texto e cabeçalhos de descadastro (6.3259ms)
+  ✔ Hotmart: token com Basic, cache, renovação após 401 e histórico paginado por status (8.7543ms)
+  ✔ Meta: lê pixel, exige event_id, envia test_event_code; insights paginados (5.1847ms)
+  ✔ GA4: validação devolve mensagens; envio sem dado pessoal (5.3581ms)
+✔ adaptadores contra servidor local (25.9778ms)
+▶ teste de conexão (runProbe)
+  ✔ sem credencial não chama ninguém (1.0587ms)
+  ✔ com credencial: resultado vem da resposta real do provedor (8.8842ms)
+  ✔ site público: exige https e /saude ok (0.7166ms)
+✔ teste de conexão (runProbe) (10.8439ms)
+▶ Registro de integrações
+  ✔ integrações comerciais estão marcadas como pendentes (0.5421ms)
+  ✔ adaptadores não conectados falham de forma explícita (0.4736ms)
+✔ Registro de integrações (1.8212ms)
+▶ OpenBotExecutor (CLI simulado com a interface real)
+  ✔ disponibilidade e códigos de saída mapeados (342.9033ms)
+  ✔ CLI ausente ou não configurado (0.4686ms)
+✔ OpenBotExecutor (CLI simulado com a interface real) (343.6598ms)
+▶ Despacho para executores
+  ✔ agente que conclui pela CLI: sucesso, custo registrado e limites repassados (8.8536ms)
+  ✔ entrega com revisor conta como sucesso e o próximo despacho aciona o revisor (3.3439ms)
+  ✔ corte pela sobra do teto diário devolve a tarefa sem gastar tentativa (1.9345ms)
+  ✔ executor terminou sem resultado registrado: falha com nova tentativa (1.8524ms)
+  ✔ aguardando pessoa no executor não gera nova tentativa automática (3.2099ms)
+  ✔ pausa, teto diário de IA e limite de execuções por agente impedem novas execuções (4.3107ms)
+  ✔ paralelo divide o teto restante entre as execuções (2.4334ms)
+✔ Despacho para executores (26.9745ms)
+▶ Limite de uso do provedor
+  ✔ tarefa volta à fila sem gastar tentativa e o ciclo para (2.2181ms)
+  ✔ mensagem de limite do Claude Code vira rate_limited (0.3089ms)
+✔ Limite de uso do provedor (2.7366ms)
+▶ ClaudeCodeExecutor (sem chamar o Claude)
+  ✔ argumentos: agente, JSON, sem prompts de permissão, teto de custo e ferramentas listadas (0.2909ms)
+  ✔ interpreta a saída JSON, inclusive erro e limite de custo (0.6836ms)
+  ✔ executável ausente: indisponível, sem execução (0.4829ms)
+✔ ClaudeCodeExecutor (sem chamar o Claude) (1.5934ms)
+▶ OpenBot: preparação e instalação dos agentes
+  ✔ gera AGENTS.md e skills por agente e instala só em workspaces encontrados (1606.4634ms)
+  ✔ lista de agentes do CLI simulado (71.2471ms)
+✔ OpenBot: preparação e instalação dos agentes (1677.9463ms)
+▶ Pontuação de oportunidades (0-100)
+  ✔ pesos somam 100 e nota máxima é 100 (0.5339ms)
+  ✔ recusa nota fora da faixa, não inteira ou sem justificativa (0.3563ms)
+  ✔ fontes independentes contam domínios distintos e ignoram hipóteses (0.2099ms)
+  ✔ nota alta com evidência fraca não vira finalista (0.3167ms)
+✔ Pontuação de oportunidades (0-100) (2.5962ms)
+▶ Registro de oportunidades entre rodadas
+  ✔ duplicatas por nome parecido (sem acento e conectivos) ou mesmo concorrente principal (1.8548ms)
+  ✔ diff: novas, removidas, nota, preço e concorrente novo (6.6057ms)
+✔ Registro de oportunidades entre rodadas (8.6304ms)
+▶ configuração
+  ✔ lê configs/marketing.json do repositório e valida limites (1.151ms)
+  ✔ não deixa desligar o bloqueio por violação de política (0.1329ms)
+✔ configuração (1.9937ms)
+▶ conformidade
+  ✔ bloqueia escassez, resultado inventado, depoimento e promessa proibida do produto (1.6723ms)
+  ✔ aceita negação honesta, mas não engana com pontuação (0.5665ms)
+  ✔ exige o aviso quando cita a marca de terceiro (0.1407ms)
+  ✔ acusa marcador pendente (0.1137ms)
+✔ conformidade (2.7079ms)
+▶ frameworks
+  ✔ escolhe no máximo 2 e exclui o que exige prova que o produto não tem (7.8454ms)
+  ✔ sem telas reais, demonstração fica fora (0.2453ms)
+✔ frameworks (8.2734ms)
+▶ avaliação de criativos
+  ✔ nota 0-100 com justificativa e nota de que não prevê vendas (1.1602ms)
+  ✔ violação bloqueante reprova, mesmo com nota alta (0.4608ms)
+  ✔ aviso faltando é corrigível (0.1949ms)
+  ✔ texto quase igual ao de concorrente é bloqueado (originalidade) (0.425ms)
+  ✔ contraste WCAG calculado (0.0808ms)
+✔ avaliação de criativos (2.4989ms)
+▶ variações A/B
+  ✔ planeja com todos os campos e uma variável por teste (1.3445ms)
+  ✔ limita braços, exige hipótese e valores distintos (0.1762ms)
+  ✔ não declara vencedor sem amostra mínima (0.2387ms)
+  ✔ declara vencedor só com diferença significativa (0.1469ms)
+✔ variações A/B (2.0243ms)
+▶ campanhas em rascunho
+  ✔ monta UTMs completas, orçamento só proposto e bloqueios (0.6343ms)
+  ✔ publicar é sempre recusado (prova de não publicação) (0.4283ms)
+✔ campanhas em rascunho (1.1482ms)
+▶ otimização futura
+  ✔ calcula métricas sem dividir por zero (0.2654ms)
+  ✔ sem dados suficientes só recomenda aguardar, e nada executa (0.2441ms)
+  ✔ detecta fadiga por frequência e queda de CTR (0.0956ms)
+  ✔ exige fonte dos números (0.0607ms)
+✔ otimização futura (0.779ms)
+▶ dados reais da Calda
+  ✔ ficha carrega com fontes, tema principal e bloqueios de publicação (1.582ms)
+  ✔ inteligência valida fonte e data de cada observação e não estima métrica de concorrente (2.0425ms)
+  ✔ links de pesquisa assistida apontam para as bibliotecas oficiais (0.1422ms)
+  ✔ tokens: primeira definição vence (0.0486ms)
+✔ dados reais da Calda (4.001ms)
+▶ biblioteca (persistência)
+  ✔ texto novo vira versão nova; mesmo texto não (20.1823ms)
+  ✔ aprovar exige avaliação e não aceita reprovado (19.8959ms)
+✔ biblioteca (persistência) (40.2168ms)
+▶ fluxo de 17 passos
+  ✔ tem os 17 passos pedidos, na ordem (0.5867ms)
+  ✔ roda tudo, gera materiais, campanha em rascunho aguardando aprovação e biblioteca exportada (158.0631ms)
+  ✔ falha isolada de um criativo não derruba o fluxo (119.9223ms)
+  ✔ pausa, espera agente sem gastar tentativa e retoma de onde parou (110.3548ms)
+  ✔ para no limite de tentativas por passo (sem laço infinito) (20.5648ms)
+✔ fluxo de 17 passos (410.8568ms)
+▶ teto de custo
+  ✔ local custa zero; qualquer custo acima do teto aprovado é recusado (1.5231ms)
+✔ teto de custo (1.6612ms)
+▶ frontmatter
+  ✔ lê e altera chaves preservando o resto (2.5094ms)
+✔ frontmatter (3.4074ms)
+▶ Vault: leitura e busca
+  ✔ recusa cofre inexistente e caminhos fora do cofre (17.2635ms)
+  ✔ busca com filtro de tipo e recall ignora conhecimento desatualizado (33.3254ms)
+  ✔ context devolve estado atual e fase (8.5722ms)
+✔ Vault: leitura e busca (59.4547ms)
+▶ Vault: escrita segura
+  ✔ cria nota pelo template na pasta certa, sem sobrescrever (15.2036ms)
+  ✔ notas de evento recebem data no nome (10.5722ms)
+  ✔ permissões por agente e áreas protegidas (10.4622ms)
+  ✔ recusa segredos e status inválidos (9.5305ms)
+  ✔ atualização otimista detecta conflito (11.9083ms)
+  ✔ checkpoint: nova linha no topo do histórico e estado atual trocado (10.8702ms)
+  ✔ vários processos escrevendo na mesma nota não perdem atualizações (283.9955ms)
+✔ Vault: escrita segura (353.4339ms)
+▶ Vault: notas geradas (bibliotecas da Etapa 04)
+  ✔ cria, mantém sem mudança, atualiza e nunca sobrescreve nota humana (15.8393ms)
+✔ Vault: notas geradas (bibliotecas da Etapa 04) (15.9761ms)
+▶ central de anúncios
+  ✔ exige login, inclusive para arquivos (27.9709ms)
+  ✔ abre as 5 abas e mostra a biblioteca com nota e origem (56.4751ms)
+  ✔ serve arquivo por id, com Range e download, e recusa caminho fora da pasta de marketing (17.6551ms)
+  ✔ ações exigem CSRF; aprovar exige avaliação; edição gera versão nova reavaliada (19.4748ms)
+✔ central de anúncios (128.498ms)
+▶ recuperação de carrinho
+  ✔ com consentimento: no máximo 2 mensagens espaçadas, depois encerra (12.3665ms)
+  ✔ sem consentimento nada é preparado, o e-mail não é guardado e a sequência nem começa (2.2225ms)
+  ✔ para na compra e no descadastro (20.1557ms)
+✔ recuperação de carrinho (35.8299ms)
+▶ backup do banco de vendas
+  ✔ recusa destino no cofre ou no repositório fora de data/ (S08) (1.4013ms)
+  ✔ copia o banco inteiro e não sobrescreve um backup existente (189.3404ms)
+✔ backup do banco de vendas (191.1058ms)
+▶ motor de pedidos
+  ✔ aprovação cria cliente, pedido, acesso, lançamentos e e-mail preparado (39.7977ms)
+  ✔ evento repetido não duplica nada (4.2599ms)
+  ✔ reembolso antes da aprovação: aprovação atrasada não libera acesso (4.4598ms)
+  ✔ regras de ordem: final, nunca volta a pendente, o mais novo vence (0.1953ms)
+  ✔ pendente → aprovado; recusado prepara e-mail de pagamento não aprovado (4.1278ms)
+  ✔ entrega de licença: falha sem chave, recupera, e reembolso revoga (16.3057ms)
+  ✔ reembolso antes da entrega cancela a entrega pendente (4.6065ms)
+  ✔ chargeback depois de reembolso não desconta duas vezes (8.2325ms)
+  ✔ download com order bump: cada produto recebe sua entrega; relatório por oferta (5.581ms)
+  ✔ arquivo de entrega ausente vira falha registrada (3.0318ms)
+  ✔ autorização administrativa exige motivo e fica na auditoria (4.6007ms)
+  ✔ abandono de carrinho: dedup por pessoa, sem contato e conversão (3.8673ms)
+  ✔ abandono sem consentimento não guarda o e-mail (S04) (1.7319ms)
+  ✔ falha antiga perde o corpo do webhook e vira descartada (S03) (2.3131ms)
+  ✔ conciliação aponta faltas e divergências (7.681ms)
+  ✔ feedback pós-compra: uma vez, 7 dias depois da entrega (13.5843ms)
+✔ motor de pedidos (127.3389ms)
+▶ catálogo
+  ✔ recusa order bump marcado, assinatura sem cancelamento e garantia abaixo de 7 dias (1.1751ms)
+✔ catálogo (1.4842ms)
+✔ eventos sem aprovação não liberam nem faturam; reenvio após aprovação funciona (4.0648ms)
+✔ reembolso durante a assinatura impede a entrega e o envio (4.6823ms)
+▶ envio do outbox
+  ✔ desligado: recusa tudo sem chamar o provedor (20.498ms)
+  ✔ teste: só destinatários da lista; idempotência; sem reenvio (3.6782ms)
+  ✔ limite diário respeitado (3.6408ms)
+  ✔ falha passageira reagenda; credencial recusada interrompe; 5 tentativas = descartado (6.309ms)
+  ✔ marketing: só com permissão, consentimento vigente e link de descadastro (5.4977ms)
+✔ envio do outbox (40.5958ms)
+▶ fila de conversões
+  ✔ compra enfileira GA4 sempre e Meta só com consentimento; sem duplicar (4.3401ms)
+  ✔ sem plataforma ativada, nada é enfileirado (1.6314ms)
+  ✔ trabalhador: envia, apaga o corpo, reagenda e para a plataforma com credencial recusada (2.6885ms)
+  ✔ Meta sem cliente configurado fica aguardando (2.2528ms)
+✔ fila de conversões (11.2287ms)
+▶ central: testes registrados e alertas
+  ✔ situação vem do último teste; alerta para credencial recusada; notificação 1 vez por dia (3.7876ms)
+✔ central: testes registrados e alertas (3.8826ms)
+▶ servidor: /saude, hottok real, tela de integrações
+  ✔ fluxo completo (73.2778ms)
+  ✔ produção sem token local: só o hottok real é aceito (1.3636ms)
+✔ servidor: /saude, hottok real, tela de integrações (74.8056ms)
+▶ páginas de vendas
+  ✔ escapa conteúdo, aplica layout do funil e marca o ambiente de teste (15.1808ms)
+  ✔ produtos diferentes têm identidade e layout diferentes (0.8133ms)
+  ✔ recusa depoimento, número de clientes, escassez falsa e caminho fora das pastas (0.5774ms)
+  ✔ funil com conteúdo exigido ausente não renderiza (0.2092ms)
+  ✔ bloqueios de publicação apontam o que falta (0.3153ms)
+✔ páginas de vendas (18.2257ms)
+▶ funis e ofertas
+  ✔ biblioteca cobre os 11 modelos pedidos, com critérios (0.2921ms)
+  ✔ recomenda o funil mais simples que serve (0.7917ms)
+  ✔ economia da oferta usa a taxa da plataforma (0.3595ms)
+✔ funis e ofertas (2.1944ms)
+▶ e-mails
+  ✔ todos os modelos renderizam com rodapé do fornecedor (0.8193ms)
+  ✔ marketing sem consentimento fica bloqueado; com consentimento, preparado; nunca duplica (4.7192ms)
+✔ e-mails (5.7143ms)
+▶ atendimento e tracking
+  ✔ classifica e escala reembolso e cobrança (0.6273ms)
+  ✔ remove número de cartão e CPF da mensagem (0.3334ms)
+  ✔ remove e-mail e telefone antes de o ticket chegar aos agentes (S12) (0.1287ms)
+  ✔ fora do teste, o painel esconde link de entrada e código de ativação (S02) (0.1981ms)
+  ✔ limitador nunca zera tudo ao encher (S06) (0.5437ms)
+  ✔ sugere resposta da base pelo assunto (0.4123ms)
+  ✔ checkout real leva oferta e origem; evento da Meta só com hash e sem e-mail sem consentimento (0.7379ms)
+  ✔ html escapa e o markdown mínimo não deixa passar HTML (0.3783ms)
+✔ atendimento e tracking (3.7441ms)
+▶ servidor de vendas
+  ✔ webhook recusa token errado e aceita o certo, sem duplicar (58.1851ms)
+  ✔ webhook inválido vira falha registrada (422) e corpo grande é recusado (10.0727ms)
+  ✔ página de sucesso não libera acesso (4.1604ms)
+  ✔ login por link: resposta igual para quem não comprou, link vale uma vez (20.2233ms)
+  ✔ isolamento: cliente só vê e baixa o que comprou (16.2479ms)
+  ✔ reembolso encerra o acesso na área do cliente (10.0465ms)
+  ✔ suporte exige CSRF e origem; ticket fica ligado ao cliente (9.2061ms)
+  ✔ Command Center exige token; sessão de cliente não entra (41.7348ms)
+  ✔ arquivos da página: só os citados no page.json, sem travessia (5.3645ms)
+  ✔ tracking aceita só eventos permitidos e sem dado pessoal (2.9687ms)
+  ✔ descadastro: GET só confirma, POST assinado nega o consentimento e encerra o carrinho (3.66ms)
+  ✔ cookie malformado e alvo inválido não derrubam o servidor (S01) (4.26ms)
+  ✔ checkout: UTM inválida não é gravada (S07) (1.065ms)
+  ✔ limite de tentativas de login (5.9003ms)
+✔ servidor de vendas (200.0983ms)
+✔ simulação: caixa só na liquidação, sem perder dimensões ou duplicar custo (7.403ms)
+✔ simulação: concilia recebível e preserva competência após liquidação em outro mês (19.2152ms)
+✔ simulação: receita sem pedido, duplicidade, data impossível e produção são recusadas (2.7797ms)
+✔ simulação: custo efetivo de IA separado da estimativa e dos tokens não informados (1.6578ms)
+▶ redact / findSecrets
+  ✔ detecta e mascara segredos e e-mails (0.9467ms)
+  ✔ não acusa texto normal de documentação (0.129ms)
+  ✔ redact mascara chaves sensíveis em objetos (0.7026ms)
+✔ redact / findSecrets (2.6476ms)
+▶ fs-safe
+  ✔ escrita atômica substitui o conteúdo sem deixar temporários (2.6674ms)
+  ✔ lock serializa seções críticas concorrentes (133.2289ms)
+  ✔ lock ocupado expira com erro claro; lock abandonado é recuperado (187.8248ms)
+✔ fs-safe (324.217ms)
+▶ config e validação
+  ✔ limites reais são válidos (0.7597ms)
+  ✔ limites inválidos são recusados (0.3868ms)
+  ✔ loadConfig resolve caminhos sem valores pessoais no código (0.7542ms)
+  ✔ validadores (0.2322ms)
+  ✔ ids únicos e ordenáveis (0.2328ms)
+  ✔ logger grava JSONL sem segredos (1.1958ms)
+✔ config e validação (3.8757ms)
+▶ Cache de pesquisa (me research)
+  ✔ chave estável: ordem dos parâmetros e indefinidos não mudam a chave (7.2735ms)
+  ✔ segunda consulta dentro da validade vem do cache com a data da coleta original (3.6114ms)
+  ✔ vencido, --fresh ou validade 0 consultam a fonte (5.7327ms)
+  ✔ resultado vazio não é guardado (fonte fora do ar não vira "não existe") (3.8326ms)
+  ✔ arquivo corrompido é ignorado e a consulta vai à fonte (3.1742ms)
+✔ Cache de pesquisa (me research) (25.3813ms)
+▶ Navegação segura
+  ✔ aceita só http/https (1.401ms)
+  ✔ junção/link dentro da raiz apontando para fora é recusado (2.7454ms)
+  ✔ reconhece páginas de captcha/bloqueio para parar, nunca burlar (0.3485ms)
+  ✔ caminhos de saída ficam dentro do repositório (0.5987ms)
+✔ Navegação segura (5.9695ms)
+▶ Estúdio de criativos
+  ✔ formatos com tamanho, proporção e zona segura (0.7982ms)
+  ✔ template escapa HTML, injeta medidas e recusa variável faltando (0.3565ms)
+  ✔ template real do repositório preenche sem sobras (0.4118ms)
+  ✔ vídeo: argumentos do FFmpeg com fade, concat e áudio opcional (0.3153ms)
+  ✔ legendas SRT divididas por igual, sem BOM nem linhas vazias (0.308ms)
+✔ Estúdio de criativos (2.5741ms)
+▶ Fontes de pesquisa
+  ✔ cada fonte tem acesso legítimo declarado (0.2247ms)
+  ✔ resumo de reclamações (0.2449ms)
+✔ Fontes de pesquisa (0.6046ms)
+▶ Catálogo de ferramentas e matriz
+  ✔ configs/tools.json é válido e cobre os 12 agentes (0.3412ms)
+  ✔ nada é funcional sem teste aprovado com data e evidência (0.3156ms)
+  ✔ rejeitadas não aparecem para os agentes (0.2433ms)
+  ✔ MCPs do catálogo batem com .mcp.json e com os agentes (9.742ms)
+  ✔ matriz tem uma linha por agente (0.6939ms)
+  ✔ matriz mostra os tipos de tarefa de cada agente quando informados (7.0551ms)
+✔ Catálogo de ferramentas e matriz (18.6911ms)
+▶ unidades
+  ✔ aceita vírgula e até 3 casas, recusa milhar ambíguo (1.2248ms)
+  ✔ só converte dentro da mesma grandeza (0.857ms)
+✔ unidades (3.088ms)
+▶ custo de insumo e receita
+  ✔ converte kg em g, L em ml e dúzia em unidade pela proporção da embalagem (0.3112ms)
+  ✔ soma insumos, mão de obra, rateio do fixo e outros custos, e divide pelas porções depois da perda (0.5876ms)
+  ✔ a conta por porção fecha: o total é a soma das partes mostradas e nunca fica abaixo do custo exato (0.6212ms)
+  ✔ aponta insumo apagado e receita vazia sem quebrar (0.524ms)
+✔ custo de insumo e receita (2.4275ms)
+▶ preço por canal
+  ✔ divide pela soma de taxas, imposto e margem (não soma a taxa) (1.1677ms)
+  ✔ com margem e imposto, a margem conferida bate com a pedida (0.2508ms)
+  ✔ recusa combinação impossível e marca taxa velha (0.2528ms)
+  ✔ canais do iFood vêm desligados, com fonte, aviso de não afiliação e nome neutro (0.3064ms)
+  ✔ exemplo do comercial: 60 / 0,77 = R$ 77,92 (0.1724ms)
+  ✔ taxa fixa é por pedido: entra uma vez, não em cada porção (0.2194ms)
+✔ preço por canal (2.8047ms)
+▶ validação e armazenamento
+  ✔ recusa entradas fora da faixa com mensagem em português (0.5249ms)
+  ✔ configurações têm padrão seguro e o armazenamento guarda e devolve (0.7233ms)
+  ✔ lembra o backup só quando há dados, passou de 30 dias e não foi adiado (0.1311ms)
+✔ validação e armazenamento (1.5339ms)
+▶ textos
+  ✔ rendimento no plural certo e nome próprio da cliente sem mexer (1.731ms)
+✔ textos (1.8136ms)
+▶ AppService
+  ✔ cria configurações e canais na primeira abertura, uma vez só (4.1591ms)
+  ✔ modo demonstração limita a 3 receitas; licença válida libera (16.0111ms)
+  ✔ recusa licença de outro produto, adulterada, expirada e revogada, com mensagem clara (5.4427ms)
+  ✔ apagar tudo exige a palavra APAGAR e recria o padrão (1.8186ms)
+  ✔ não apaga insumo usado em receita (0.493ms)
+  ✔ backup cifrado restaura tudo em outro aparelho; senha errada e arquivo estranho são recusados (5.729ms)
+  ✔ gera PDF de orçamento com preço do canal e marca de demonstração sem licença (13.8586ms)
+  ✔ orçamento soma a taxa fixa do canal uma vez por pedido, não por unidade (1.4857ms)
+✔ AppService (53.6311ms)
+✔ agrupa por mês, calcula saldo e ignora outro ano (8.0473ms)
+✔ sinaliza faturamento acima do limite (0.1734ms)
+✔ rejeita entradas inválidas (0.3ms)
+▶ Integridade da estrutura
+  ✔ pastas e arquivos essenciais existem (1.9835ms)
+  ✔ configuração, agentes e workflows válidos e coerentes (12.3757ms)
+  ✔ biblioteca de ângulos: pelo menos 100 originais, por categoria e objetivo (0.7555ms)
+  ✔ subagentes gerados não têm modo irrestrito nem a ferramenta de delegação nativa (2.5082ms)
+  ✔ template de produto é válido e tem marcadores de substituição (0.3915ms)
+✔ Integridade da estrutura (19.3864ms)
+▶ Proteção de arquivos sensíveis
+  ✔ .gitignore cobre segredos e dados locais (332.7794ms)
+  ✔ .env.example não contém valores (0.9387ms)
+  ✔ nenhum segredo nem caminho pessoal nos arquivos que vão para o GitHub (134.1ms)
+✔ Proteção de arquivos sensíveis (468.4638ms)
+ℹ tests 409
+ℹ suites 113
+ℹ pass 409
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60626.0755
+
+> moneyengine@0.4.0 build
+> tsc -p tsconfig.build.json
+
+0.4.0

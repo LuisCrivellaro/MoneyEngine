@@ -1,3 +1,25 @@
+# Reavaliação da Etapa 10 em 15/12/2026
+
+**Parcial no escopo recebido agora. Divulgação bloqueada.** O relatório histórico abaixo usou outro prompt. A contagem original foi conferida em arquivos versionados. A [coleção complementar](products/b01-confeitaria/marketing/complemento/README.md) soma quatro artes, dois carrosséis e três vídeos aos originais. Total de 12 PNG avulsos (inclui adaptações), três carrosséis e seis MP4 curtos. FFprobe confirmou 1080 × 1920 e 15 s para V4–V6. Foi conferida a composição das telas. A versão de teste é visível nas capturas. Não veicular antes de conferir a versão final do app e revisar recortes em cada posicionamento. A biblioteca complementar é manual e ainda não passou pelo fluxo de aprovação do painel.
+
+O [calendário de 30 dias](docs/etapa10/calendario.md) traz 20 novas combinações de título e texto nos primeiros vinte dias. Os cinco novos ângulos são redução do peso do pacote, gás compartilhado, embalagem para presente, data da taxa e troca de aparelho. Demonstrações em tela de cadastro inicial, insumos, ficha técnica, rendimento e preços estão distribuídas pelas peças e pelo vídeo original do produto. Não há cinco gravações independentes de uso. Adiar VSL longa até validar interesse em uma oferta simples. O OpenBot e o cofre não estavam disponíveis. Nenhum agente operacional foi invocado.
+
+## Mercado e oferta
+
+Em 15/12/2026, [ConfeitariaApp](https://confeitariaapp.com.br/) já apresentava custos e gestão de encomendas. [Receitório](https://apps.apple.com/br/app/receit%C3%B3rio/id6765686050) anuncia ficha por porção, gestão e opção de compra única. São descrições comerciais dos fornecedores. Não houve compra, checagem de desempenho ou nova confirmação de preços e anúncios ativos. Ver observações anteriores em intel.json. O teste recomendado é demonstrar o cálculo por canal com a fórmula aberta para quem vende no balcão e por entrega. A pessoa que busca estoque ou emissão fiscal deve ser avisada dos limites antes de comprar. Preço único de R$ 49 permanece hipótese. Sem bônus pagos, venda adicional ou oferta complementar até validar o produto e o suporte.
+
+## Plano de teste e acompanhamento
+
+O [guia da Meta](https://secure.facebook.com/business/ads/review-policy-guidelines?locale=pt_BR) inclui criativo, público e destino na análise. Revisar também a página e o checkout antes de enviar. A consulta integral ao centro de transparência ficou pendente. Não presumir aprovação. A campanha em library.json continua local. Objetivo de vendas, evento Purchase somente após pagamento aprovado, deduplicado pelo mesmo ID no navegador e servidor. Usar feed 4:5 e vídeos verticais em Reels e Stories. Iniciar apenas com aprovação por conjunto (ABO) para controlar a exposição de cada público frio. Adiar remarketing até haver consentimento e volume. Evitar redistribuição automática entre conjuntos durante a comparação.
+
+Orçamento executável de R$ 0. A proposta antiga usa CAC de R$ 32,79 e teto total de R$ 786,96. O arredondamento diário de R$ 112,43 por sete dias excede o total em R$ 0,05. Correção de 15/12 no gerador e no rascunho local. O limite diário passou a R$ 112,42 e a soma fica dois centavos abaixo do teto teórico. Esse cenário é histórico e não está aprovado. Recalcular o teto pelo menor valor entre a política autorizada e a margem disponível depois de todos os custos. Sem margem positiva, sem teste. Interromper para revisão ao consumir um CAC sem compra ou três CACs com custo por aquisição acima do limite. Aguardar atribuição e conciliação antes de concluir. Nunca escalar automaticamente.
+
+Comparar o título atual da página com “Quanto cobrar pela mesma receita no balcão e no delivery?” mantendo preço, CTA e condições iguais. Separar utm_source, utm_medium, utm_campaign e utm_content por peça e versão. Medir impressões, CPM, CTR, CPC, visitas, inícios de checkout, compras aprovadas e novos clientes. Comparar CPA por compra e CAC por cliente novo. Seguir receita, ROAS, margem, lucro e reembolsos por coorte. Sem dados suficientes, manter resultado inconclusivo.
+
+Antes da publicação, verificar fornecedor, garantia, preço idêntico em anúncio, página e checkout, tempo no celular, consentimento, entrega e link de suporte. Responder dúvidas somente quando solicitadas. Para carrinho autorizado, um lembrete após 24 h, excluindo compra, recusa e descadastro. Para pagamento pendente, informar situação sem sugerir nova cobrança. Compra encerra recuperação e inicia instruções de acesso e backup. Para inativos com consentimento, oferecer ajuda após sete dias e feedback opcional no dia 28. Sem resposta, encerrar. Nenhum disparo habilitado aqui.
+
+---
+
 # Etapa 10: sistema de anúncios e geração automatizada de criativos
 
 Data: 2026-12-14. Prompt original: [docs/prompts/ETAPA_10_PROMPT.md](docs/prompts/ETAPA_10_PROMPT.md). Guia: [docs/marketing.md](docs/marketing.md). Decisão: D-043.

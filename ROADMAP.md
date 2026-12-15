@@ -4,7 +4,11 @@ Esta seção prevalece sobre os registros históricos abaixo. Base b860809, bran
 
 Instalação em cópia nova: Node 24, npm ci, npm run me -- status, npm run me -- doctor --strict. Para os testes de navegador, Edge ou MONEYENGINE_BROWSER_PATH e ME_E2E_TEMP=1. Execute npm run check, npm run e2e:calda e npm run e2e:sales. Não sobrescreva data/ de outra instalação. A cópia local não inclui a memória original, as identidades de agentes ou o banco operacional da outra máquina. Restaurar apenas MoneyEngine Brain e definir MONEYENGINE_BRAIN_PATH localmente antes de registrar aprendizados. Nunca importar o cofre pessoal. Ver .env.example e SETUP_INTEGRATIONS.md. Nenhum segredo no Git.
 
-Primeiro checkpoint: correções de pedidos e entrega, persistência das revogações, endpoint /apps/<appId>/revoked.json, chave de teste efêmera no E2E da Calda e cenários financeiros. Pendem a consolidação do painel e o reteste de homologação. Produto Calda, ambiente de teste, vendas e campanhas desligadas. Não ativar rotinas, criar contas ou gastar.
+Situação atual: produto Calda em teste. [Checklist de 13 etapas](PRODUCTION_READINESS.md) e [auditoria](ETAPA_12_REPORT.md). 409 testes, 14 passos da Calda e 20 comerciais aprovados localmente. A Etapa 11 tem painel, extrato e projeções em teste. Ver [manual financeiro](ETAPA_11_REPORT.md). A Etapa 12 continua aberta por bloqueios externos. Não ativar rotinas, publicar, gastar ou enviar mensagens.
+
+Retomar a recuperação do cofre e da execução original (01 e 05). Avançar em 09 com cadastro do titular e hospedagem de homologação. Depois validar os materiais em docs/etapa10 e products/b01-confeitaria/marketing/complemento, conciliar dados e repetir 12. [Checklist de lançamento](GO_LIVE_CHECKLIST.md). O CLI de vendas aceita somente teste. O endereço local padrão é http://127.0.0.1:4180/admin/financeiro após npm run me -- sales serve. Gerar acesso administrativo somente no terminal do titular. O relatório de encerramento é npm run me -- sales report --period monthly --json. Manter os dados originais separados, sem copiar os bancos de teste por cima da instalação anterior.
+
+### Histórico anterior
 
 ---
 

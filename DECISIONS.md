@@ -276,3 +276,8 @@ Formato: contexto, decisão, motivo, alternativas, consequência. Mais recente p
 - **Motivo:** impedir que algo saia do rascunho por erro de código ou de agente; evitar "aprovado" ou "vencedor" sem prova; respeitar termos das plataformas e direito autoral dos concorrentes.
 - **Alternativas:** raspagem da Ad Library (contra os termos; a API oficial exige conta e verificação); IA generativa paga para imagem e vídeo (custo sem aprovação); guardar criativos no cofre (cofre não é banco de mídia); campanha criada pausada na plataforma (já exigiria conta e chave com permissão de escrita).
 - **Consequência:** materiais ficam versionados no repositório (`products/<p>/marketing`); publicar e medir de verdade exige Meta Pixel/CAPI, conta de anúncios e a Etapa 11.
+
+
+### D-044 · 15/12/2026 · Isolamento financeiro e homologação
+
+Os relatórios de vendas em teste usam o livro da própria base. A liquidação usa extratos imutáveis associados aos lançamentos, sem editar o histórico ou misturar o banco operacional real. Chaves temporárias do navegador são geradas em memória, com chave pública em cópia do build. O endpoint de revogação exige roteamento em homologação. Nenhuma alteração da autorização financeira.

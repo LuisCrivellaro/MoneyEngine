@@ -66,6 +66,14 @@ CREATE TABLE IF NOT EXISTS tracking_events (
   utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, utm_content TEXT, utm_term TEXT,
   value_cents INTEGER, currency TEXT, created_at TEXT NOT NULL, environment TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_tracking_name ON tracking_events(name, created_at);
+CREATE TABLE IF NOT EXISTS statement_matches (
+ environment TEXT NOT NULL, entry_id TEXT NOT NULL, source TEXT NOT NULL, settled_on TEXT,
+ channel TEXT, creative TEXT, country TEXT, details TEXT NOT NULL, recorded_at TEXT NOT NULL,
+ stage TEXT NOT NULL, PRIMARY KEY(environment,entry_id,stage));
+CREATE TRIGGER IF NOT EXISTS statement_no_update BEFORE UPDATE ON statement_matches
+ BEGIN SELECT RAISE(ABORT,'Extrato imutável'); END;
+CREATE TRIGGER IF NOT EXISTS statement_no_delete BEFORE DELETE ON statement_matches
+ BEGIN SELECT RAISE(ABORT,'Extrato imutável'); END;
 CREATE TABLE IF NOT EXISTS sales_ledger (
   id TEXT PRIMARY KEY, occurred_on TEXT NOT NULL, settled_on TEXT, category TEXT NOT NULL,
   amount_cents INTEGER NOT NULL CHECK (amount_cents >= 0), currency TEXT NOT NULL, product_id TEXT,
