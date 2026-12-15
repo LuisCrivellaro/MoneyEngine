@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<!--
+  Template MoneyEngine (Etapa 10): comparação lado a lado (educativo/comparativo, números de exemplo).
+  Variáveis: bg, ink, accent, accentInk, soft, brand, tag, headline, leftLabel, leftValue, leftNote, rightLabel, rightValue, rightNote, cta, foot, padTop, padBottom.
+-->
+<head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:{{width}}px;height:{{height}}px}
+body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:{{bg}};color:{{ink}};display:flex;flex-direction:column;justify-content:center;
+ padding:{{padTop}} 7% {{padBottom}} 7%;gap:calc({{width}}px*.035);overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;font-size:calc({{width}}px*.04);color:{{accent}}}
+.tag{font-size:calc({{width}}px*.026);font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:{{accent}};background:{{soft}};border-radius:999px;padding:.4em .9em}
+h1{font-size:calc({{width}}px*.07);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.cols{display:flex;gap:4%}
+.col{flex:1;border-radius:calc({{width}}px*.03);padding:5% 5%;display:flex;flex-direction:column;gap:.5em;border:3px solid {{ink}}33;background:#ffffff88}
+.col.win{border-color:{{accent}};background:{{soft}}}
+.label{font-size:calc({{width}}px*.032);font-weight:700}
+.value{font-size:calc({{width}}px*.085);font-weight:800;letter-spacing:-.02em}
+.col.win .value{color:{{accent}}}
+.note{font-size:calc({{width}}px*.03);line-height:1.3}
+.bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:4%}
+.cta{font-size:calc({{width}}px*.038);font-weight:700;background:{{accent}};color:{{accentInk}};border-radius:999px;padding:.55em 1.2em;white-space:nowrap}
+.foot{font-size:calc({{width}}px*.022);line-height:1.3;opacity:.8;max-width:55%;text-align:right}
+</style></head>
+<body>
+<div class="top"><span class="brand">{{brand}}</span><span class="tag">{{tag}}</span></div>
+<h1>{{headline}}</h1>
+<div class="cols">
+ <div class="col"><span class="label">{{leftLabel}}</span><span class="value">{{leftValue}}</span><span class="note">{{leftNote}}</span></div>
+ <div class="col win"><span class="label">{{rightLabel}}</span><span class="value">{{rightValue}}</span><span class="note">{{rightNote}}</span></div>
+</div>
+<div class="bottom"><span class="cta">{{cta}}</span><span class="foot">{{foot}}</span></div>
+</body></html>

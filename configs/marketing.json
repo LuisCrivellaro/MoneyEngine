@@ -1,0 +1,27 @@
+{
+  "_leia": "Limites do sistema de anúncios (Etapa 10). Só o Luis muda. Nada aqui autoriza gasto ou publicação: publicar e gastar continuam bloqueados no código (BlockedAdsWriter) e dependem da Etapa 11 e da política financeira aprovada.",
+  "quality": {
+    "minScore": 70,
+    "maxAttemptsPerCreative": 3,
+    "blockOnPolicyViolation": true
+  },
+  "costs": {
+    "maxCostPerRunCents": 0,
+    "maxPaidGenerationsPerRun": 0,
+    "_nota": "0 = só ferramentas locais e gratuitas. Provedor pago de imagem ou vídeo exige o Luis aprovar e subir estes tetos."
+  },
+  "variations": {
+    "maxArmsPerTest": 4,
+    "maxTestsPerCampaign": 3,
+    "maxVariationsPerRun": 40
+  },
+  "optimization": {
+    "minImpressions": 1000,
+    "minClicks": 50,
+    "minConversionsForVerdict": 10,
+    "fatigueFrequency": 3,
+    "fatigueCtrDropPct": 30,
+    "underperformCtrBps": 50,
+    "scaleCpaFractionOfMaxCac": 0.8
+  }
+}
