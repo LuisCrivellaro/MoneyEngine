@@ -103,8 +103,12 @@ function preview(c: CreativeRow): Raw {
   if (!first) return html`<p class="small">Sem arquivo.</p>`;
   if (first.endsWith('.png'))
     return html`<a href="${fileUrl(c.id, 0)}"><img class="ad-thumb" src="${fileUrl(c.id, 0)}" alt="${c.title}" loading="lazy"></a>`;
-  if (first.endsWith('.mp4'))
-    return html`<video class="ad-thumb" controls preload="metadata" src="${fileUrl(c.id, 0)}"></video>`;
+  if (first.endsWith('.mp4')) {
+    const poster = files.findIndex((x) => x.endsWith('.png'));
+    return poster >= 0
+      ? html`<video class="ad-thumb" controls preload="metadata" poster="${fileUrl(c.id, poster)}" src="${fileUrl(c.id, 0)}"></video>`
+      : html`<video class="ad-thumb" controls preload="metadata" src="${fileUrl(c.id, 0)}"></video>`;
+  }
   return html`<p class="small">Roteiro (texto abaixo)</p>`;
 }
 

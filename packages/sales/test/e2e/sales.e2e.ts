@@ -12,6 +12,7 @@ import type { AddressInfo } from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { generateLicenseKeys, verifyLicense } from '../../../factory/src/license.ts';
+import { MarketingStore } from '../../../marketing/src/store.ts';
 import { launchBrowser } from '../../../toolkit/src/browser.ts';
 import { rotateAdminToken } from '../../src/auth.ts';
 import { loadCatalog } from '../../src/catalog.ts';
@@ -66,6 +67,41 @@ async function main() {
   const product = catalog.products.find((p) => p.productId === PRODUCT);
   check(product, 'Calda sem commerce.json');
   const logs: string[] = [];
+  // Central de anúncios com os criativos reais da Calda (library.json), em memória.
+  const marketing = new MarketingStore(':memory:');
+  const lib = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'products', PRODUCT, 'marketing', 'library.json'), 'utf8'),
+  ) as {
+    creatives: {
+      id: string;
+      kind: string;
+      platform: string;
+      format: string | null;
+      concept: string;
+      title: string;
+      file: string | null;
+      costCents: number;
+      origin: string;
+    }[];
+    campaigns: { id: string; platform: string; name: string; status: string }[];
+  };
+  for (const c of lib.creatives)
+    marketing.upsertCreative(
+      { ...c, product: PRODUCT, text: c.title, meta: '{}', cost_cents: c.costCents, run_id: null },
+      'e2e',
+    );
+  for (const c of lib.campaigns)
+    marketing.run(
+      'INSERT INTO campaigns (id, product, platform, name, status, json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      c.id,
+      PRODUCT,
+      c.platform,
+      c.name,
+      c.status,
+      JSON.stringify(c),
+      '2026-12-14T00:00:00Z',
+      '2026-12-14T00:00:00Z',
+    );
 
   const { server } = createSalesServer({
     rootDir: ROOT,
@@ -87,6 +123,7 @@ async function main() {
       fileExists: () => false,
     },
     log: (l) => logs.push(l),
+    marketing,
   });
   await new Promise<void>((r) => server.listen(4182, '127.0.0.1', r));
   const BASE = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
@@ -507,6 +544,18 @@ async function main() {
       await admin.goto(`${BASE}/admin/${mod}`);
       await axe(admin, `Command Center: ${mod}`);
     }
+    for (const aba of ['visao', 'biblioteca', 'inteligencia', 'campanhas', 'agentes']) {
+      await admin.goto(`${BASE}/admin/anuncios?aba=${aba}&produto=${PRODUCT}`);
+      await axe(admin, `Central de anúncios: ${aba}`);
+    }
+    await admin.goto(`${BASE}/admin/anuncios?aba=biblioteca&produto=${PRODUCT}&tipo=reel`);
+    const playable = Number(
+      await admin.evaluate(
+        `(async () => { const v = document.querySelector('video'); if (!v) return 0; if (v.readyState < 1) await new Promise((r) => v.addEventListener('loadedmetadata', r, { once: true })); return v.duration; })()`,
+      ),
+    );
+    check(playable > 5, 'vídeo da biblioteca carrega no player');
+    await admin.screenshot({ path: path.join(OUT, '09-central-anuncios.png'), fullPage: false });
     await admin.goto(`${BASE}/admin/integracoes`);
     const integ = await admin.locator('main').innerText();
     check(
@@ -517,7 +566,7 @@ async function main() {
     await admin.goto(`${BASE}/admin/marketing`);
     const mk = await admin.locator('main').innerText();
     check(/Calda\s+\d+\s+\d+\s+\d+\s+3/.test(mk.replace(/\t/g, ' ')), 'funil com 3 compras');
-    return 'dashboard, vendas, financeiro e funil refletem as 3 vendas e o reembolso; axe 0 nos 13 módulos';
+    return 'dashboard, vendas, financeiro e funil refletem as 3 vendas e o reembolso; axe 0 nos 14 módulos e nas 5 abas da central de anúncios';
   });
 
   await step(19, 'Registro de logs', async () => {

@@ -14,7 +14,8 @@
       "!**/node_modules",
       "!**/*.md",
       "!.claude/skills",
-      "!assets/creative-templates"
+      "!assets/creative-templates",
+      "!products/*/marketing/library.json"
     ]
   },
   "formatter": {
