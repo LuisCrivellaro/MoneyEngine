@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.10.0 (2026-12-14, não publicado)
+
+Etapa 10: sistema de anúncios e geração automatizada de criativos, tudo em rascunho ([ETAPA_10_REPORT.md](ETAPA_10_REPORT.md), [docs/marketing.md](docs/marketing.md), D-043).
+
+- `packages/marketing`: ficha do produto com fontes, inteligência assistida, 11 frameworks com escolha automática, conformidade, avaliação 0-100, testes A/B, campanhas em rascunho (Meta, Google, TikTok, YouTube), otimização futura, fluxo de 17 passos com retomada, biblioteca com versões (`data/marketing.sqlite`).
+- `me marketing` (brief, intel, links, frameworks, providers, run, resume, status, library, score, approve, archive, reject, export, recommend) e `configs/marketing.json`.
+- Command Center: 14º módulo, Central de anúncios (visão geral, biblioteca com imagens, vídeos e roteiros, inteligência, campanhas, agentes).
+- Templates `assets/creative-templates/marketing`; narração com velocidade ajustável.
+- Calda: 5 conceitos, 10 headlines, 10 hooks, 5 copies, 8 estáticos, carrossel, 3 vídeos MP4 com SRT, 3 roteiros UGC, 3 segmentações, 1 campanha, 3 testes A/B, remarketing.
+- Agentes especializados (market.ads_intel, copy.ugc, design.creative_direction, audit.creative, ads.strategy, ads.campaign_draft); `me-marketing` no catálogo de ferramentas.
+- 384 testes (eram 345); E2E 20/20 com axe em 28 telas.
+
 ## 0.9.0 (2026-12-14, não publicado)
 
 Etapa 09: conexão de contas e integrações externas, sem conexão operacional ([ETAPA_09_REPORT.md](ETAPA_09_REPORT.md), [SETUP_INTEGRATIONS.md](SETUP_INTEGRATIONS.md), D-042).

@@ -259,3 +259,20 @@ Formato: contexto, decisão, motivo, alternativas, consequência. Mais recente p
 - **Motivo:** evitar qualquer "conectado" sem prova; separar ter credencial de decidir usar; impedir gasto por erro de código ou por agente.
 - **Alternativas:** SDKs oficiais (dependência de produção, contra a regra do projeto); status manual no catálogo (é o que permitia declarar conexão sem prova); worker separado para as filas (exige hospedagem, que está adiada).
 - **Consequência:** a CLI e o servidor precisam do `.env` carregado no processo; filas automáticas exigem rotina ligada pelo Luis; o `.env.example` vem de `me integrations env-example`, porque a regra de permissão bloqueia a leitura de `.env.*`.
+
+### D-043. Anúncios e criativos: tudo em rascunho, nota derivada, pesquisa assistida e publicação bloqueada no código
+
+- **Contexto:** a Etapa 10 pediu um sistema que pesquise, crie, avalie, varie e organize anúncios, com central no dashboard e teste real na Calda, mas sem publicar, sem gastar e sem métricas inventadas.
+- **Decisão:**
+  1. Pacote novo `packages/marketing` (depende de toolkit, finance, integrations e shared; `sales` passa a depender dele para a central). Banco próprio `data/marketing.sqlite`, separado do banco de vendas.
+  2. Fluxo de 17 passos com estado por passo, retomada, no máximo 3 tentativas por passo, "aguardando_agente" sem gastar tentativa e falha isolada por criativo.
+  3. Situação e nota de criativo são **calculadas** (12 critérios e conformidade), nunca digitadas; aprovar exige nota e é recusado para reprovado. Aprovado significa liberado para campanha em rascunho.
+  4. Conformidade bloqueia escassez, resultado, depoimento, superlativo sem prova, promessas proibidas do produto e marca de terceiro sem aviso; entende negação honesta. O bloqueio não pode ser desligado na configuração.
+  5. Inteligência de concorrentes é **assistida**: links oficiais e registro com paráfrase, data e fonte. Sem raspagem, sem login, sem estimar métrica de concorrente.
+  6. Campanhas só como rascunho; orçamento é proposta derivada do CAC máximo; `publishCampaign` sempre falha (`BlockedAdsWriter`, `blockFinancial`). Recomendações de otimização têm `executes: false`.
+  7. Produção local e gratuita (Playwright, FFmpeg, voz do Windows); provedor pago fica pendente e o teto de custo por execução é 0 até o Luis aprovar outro.
+  8. UGC só como roteiro, para pessoa real com uso real e parceria declarada; nunca vira depoimento.
+  9. A central no Command Center serve arquivos só por id do criativo, com o caminho conferido dentro de `products/<p>/marketing`.
+- **Motivo:** impedir que algo saia do rascunho por erro de código ou de agente; evitar "aprovado" ou "vencedor" sem prova; respeitar termos das plataformas e direito autoral dos concorrentes.
+- **Alternativas:** raspagem da Ad Library (contra os termos; a API oficial exige conta e verificação); IA generativa paga para imagem e vídeo (custo sem aprovação); guardar criativos no cofre (cofre não é banco de mídia); campanha criada pausada na plataforma (já exigiria conta e chave com permissão de escrita).
+- **Consequência:** materiais ficam versionados no repositório (`products/<p>/marketing`); publicar e medir de verdade exige Meta Pixel/CAPI, conta de anúncios e a Etapa 11.

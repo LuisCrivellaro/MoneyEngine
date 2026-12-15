@@ -1,4 +1,34 @@
-# AI_HANDOFF (atualizado em 2026-12-14, sétima sessão)
+# AI_HANDOFF (atualizado em 2026-12-14, oitava sessão)
+
+## Etapa 10 (anúncios e criativos): CONCLUÍDA TECNICAMENTE, tudo em rascunho
+Prompt palavra por palavra: docs/prompts/ETAPA_10_PROMPT.md. Relatório: ETAPA_10_REPORT.md. Guia: docs/marketing.md. Decisão: D-043.
+
+### Feito
+- packages/marketing:
+  - brief.ts (ficha com fontes; usa o tema principal do tokens.css);
+  - intel.ts (inteligência assistida, oportunidades, ressalvas);
+  - frameworks.ts (11, escolha por encaixe);
+  - compliance.ts (entende negação honesta);
+  - scoring.ts (0-100, 12 critérios, originalidade por parte do texto);
+  - variations.ts (A/B, z-test, sem vencedor sem amostra);
+  - campaigns.ts (rascunho; publishCampaign sempre falha);
+  - optimization.ts (executes: false);
+  - providers.ts e producer.ts (render local);
+  - pipeline.ts (17 passos, retomada, falha isolada, teto de custo);
+  - store.ts (data/marketing.sqlite, versões).
+- CLI `me marketing` (packages/cli/src/marketing.ts); configs/marketing.json.
+- Command Center > Central de anúncios (packages/sales/src/admin-ads.ts, 14º módulo): rota de arquivo por id com Range, ações com CSRF.
+- Calda: products/b01-confeitaria/marketing/ (brief, intel, content, assets, library.json): 20 criativos, nota de 80 a 99, campanha em rascunho aguardando o Luis.
+- Agentes especializados + agents sync; workflow creative-production aponta para `me marketing run`; me-marketing em configs/tools.json.
+- Testes: npm run check 384/384; npm run e2e:sales 20/20, axe em 28 telas.
+
+### Pendente
+1. Luis: preço (hipótese), checkout real, Meta Pixel/CAPI e consentimento, revisar e aprovar criativos no painel, política financeira.
+2. Achado competitivo para o Luis: Doonly anuncia app com pagamento único de R$ 17 (Meta Ad Library, 2026-12-14).
+3. Técnico: duração da narração por cena; exercitar market.ads_intel e copy.ugc pela fila com executor real; ligar MetaAdsReader ao recommend quando houver conta.
+4. **Etapa 11 não iniciada**: só com o prompt do Luis.
+5. Servidor de vendas: a sessão anterior encerra o que abriu; para avaliar, `npm run me -- sales serve` e `/admin/anuncios`.
+
 
 ## Etapa 09 (conexão de contas e integrações): CONCLUÍDA TECNICAMENTE, sem conexão operacional
 Prompt palavra por palavra: docs/prompts/ETAPA_09_PROMPT.md. Relatório: ETAPA_09_REPORT.md. Guia do Luis: SETUP_INTEGRATIONS.md. Guia técnico: docs/integrations.md. Decisão: D-042.

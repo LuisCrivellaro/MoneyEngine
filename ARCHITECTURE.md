@@ -1,6 +1,6 @@
 # Arquitetura
 
-Estado: Etapa 09 (integrações implementadas; nenhuma externa conectada). Base da Etapa 02, com acréscimos por etapa abaixo. Decisões e alternativas descartadas em [DECISIONS.md](DECISIONS.md).
+Estado: Etapa 10 (anúncios e criativos em rascunho; integrações implementadas, nenhuma externa conectada). Base da Etapa 02, com acréscimos por etapa abaixo. Decisões e alternativas descartadas em [DECISIONS.md](DECISIONS.md).
 
 ## Visão em camadas
 
@@ -62,6 +62,10 @@ Valores em centavos inteiros. Ledger imutável com fonte obrigatória. `summariz
 Contratos para checkout, entrega/área de membros, anúncios (leitura e escrita aprovada), e-mail e executor de agentes. `INTEGRATIONS` registra a situação real de cada uma; as não conectadas lançam `NotConnectedError` em vez de fingir sucesso. O executor OpenBot usa a CLI oficial do app (tarefa via stdin, códigos de saída mapeados). Comércio em [docs/commerce.md](docs/commerce.md); integrações em [docs/integrations.md](docs/integrations.md).
 
 Etapa 09 (D-042): cliente HTTP comum (`http.ts`: tempo limite, nova tentativa só quando repetir é seguro, Retry-After, controle de taxa, disjuntor por integração, log sem segredo); adaptadores Resend, Hotmart API, Meta e GA4; `probes.ts` faz o teste real de conexão; `settings.ts` + `configs/integrations.json` decidem o que entra em fluxo real (tudo desligado) e bloqueiam operações financeiras. O status mostrado sai de `deriveConnection` (variáveis presentes + último teste registrado em `integration_checks`). Em `packages/sales`, e-mails e conversões são filas (`email_sends`, `conversion_jobs`): a venda nunca espera um provedor externo.
+
+## Marketing (packages/marketing, Etapa 10)
+
+Anúncios e criativos em rascunho (D-043). Depende de `toolkit` (formatos, render HTML→PNG, vídeo, voz, SRT), `finance` (CAC máximo, UTM, leitura de conjunto), `integrations` (bloqueio financeiro) e `shared`; `sales` depende dele para a Central de anúncios. Módulos: `brief` (ficha com fontes), `intel` (inteligência assistida), `frameworks`, `compliance`, `scoring` (0-100), `variations` (A/B), `campaigns` (rascunho; publicar sempre falha), `optimization` (recomendações sem execução), `providers` (ferramentas criativas), `producer` (render), `pipeline` (17 passos com retomada) e `store` (`data/marketing.sqlite`). Guia: [docs/marketing.md](docs/marketing.md).
 
 ## Vendas (packages/sales, Etapa 08)
 

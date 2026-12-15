@@ -4,11 +4,11 @@ Primeira coisa a ler para retomar o trabalho técnico. O estado operacional fica
 
 ## Objetivo atual
 
-Etapa 09 concluída tecnicamente ([ETAPA_09_REPORT.md](ETAPA_09_REPORT.md)): central de integrações, adaptadores, filas e bloqueio financeiro, testados contra servidores locais. **Nenhuma integração externa conectada**: depende das contas e credenciais do Luis, na ordem de [SETUP_INTEGRATIONS.md](SETUP_INTEGRATIONS.md). A Etapa 10 não foi iniciada.
+Etapa 10 concluída tecnicamente, tudo em rascunho ([ETAPA_10_REPORT.md](ETAPA_10_REPORT.md), [docs/marketing.md](docs/marketing.md), D-043): `packages/marketing`, `me marketing`, Command Center > Central de anúncios e materiais reais da Calda (20 criativos, campanha aguardando aprovação). **Nada publicado, nenhum gasto.** Integrações externas continuam sem conexão (Etapa 09). A Etapa 11 não foi iniciada.
 
 ## Etapa atual
 
-**Etapa 06 concluída em 2026-12-13** ([ETAPA_06_REPORT.md](ETAPA_06_REPORT.md)): 63 oportunidades, 10 investigadas, finalistas b04 (63), b01 (61) e b05 (60), finanças, funil, validação e auditoria aprovada com ressalvas (corrigidas). Recomendação: b01 como experimento de validação quase sem custo; b04 como segunda opção. **Etapa 07 concluída em 2026-12-13** ([ETAPA_07_REPORT.md](ETAPA_07_REPORT.md)): app Calda funcional, auditoria independente aprovada com ressalvas (0 críticos, 0 altos; 10 achados corrigidos, 1 parcial), E2E 14/14, base de suporte, template de produto com a fábrica. **Não validado comercialmente**; nada publicado nem vendido. **Etapa 08 concluída em 2026-12-13, só em ambiente de teste** ([ETAPA_08_REPORT.md](ETAPA_08_REPORT.md), [docs/sales.md](docs/sales.md)): páginas de vendas, checkout de teste, webhook, pedidos, entregas, área do cliente, e-mails preparados, carrinho com consentimento e descadastro, atendimento, tracking sem cookie, Command Center web; E2E 20/20; auditoria reprovada por 1 achado alto e corrigida com testes. **Não está comercialmente operacional.** **Etapa 09 concluída tecnicamente em 2026-12-14** ([ETAPA_09_REPORT.md](ETAPA_09_REPORT.md), D-042): 17 integrações mapeadas, central com os 8 status, testes 345/345, E2E 20/20; conectados de verdade só cofre e GitHub. Etapa 05 segue com o teste integrado em 12 de 17 etapas (depende do Luis).
+**Etapa 06 concluída em 2026-12-13** ([ETAPA_06_REPORT.md](ETAPA_06_REPORT.md)): 63 oportunidades, 10 investigadas, finalistas b04 (63), b01 (61) e b05 (60), finanças, funil, validação e auditoria aprovada com ressalvas (corrigidas). Recomendação: b01 como experimento de validação quase sem custo; b04 como segunda opção. **Etapa 07 concluída em 2026-12-13** ([ETAPA_07_REPORT.md](ETAPA_07_REPORT.md)): app Calda funcional, auditoria independente aprovada com ressalvas (0 críticos, 0 altos; 10 achados corrigidos, 1 parcial), E2E 14/14, base de suporte, template de produto com a fábrica. **Não validado comercialmente**; nada publicado nem vendido. **Etapa 08 concluída em 2026-12-13, só em ambiente de teste** ([ETAPA_08_REPORT.md](ETAPA_08_REPORT.md), [docs/sales.md](docs/sales.md)): páginas de vendas, checkout de teste, webhook, pedidos, entregas, área do cliente, e-mails preparados, carrinho com consentimento e descadastro, atendimento, tracking sem cookie, Command Center web; E2E 20/20; auditoria reprovada por 1 achado alto e corrigida com testes. **Não está comercialmente operacional.** **Etapa 09 concluída tecnicamente em 2026-12-14** ([ETAPA_09_REPORT.md](ETAPA_09_REPORT.md), D-042): 17 integrações mapeadas, central com os 8 status, testes 345/345, E2E 20/20; conectados de verdade só cofre e GitHub. **Etapa 10 concluída tecnicamente em 2026-12-14** ([ETAPA_10_REPORT.md](ETAPA_10_REPORT.md), D-043): anúncios e criativos em rascunho, testes 384/384, E2E 20/20 com axe em 28 telas. Etapa 05 segue com o teste integrado em 12 de 17 etapas (depende do Luis).
 
 ## Concluídas
 
@@ -23,13 +23,14 @@ Etapa 09 concluída tecnicamente ([ETAPA_09_REPORT.md](ETAPA_09_REPORT.md)): cen
 
 ## Em andamento
 
-Nada em execução. Central de integrações: `npm run me -- integrations status` ou Command Center > Integrações. Servidor de vendas para avaliação: `npm run me -- sales serve` (http://127.0.0.1:4180, token do painel com `npm run me -- sales admin-token`). A Calda fica disponível para avaliação: `me products build b01-confeitaria` + `me products serve b01-confeitaria` (guia em [products/b01-confeitaria/HANDOFF.md](products/b01-confeitaria/HANDOFF.md)). Prompts originais em `docs/prompts/`.
+Nada em execução. Central de anúncios: `npm run me -- marketing status` ou Command Center > Central de anúncios (`/admin/anuncios`). Central de integrações: `npm run me -- integrations status` ou Command Center > Integrações. Servidor de vendas para avaliação: `npm run me -- sales serve` (http://127.0.0.1:4180, token do painel com `npm run me -- sales admin-token`). A Calda fica disponível para avaliação: `me products build b01-confeitaria` + `me products serve b01-confeitaria` (guia em [products/b01-confeitaria/HANDOFF.md](products/b01-confeitaria/HANDOFF.md)). Prompts originais em `docs/prompts/`.
 
 Teste integrado `run_e2e_etapa05` na fila local: a etapa 14 falhou (motivo corrigido no código) e precisa de `tasks requeue` pelo Luis; a etapa 11 e a revisão da etapa 7 aguardam o orçamento do dia seguinte; as etapas 15 a 17 vêm depois.
 
 ## Pendências
 
 Do Luis:
+000. **Etapa 10**: decidir preço e checkout, conectar Meta Pixel/CAPI com consentimento, revisar e aprovar os criativos da Calda no painel, aprovar a política financeira antes da Etapa 11; avaliar o concorrente Doonly (pagamento único de R$ 17).
 00. **Seguir SETUP_INTEGRATIONS.md**: hospedagem e domínio (seção 3; recomendação Cloudflare Workers + D1) e de onde vem o consentimento de marketing; avaliar o sistema local (roteiro na seção 20 do ETAPA_08_REPORT.md).
 0. **Avaliar a Calda**, autorizar ou não a fase 0 de validação, responder enquadramento tributário e contador, preencher os PENDENTE de termos e privacidade e decidir o A08 (licença no backup). O Luis pediu para deixar essas decisões para o fim das etapas.
 1. Reenfileirar a etapa 14 e rodar `me run --executor claude-code` até a fila esvaziar (com orçamento novo do dia).
@@ -51,12 +52,15 @@ Técnicas:
 
 ## Decisões recentes
 
-D-041 (vendas: banco transacional próprio, cliente em HMAC, produção só na Etapa 09, descadastro e entrada só no POST, retenção mínima), D-040 (E2E separado do `npm test`, taxa fixa por pedido, revogação que só cresce), D-038 e D-039 (Calda; app instalado), D-035 a D-037 (intel, execução por subagentes, fábrica local-first) e D-027 a D-034 em [DECISIONS.md](DECISIONS.md): fila como fonte da verdade (OpenBot executa e agenda), 3 níveis de autonomia, canal humano, caminhos protegidos, Em revisão e Pausada, rotinas idempotentes, Orchestrator abre workflows, eventos de pagamento fora do cofre.
+D-043 (anúncios e criativos só em rascunho, nota derivada, inteligência assistida, publicação bloqueada no código), D-042 (integrações com status só por teste real), D-041 (vendas: banco transacional próprio, cliente em HMAC, produção só na Etapa 09, descadastro e entrada só no POST, retenção mínima), D-040 (E2E separado do `npm test`, taxa fixa por pedido, revogação que só cresce), D-038 e D-039 (Calda; app instalado), D-035 a D-037 (intel, execução por subagentes, fábrica local-first) e D-027 a D-034 em [DECISIONS.md](DECISIONS.md): fila como fonte da verdade (OpenBot executa e agenda), 3 níveis de autonomia, canal humano, caminhos protegidos, Em revisão e Pausada, rotinas idempotentes, Orchestrator abre workflows, eventos de pagamento fora do cofre.
 
-## Testes executados (2026-12-13)
+## Testes executados (2026-12-13 e 2026-12-14)
 
 | Teste | Resultado |
 |---|---|
+| `npm run check` (2026-12-14) | passou; 384/384 |
+| `npm run e2e:sales` (2026-12-14) | 20/20, axe 0 em 28 telas, incluindo as 5 abas da Central de anúncios |
+| `me marketing run b01-confeitaria` | 17/17 passos, 20 criativos (80 a 99), campanha em rascunho, custo 0 |
 | `npm run check` | passou (lint, tipos, build, testes); 312/312 em 2026-12-13 |
 | `npm run e2e:sales` (Edge sem janela) | 20/20 cenários do prompt, axe 0 em 21 telas, depois das correções da auditoria |
 | Auditor independente da Etapa 08 | reprovado (1 alto) → corrigido com testes; reauditoria pendente ([docs/etapa08/auditoria.json](docs/etapa08/auditoria.json)) |
@@ -71,6 +75,7 @@ D-041 (vendas: banco transacional próprio, cliente em HMAC, produção só na E
 
 ## Próximos passos
 
+0. Ações do Luis da Etapa 10 (pendência 000). A Etapa 11 só começa com o prompt dele.
 1. Decisões do Luis (pendências 00 e 0), deixadas para o fim a pedido dele.
 2. Etapa 09: integrações reais na ordem de INTEGRATION_SETUP.md, com aprovação.
 3. Fechar o teste integrado da Etapa 05 (pendência 1).

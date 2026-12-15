@@ -88,6 +88,10 @@ Relatório: [ETAPA_05_REPORT.md](ETAPA_05_REPORT.md). Guia: [docs/orchestration.
 
 [ETAPA_09_REPORT.md](ETAPA_09_REPORT.md), D-042. Central de integrações (Command Center > Integrações e `me integrations`), 8 status derivados de teste real, adaptadores Resend, Hotmart API (sandbox), Meta (CAPI e leitura de anúncios) e GA4, filas de e-mail e conversões com idempotência, nova tentativa e alertas, bloqueio de operações financeiras. Conectados de verdade: cofre e GitHub. O resto depende das contas e credenciais da ordem de [SETUP_INTEGRATIONS.md](SETUP_INTEGRATIONS.md).
 
+## Etapa 10: anúncios e criativos (concluída tecnicamente; tudo em rascunho)
+
+[ETAPA_10_REPORT.md](ETAPA_10_REPORT.md), guia [docs/marketing.md](docs/marketing.md), D-043. `packages/marketing` e `me marketing`: inteligência assistida, 11 frameworks, conformidade, avaliação 0-100, testes A/B, campanhas em rascunho para Meta, Google, TikTok e YouTube, otimização futura sem execução e fluxo de 17 passos com retomada. Command Center > Central de anúncios. Calda: 5 conceitos, 10 headlines, 10 hooks, 5 copies, 8 estáticos, carrossel, 3 vídeos, 3 roteiros UGC, campanha, A/B e remarketing. **Nada publicado, nenhum gasto.** A Etapa 11 (orçamento e escala) depende do prompt e da aprovação do Luis.
+
 ## Depois
 
 - Primeiro produto validado: `product-development` e `funnel-creation`.

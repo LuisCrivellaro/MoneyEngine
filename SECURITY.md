@@ -69,3 +69,11 @@ Registrar no cofre como `erro` (sem dados sensíveis) e avisar o Luis.
 - Gasto, saldo, campanha, reembolso e cupom por API são bloqueados no código.
 - O teste de conexão pelo painel exige sessão, CSRF, mesma origem e limite de requisições.
 - Detalhes em [docs/integrations.md](docs/integrations.md).
+
+## Anúncios e criativos (Etapa 10)
+
+- Publicar, ativar campanha, mudar orçamento e adicionar saldo são recusados no código; campanhas só em rascunho.
+- Conformidade bloqueia depoimento, escassez, resultado, superlativo sem prova, promessas proibidas do produto e marca de terceiro sem aviso; o bloqueio não pode ser desligado.
+- Concorrentes: só paráfrase, com data e fonte; sem raspagem, sem login, sem estimar métrica.
+- A Central de anúncios serve arquivos só por id do criativo, com o caminho conferido dentro de `products/<p>/marketing`; ações exigem sessão, CSRF e motivo.
+- Teto de custo por execução: 0 até o Luis aprovar outro em `configs/marketing.json`.

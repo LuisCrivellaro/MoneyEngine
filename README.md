@@ -158,6 +158,7 @@ npm run me -- creative render --template assets/creative-templates/oferta-simple
 npm run me -- audit code --target packages         # Semgrep sem telemetria
 npm run me -- central                              # central de comando (Etapa 05)
 npm run me -- sales serve                          # vendas em TESTE: página, área do cliente e /admin/ (Etapa 08)
+npm run me -- marketing run b01-confeitaria        # anúncios e criativos em rascunho, 17 passos (Etapa 10)
 npm run e2e:sales                                  # 20 cenários de venda no navegador
 npm run me -- tasks show <taskId>                  # envelope de 18 campos
 npm run me -- workflows status <runId>
@@ -214,7 +215,8 @@ Resumo; política completa em [SECURITY.md](SECURITY.md).
 | OpenBot (executor, setup, install, status)                                           | **Implementado e testado com CLI simulado**; app fechado; agentes não criados   |
 | Hotmart, Supabase, Cloudflare, anúncios, e-mail, analytics, redes sociais, n8n        | **Pendentes**: só contratos e documentação                                      |
 | Vendas (Etapa 08): página de vendas, checkout de teste, webhook, pedidos, entrega, área do cliente, e-mails preparados, recuperação de carrinho, atendimento, tracking sem cookie, relatórios | **Implementados e testados só em ambiente de TESTE** (E2E 20/20, axe 0); nada publicado, nenhum e-mail enviado ([docs/sales.md](docs/sales.md), [relatório](ETAPA_08_REPORT.md)) |
-| Command Center web (13 módulos)                                                        | **Implementado** em `/admin/` do servidor de vendas, só local ([apps/command-center](apps/command-center/README.md)) |
+| Anúncios e criativos (Etapa 10): inteligência assistida, 11 frameworks, conformidade, avaliação 0-100, A/B, campanhas em rascunho, fluxo de 17 passos, central no Command Center | **Implementados e testados; materiais reais da Calda produzidos**; nada publicado, nenhum gasto ([docs/marketing.md](docs/marketing.md), [relatório](ETAPA_10_REPORT.md)) |
+| Command Center web (14 módulos)                                                        | **Implementado** em `/admin/` do servidor de vendas, só local ([apps/command-center](apps/command-center/README.md)) |
 | Integrações (Etapa 09): central com 8 status, adaptadores Resend, Hotmart API, Meta e GA4, filas de e-mail e conversões, alertas | **Implementadas e testadas contra servidores locais**; nenhuma integração externa conectada (faltam contas e credenciais do Luis: [SETUP_INTEGRATIONS.md](SETUP_INTEGRATIONS.md)) |
 | CI no GitHub Actions                                                                  | **Definido**; roda só depois de um push                                         |
 
@@ -244,8 +246,9 @@ Resumo; versão completa em [ROADMAP.md](ROADMAP.md).
 7. **Etapa 07** (concluída, com decisões do Luis pendentes): primeiro produto, Calda, e fábrica de produtos ([relatório](ETAPA_07_REPORT.md)).
 8. **Etapa 08** (concluída em ambiente de teste): infraestrutura comercial e automação de vendas, sem conexão real ([relatório](ETAPA_08_REPORT.md)). **A operação não está comercialmente operacional**: pagamento, hospedagem, domínio e e-mail ainda não estão conectados.
 9. **Etapa 09** (concluída tecnicamente, sem conexão operacional): central de integrações, adaptadores e filas ([relatório](ETAPA_09_REPORT.md), [guia do Luis](SETUP_INTEGRATIONS.md)). Conectados de verdade só cofre e GitHub.
-10. Tráfego com orçamento e limite de prejuízo aprovados; análise de lucro real.
-11. Central de comando web e migração para Postgres quando o volume pedir.
+10. **Etapa 10** (concluída tecnicamente, em rascunho): sistema de anúncios e criativos ([relatório](ETAPA_10_REPORT.md), [guia](docs/marketing.md)). Nada publicado, nenhum gasto.
+11. Etapa 11: tráfego com orçamento e limite de prejuízo aprovados; análise de lucro real (só com o prompt e a aprovação do Luis).
+12. Migração para Postgres quando o volume pedir.
 
 ## Licença
 
