@@ -181,7 +181,17 @@ export class MarketingStore {
       );
       return this.creative(c.id) as CreativeRow;
     }
-    if (cur.text === c.text && cur.file === c.file) return cur;
+    if (cur.text === c.text && cur.file === c.file) {
+      // Mesmo conteúdo: não vira versão nova, mas passa a pertencer à execução atual.
+      this.run(
+        'UPDATE creatives SET meta = ?, run_id = ?, updated_at = ? WHERE id = ?',
+        c.meta,
+        c.run_id,
+        now,
+        c.id,
+      );
+      return this.creative(c.id) as CreativeRow;
+    }
     const v = cur.version + 1;
     this.run(
       'UPDATE creatives SET text = ?, file = ?, meta = ?, title = ?, version = ?, status = ?, score = NULL, score_json = NULL, cost_cents = cost_cents + ?, updated_at = ? WHERE id = ?',

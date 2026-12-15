@@ -26,6 +26,7 @@ import { renderHtmlToPng } from '../../toolkit/src/browser.ts';
 import { requireHuman } from './human.ts';
 import { integrationsCmd } from './integrations.ts';
 import { intel } from './intel.ts';
+import { USAGE as MARKETING_USAGE, marketingCmd } from './marketing.ts';
 import {
   central,
   commerce,
@@ -201,6 +202,7 @@ const HELP = `MoneyEngine ${VERSION} — Discover. Build. Sell. Scale.
   me sales backup  (cópia consistente do banco em data/backups; contém dados de clientes)
   me sales reconcile --file vendas.json | support [context <ticket>] | launch <slug> [--json]
   me integrations status|check|env-example|send-emails|conversions|sync-hotmart|meta-insights|alerts
+  ${MARKETING_USAGE}
   me finance summary --from AAAA-MM-DD --to AAAA-MM-DD [--currency BRL]
   me finance policy show
   me finance max-cac --price C [--platform-fee-bps N] [--platform-fixed C] [--tax-bps N] [--refund-bps N]
@@ -717,6 +719,9 @@ async function main(argv: string[]): Promise<number> {
 
     case 'integrations':
       return integrationsCmd(team, sub ?? '', a, rest);
+
+    case 'marketing':
+      return marketingCmd(team, sub ?? '', a, rest);
 
     case 'finance': {
       const extra = financeExtra(team, sub, a);

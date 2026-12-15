@@ -55,7 +55,7 @@ export async function renderStatic(o: {
   const shot = o.screen ? dataUri(path.join(o.rootDir, 'products', o.brief.slug, o.screen)) : '';
   const htmlDoc = fillTemplate(
     templateHtml(o.rootDir, o.template),
-    { ...brandVars(o.brief), ...padFor(o.formatId), ...o.vars, shot },
+    { layout: shot ? 'com-tela' : 'texto', ...brandVars(o.brief), ...padFor(o.formatId), ...o.vars, shot },
     f,
   );
   await o.tools.renderPng(htmlDoc, o.out, { width: f.width, height: f.height });
@@ -114,7 +114,7 @@ export async function renderVideo(o: {
       vars: {
         kicker: `${i + 1}/${o.script.scenes.length}`,
         headline: sc.onScreen,
-        sub: '',
+        sub: screens[i] ? '' : sc.voice,
         foot: o.script.disclosure,
       },
       formatId: o.formatId,

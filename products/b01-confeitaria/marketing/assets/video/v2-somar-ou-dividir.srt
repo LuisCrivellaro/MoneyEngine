@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:06,351
+Custo de dez reais, taxa de vinte por cento e margem de vinte. Quanto cobrar?
+
+2
+00:00:06,351 --> 00:00:12,703
+Somando quarenta por cento, dá catorze reais. Mas a taxa sai do preço final, e sobram só oito vírgula seis por cento.
+
+3
+00:00:12,703 --> 00:00:19,054
+Dividindo o custo por zero vírgula seis, dá dezesseis e sessenta e sete. Aí sobram os vinte por cento.
+
+4
+00:00:19,054 --> 00:00:25,406
+O Calda faz essa conta para cada canal, com a fórmula na tela.
+
+5
+00:00:25,406 --> 00:00:31,757
+Veja como funciona no link.

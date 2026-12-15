@@ -1,0 +1,671 @@
+{
+  "product": "b01-confeitaria",
+  "author": "claude-code (sessão principal nos papéis copywriter, designer e traffic-manager)",
+  "createdAt": "2026-12-14",
+  "note": "Escrito a partir de products/b01-confeitaria/marketing/brief.json, sales/page.json, comercial.md e intel.json. Sem preço nos criativos (preço ainda é hipótese), sem depoimento, sem número de clientes, sem escassez. Telas reais do app com dados de exemplo. Voz dos vídeos: sintética e identificada.",
+  "concepts": [
+    {
+      "id": "c1",
+      "name": "A taxa se divide, não se soma",
+      "angle": "Educativo: a conta que quase todo mundo faz errado",
+      "framework": "pas",
+      "stage": "frio",
+      "audience": "Quem vende por delivery e soma a taxa ao custo",
+      "insight": "A taxa é cobrada sobre o preço final; somar a porcentagem ao custo deixa a margem menor que a planejada (fato matemático, page.json).",
+      "visual": "Dois cartões lado a lado: somando (cinza) e dividindo (framboesa), números grandes, rótulo de exemplo.",
+      "storyboard": [
+        "Pergunta com custo de exemplo",
+        "Cartão somando: R$ 14,00 e sobram 8,6%",
+        "Cartão dividindo: R$ 16,67 e sobram 20%",
+        "Tela de preços do Calda",
+        "CTA"
+      ],
+      "formats": ["meta-feed-portrait", "meta-stories-reels", "carousel-portrait", "tiktok-in-feed"],
+      "proof": "Conta conferida na auditoria da Etapa 07; números rotulados como exemplo."
+    },
+    {
+      "id": "c2",
+      "name": "Preço por canal na tela",
+      "angle": "Demonstração: cinco canais, cinco preços, uma tela",
+      "framework": "demo",
+      "stage": "frio",
+      "audience": "Quem vende em mais de um canal (balcão, WhatsApp, delivery)",
+      "insight": "A concorrência anuncia ficha técnica e lucro; mostrar a tela de preço por canal com a fórmula à vista é concreto e verificável.",
+      "visual": "Captura real da tela de preços (04-precos.png) em moldura com sombra, título curto acima.",
+      "storyboard": [
+        "Gancho: você soma a taxa?",
+        "Regra: a taxa se divide",
+        "Tela de insumos",
+        "Tela de preços por canal",
+        "CTA"
+      ],
+      "formats": ["meta-feed-portrait", "meta-stories-reels"],
+      "proof": "Captura real do app com dados de exemplo (E2E da Etapa 07)."
+    },
+    {
+      "id": "c3",
+      "name": "Quanto custa uma fatia",
+      "angle": "Recurso, vantagem e benefício da ficha técnica",
+      "framework": "fab",
+      "stage": "morno",
+      "audience": "Confeiteira que monta orçamento por encomenda",
+      "insight": "Custo por porção com perda e rendimento é o recurso que sustenta o preço.",
+      "visual": "Tela real da ficha técnica (03-ficha-tecnica.png) com título em pergunta.",
+      "storyboard": ["Pergunta: quanto custa uma fatia?", "Tela da ficha técnica", "Custo por porção", "CTA"],
+      "formats": ["meta-feed-square"],
+      "proof": "Função da ficha técnica existente no MVP (comercial.md seção 4)."
+    },
+    {
+      "id": "c4",
+      "name": "A planilha grátis resolve? Às vezes",
+      "angle": "Quebra de objeção honesta",
+      "framework": "objection",
+      "stage": "morno",
+      "audience": "Quem vende por delivery e conhece as planilhas grátis do iFood Parceiros",
+      "insight": "A objeção mais forte (A01) é a planilha grátis; responder de frente, dizendo para quem ela basta, gera confiança.",
+      "visual": "Pergunta grande com barra framboesa, resposta em texto corrido, aviso de não afiliação.",
+      "storyboard": ["Pergunta da objeção", "Resposta: para quem basta", "Para quem o Calda serve", "CTA"],
+      "formats": ["meta-feed-portrait"],
+      "proof": "comercial.md seção 6 (A01), blog do iFood Parceiros lido em 2026-12-13."
+    },
+    {
+      "id": "c5",
+      "name": "Sem conta, dados no aparelho, paga uma vez",
+      "angle": "Resposta direta para quem já conhece o app (remarketing)",
+      "framework": "direct-response",
+      "stage": "quente",
+      "audience": "Visitantes da página e quem viu o vídeo de demonstração",
+      "insight": "Quem já viu a demonstração decide pelo modelo: sem login, sem mensalidade, backup em arquivo. Limites ditos de frente.",
+      "visual": "Tela de boas-vindas do app (01-onboarding.png), título direto e aviso de backup.",
+      "storyboard": [
+        "Título: seus dados ficam no seu aparelho",
+        "Tela de boas-vindas",
+        "Paga uma vez, backup em arquivo",
+        "CTA"
+      ],
+      "formats": ["meta-feed-portrait", "meta-stories-reels"],
+      "proof": "comercial.md seções 4 e 5; limites (sem sincronização, sem estoque) ditos na copy."
+    }
+  ],
+  "headlines": [
+    { "text": "A taxa se divide, não se soma", "concept": "c1", "framework": "pas" },
+    { "text": "Preço por canal, fórmula à vista", "concept": "c2", "framework": "demo" },
+    { "text": "Quanto custa uma fatia de verdade?", "concept": "c3", "framework": "fab" },
+    { "text": "Ficha técnica e preço no mesmo app", "concept": "c3", "framework": "fab" },
+    { "text": "Pague uma vez, sem mensalidade", "concept": "c5", "framework": "direct-response" },
+    { "text": "Seus dados ficam no seu aparelho", "concept": "c5", "framework": "direct-response" },
+    { "text": "Orçamento em PDF com o seu nome", "concept": "c3", "framework": "fab" },
+    { "text": "Balcão, WhatsApp e delivery lado a lado", "concept": "c2", "framework": "demo" },
+    { "text": "Pare de refazer a conta a cada canal", "concept": "c2", "framework": "problem-solution" },
+    { "text": "O preço mínimo que cobre a taxa", "concept": "c1", "framework": "pas" }
+  ],
+  "hooks": [
+    { "text": "Você soma a taxa do delivery ao custo?", "concept": "c1", "type": "pergunta" },
+    { "text": "Custo de 10 reais: quanto cobrar no delivery?", "concept": "c1", "type": "numero" },
+    { "text": "Se a taxa é 20%, somar 20% não basta.", "concept": "c1", "type": "numero" },
+    { "text": "Uma fatia custa quanto, com perda e tudo?", "concept": "c3", "type": "pergunta" },
+    { "text": "Três canais, três preços. E faz sentido.", "concept": "c2", "type": "afirmacao" },
+    { "text": "A planilha grátis resolve? Às vezes, sim.", "concept": "c4", "type": "pergunta" },
+    { "text": "Sem login, sem nuvem, sem mensalidade.", "concept": "c5", "type": "afirmacao" },
+    { "text": "Veja o preço de 5 canais numa tela só.", "concept": "c2", "type": "demonstracao" },
+    { "text": "Seu preço de balcão serve para o delivery?", "concept": "c2", "type": "pergunta" },
+    { "text": "Antes de mandar o orçamento, confira o custo.", "concept": "c3", "type": "afirmacao" }
+  ],
+  "copies": [
+    {
+      "id": "copy-c1",
+      "concept": "c1",
+      "framework": "pas",
+      "platform": "meta",
+      "stage": "frio",
+      "primaryText": "Você soma a taxa do delivery ao custo? A taxa é cobrada sobre o preço final, então somar a porcentagem deixa sobrar menos do que você planejou: ela se divide, não se soma.\n\nNo Calda, você monta a ficha técnica e vê o preço mínimo de cada canal com a fórmula na tela.",
+      "headline": "A taxa se divide, não se soma",
+      "description": "Preço por canal, pagamento único",
+      "cta": "Saiba mais"
+    },
+    {
+      "id": "copy-c2",
+      "concept": "c2",
+      "framework": "demo",
+      "platform": "meta",
+      "stage": "frio",
+      "primaryText": "Balcão, WhatsApp, iFood, cartão e Pix: cada canal tem uma taxa e pede um preço. O Calda mostra o preço mínimo de todos na mesma tela, com a fórmula à vista e a data de cada taxa. Quando a taxa do seu plano muda, você atualiza.\n\nTela real com dados de exemplo. Não afiliado ao iFood.",
+      "headline": "Preço por canal, fórmula à vista",
+      "description": "Funciona no celular e no computador",
+      "cta": "Veja como funciona"
+    },
+    {
+      "id": "copy-c3",
+      "concept": "c3",
+      "framework": "fab",
+      "platform": "meta",
+      "stage": "morno",
+      "primaryText": "Ficha técnica com perda e rendimento: você sabe quanto custa uma porção. Digita 200 g de um insumo cadastrado em kg e o app converte. Divide gás, luz e embalagem entre os produtos.\n\nDepois, manda o orçamento em PDF com o nome do seu negócio.",
+      "headline": "Quanto custa uma fatia de verdade?",
+      "description": "Ficha técnica e preço no mesmo app",
+      "cta": "Calcule a sua"
+    },
+    {
+      "id": "copy-c4",
+      "concept": "c4",
+      "framework": "objection",
+      "platform": "meta",
+      "stage": "morno",
+      "primaryText": "O iFood Parceiros oferece planilha e calculadora grátis. Para quem vende só lá, elas podem bastar: se é o seu caso, use.\n\nO Calda é para quem vende em mais de um canal e quer custo por porção, preço de balcão, WhatsApp, iFood, cartão e Pix e orçamento em PDF num lugar só, sem montar fórmula. Não afiliado ao iFood.",
+      "headline": "A planilha grátis resolve? Às vezes",
+      "description": "Para quem vende em mais de um canal",
+      "cta": "Compare com calma"
+    },
+    {
+      "id": "copy-c5",
+      "concept": "c5",
+      "framework": "direct-response",
+      "platform": "meta",
+      "stage": "quente",
+      "primaryText": "Você já viu como o Calda calcula o preço por canal. O resumo: pagamento único, sem conta e sem login, dados no seu aparelho e backup cifrado em arquivo. Direito de arrependimento de 7 dias contados do acesso.\n\nLimites: não sincroniza entre aparelhos e não emite nota fiscal; ele calcula custo e preço.",
+      "headline": "Pague uma vez, sem mensalidade",
+      "description": "Seus dados ficam no seu aparelho",
+      "cta": "Conheça o Calda"
+    }
+  ],
+  "statics": [
+    {
+      "id": "e1-taxa-divide",
+      "concept": "c1",
+      "template": "contraste",
+      "formats": ["meta-feed-portrait", "meta-stories-reels"],
+      "vars": {
+        "tag": "Exemplo",
+        "headline": "Somar a taxa ou dividir?",
+        "leftLabel": "Somando 40% ao custo",
+        "leftValue": "R$ 14,00",
+        "leftNote": "Sobram 8,6% depois da taxa",
+        "rightLabel": "Dividindo por (1 − 40%)",
+        "rightValue": "R$ 16,67",
+        "rightNote": "Sobram os 20% de margem",
+        "cta": "Veja a conta no Calda",
+        "foot": "Números de exemplo: custo R$ 10,00, taxa 20%, margem 20%."
+      }
+    },
+    {
+      "id": "e2-preco-canal",
+      "concept": "c2",
+      "template": "demo-tela",
+      "formats": ["meta-feed-portrait", "meta-stories-reels"],
+      "screen": "demo/04-precos.png",
+      "vars": {
+        "tag": "Preço por canal",
+        "headline": "Um preço para cada canal, com a fórmula à vista",
+        "sub": "Balcão, WhatsApp, iFood, cartão e Pix na mesma tela.",
+        "cta": "Veja como funciona",
+        "foot": "Tela real com dados de exemplo. Não afiliado ao iFood."
+      }
+    },
+    {
+      "id": "e3-fatia",
+      "concept": "c3",
+      "template": "demo-tela",
+      "formats": ["meta-feed-square"],
+      "screen": "demo/03-ficha-tecnica.png",
+      "vars": {
+        "tag": "Ficha técnica",
+        "headline": "Quanto custa uma fatia, de verdade?",
+        "sub": "Perda, rendimento e custo por porção calculados.",
+        "cta": "Calcule a sua",
+        "foot": "Tela real com dados de exemplo."
+      }
+    },
+    {
+      "id": "e4-planilha",
+      "concept": "c4",
+      "template": "pergunta",
+      "formats": ["meta-feed-portrait"],
+      "vars": {
+        "tag": "Pergunta justa",
+        "headline": "A planilha grátis do iFood não resolve?",
+        "sub": "Se você vende só no iFood, pode resolver: use. O Calda é para quem quer balcão, WhatsApp, iFood, cartão e Pix num lugar só, com orçamento em PDF.",
+        "cta": "Compare com calma",
+        "foot": "Não afiliado ao iFood."
+      }
+    },
+    {
+      "id": "e5-sem-conta",
+      "concept": "c5",
+      "template": "demo-tela",
+      "formats": ["meta-feed-portrait", "meta-stories-reels"],
+      "screen": "demo/01-onboarding.png",
+      "vars": {
+        "tag": "Sem conta",
+        "headline": "Seus dados ficam no seu aparelho",
+        "sub": "Sem login, funciona sem internet depois de instalado e você paga uma vez.",
+        "cta": "Conheça o Calda",
+        "foot": "Faça backup: sem o arquivo, não há como recuperar."
+      }
+    }
+  ],
+  "carousel": {
+    "id": "k1-passo-a-passo",
+    "concept": "c1",
+    "slides": [
+      { "title": "Como chegar ao preço de cada canal", "body": "Em 4 passos, com números de exemplo." },
+      {
+        "title": "1. Cadastre os insumos",
+        "body": "Preço do pacote e a unidade. O app converte g, kg, ml e L.",
+        "screen": "demo/02-insumos.png"
+      },
+      {
+        "title": "2. Monte a ficha técnica",
+        "body": "Ingredientes, perda e rendimento: sai o custo por porção.",
+        "screen": "demo/03-ficha-tecnica.png"
+      },
+      {
+        "title": "3. Divida pela taxa, não some",
+        "body": "Preço = custo ÷ (1 − taxa − margem). Exemplo: R$ 10,00 ÷ 0,6 = R$ 16,67."
+      },
+      {
+        "title": "Veja cada canal no Calda",
+        "body": "Balcão, WhatsApp, iFood, cartão e Pix lado a lado. Não afiliado ao iFood.",
+        "screen": "demo/04-precos.png"
+      }
+    ]
+  },
+  "videos": [
+    {
+      "id": "v1-demo-preco-canal",
+      "kind": "demo",
+      "title": "Preço por canal em 20 segundos",
+      "concept": "c2",
+      "framework": "demo",
+      "durationSec": 22,
+      "platform": "meta",
+      "disclosure": "Voz sintética. Tela real com dados de exemplo. Não afiliado ao iFood.",
+      "screens": ["demo/04-precos.png", "", "demo/02-insumos.png", "demo/04-precos.png", ""],
+      "scenes": [
+        {
+          "seconds": 3,
+          "visual": "Tela de preços por canal",
+          "voice": "Você soma a taxa do delivery ao custo?",
+          "onScreen": "Você soma a taxa ao custo?"
+        },
+        {
+          "seconds": 5,
+          "visual": "Texto grande em fundo da marca",
+          "voice": "A taxa é cobrada sobre o preço final. Por isso ela se divide, não se soma.",
+          "onScreen": "A taxa se divide, não se soma"
+        },
+        {
+          "seconds": 5,
+          "visual": "Tela de insumos",
+          "voice": "No Calda, você cadastra os insumos e monta a ficha técnica.",
+          "onScreen": "Insumos e ficha técnica"
+        },
+        {
+          "seconds": 5,
+          "visual": "Tela de preços por canal",
+          "voice": "E vê o preço mínimo de balcão, WhatsApp, iFood, cartão e Pix, com a fórmula à vista.",
+          "onScreen": "Preço por canal, fórmula à vista"
+        },
+        {
+          "seconds": 4,
+          "visual": "Logo e chamada",
+          "voice": "Calda. Veja como funciona no link.",
+          "onScreen": "Veja como funciona"
+        }
+      ]
+    },
+    {
+      "id": "v2-somar-ou-dividir",
+      "kind": "video",
+      "title": "Somar ou dividir a taxa?",
+      "concept": "c1",
+      "framework": "pas",
+      "durationSec": 20,
+      "platform": "tiktok",
+      "disclosure": "Voz sintética. Números de exemplo.",
+      "screens": ["", "", "", "demo/04-precos.png", ""],
+      "scenes": [
+        {
+          "seconds": 3,
+          "visual": "Pergunta em texto grande",
+          "voice": "Custo de dez reais, taxa de vinte por cento e margem de vinte. Quanto cobrar?",
+          "onScreen": "Custo R$ 10: quanto cobrar?"
+        },
+        {
+          "seconds": 5,
+          "visual": "Cartão cinza com a soma",
+          "voice": "Somando quarenta por cento, dá catorze reais. Mas a taxa sai do preço final, e sobram só oito vírgula seis por cento.",
+          "onScreen": "Somando: R$ 14,00 e sobram 8,6%"
+        },
+        {
+          "seconds": 5,
+          "visual": "Cartão framboesa com a divisão",
+          "voice": "Dividindo o custo por zero vírgula seis, dá dezesseis e sessenta e sete. Aí sobram os vinte por cento.",
+          "onScreen": "Dividindo: R$ 16,67 e sobram 20%"
+        },
+        {
+          "seconds": 4,
+          "visual": "Tela de preços do app",
+          "voice": "O Calda faz essa conta para cada canal, com a fórmula na tela.",
+          "onScreen": "A conta pronta em cada canal"
+        },
+        {
+          "seconds": 3,
+          "visual": "Chamada final",
+          "voice": "Veja como funciona no link.",
+          "onScreen": "Veja como funciona"
+        }
+      ]
+    },
+    {
+      "id": "v3-tres-jeitos",
+      "kind": "video",
+      "title": "Três jeitos de calcular o preço",
+      "concept": "c4",
+      "framework": "comparison",
+      "durationSec": 21,
+      "platform": "meta",
+      "disclosure": "Voz sintética. Comparação por modelo de cobrança, sem citar marcas.",
+      "screens": ["", "", "", "demo/04-precos.png", ""],
+      "scenes": [
+        {
+          "seconds": 3,
+          "visual": "Três colunas: planilha, app por mês, pagamento único",
+          "voice": "Planilha, app por mês ou app de pagamento único: qual serve para você?",
+          "onScreen": "Planilha, mensalidade ou pagamento único?"
+        },
+        {
+          "seconds": 5,
+          "visual": "Coluna da planilha",
+          "voice": "Planilha: custa pouco, mas a fórmula e a manutenção ficam com você.",
+          "onScreen": "Planilha: você mantém a fórmula"
+        },
+        {
+          "seconds": 5,
+          "visual": "Coluna do app por mês",
+          "voice": "App por mês: salva na nuvem, e a mensalidade continua.",
+          "onScreen": "App por mês: nuvem e mensalidade"
+        },
+        {
+          "seconds": 5,
+          "visual": "Tela de preços do Calda",
+          "voice": "O Calda cobra uma vez, guarda os dados no seu aparelho e mostra o preço por canal. Ele não sincroniza entre aparelhos.",
+          "onScreen": "Calda: paga uma vez, dados no aparelho"
+        },
+        {
+          "seconds": 3,
+          "visual": "Chamada final",
+          "voice": "Escolha o que cabe no seu jeito de vender. Veja como funciona no link.",
+          "onScreen": "Veja como funciona"
+        }
+      ]
+    },
+    {
+      "id": "u1-ugc-preco-canal",
+      "kind": "ugc",
+      "title": "UGC: como eu calculo o preço do delivery",
+      "concept": "c2",
+      "framework": "demo",
+      "durationSec": 30,
+      "platform": "meta",
+      "disclosure": "#publi: parceria paga com o Calda, identificada no vídeo e na ferramenta de conteúdo de marca. Só gravar se a criadora usar o app de verdade; números do negócio dela só se ela quiser mostrar.",
+      "scenes": [
+        {
+          "seconds": 3,
+          "visual": "Criadora na cozinha mostrando um doce pronto",
+          "voice": "Com as palavras dela: pergunta se quem assiste sabe quanto cobrar no delivery.",
+          "onScreen": "Quanto cobrar no delivery?"
+        },
+        {
+          "seconds": 7,
+          "visual": "Celular na mão, gravação da tela de insumos",
+          "voice": "Mostra como cadastrou os insumos do doce, sem ler roteiro.",
+          "onScreen": "Cadastrei meus insumos"
+        },
+        {
+          "seconds": 10,
+          "visual": "Gravação da tela de preços por canal",
+          "voice": "Explica a diferença entre o preço de balcão e o de delivery que apareceu para ela.",
+          "onScreen": "Um preço para cada canal"
+        },
+        {
+          "seconds": 7,
+          "visual": "Criadora de volta à câmera",
+          "voice": "Diz para quem acha que serve e para quem não serve (por exemplo, quem vende só por um canal).",
+          "onScreen": "Para quem vende em mais de um canal"
+        },
+        {
+          "seconds": 3,
+          "visual": "Tela final com o nome do app",
+          "voice": "Convida a ver como funciona no link.",
+          "onScreen": "Veja como funciona"
+        }
+      ]
+    },
+    {
+      "id": "u2-ugc-ficha-tecnica",
+      "kind": "ugc",
+      "title": "UGC: montando a ficha técnica do brigadeiro",
+      "concept": "c3",
+      "framework": "demo",
+      "durationSec": 30,
+      "platform": "tiktok",
+      "disclosure": "#publi: parceria paga, com o rótulo de conteúdo pago do TikTok ligado. Só gravar se for uso real; sem prometer lucro nem venda.",
+      "scenes": [
+        {
+          "seconds": 3,
+          "visual": "Assadeira de brigadeiros",
+          "voice": "Pergunta quanto custa um brigadeiro, de verdade.",
+          "onScreen": "Quanto custa um brigadeiro?"
+        },
+        {
+          "seconds": 10,
+          "visual": "Tela da ficha técnica sendo montada",
+          "voice": "Monta a ficha com os ingredientes dela, incluindo perda e rendimento.",
+          "onScreen": "Ficha técnica com perda e rendimento"
+        },
+        {
+          "seconds": 8,
+          "visual": "Custo por unidade na tela",
+          "voice": "Comenta o custo por unidade que apareceu (com os números dela ou de exemplo, rotulados).",
+          "onScreen": "Custo por unidade"
+        },
+        {
+          "seconds": 6,
+          "visual": "Orçamento em PDF",
+          "voice": "Mostra o orçamento em PDF com o nome do negócio dela.",
+          "onScreen": "Orçamento em PDF"
+        },
+        {
+          "seconds": 3,
+          "visual": "Tela final",
+          "voice": "Convida a ver o app no link.",
+          "onScreen": "Veja como funciona"
+        }
+      ]
+    },
+    {
+      "id": "u3-ugc-planilha",
+      "kind": "ugc",
+      "title": "UGC: o que mudou em relação à minha planilha",
+      "concept": "c4",
+      "framework": "objection",
+      "durationSec": 30,
+      "platform": "meta",
+      "disclosure": "#publi: parceria paga. Opinião real da criadora; se a experiência dela não for essa, o roteiro não é usado. Não vira depoimento de cliente.",
+      "scenes": [
+        {
+          "seconds": 3,
+          "visual": "Criadora com o notebook mostrando uma planilha",
+          "voice": "Conta que usava planilha para calcular preço.",
+          "onScreen": "Eu usava planilha"
+        },
+        {
+          "seconds": 8,
+          "visual": "Planilha com fórmulas",
+          "voice": "Diz o que a planilha resolvia bem e o que dava trabalho para manter.",
+          "onScreen": "O que funcionava e o que cansava"
+        },
+        {
+          "seconds": 12,
+          "visual": "Tela de preços por canal no celular",
+          "voice": "Mostra o preço por canal no app e a fórmula na tela.",
+          "onScreen": "Preço por canal com a fórmula"
+        },
+        {
+          "seconds": 4,
+          "visual": "Criadora à câmera",
+          "voice": "Diz que, se a planilha funciona para você, não precisa trocar.",
+          "onScreen": "Se a planilha basta, fique com ela"
+        },
+        {
+          "seconds": 3,
+          "visual": "Tela final",
+          "voice": "Convida a comparar com calma.",
+          "onScreen": "Compare com calma"
+        }
+      ]
+    }
+  ],
+  "targeting": [
+    {
+      "id": "t1-confeitaria",
+      "name": "Confeitaria e doces por encomenda (amplo com sugestões)",
+      "platform": "meta",
+      "stage": "frio",
+      "hypothesis": "Quem se interessa por confeitaria e doces por encomenda inclui quem vende e calcula preço; o público amplo com sugestões de interesse deixa o algoritmo achar quem interage com demonstração.",
+      "audience": "Brasil, 20 a 55 anos, sem filtro de gênero; sugestões de interesse: confeitaria, bolos caseiros, doces para vender, empreendedorismo",
+      "signals": ["confeitaria", "bolos caseiros", "doces para vender", "empreendedorismo"],
+      "exclusions": ["compradores (evento Purchase, quando o pixel estiver conectado)"],
+      "placements": ["Feed do Instagram", "Reels", "Stories", "Feed do Facebook"],
+      "source": {
+        "ref": "docs/etapa06/fase-c/b01.json (audience, icp) e docs/etapa06/trafego-validacao.json",
+        "capturedAt": "2026-12-13",
+        "kind": "hipotese"
+      }
+    },
+    {
+      "id": "t2-delivery",
+      "name": "Pequenos negócios de comida com delivery",
+      "platform": "meta",
+      "stage": "frio",
+      "hypothesis": "Quem vende por delivery sente a diferença de taxa entre canais; o argumento da divisão da taxa deve render mais aqui que no público geral.",
+      "audience": "Brasil, 20 a 55 anos; sugestões de interesse: delivery de comida, marmitas, food service, pequenas empresas",
+      "signals": ["delivery de comida", "marmitas", "food service", "pequenas empresas"],
+      "exclusions": ["compradores"],
+      "placements": ["Feed do Instagram", "Reels", "Stories"],
+      "source": {
+        "ref": "docs/etapa06/fase-c/b01.json (audience) e intel.json (anúncios com dor de taxa do delivery, 2026-12-14)",
+        "capturedAt": "2026-12-14",
+        "kind": "hipotese"
+      }
+    },
+    {
+      "id": "t3-remarketing",
+      "name": "Remarketing: visitantes e quem assistiu à demonstração",
+      "platform": "meta",
+      "stage": "quente",
+      "hypothesis": "Quem visitou a página ou viu metade do vídeo de demonstração já entendeu o produto; a decisão pende para o modelo (sem conta, pagamento único) e para as objeções.",
+      "audience": "Visitantes da página de vendas (14 dias) e quem assistiu a 50% dos vídeos (30 dias)",
+      "signals": ["PageView da página de vendas (exige Meta Pixel conectado)", "ThruPlay/50% de vídeo"],
+      "exclusions": ["compradores (Purchase)", "quem iniciou checkout há menos de 1 dia"],
+      "placements": ["Feed do Instagram", "Stories", "Reels"],
+      "source": {
+        "ref": "products/b01-confeitaria/comercial.md seção 8 (funil)",
+        "capturedAt": "2026-12-13",
+        "kind": "hipotese"
+      }
+    }
+  ],
+  "abTests": [
+    {
+      "platform": "meta",
+      "variable": "angulo",
+      "control": "e2-preco-canal",
+      "challengers": ["e1-taxa-divide"],
+      "hypothesis": "Para público frio, o ângulo educativo (somar contra dividir) prende mais que a demonstração direta, porque a conta errada é um problema que a pessoa ainda não sabe que tem.",
+      "objective": "CTR do link no público t1",
+      "audience": "t1-confeitaria"
+    },
+    {
+      "platform": "meta",
+      "variable": "formato",
+      "control": "e2-preco-canal",
+      "challengers": ["v1-demo-preco-canal"],
+      "hypothesis": "Vídeo curto de demonstração com a tela real gera mais cliques que o estático do mesmo conceito, porque mostra o app funcionando; na amostra da Ad Library, a concorrência usa vídeo.",
+      "objective": "CTR do link no público t1",
+      "audience": "t1-confeitaria"
+    },
+    {
+      "platform": "meta",
+      "variable": "argumento",
+      "control": "e3-fatia",
+      "challengers": ["e4-planilha"],
+      "hypothesis": "No público de delivery, responder à objeção da planilha grátis converte melhor que o argumento da ficha técnica, porque essa é a objeção mais forte registrada (A01).",
+      "objective": "Taxa de conversão do clique em início de checkout no público t2",
+      "audience": "t2-delivery"
+    }
+  ],
+  "campaign": {
+    "platform": "meta",
+    "objective": "vendas",
+    "slug": "validacao-01",
+    "hypotheses": [
+      "Existe público frio que clica numa demonstração de preço por canal com CPC compatível com o CAC máximo de equilíbrio.",
+      "O argumento da divisão da taxa diferencia a Calda num leilão dominado por cursos e planilhas.",
+      "Remarketing com o modelo (sem conta, pagamento único) recupera parte de quem visitou e não comprou."
+    ],
+    "adsets": [
+      {
+        "targeting": "t1-confeitaria",
+        "ads": [
+          { "creative": "e2-preco-canal", "copy": "copy-c2" },
+          { "creative": "e1-taxa-divide", "copy": "copy-c1" },
+          { "creative": "v1-demo-preco-canal", "copy": "copy-c2" }
+        ]
+      },
+      {
+        "targeting": "t2-delivery",
+        "ads": [
+          { "creative": "e3-fatia", "copy": "copy-c3" },
+          { "creative": "e4-planilha", "copy": "copy-c4" },
+          { "creative": "v2-somar-ou-dividir", "copy": "copy-c1" }
+        ]
+      },
+      {
+        "targeting": "t3-remarketing",
+        "ads": [
+          { "creative": "e5-sem-conta", "copy": "copy-c5" },
+          { "creative": "v3-tres-jeitos", "copy": "copy-c4" }
+        ]
+      }
+    ]
+  },
+  "remarketing": {
+    "audiences": [
+      {
+        "id": "r1-visitantes",
+        "name": "Visitou a página e não comprou",
+        "rule": "PageView da página de vendas sem Purchase",
+        "windowDays": 14,
+        "message": "Modelo e limites ditos de frente (e5, copy-c5): sem conta, pagamento único, backup em arquivo, não sincroniza."
+      },
+      {
+        "id": "r2-checkout",
+        "name": "Iniciou o checkout e não comprou",
+        "rule": "InitiateCheckout sem Purchase, depois de 1 dia",
+        "windowDays": 7,
+        "message": "Lembrete do direito de arrependimento de 7 dias contados do acesso; sem urgência nem desconto."
+      },
+      {
+        "id": "r3-video",
+        "name": "Assistiu a metade da demonstração",
+        "rule": "50% de v1 ou v2",
+        "windowDays": 30,
+        "message": "Objeção da planilha grátis (e4, v3)."
+      }
+    ],
+    "exclusions": ["Compradores (Purchase)", "Quem pediu reembolso"],
+    "frequencyCap": "Acompanhar frequência: acima de 3 em 7 dias com queda de CTR é fadiga (configs/marketing.json); trocar o criativo em vez de aumentar o alcance.",
+    "notes": "Depende do Meta Pixel/API de Conversões conectado (SETUP_INTEGRATIONS.md seção 6) e de banner de consentimento. A lista de clientes por e-mail só com consentimento de marketing."
+  }
+}

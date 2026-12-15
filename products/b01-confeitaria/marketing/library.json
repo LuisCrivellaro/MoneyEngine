@@ -1,0 +1,1677 @@
+{
+  "product": "b01-confeitaria",
+  "exportedAt": "2026-12-15T02:16:49.473Z",
+  "run": "run_20261215021618_e9c6fd",
+  "note": "Gerado por me marketing run. Nada publicado; campanhas em rascunho aguardando o Luis. Notas são heurísticas, não previsão de vendas.",
+  "steps": [
+    {
+      "step": "produto",
+      "status": "concluido",
+      "attempts": 1,
+      "detail": "products/b01-confeitaria",
+      "error": null
+    },
+    {
+      "step": "informacoes",
+      "status": "concluido",
+      "attempts": 1,
+      "detail": "6 benefícios, 6 objeções, 5 dores com fonte, 3 telas reais; 2 bloqueio(s) de publicação",
+      "error": null
+    },
+    {
+      "step": "mercado",
+      "status": "concluido",
+      "attempts": 1,
+      "detail": "10 concorrentes, 7 anúncios observados, 0 tendências, 3 sinais de demanda (método: Assistido. Concorrentes e sinais da Etapa 06 (páginas lidas em 2026-12-13) e uma leitura da Meta Ad Library pública no navegador do app em 2026-12-14, sem login, sem raspagem automática e sem contornar bloqueio. Ganchos registrados como paráfrase, não como cópia. Alegações dos anunciantes (número de clientes) ficam como alegação, nunca como fato.)",
+      "error": null
+    },
+    {
+      "step": "concorrentes",
+      "status": "concluido",
+      "attempts": 1,
+      "detail": "10 concorrentes; ganchos {\"pergunta\":2,\"dor\":1,\"afirmacao\":1}; 2 oportunidade(s) de posicionamento",
+      "error": null
+    },
+    {
+      "step": "publico",
+      "status": "concluido",
+      "attempts": 1,
+      "detail": "3 proposta(s) de segmentação (pacote de claude-code (sessão principal nos papéis copywriter, designer e traffic-manager))",
+      "error": null
+    },
+    {
+      "step": "estrategia",
+      "status": "concluido",
+      "attempts": 1,
+      "detail": "frameworks escolhidos por estágio e formato: demo, pas, comparison, objection",
+      "error": null
+    },
+    {
+      "step": "canais",
+      "status": "concluido",
+      "attempts": 1,
+      "detail": "meta: principal (campanha de teste em rascunho); tiktok: criativos prontos; campanha futura",
+      "error": null
+    },
+    {
+      "step": "copies",
+      "status": "concluido",
+      "attempts": 1,
+      "detail": "5 copies, 10 headlines, 10 hooks (pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager))",
+      "error": null
+    },
+    {
+      "step": "conceitos",
+      "status": "concluido",
+      "attempts": 1,
+      "detail": "5 conceito(s): A taxa se divide, não se soma; Preço por canal na tela; Quanto custa uma fatia; A planilha grátis resolve? Às vezes; Sem conta, dados no aparelho, paga uma vez",
+      "error": null
+    },
+    {
+      "step": "materiais",
+      "status": "concluido",
+      "attempts": 1,
+      "detail": "15 material(is) gerado(s)",
+      "error": null
+    },
+    {
+      "step": "avaliacao",
+      "status": "concluido",
+      "attempts": 1,
+      "detail": "20 avaliados: 20 acima do mínimo, 0 a corrigir, 0 reprovados (nota mínima 70)",
+      "error": null
+    },
+    {
+      "step": "correcao",
+      "status": "concluido",
+      "attempts": 1,
+      "detail": "0 corrigido(s) automaticamente, 0 reprovado(s) (limite de 3 tentativas por criativo)",
+      "error": null
+    },
+    {
+      "step": "variacoes",
+      "status": "concluido",
+      "attempts": 1,
+      "detail": "3 teste(s) A/B, 6 variações (uma variável por teste)",
+      "error": null
+    },
+    {
+      "step": "campanhas",
+      "status": "concluido",
+      "attempts": 1,
+      "detail": "campanha b01-confeitaria_meta_vendas_validacao-01: 3 conjunto(s), 8 anúncio(s), orçamento PROPOSTO 78696 centavos",
+      "error": null
+    },
+    {
+      "step": "rastreamento",
+      "status": "concluido",
+      "attempts": 1,
+      "detail": "UTMs completas em todos os anúncios; eventos: PageView/visita (ativo no ambiente de teste); InitiateCheckout (ativo no ambiente de teste); Purchase (API de Conversões) (pending)",
+      "error": null
+    },
+    {
+      "step": "testes",
+      "status": "concluido",
+      "attempts": 1,
+      "detail": "3 teste(s) ligados à campanha com regra de decisão e de parada",
+      "error": null
+    },
+    {
+      "step": "aprovacao",
+      "status": "executando",
+      "attempts": 1,
+      "detail": null,
+      "error": null
+    }
+  ],
+  "strategy": {
+    "positioning": "Preço certo por canal: a taxa se divide, não se soma.",
+    "differentiators": [
+      "Preço mínimo de balcão, WhatsApp, iFood, cartão e Pix na mesma tela, com a fórmula de divisão à vista e taxas com data e fonte.",
+      "Sem login e dados só no aparelho, com backup cifrado em arquivo.",
+      "Pagamento único. ATENÇÃO: não é exclusivo; o Doonly anuncia pagamento único de R$ 17 e a Academia Excel anuncia preço por canal."
+    ],
+    "frameworks": [
+      {
+        "stage": "frio",
+        "byKind": [
+          {
+            "kind": "static",
+            "picks": [
+              {
+                "id": "demo",
+                "score": 8,
+                "reason": "serve ao público frio; encaixa no formato static; há telas reais do produto"
+              },
+              {
+                "id": "pas",
+                "score": 7,
+                "reason": "serve ao público frio; encaixa no formato static; dores com fonte"
+              }
+            ],
+            "excluded": [
+              {
+                "id": "storytelling",
+                "reason": "falta prova: história real de cliente"
+              }
+            ]
+          },
+          {
+            "kind": "reel",
+            "picks": [
+              {
+                "id": "demo",
+                "score": 10,
+                "reason": "serve ao público frio; encaixa no formato reel; vídeo curto favorece demonstração nos primeiros segundos; há telas reais do produto"
+              },
+              {
+                "id": "pas",
+                "score": 7,
+                "reason": "serve ao público frio; encaixa no formato reel; dores com fonte"
+              }
+            ],
+            "excluded": [
+              {
+                "id": "storytelling",
+                "reason": "falta prova: história real de cliente"
+              }
+            ]
+          },
+          {
+            "kind": "carousel",
+            "picks": [
+              {
+                "id": "demo",
+                "score": 8,
+                "reason": "serve ao público frio; encaixa no formato carousel; há telas reais do produto"
+              },
+              {
+                "id": "pas",
+                "score": 7,
+                "reason": "serve ao público frio; encaixa no formato carousel; dores com fonte"
+              }
+            ],
+            "excluded": [
+              {
+                "id": "storytelling",
+                "reason": "falta prova: história real de cliente"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "stage": "morno",
+        "byKind": [
+          {
+            "kind": "static",
+            "picks": [
+              {
+                "id": "demo",
+                "score": 8,
+                "reason": "serve ao público morno; encaixa no formato static; há telas reais do produto"
+              },
+              {
+                "id": "comparison",
+                "score": 7,
+                "reason": "serve ao público morno; encaixa no formato static; público que já compara alternativas"
+              }
+            ],
+            "excluded": [
+              {
+                "id": "storytelling",
+                "reason": "falta prova: história real de cliente"
+              }
+            ]
+          },
+          {
+            "kind": "reel",
+            "picks": [
+              {
+                "id": "demo",
+                "score": 10,
+                "reason": "serve ao público morno; encaixa no formato reel; vídeo curto favorece demonstração nos primeiros segundos; há telas reais do produto"
+              },
+              {
+                "id": "objection",
+                "score": 7,
+                "reason": "serve ao público morno; encaixa no formato reel; 6 objeções registradas"
+              }
+            ],
+            "excluded": [
+              {
+                "id": "storytelling",
+                "reason": "falta prova: história real de cliente"
+              }
+            ]
+          },
+          {
+            "kind": "carousel",
+            "picks": [
+              {
+                "id": "demo",
+                "score": 8,
+                "reason": "serve ao público morno; encaixa no formato carousel; há telas reais do produto"
+              },
+              {
+                "id": "comparison",
+                "score": 7,
+                "reason": "serve ao público morno; encaixa no formato carousel; público que já compara alternativas"
+              }
+            ],
+            "excluded": [
+              {
+                "id": "storytelling",
+                "reason": "falta prova: história real de cliente"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "stage": "quente",
+        "byKind": [
+          {
+            "kind": "static",
+            "picks": [
+              {
+                "id": "demo",
+                "score": 8,
+                "reason": "serve ao público quente; encaixa no formato static; há telas reais do produto"
+              },
+              {
+                "id": "comparison",
+                "score": 7,
+                "reason": "serve ao público quente; encaixa no formato static; público que já compara alternativas"
+              }
+            ],
+            "excluded": [
+              {
+                "id": "storytelling",
+                "reason": "falta prova: história real de cliente"
+              }
+            ]
+          },
+          {
+            "kind": "reel",
+            "picks": [
+              {
+                "id": "demo",
+                "score": 10,
+                "reason": "serve ao público quente; encaixa no formato reel; vídeo curto favorece demonstração nos primeiros segundos; há telas reais do produto"
+              },
+              {
+                "id": "objection",
+                "score": 7,
+                "reason": "serve ao público quente; encaixa no formato reel; 6 objeções registradas"
+              }
+            ],
+            "excluded": [
+              {
+                "id": "storytelling",
+                "reason": "falta prova: história real de cliente"
+              }
+            ]
+          },
+          {
+            "kind": "carousel",
+            "picks": [
+              {
+                "id": "demo",
+                "score": 8,
+                "reason": "serve ao público quente; encaixa no formato carousel; há telas reais do produto"
+              },
+              {
+                "id": "comparison",
+                "score": 7,
+                "reason": "serve ao público quente; encaixa no formato carousel; público que já compara alternativas"
+              }
+            ],
+            "excluded": [
+              {
+                "id": "storytelling",
+                "reason": "falta prova: história real de cliente"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Pagamento único contra assinatura",
+        "why": "4 concorrente(s) registrados cobram mensalidade; o produto cobra uma vez.",
+        "evidence": [
+          "CalcFood Pro (Hotmart) (https://hotmart.com/pt-br/marketplace/produtos/calcfood-pro/R105831652M, 2026-12-13)",
+          "Apreço Pro (https://apps.apple.com/br/app/apre%C3%A7o/id1511299559, 2026-12-13)",
+          "Lucro na Confeitaria (https://apps.apple.com/br/app/lucro-na-confeitaria/id1571185374, 2026-12-13)",
+          "Gestão Viver de Confeitaria (https://apps.apple.com/BR/app/id1636351373, 2026-12-13)"
+        ],
+        "kind": "fato"
+      },
+      {
+        "title": "Responder ao substituto grátis de frente",
+        "why": "Há alternativa grátis conhecida do público: a copy precisa dizer para quem ela basta e para quem não.",
+        "evidence": [
+          "Calculadora e planilhas do iFood Parceiros (https://blog-parceiros.ifood.com.br/calculadora-de-precificacao/, 2026-12-13)"
+        ],
+        "kind": "fato"
+      }
+    ]
+  },
+  "opportunities": [
+    {
+      "title": "Pagamento único contra assinatura",
+      "why": "4 concorrente(s) registrados cobram mensalidade; o produto cobra uma vez.",
+      "evidence": [
+        "CalcFood Pro (Hotmart) (https://hotmart.com/pt-br/marketplace/produtos/calcfood-pro/R105831652M, 2026-12-13)",
+        "Apreço Pro (https://apps.apple.com/br/app/apre%C3%A7o/id1511299559, 2026-12-13)",
+        "Lucro na Confeitaria (https://apps.apple.com/br/app/lucro-na-confeitaria/id1571185374, 2026-12-13)",
+        "Gestão Viver de Confeitaria (https://apps.apple.com/BR/app/id1636351373, 2026-12-13)"
+      ],
+      "kind": "fato"
+    },
+    {
+      "title": "Responder ao substituto grátis de frente",
+      "why": "Há alternativa grátis conhecida do público: a copy precisa dizer para quem ela basta e para quem não.",
+      "evidence": [
+        "Calculadora e planilhas do iFood Parceiros (https://blog-parceiros.ifood.com.br/calculadora-de-precificacao/, 2026-12-13)"
+      ],
+      "kind": "fato"
+    }
+  ],
+  "channels": [
+    {
+      "platform": "meta",
+      "role": "principal (campanha de teste em rascunho)"
+    },
+    {
+      "platform": "tiktok",
+      "role": "criativos prontos; campanha futura"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "name": "A taxa se divide, não se soma",
+      "angle": "Educativo: a conta que quase todo mundo faz errado",
+      "framework": "pas",
+      "stage": "frio",
+      "audience": "Quem vende por delivery e soma a taxa ao custo",
+      "insight": "A taxa é cobrada sobre o preço final; somar a porcentagem ao custo deixa a margem menor que a planejada (fato matemático, page.json).",
+      "visual": "Dois cartões lado a lado: somando (cinza) e dividindo (framboesa), números grandes, rótulo de exemplo.",
+      "storyboard": [
+        "Pergunta com custo de exemplo",
+        "Cartão somando: R$ 14,00 e sobram 8,6%",
+        "Cartão dividindo: R$ 16,67 e sobram 20%",
+        "Tela de preços do Calda",
+        "CTA"
+      ],
+      "formats": ["meta-feed-portrait", "meta-stories-reels", "carousel-portrait", "tiktok-in-feed"],
+      "proof": "Conta conferida na auditoria da Etapa 07; números rotulados como exemplo."
+    },
+    {
+      "id": "c2",
+      "name": "Preço por canal na tela",
+      "angle": "Demonstração: cinco canais, cinco preços, uma tela",
+      "framework": "demo",
+      "stage": "frio",
+      "audience": "Quem vende em mais de um canal (balcão, WhatsApp, delivery)",
+      "insight": "A concorrência anuncia ficha técnica e lucro; mostrar a tela de preço por canal com a fórmula à vista é concreto e verificável.",
+      "visual": "Captura real da tela de preços (04-precos.png) em moldura com sombra, título curto acima.",
+      "storyboard": [
+        "Gancho: você soma a taxa?",
+        "Regra: a taxa se divide",
+        "Tela de insumos",
+        "Tela de preços por canal",
+        "CTA"
+      ],
+      "formats": ["meta-feed-portrait", "meta-stories-reels"],
+      "proof": "Captura real do app com dados de exemplo (E2E da Etapa 07)."
+    },
+    {
+      "id": "c3",
+      "name": "Quanto custa uma fatia",
+      "angle": "Recurso, vantagem e benefício da ficha técnica",
+      "framework": "fab",
+      "stage": "morno",
+      "audience": "Confeiteira que monta orçamento por encomenda",
+      "insight": "Custo por porção com perda e rendimento é o recurso que sustenta o preço.",
+      "visual": "Tela real da ficha técnica (03-ficha-tecnica.png) com título em pergunta.",
+      "storyboard": ["Pergunta: quanto custa uma fatia?", "Tela da ficha técnica", "Custo por porção", "CTA"],
+      "formats": ["meta-feed-square"],
+      "proof": "Função da ficha técnica existente no MVP (comercial.md seção 4)."
+    },
+    {
+      "id": "c4",
+      "name": "A planilha grátis resolve? Às vezes",
+      "angle": "Quebra de objeção honesta",
+      "framework": "objection",
+      "stage": "morno",
+      "audience": "Quem vende por delivery e conhece as planilhas grátis do iFood Parceiros",
+      "insight": "A objeção mais forte (A01) é a planilha grátis; responder de frente, dizendo para quem ela basta, gera confiança.",
+      "visual": "Pergunta grande com barra framboesa, resposta em texto corrido, aviso de não afiliação.",
+      "storyboard": ["Pergunta da objeção", "Resposta: para quem basta", "Para quem o Calda serve", "CTA"],
+      "formats": ["meta-feed-portrait"],
+      "proof": "comercial.md seção 6 (A01), blog do iFood Parceiros lido em 2026-12-13."
+    },
+    {
+      "id": "c5",
+      "name": "Sem conta, dados no aparelho, paga uma vez",
+      "angle": "Resposta direta para quem já conhece o app (remarketing)",
+      "framework": "direct-response",
+      "stage": "quente",
+      "audience": "Visitantes da página e quem viu o vídeo de demonstração",
+      "insight": "Quem já viu a demonstração decide pelo modelo: sem login, sem mensalidade, backup em arquivo. Limites ditos de frente.",
+      "visual": "Tela de boas-vindas do app (01-onboarding.png), título direto e aviso de backup.",
+      "storyboard": [
+        "Título: seus dados ficam no seu aparelho",
+        "Tela de boas-vindas",
+        "Paga uma vez, backup em arquivo",
+        "CTA"
+      ],
+      "formats": ["meta-feed-portrait", "meta-stories-reels"],
+      "proof": "comercial.md seções 4 e 5; limites (sem sincronização, sem estoque) ditos na copy."
+    }
+  ],
+  "headlines": [
+    {
+      "text": "A taxa se divide, não se soma",
+      "concept": "c1",
+      "framework": "pas"
+    },
+    {
+      "text": "Preço por canal, fórmula à vista",
+      "concept": "c2",
+      "framework": "demo"
+    },
+    {
+      "text": "Quanto custa uma fatia de verdade?",
+      "concept": "c3",
+      "framework": "fab"
+    },
+    {
+      "text": "Ficha técnica e preço no mesmo app",
+      "concept": "c3",
+      "framework": "fab"
+    },
+    {
+      "text": "Pague uma vez, sem mensalidade",
+      "concept": "c5",
+      "framework": "direct-response"
+    },
+    {
+      "text": "Seus dados ficam no seu aparelho",
+      "concept": "c5",
+      "framework": "direct-response"
+    },
+    {
+      "text": "Orçamento em PDF com o seu nome",
+      "concept": "c3",
+      "framework": "fab"
+    },
+    {
+      "text": "Balcão, WhatsApp e delivery lado a lado",
+      "concept": "c2",
+      "framework": "demo"
+    },
+    {
+      "text": "Pare de refazer a conta a cada canal",
+      "concept": "c2",
+      "framework": "problem-solution"
+    },
+    {
+      "text": "O preço mínimo que cobre a taxa",
+      "concept": "c1",
+      "framework": "pas"
+    }
+  ],
+  "hooks": [
+    {
+      "text": "Você soma a taxa do delivery ao custo?",
+      "concept": "c1",
+      "type": "pergunta"
+    },
+    {
+      "text": "Custo de 10 reais: quanto cobrar no delivery?",
+      "concept": "c1",
+      "type": "numero"
+    },
+    {
+      "text": "Se a taxa é 20%, somar 20% não basta.",
+      "concept": "c1",
+      "type": "numero"
+    },
+    {
+      "text": "Uma fatia custa quanto, com perda e tudo?",
+      "concept": "c3",
+      "type": "pergunta"
+    },
+    {
+      "text": "Três canais, três preços. E faz sentido.",
+      "concept": "c2",
+      "type": "afirmacao"
+    },
+    {
+      "text": "A planilha grátis resolve? Às vezes, sim.",
+      "concept": "c4",
+      "type": "pergunta"
+    },
+    {
+      "text": "Sem login, sem nuvem, sem mensalidade.",
+      "concept": "c5",
+      "type": "afirmacao"
+    },
+    {
+      "text": "Veja o preço de 5 canais numa tela só.",
+      "concept": "c2",
+      "type": "demonstracao"
+    },
+    {
+      "text": "Seu preço de balcão serve para o delivery?",
+      "concept": "c2",
+      "type": "pergunta"
+    },
+    {
+      "text": "Antes de mandar o orçamento, confira o custo.",
+      "concept": "c3",
+      "type": "afirmacao"
+    }
+  ],
+  "targeting": [
+    {
+      "id": "t1-confeitaria",
+      "name": "Confeitaria e doces por encomenda (amplo com sugestões)",
+      "platform": "meta",
+      "stage": "frio",
+      "hypothesis": "Quem se interessa por confeitaria e doces por encomenda inclui quem vende e calcula preço; o público amplo com sugestões de interesse deixa o algoritmo achar quem interage com demonstração.",
+      "audience": "Brasil, 20 a 55 anos, sem filtro de gênero; sugestões de interesse: confeitaria, bolos caseiros, doces para vender, empreendedorismo",
+      "signals": ["confeitaria", "bolos caseiros", "doces para vender", "empreendedorismo"],
+      "exclusions": ["compradores (evento Purchase, quando o pixel estiver conectado)"],
+      "placements": ["Feed do Instagram", "Reels", "Stories", "Feed do Facebook"],
+      "source": {
+        "ref": "docs/etapa06/fase-c/b01.json (audience, icp) e docs/etapa06/trafego-validacao.json",
+        "capturedAt": "2026-12-13",
+        "kind": "hipotese"
+      }
+    },
+    {
+      "id": "t2-delivery",
+      "name": "Pequenos negócios de comida com delivery",
+      "platform": "meta",
+      "stage": "frio",
+      "hypothesis": "Quem vende por delivery sente a diferença de taxa entre canais; o argumento da divisão da taxa deve render mais aqui que no público geral.",
+      "audience": "Brasil, 20 a 55 anos; sugestões de interesse: delivery de comida, marmitas, food service, pequenas empresas",
+      "signals": ["delivery de comida", "marmitas", "food service", "pequenas empresas"],
+      "exclusions": ["compradores"],
+      "placements": ["Feed do Instagram", "Reels", "Stories"],
+      "source": {
+        "ref": "docs/etapa06/fase-c/b01.json (audience) e intel.json (anúncios com dor de taxa do delivery, 2026-12-14)",
+        "capturedAt": "2026-12-14",
+        "kind": "hipotese"
+      }
+    },
+    {
+      "id": "t3-remarketing",
+      "name": "Remarketing: visitantes e quem assistiu à demonstração",
+      "platform": "meta",
+      "stage": "quente",
+      "hypothesis": "Quem visitou a página ou viu metade do vídeo de demonstração já entendeu o produto; a decisão pende para o modelo (sem conta, pagamento único) e para as objeções.",
+      "audience": "Visitantes da página de vendas (14 dias) e quem assistiu a 50% dos vídeos (30 dias)",
+      "signals": ["PageView da página de vendas (exige Meta Pixel conectado)", "ThruPlay/50% de vídeo"],
+      "exclusions": ["compradores (Purchase)", "quem iniciou checkout há menos de 1 dia"],
+      "placements": ["Feed do Instagram", "Stories", "Reels"],
+      "source": {
+        "ref": "products/b01-confeitaria/comercial.md seção 8 (funil)",
+        "capturedAt": "2026-12-13",
+        "kind": "hipotese"
+      }
+    }
+  ],
+  "remarketing": {
+    "audiences": [
+      {
+        "id": "r1-visitantes",
+        "name": "Visitou a página e não comprou",
+        "rule": "PageView da página de vendas sem Purchase",
+        "windowDays": 14,
+        "message": "Modelo e limites ditos de frente (e5, copy-c5): sem conta, pagamento único, backup em arquivo, não sincroniza."
+      },
+      {
+        "id": "r2-checkout",
+        "name": "Iniciou o checkout e não comprou",
+        "rule": "InitiateCheckout sem Purchase, depois de 1 dia",
+        "windowDays": 7,
+        "message": "Lembrete do direito de arrependimento de 7 dias contados do acesso; sem urgência nem desconto."
+      },
+      {
+        "id": "r3-video",
+        "name": "Assistiu a metade da demonstração",
+        "rule": "50% de v1 ou v2",
+        "windowDays": 30,
+        "message": "Objeção da planilha grátis (e4, v3)."
+      }
+    ],
+    "exclusions": ["Compradores (Purchase)", "Quem pediu reembolso"],
+    "frequencyCap": "Acompanhar frequência: acima de 3 em 7 dias com queda de CTR é fadiga (configs/marketing.json); trocar o criativo em vez de aumentar o alcance.",
+    "notes": "Depende do Meta Pixel/API de Conversões conectado (SETUP_INTEGRATIONS.md seção 6) e de banner de consentimento. A lista de clientes por e-mail só com consentimento de marketing."
+  },
+  "creatives": [
+    {
+      "id": "b01-confeitaria/k1-passo-a-passo",
+      "kind": "carousel",
+      "platform": "meta",
+      "format": "carousel-portrait",
+      "concept": "c1",
+      "title": "Como chegar ao preço de cada canal",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": "products/b01-confeitaria/marketing/assets/k1-passo-a-passo-1.png",
+      "extraFiles": [
+        "products/b01-confeitaria/marketing/assets/k1-passo-a-passo-1.png",
+        "products/b01-confeitaria/marketing/assets/k1-passo-a-passo-2.png",
+        "products/b01-confeitaria/marketing/assets/k1-passo-a-passo-3.png",
+        "products/b01-confeitaria/marketing/assets/k1-passo-a-passo-4.png",
+        "products/b01-confeitaria/marketing/assets/k1-passo-a-passo-5.png"
+      ],
+      "rendered": true,
+      "notRenderedWhy": null,
+      "score": 98,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:100",
+        "legibilidade:100",
+        "oferta:100",
+        "gancho:85",
+        "publico:100",
+        "coerencia:100",
+        "retencao:90",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:100",
+        "marca:100"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager); render local (Playwright)"
+    },
+    {
+      "id": "b01-confeitaria/copy-c1",
+      "kind": "copy",
+      "platform": "meta",
+      "format": null,
+      "concept": "c1",
+      "title": "A taxa se divide, não se soma",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": null,
+      "extraFiles": [],
+      "rendered": false,
+      "notRenderedWhy": null,
+      "score": 88,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:40",
+        "legibilidade:100",
+        "oferta:100",
+        "gancho:100",
+        "publico:60",
+        "coerencia:100",
+        "retencao:90",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:70",
+        "marca:70"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager)"
+    },
+    {
+      "id": "b01-confeitaria/copy-c2",
+      "kind": "copy",
+      "platform": "meta",
+      "format": null,
+      "concept": "c2",
+      "title": "Preço por canal, fórmula à vista",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": null,
+      "extraFiles": [],
+      "rendered": false,
+      "notRenderedWhy": null,
+      "score": 85,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:40",
+        "legibilidade:100",
+        "oferta:100",
+        "gancho:50",
+        "publico:80",
+        "coerencia:100",
+        "retencao:90",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:70",
+        "marca:70"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager)"
+    },
+    {
+      "id": "b01-confeitaria/copy-c3",
+      "kind": "copy",
+      "platform": "meta",
+      "format": null,
+      "concept": "c3",
+      "title": "Quanto custa uma fatia de verdade?",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": null,
+      "extraFiles": [],
+      "rendered": false,
+      "notRenderedWhy": null,
+      "score": 80,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:40",
+        "legibilidade:100",
+        "oferta:25",
+        "gancho:85",
+        "publico:80",
+        "coerencia:100",
+        "retencao:90",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:70",
+        "marca:60"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager)"
+    },
+    {
+      "id": "b01-confeitaria/copy-c4",
+      "kind": "copy",
+      "platform": "meta",
+      "format": null,
+      "concept": "c4",
+      "title": "A planilha grátis resolve? Às vezes",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": null,
+      "extraFiles": [],
+      "rendered": false,
+      "notRenderedWhy": null,
+      "score": 90,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:40",
+        "legibilidade:100",
+        "oferta:100",
+        "gancho:85",
+        "publico:100",
+        "coerencia:100",
+        "retencao:90",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:70",
+        "marca:70"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager)"
+    },
+    {
+      "id": "b01-confeitaria/copy-c5",
+      "kind": "copy",
+      "platform": "meta",
+      "format": null,
+      "concept": "c5",
+      "title": "Pague uma vez, sem mensalidade",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": null,
+      "extraFiles": [],
+      "rendered": false,
+      "notRenderedWhy": null,
+      "score": 84,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:40",
+        "legibilidade:100",
+        "oferta:100",
+        "gancho:70",
+        "publico:40",
+        "coerencia:100",
+        "retencao:90",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:70",
+        "marca:70"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager)"
+    },
+    {
+      "id": "b01-confeitaria/v1-demo-preco-canal",
+      "kind": "reel",
+      "platform": "meta",
+      "format": "meta-stories-reels",
+      "concept": "c2",
+      "title": "Preço por canal em 20 segundos",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": "products/b01-confeitaria/marketing/assets/video/v1-demo-preco-canal.mp4",
+      "extraFiles": ["products/b01-confeitaria/marketing/assets/video/v1-demo-preco-canal.srt"],
+      "rendered": true,
+      "notRenderedWhy": null,
+      "score": 99,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:100",
+        "legibilidade:100",
+        "oferta:100",
+        "gancho:85",
+        "publico:100",
+        "coerencia:100",
+        "retencao:100",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:100",
+        "marca:100"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager); render local (Playwright + FFmpeg + voz do Windows)"
+    },
+    {
+      "id": "b01-confeitaria/v3-tres-jeitos",
+      "kind": "reel",
+      "platform": "meta",
+      "format": "meta-stories-reels",
+      "concept": "c4",
+      "title": "Três jeitos de calcular o preço",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": "products/b01-confeitaria/marketing/assets/video/v3-tres-jeitos.mp4",
+      "extraFiles": ["products/b01-confeitaria/marketing/assets/video/v3-tres-jeitos.srt"],
+      "rendered": true,
+      "notRenderedWhy": null,
+      "score": 97,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:100",
+        "legibilidade:100",
+        "oferta:100",
+        "gancho:100",
+        "publico:60",
+        "coerencia:100",
+        "retencao:100",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:100",
+        "marca:100"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager); render local (Playwright + FFmpeg + voz do Windows)"
+    },
+    {
+      "id": "b01-confeitaria/e1-taxa-divide--meta-feed-portrait",
+      "kind": "static",
+      "platform": "meta",
+      "format": "meta-feed-portrait",
+      "concept": "c1",
+      "title": "Somar a taxa ou dividir?",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": "products/b01-confeitaria/marketing/assets/e1-taxa-divide--meta-feed-portrait.png",
+      "extraFiles": [],
+      "rendered": true,
+      "notRenderedWhy": null,
+      "score": 90,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:60",
+        "legibilidade:100",
+        "oferta:100",
+        "gancho:85",
+        "publico:40",
+        "coerencia:100",
+        "retencao:90",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:100",
+        "marca:100"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager); render local (Playwright)"
+    },
+    {
+      "id": "b01-confeitaria/e2-preco-canal--meta-feed-portrait",
+      "kind": "static",
+      "platform": "meta",
+      "format": "meta-feed-portrait",
+      "concept": "c2",
+      "title": "Um preço para cada canal, com a fórmula à vista",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": "products/b01-confeitaria/marketing/assets/e2-preco-canal--meta-feed-portrait.png",
+      "extraFiles": [],
+      "rendered": true,
+      "notRenderedWhy": null,
+      "score": 94,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:100",
+        "legibilidade:100",
+        "oferta:100",
+        "gancho:70",
+        "publico:80",
+        "coerencia:100",
+        "retencao:90",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:100",
+        "marca:90"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager); render local (Playwright)"
+    },
+    {
+      "id": "b01-confeitaria/e3-fatia--meta-feed-square",
+      "kind": "static",
+      "platform": "meta",
+      "format": "meta-feed-square",
+      "concept": "c3",
+      "title": "Quanto custa uma fatia, de verdade?",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": "products/b01-confeitaria/marketing/assets/e3-fatia--meta-feed-square.png",
+      "extraFiles": [],
+      "rendered": true,
+      "notRenderedWhy": null,
+      "score": 93,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:100",
+        "legibilidade:100",
+        "oferta:100",
+        "gancho:70",
+        "publico:60",
+        "coerencia:100",
+        "retencao:90",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:100",
+        "marca:90"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager); render local (Playwright)"
+    },
+    {
+      "id": "b01-confeitaria/e4-planilha--meta-feed-portrait",
+      "kind": "static",
+      "platform": "meta",
+      "format": "meta-feed-portrait",
+      "concept": "c4",
+      "title": "A planilha grátis do iFood não resolve?",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": "products/b01-confeitaria/marketing/assets/e4-planilha--meta-feed-portrait.png",
+      "extraFiles": [],
+      "rendered": true,
+      "notRenderedWhy": null,
+      "score": 88,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:60",
+        "legibilidade:80",
+        "oferta:65",
+        "gancho:70",
+        "publico:100",
+        "coerencia:100",
+        "retencao:90",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:100",
+        "marca:100"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager); render local (Playwright)"
+    },
+    {
+      "id": "b01-confeitaria/e5-sem-conta--meta-feed-portrait",
+      "kind": "static",
+      "platform": "meta",
+      "format": "meta-feed-portrait",
+      "concept": "c5",
+      "title": "Seus dados ficam no seu aparelho",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": "products/b01-confeitaria/marketing/assets/e5-sem-conta--meta-feed-portrait.png",
+      "extraFiles": [],
+      "rendered": true,
+      "notRenderedWhy": null,
+      "score": 89,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:100",
+        "legibilidade:80",
+        "oferta:100",
+        "gancho:70",
+        "publico:40",
+        "coerencia:100",
+        "retencao:90",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:100",
+        "marca:100"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager); render local (Playwright)"
+    },
+    {
+      "id": "b01-confeitaria/e1-taxa-divide--meta-stories-reels",
+      "kind": "story",
+      "platform": "meta",
+      "format": "meta-stories-reels",
+      "concept": "c1",
+      "title": "Somar a taxa ou dividir?",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": "products/b01-confeitaria/marketing/assets/e1-taxa-divide--meta-stories-reels.png",
+      "extraFiles": [],
+      "rendered": true,
+      "notRenderedWhy": null,
+      "score": 90,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:60",
+        "legibilidade:100",
+        "oferta:100",
+        "gancho:85",
+        "publico:40",
+        "coerencia:100",
+        "retencao:90",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:100",
+        "marca:100"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager); render local (Playwright)"
+    },
+    {
+      "id": "b01-confeitaria/e2-preco-canal--meta-stories-reels",
+      "kind": "story",
+      "platform": "meta",
+      "format": "meta-stories-reels",
+      "concept": "c2",
+      "title": "Um preço para cada canal, com a fórmula à vista",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": "products/b01-confeitaria/marketing/assets/e2-preco-canal--meta-stories-reels.png",
+      "extraFiles": [],
+      "rendered": true,
+      "notRenderedWhy": null,
+      "score": 94,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:100",
+        "legibilidade:100",
+        "oferta:100",
+        "gancho:70",
+        "publico:80",
+        "coerencia:100",
+        "retencao:90",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:100",
+        "marca:90"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager); render local (Playwright)"
+    },
+    {
+      "id": "b01-confeitaria/e5-sem-conta--meta-stories-reels",
+      "kind": "story",
+      "platform": "meta",
+      "format": "meta-stories-reels",
+      "concept": "c5",
+      "title": "Seus dados ficam no seu aparelho",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": "products/b01-confeitaria/marketing/assets/e5-sem-conta--meta-stories-reels.png",
+      "extraFiles": [],
+      "rendered": true,
+      "notRenderedWhy": null,
+      "score": 89,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:100",
+        "legibilidade:80",
+        "oferta:100",
+        "gancho:70",
+        "publico:40",
+        "coerencia:100",
+        "retencao:90",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:100",
+        "marca:100"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager); render local (Playwright)"
+    },
+    {
+      "id": "b01-confeitaria/v2-somar-ou-dividir",
+      "kind": "tiktok",
+      "platform": "tiktok",
+      "format": "meta-stories-reels",
+      "concept": "c1",
+      "title": "Somar ou dividir a taxa?",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": "products/b01-confeitaria/marketing/assets/video/v2-somar-ou-dividir.mp4",
+      "extraFiles": ["products/b01-confeitaria/marketing/assets/video/v2-somar-ou-dividir.srt"],
+      "rendered": true,
+      "notRenderedWhy": null,
+      "score": 95,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:100",
+        "legibilidade:100",
+        "oferta:100",
+        "gancho:100",
+        "publico:40",
+        "coerencia:100",
+        "retencao:100",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:100",
+        "marca:100"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager); render local (Playwright + FFmpeg + voz do Windows)"
+    },
+    {
+      "id": "b01-confeitaria/u1-ugc-preco-canal",
+      "kind": "ugc_script",
+      "platform": "meta",
+      "format": null,
+      "concept": "c2",
+      "title": "UGC: como eu calculo o preço do delivery",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": "products/b01-confeitaria/marketing/assets/u1-ugc-preco-canal.md",
+      "extraFiles": [],
+      "rendered": false,
+      "notRenderedWhy": "UGC exige pessoa real usando o app, contrato e divulgação de parceria (decisão do Luis).",
+      "score": 93,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:60",
+        "legibilidade:100",
+        "oferta:100",
+        "gancho:100",
+        "publico:80",
+        "coerencia:100",
+        "retencao:100",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:90",
+        "marca:70"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager)"
+    },
+    {
+      "id": "b01-confeitaria/u2-ugc-ficha-tecnica",
+      "kind": "ugc_script",
+      "platform": "tiktok",
+      "format": null,
+      "concept": "c3",
+      "title": "UGC: montando a ficha técnica do brigadeiro",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": "products/b01-confeitaria/marketing/assets/u2-ugc-ficha-tecnica.md",
+      "extraFiles": [],
+      "rendered": false,
+      "notRenderedWhy": "UGC exige pessoa real usando o app, contrato e divulgação de parceria (decisão do Luis).",
+      "score": 87,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:60",
+        "legibilidade:100",
+        "oferta:60",
+        "gancho:100",
+        "publico:60",
+        "coerencia:100",
+        "retencao:100",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:90",
+        "marca:60"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager)"
+    },
+    {
+      "id": "b01-confeitaria/u3-ugc-planilha",
+      "kind": "ugc_script",
+      "platform": "meta",
+      "format": null,
+      "concept": "c4",
+      "title": "UGC: o que mudou em relação à minha planilha",
+      "status": "em_avaliacao",
+      "version": 1,
+      "file": "products/b01-confeitaria/marketing/assets/u3-ugc-planilha.md",
+      "extraFiles": [],
+      "rendered": false,
+      "notRenderedWhy": "UGC exige pessoa real usando o app, contrato e divulgação de parceria (decisão do Luis).",
+      "score": 86,
+      "verdict": "aprovado",
+      "criteria": [
+        "visual:60",
+        "legibilidade:100",
+        "oferta:60",
+        "gancho:70",
+        "publico:80",
+        "coerencia:100",
+        "retencao:100",
+        "originalidade:100",
+        "cta:100",
+        "conformidade:100",
+        "formato:90",
+        "marca:60"
+      ],
+      "violations": [],
+      "costCents": 0,
+      "origin": "pacote:claude-code (sessão principal nos papéis copywriter, designer e traffic-manager)"
+    }
+  ],
+  "tests": [
+    {
+      "id": "ab_d1463a3452",
+      "product": "b01-confeitaria",
+      "platform": "meta",
+      "variable": "angulo",
+      "hypothesis": "Para público frio, o ângulo educativo (somar contra dividir) prende mais que a demonstração direta, porque a conta errada é um problema que a pessoa ainda não sabe que tem.",
+      "objective": "CTR do link no público t1",
+      "audience": "t1-confeitaria",
+      "primaryMetric": "ctr",
+      "minSamplePerArm": {
+        "impressions": 1000,
+        "clicks": 50,
+        "conversions": 10
+      },
+      "decisionRule": "Só declarar vencedor com a amostra mínima em todos os braços e diferença significativa a 95% (duas proporções) na métrica ctr. Abaixo disso: inconclusivo.",
+      "stopRule": "Parar o braço que gastar 1 CAC máximo sem conversão ou 3 CACs máximos com CPA acima do teto (finance readAdSet). Gasto só com orçamento aprovado (Etapa 11).",
+      "arms": [
+        {
+          "id": "var_d4771845cb10",
+          "product": "b01-confeitaria",
+          "platform": "meta",
+          "testId": "ab_d1463a3452",
+          "arm": "A",
+          "variable": "angulo",
+          "value": "Um preço para cada canal, com a fórmula à vista",
+          "hypothesis": "Para público frio, o ângulo educativo (somar contra dividir) prende mais que a demonstração direta, porque a conta errada é um problema que a pessoa ainda não sabe que tem.",
+          "objective": "CTR do link no público t1",
+          "audience": "t1-confeitaria",
+          "createdAt": "2026-12-15T02:16:49.287Z",
+          "version": 1,
+          "status": "planejada",
+          "baseCreative": "b01-confeitaria/e2-preco-canal--meta-feed-portrait",
+          "costCents": 0,
+          "metrics": null
+        },
+        {
+          "id": "var_4975accbfb9c",
+          "product": "b01-confeitaria",
+          "platform": "meta",
+          "testId": "ab_d1463a3452",
+          "arm": "B",
+          "variable": "angulo",
+          "value": "Somar a taxa ou dividir?",
+          "hypothesis": "Para público frio, o ângulo educativo (somar contra dividir) prende mais que a demonstração direta, porque a conta errada é um problema que a pessoa ainda não sabe que tem.",
+          "objective": "CTR do link no público t1",
+          "audience": "t1-confeitaria",
+          "createdAt": "2026-12-15T02:16:49.287Z",
+          "version": 1,
+          "status": "planejada",
+          "baseCreative": "b01-confeitaria/e1-taxa-divide--meta-feed-portrait",
+          "costCents": 0,
+          "metrics": null
+        }
+      ],
+      "status": "planejado"
+    },
+    {
+      "id": "ab_e8050c764f",
+      "product": "b01-confeitaria",
+      "platform": "meta",
+      "variable": "formato",
+      "hypothesis": "Vídeo curto de demonstração com a tela real gera mais cliques que o estático do mesmo conceito, porque mostra o app funcionando; na amostra da Ad Library, a concorrência usa vídeo.",
+      "objective": "CTR do link no público t1",
+      "audience": "t1-confeitaria",
+      "primaryMetric": "ctr",
+      "minSamplePerArm": {
+        "impressions": 1000,
+        "clicks": 50,
+        "conversions": 10
+      },
+      "decisionRule": "Só declarar vencedor com a amostra mínima em todos os braços e diferença significativa a 95% (duas proporções) na métrica ctr. Abaixo disso: inconclusivo.",
+      "stopRule": "Parar o braço que gastar 1 CAC máximo sem conversão ou 3 CACs máximos com CPA acima do teto (finance readAdSet). Gasto só com orçamento aprovado (Etapa 11).",
+      "arms": [
+        {
+          "id": "var_5d64e8214dc0",
+          "product": "b01-confeitaria",
+          "platform": "meta",
+          "testId": "ab_e8050c764f",
+          "arm": "A",
+          "variable": "formato",
+          "value": "Um preço para cada canal, com a fórmula à vista",
+          "hypothesis": "Vídeo curto de demonstração com a tela real gera mais cliques que o estático do mesmo conceito, porque mostra o app funcionando; na amostra da Ad Library, a concorrência usa vídeo.",
+          "objective": "CTR do link no público t1",
+          "audience": "t1-confeitaria",
+          "createdAt": "2026-12-15T02:16:49.287Z",
+          "version": 1,
+          "status": "planejada",
+          "baseCreative": "b01-confeitaria/e2-preco-canal--meta-feed-portrait",
+          "costCents": 0,
+          "metrics": null
+        },
+        {
+          "id": "var_a03cc4beedf2",
+          "product": "b01-confeitaria",
+          "platform": "meta",
+          "testId": "ab_e8050c764f",
+          "arm": "B",
+          "variable": "formato",
+          "value": "Preço por canal em 20 segundos",
+          "hypothesis": "Vídeo curto de demonstração com a tela real gera mais cliques que o estático do mesmo conceito, porque mostra o app funcionando; na amostra da Ad Library, a concorrência usa vídeo.",
+          "objective": "CTR do link no público t1",
+          "audience": "t1-confeitaria",
+          "createdAt": "2026-12-15T02:16:49.287Z",
+          "version": 1,
+          "status": "planejada",
+          "baseCreative": "b01-confeitaria/v1-demo-preco-canal",
+          "costCents": 0,
+          "metrics": null
+        }
+      ],
+      "status": "planejado"
+    },
+    {
+      "id": "ab_c4aafe3bce",
+      "product": "b01-confeitaria",
+      "platform": "meta",
+      "variable": "argumento",
+      "hypothesis": "No público de delivery, responder à objeção da planilha grátis converte melhor que o argumento da ficha técnica, porque essa é a objeção mais forte registrada (A01).",
+      "objective": "Taxa de conversão do clique em início de checkout no público t2",
+      "audience": "t2-delivery",
+      "primaryMetric": "taxa_conversao",
+      "minSamplePerArm": {
+        "impressions": 1000,
+        "clicks": 50,
+        "conversions": 10
+      },
+      "decisionRule": "Só declarar vencedor com a amostra mínima em todos os braços e diferença significativa a 95% (duas proporções) na métrica taxa_conversao. Abaixo disso: inconclusivo.",
+      "stopRule": "Parar o braço que gastar 1 CAC máximo sem conversão ou 3 CACs máximos com CPA acima do teto (finance readAdSet). Gasto só com orçamento aprovado (Etapa 11).",
+      "arms": [
+        {
+          "id": "var_a013e346f53e",
+          "product": "b01-confeitaria",
+          "platform": "meta",
+          "testId": "ab_c4aafe3bce",
+          "arm": "A",
+          "variable": "argumento",
+          "value": "Quanto custa uma fatia, de verdade?",
+          "hypothesis": "No público de delivery, responder à objeção da planilha grátis converte melhor que o argumento da ficha técnica, porque essa é a objeção mais forte registrada (A01).",
+          "objective": "Taxa de conversão do clique em início de checkout no público t2",
+          "audience": "t2-delivery",
+          "createdAt": "2026-12-15T02:16:49.287Z",
+          "version": 1,
+          "status": "planejada",
+          "baseCreative": "b01-confeitaria/e3-fatia--meta-feed-square",
+          "costCents": 0,
+          "metrics": null
+        },
+        {
+          "id": "var_d18c4448409d",
+          "product": "b01-confeitaria",
+          "platform": "meta",
+          "testId": "ab_c4aafe3bce",
+          "arm": "B",
+          "variable": "argumento",
+          "value": "A planilha grátis do iFood não resolve?",
+          "hypothesis": "No público de delivery, responder à objeção da planilha grátis converte melhor que o argumento da ficha técnica, porque essa é a objeção mais forte registrada (A01).",
+          "objective": "Taxa de conversão do clique em início de checkout no público t2",
+          "audience": "t2-delivery",
+          "createdAt": "2026-12-15T02:16:49.287Z",
+          "version": 1,
+          "status": "planejada",
+          "baseCreative": "b01-confeitaria/e4-planilha--meta-feed-portrait",
+          "costCents": 0,
+          "metrics": null
+        }
+      ],
+      "status": "planejado"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "cmp_0d7918e920",
+      "name": "b01-confeitaria_meta_vendas_validacao-01",
+      "product": "b01-confeitaria",
+      "platform": "meta",
+      "objective": {
+        "internal": "vendas",
+        "platformLabel": "Vendas (OUTCOME_SALES)"
+      },
+      "status": "aguardando_aprovacao",
+      "budget": {
+        "plannedDailyCents": 11243,
+        "plannedTotalCents": 78696,
+        "days": 7,
+        "status": "proposta_nao_aprovada",
+        "basis": "8 anúncio(s) × 3 CACs máximos (3279 centavos) em 7 dias: o suficiente para a regra de corte decidir, não para escalar."
+      },
+      "adsets": [
+        {
+          "name": "b01-confeitaria_meta_vendas_validacao-01_cj1_t1-confeitaria",
+          "targeting": {
+            "id": "t1-confeitaria",
+            "name": "Confeitaria e doces por encomenda (amplo com sugestões)",
+            "platform": "meta",
+            "stage": "frio",
+            "hypothesis": "Quem se interessa por confeitaria e doces por encomenda inclui quem vende e calcula preço; o público amplo com sugestões de interesse deixa o algoritmo achar quem interage com demonstração.",
+            "audience": "Brasil, 20 a 55 anos, sem filtro de gênero; sugestões de interesse: confeitaria, bolos caseiros, doces para vender, empreendedorismo",
+            "signals": ["confeitaria", "bolos caseiros", "doces para vender", "empreendedorismo"],
+            "exclusions": ["compradores (evento Purchase, quando o pixel estiver conectado)"],
+            "placements": ["Feed do Instagram", "Reels", "Stories", "Feed do Facebook"],
+            "source": {
+              "ref": "docs/etapa06/fase-c/b01.json (audience, icp) e docs/etapa06/trafego-validacao.json",
+              "capturedAt": "2026-12-13",
+              "kind": "hipotese"
+            }
+          },
+          "placements": ["Feed do Instagram", "Reels", "Stories", "Feed do Facebook"],
+          "optimizationEvent": "Purchase (API de Conversões)",
+          "ads": [
+            {
+              "name": "b01-confeitaria_meta_vendas_validacao-01_cj1_ad1",
+              "creativeId": "b01-confeitaria/e2-preco-canal--meta-feed-portrait",
+              "copyId": "b01-confeitaria/copy-c2",
+              "url": "https://dominio-a-definir.example/p/b01-confeitaria/?utm_source=meta&utm_medium=paid&utm_campaign=b01-confeitaria_meta_vendas_validacao-01&utm_content=e2-preco-canal&utm_term=t1-confeitaria"
+            },
+            {
+              "name": "b01-confeitaria_meta_vendas_validacao-01_cj1_ad2",
+              "creativeId": "b01-confeitaria/e1-taxa-divide--meta-feed-portrait",
+              "copyId": "b01-confeitaria/copy-c1",
+              "url": "https://dominio-a-definir.example/p/b01-confeitaria/?utm_source=meta&utm_medium=paid&utm_campaign=b01-confeitaria_meta_vendas_validacao-01&utm_content=e1-taxa-divide&utm_term=t1-confeitaria"
+            },
+            {
+              "name": "b01-confeitaria_meta_vendas_validacao-01_cj1_ad3",
+              "creativeId": "b01-confeitaria/v1-demo-preco-canal",
+              "copyId": "b01-confeitaria/copy-c2",
+              "url": "https://dominio-a-definir.example/p/b01-confeitaria/?utm_source=meta&utm_medium=paid&utm_campaign=b01-confeitaria_meta_vendas_validacao-01&utm_content=v1-demo-preco-canal&utm_term=t1-confeitaria"
+            }
+          ]
+        },
+        {
+          "name": "b01-confeitaria_meta_vendas_validacao-01_cj2_t2-delivery",
+          "targeting": {
+            "id": "t2-delivery",
+            "name": "Pequenos negócios de comida com delivery",
+            "platform": "meta",
+            "stage": "frio",
+            "hypothesis": "Quem vende por delivery sente a diferença de taxa entre canais; o argumento da divisão da taxa deve render mais aqui que no público geral.",
+            "audience": "Brasil, 20 a 55 anos; sugestões de interesse: delivery de comida, marmitas, food service, pequenas empresas",
+            "signals": ["delivery de comida", "marmitas", "food service", "pequenas empresas"],
+            "exclusions": ["compradores"],
+            "placements": ["Feed do Instagram", "Reels", "Stories"],
+            "source": {
+              "ref": "docs/etapa06/fase-c/b01.json (audience) e intel.json (anúncios com dor de taxa do delivery, 2026-12-14)",
+              "capturedAt": "2026-12-14",
+              "kind": "hipotese"
+            }
+          },
+          "placements": ["Feed do Instagram", "Reels", "Stories"],
+          "optimizationEvent": "Purchase (API de Conversões)",
+          "ads": [
+            {
+              "name": "b01-confeitaria_meta_vendas_validacao-01_cj2_ad1",
+              "creativeId": "b01-confeitaria/e3-fatia--meta-feed-square",
+              "copyId": "b01-confeitaria/copy-c3",
+              "url": "https://dominio-a-definir.example/p/b01-confeitaria/?utm_source=meta&utm_medium=paid&utm_campaign=b01-confeitaria_meta_vendas_validacao-01&utm_content=e3-fatia&utm_term=t2-delivery"
+            },
+            {
+              "name": "b01-confeitaria_meta_vendas_validacao-01_cj2_ad2",
+              "creativeId": "b01-confeitaria/e4-planilha--meta-feed-portrait",
+              "copyId": "b01-confeitaria/copy-c4",
+              "url": "https://dominio-a-definir.example/p/b01-confeitaria/?utm_source=meta&utm_medium=paid&utm_campaign=b01-confeitaria_meta_vendas_validacao-01&utm_content=e4-planilha&utm_term=t2-delivery"
+            },
+            {
+              "name": "b01-confeitaria_meta_vendas_validacao-01_cj2_ad3",
+              "creativeId": "b01-confeitaria/v2-somar-ou-dividir",
+              "copyId": "b01-confeitaria/copy-c1",
+              "url": "https://dominio-a-definir.example/p/b01-confeitaria/?utm_source=meta&utm_medium=paid&utm_campaign=b01-confeitaria_meta_vendas_validacao-01&utm_content=v2-somar-ou-dividir&utm_term=t2-delivery"
+            }
+          ]
+        },
+        {
+          "name": "b01-confeitaria_meta_vendas_validacao-01_cj3_t3-remarketing",
+          "targeting": {
+            "id": "t3-remarketing",
+            "name": "Remarketing: visitantes e quem assistiu à demonstração",
+            "platform": "meta",
+            "stage": "quente",
+            "hypothesis": "Quem visitou a página ou viu metade do vídeo de demonstração já entendeu o produto; a decisão pende para o modelo (sem conta, pagamento único) e para as objeções.",
+            "audience": "Visitantes da página de vendas (14 dias) e quem assistiu a 50% dos vídeos (30 dias)",
+            "signals": ["PageView da página de vendas (exige Meta Pixel conectado)", "ThruPlay/50% de vídeo"],
+            "exclusions": ["compradores (Purchase)", "quem iniciou checkout há menos de 1 dia"],
+            "placements": ["Feed do Instagram", "Stories", "Reels"],
+            "source": {
+              "ref": "products/b01-confeitaria/comercial.md seção 8 (funil)",
+              "capturedAt": "2026-12-13",
+              "kind": "hipotese"
+            }
+          },
+          "placements": ["Feed do Instagram", "Stories", "Reels"],
+          "optimizationEvent": "Purchase (API de Conversões)",
+          "ads": [
+            {
+              "name": "b01-confeitaria_meta_vendas_validacao-01_cj3_ad1",
+              "creativeId": "b01-confeitaria/e5-sem-conta--meta-feed-portrait",
+              "copyId": "b01-confeitaria/copy-c5",
+              "url": "https://dominio-a-definir.example/p/b01-confeitaria/?utm_source=meta&utm_medium=paid&utm_campaign=b01-confeitaria_meta_vendas_validacao-01&utm_content=e5-sem-conta&utm_term=t3-remarketing"
+            },
+            {
+              "name": "b01-confeitaria_meta_vendas_validacao-01_cj3_ad2",
+              "creativeId": "b01-confeitaria/v3-tres-jeitos",
+              "copyId": "b01-confeitaria/copy-c4",
+              "url": "https://dominio-a-definir.example/p/b01-confeitaria/?utm_source=meta&utm_medium=paid&utm_campaign=b01-confeitaria_meta_vendas_validacao-01&utm_content=v3-tres-jeitos&utm_term=t3-remarketing"
+            }
+          ]
+        }
+      ],
+      "tracking": {
+        "events": [
+          {
+            "name": "PageView/visita",
+            "via": "tracking próprio sem cookie (Etapa 08)",
+            "status": "ativo no ambiente de teste"
+          },
+          {
+            "name": "InitiateCheckout",
+            "via": "clique no checkout (Etapa 08)",
+            "status": "ativo no ambiente de teste"
+          },
+          {
+            "name": "Purchase (API de Conversões)",
+            "via": "fila de conversões do servidor (Etapa 09)",
+            "status": "pending"
+          }
+        ],
+        "utm": "utm_source=<plataforma>&utm_medium=paid&utm_campaign=<campanha>&utm_content=<criativo>&utm_term=<publico>",
+        "notes": "As UTMs chegam ao pedido pelo tracking da Etapa 08 (origem da venda)."
+      },
+      "tests": ["ab_d1463a3452", "ab_e8050c764f", "ab_c4aafe3bce"],
+      "remarketing": [
+        "Visitou a página e não comprou: PageView da página de vendas sem Purchase (14 dias)",
+        "Iniciou o checkout e não comprou: InitiateCheckout sem Purchase, depois de 1 dia (7 dias)",
+        "Assistiu a metade da demonstração: 50% de v1 ou v2 (30 dias)"
+      ],
+      "hypotheses": [
+        "Existe público frio que clica numa demonstração de preço por canal com CPC compatível com o CAC máximo de equilíbrio.",
+        "O argumento da divisão da taxa diferencia a Calda num leilão dominado por cursos e planilhas.",
+        "Remarketing com o modelo (sem conta, pagamento único) recupera parte de quem visitou e não comprou."
+      ],
+      "blockers": [
+        "Preço ainda em hipótese: decisão do Luis.",
+        "Checkout real não conectado (SETUP_INTEGRATIONS.md, Hotmart).",
+        "Meta Pixel/API de Conversões: pending.",
+        "Política financeira (configs/finance-policy.json) não aprovada: orçamento é só proposta.",
+        "Publicação bloqueada no código até a Etapa 11 (BlockedAdsWriter)."
+      ],
+      "createdAt": "2026-12-15T02:16:49.338Z"
+    }
+  ],
+  "costCents": 0
+}

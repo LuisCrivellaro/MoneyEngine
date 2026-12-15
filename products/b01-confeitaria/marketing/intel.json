@@ -1,0 +1,307 @@
+{
+  "product": "b01-confeitaria",
+  "updatedAt": "2026-12-14",
+  "method": "Assistido. Concorrentes e sinais da Etapa 06 (páginas lidas em 2026-12-13) e uma leitura da Meta Ad Library pública no navegador do app em 2026-12-14, sem login, sem raspagem automática e sem contornar bloqueio. Ganchos registrados como paráfrase, não como cópia. Alegações dos anunciantes (número de clientes) ficam como alegação, nunca como fato.",
+  "competitors": [
+    {
+      "name": "Planilha PreçoFácil (Hotmart)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/planilha-de-precificacao-precofacil-5-0/Y95658782A",
+      "kind": "direto",
+      "priceCents": 9700,
+      "currency": "BRL",
+      "period": "único",
+      "positioning": "Planilha de precificação para confeiteiras",
+      "weaknesses": "Excel; avaliação de 1 estrela cita falta de suporte",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "name": "CalcFood Pro (Hotmart)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/calcfood-pro/R105831652M",
+      "kind": "direto",
+      "priceCents": 9999,
+      "currency": "BRL",
+      "period": "mensal",
+      "positioning": "Precificação para delivery e iFood",
+      "weaknesses": "Sem avaliações visíveis; mensalidade alta",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "name": "Planilha de Precificação para Delivery e iFood (Hotmart)",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/hagsxd-planilha-de-precificacao-completa-n0g76/J98418853U",
+      "kind": "direto",
+      "priceCents": 2990,
+      "currency": "BRL",
+      "period": "único",
+      "positioning": "Planilha com taxas do iFood",
+      "weaknesses": "Taxas fixas no arquivo",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "name": "Apreço Pro",
+      "url": "https://apps.apple.com/br/app/apre%C3%A7o/id1511299559",
+      "kind": "direto",
+      "priceCents": 3990,
+      "currency": "BRL",
+      "period": "mensal (anual R$ 299,90)",
+      "positioning": "App de precificação",
+      "weaknesses": "Página não cita iFood nem ficha técnica",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "name": "Lucro na Confeitaria",
+      "url": "https://apps.apple.com/br/app/lucro-na-confeitaria/id1571185374",
+      "kind": "direto",
+      "priceCents": 2090,
+      "currency": "BRL",
+      "period": "mensal (grátis até 6 receitas)",
+      "positioning": "App de custos para confeitaria",
+      "weaknesses": "Queixas antigas de não salvar (corrigidas na versão 3.3.3)",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "name": "Gestão Viver de Confeitaria",
+      "url": "https://apps.apple.com/BR/app/id1636351373",
+      "kind": "direto",
+      "priceCents": 1490,
+      "currency": "BRL",
+      "period": "mensal (anual R$ 99,90)",
+      "positioning": "Gestão para confeitaria",
+      "weaknesses": "Migrando para outro app do mesmo desenvolvedor",
+      "capturedAt": "2026-12-13"
+    },
+    {
+      "name": "Doonly (anúncio pela página Topos de Luxo Personalizados)",
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=ficha%20t%C3%A9cnica%20confeitaria&search_type=keyword_unordered",
+      "kind": "direto",
+      "priceCents": 1700,
+      "currency": "BRL",
+      "period": "único (segundo o anúncio)",
+      "positioning": "App completo de confeitaria: pedidos, agenda, ficha técnica, financeiro, orçamento em PDF, assistente de IA",
+      "weaknesses": "Não observado. O anúncio alega mais de 9 mil confeitarias (alegação do anunciante, não verificada)",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "name": "Planilha de Precificação da Academia Excel (Viniexcel)",
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=ficha%20t%C3%A9cnica%20confeitaria&search_type=keyword_unordered",
+      "kind": "direto",
+      "priceCents": 6700,
+      "currency": "BRL",
+      "period": "único (9x de R$ 8,80, segundo o anúncio)",
+      "positioning": "Planilha com preço separado por canal (balcão e iFood) e aulas",
+      "weaknesses": "Planilha (Excel ou Google Planilhas). O anúncio alega mais de 40 mil clientes (não verificado)",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "name": "Ficha Técnica PRO (Olumify)",
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=ficha%20t%C3%A9cnica%20confeitaria&search_type=keyword_unordered",
+      "kind": "direto",
+      "priceCents": null,
+      "currency": "BRL",
+      "period": "acesso vitalício (preço não exibido no anúncio)",
+      "positioning": "Planilha que virou sistema: preço, lucro e margem por produto, recálculo automático, tabela nutricional",
+      "weaknesses": "Preço não visto",
+      "capturedAt": "2026-12-14"
+    },
+    {
+      "name": "Calculadora e planilhas do iFood Parceiros",
+      "url": "https://blog-parceiros.ifood.com.br/calculadora-de-precificacao/",
+      "kind": "substituto_gratis",
+      "priceCents": 0,
+      "currency": "BRL",
+      "period": "grátis",
+      "positioning": "Precificação para o canal iFood",
+      "weaknesses": "Só o canal iFood; não informa as taxas pagas pela loja",
+      "capturedAt": "2026-12-13"
+    }
+  ],
+  "observations": [
+    {
+      "id": "mal-2026-12-14-01",
+      "platform": "meta",
+      "advertiser": "Ficha Técnica PRO",
+      "advertiserKind": "ferramenta",
+      "format": "video",
+      "hookSummary": "Pergunta se a pessoa sabe quanto lucra de verdade em cada produto do cardápio?",
+      "angle": "planilha que virou sistema",
+      "cta": "Ver detalhes",
+      "pains": ["não saber o custo e o lucro por produto", "recalcular quando o insumo sobe"],
+      "activeSince": "2026-12-03",
+      "source": {
+        "ref": "https://www.facebook.com/ads/library/?id=1830155218190493",
+        "capturedAt": "2026-12-14",
+        "kind": "fato"
+      },
+      "notes": "Pelo menos 10 vídeos do mesmo texto (0:46 a 1:55) ativos desde 3 a 8/12/2026: sinal de teste de criativos. Oferta: acesso vitalício e garantia de 7 dias."
+    },
+    {
+      "id": "mal-2026-12-14-02",
+      "platform": "meta",
+      "advertiser": "Viniexcel (Academia Excel)",
+      "advertiserKind": "planilha",
+      "format": "video",
+      "hookSummary": "Dor: os custos subiram e o preço não, então a pessoa perde dinheiro",
+      "angle": "preço separado por canal, incluindo a taxa do delivery",
+      "cta": "Saiba mais",
+      "pains": ["custos sobem e o preço não acompanha", "taxa do delivery fora da conta"],
+      "activeSince": "2026-11-17",
+      "source": {
+        "ref": "https://www.facebook.com/ads/library/?id=1043904375386206",
+        "capturedAt": "2026-12-14",
+        "kind": "fato"
+      },
+      "notes": "Vídeo de 1:28. Preço no anúncio: R$ 67 à vista ou 9x de R$ 8,80. Alegação de número de clientes não verificada."
+    },
+    {
+      "id": "mal-2026-12-14-03",
+      "platform": "meta",
+      "advertiser": "Tarciana Monteiro",
+      "advertiserKind": "curso",
+      "format": "video",
+      "hookSummary": "Dor: quem não sabe custo e lucro está trabalhando no escuro",
+      "angle": "material didático de precificação com fichas para imprimir",
+      "cta": "Saiba mais",
+      "pains": ["não saber o custo", "dinheiro entra e sai"],
+      "activeSince": "2026-09-07",
+      "source": {
+        "ref": "https://www.facebook.com/ads/library/?id=1883360035969916",
+        "capturedAt": "2026-12-14",
+        "kind": "fato"
+      },
+      "notes": "Vídeo de 2:18, checkout Hotmart. Anúncio mais antigo da amostra (desde 7/9/2026): sinal de interesse, não de lucro."
+    },
+    {
+      "id": "mal-2026-12-14-04",
+      "platform": "meta",
+      "advertiser": "Doonly (página Topos de Luxo Personalizados)",
+      "advertiserKind": "ferramenta",
+      "format": "video",
+      "hookSummary": "Pergunta se a confeiteira cansou de anotar pedido em caderno e perder data?",
+      "angle": "app completo com pagamento único e sem mensalidade",
+      "cta": "Ver detalhes",
+      "pains": ["pedidos no caderno", "esquecer encomenda", "mensalidade"],
+      "activeSince": "2026-12-02",
+      "source": {
+        "ref": "https://www.facebook.com/ads/library/?id=1023203906837857",
+        "capturedAt": "2026-12-14",
+        "kind": "fato"
+      },
+      "notes": "Vídeo de 0:32. Pagamento único de R$ 17 segundo o anúncio. Concorrente direto mais barato que a hipótese de preço da Calda (R$ 49)."
+    },
+    {
+      "id": "etapa06-dora",
+      "platform": "meta",
+      "advertiser": "App Dora",
+      "advertiserKind": "ferramenta",
+      "format": "desconhecido",
+      "hookSummary": "",
+      "angle": "",
+      "cta": "",
+      "pains": [],
+      "activeSince": "2026-10-16",
+      "source": {
+        "ref": "docs/etapa06/fase-c/b01.json (evidence, Meta Ad Library 'precificação confeitaria')",
+        "capturedAt": "2026-12-13",
+        "kind": "fato"
+      },
+      "notes": "Só data de início registrada na Etapa 06."
+    },
+    {
+      "id": "etapa06-lalu",
+      "platform": "meta",
+      "advertiser": "LaLu Bolos (com app)",
+      "advertiserKind": "ferramenta",
+      "format": "desconhecido",
+      "hookSummary": "",
+      "angle": "",
+      "cta": "",
+      "pains": [],
+      "activeSince": "2026-09-30",
+      "source": {
+        "ref": "docs/etapa06/fase-c/b01.json (evidence)",
+        "capturedAt": "2026-12-13",
+        "kind": "fato"
+      },
+      "notes": "Só data de início registrada na Etapa 06."
+    },
+    {
+      "id": "etapa06-takeat",
+      "platform": "meta",
+      "advertiser": "Perfil que promove Takeat e FoodWise",
+      "advertiserKind": "ferramenta",
+      "format": "desconhecido",
+      "hookSummary": "",
+      "angle": "",
+      "cta": "",
+      "pains": [],
+      "activeSince": "2026-02-04",
+      "source": {
+        "ref": "docs/etapa06/fase-c/b01.json (evidence)",
+        "capturedAt": "2026-12-13",
+        "kind": "fato"
+      },
+      "notes": "Só data de início registrada na Etapa 06."
+    }
+  ],
+  "trends": [],
+  "demandSignals": [
+    {
+      "signal": "Cerca de 580 anúncios ativos na busca 'precificação confeitaria', a maioria de cursos",
+      "kind": "demanda_observada",
+      "source": {
+        "ref": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=precifica%C3%A7%C3%A3o%20confeitaria&search_type=keyword_unordered",
+        "capturedAt": "2026-12-13",
+        "kind": "fato"
+      }
+    },
+    {
+      "signal": "Cerca de 89 anúncios ativos na busca 'ficha técnica confeitaria'; na amostra lida, todos em vídeo",
+      "kind": "demanda_observada",
+      "source": {
+        "ref": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=ficha%20t%C3%A9cnica%20confeitaria&search_type=keyword_unordered",
+        "capturedAt": "2026-12-14",
+        "kind": "fato"
+      }
+    },
+    {
+      "signal": "Planilha PreçoFácil com 146 avaliações de compradores (Hotmart); compra comprovada, sem prova de compra recente",
+      "kind": "compra_comprovada",
+      "source": {
+        "ref": "https://hotmart.com/pt-br/marketplace/produtos/planilha-precofacil-4-0-para-confeiteiras/D34442437V",
+        "capturedAt": "2026-12-13",
+        "kind": "fato"
+      }
+    }
+  ],
+  "searches": [
+    {
+      "platform": "Meta Ad Library",
+      "query": "ficha técnica confeitaria",
+      "country": "BR",
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=ficha%20t%C3%A9cnica%20confeitaria&search_type=keyword_unordered"
+    },
+    {
+      "platform": "Meta Ad Library",
+      "query": "precificação confeitaria",
+      "country": "BR",
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=precifica%C3%A7%C3%A3o%20confeitaria&search_type=keyword_unordered"
+    },
+    {
+      "platform": "Google Trends",
+      "query": "ficha técnica",
+      "country": "BR",
+      "url": "https://trends.google.com/trends/explore?geo=BR&q=ficha%20t%C3%A9cnica"
+    },
+    {
+      "platform": "TikTok Creative Center (Top Ads)",
+      "query": "(filtros na página)",
+      "country": "BR",
+      "url": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/pt?region=BR"
+    },
+    {
+      "platform": "Google Ads Transparency Center",
+      "query": "precificação confeitaria",
+      "country": "BR",
+      "url": "https://adstransparency.google.com/?region=BR&query=precifica%C3%A7%C3%A3o%20confeitaria"
+    }
+  ]
+}

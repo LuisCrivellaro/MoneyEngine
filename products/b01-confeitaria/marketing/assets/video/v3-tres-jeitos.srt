@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:05,933
+Planilha, app por mês ou app de pagamento único: qual serve para você?
+
+2
+00:00:05,933 --> 00:00:11,866
+Planilha: custa pouco, mas a fórmula e a manutenção ficam com você.
+
+3
+00:00:11,866 --> 00:00:17,798
+App por mês: salva na nuvem, e a mensalidade continua.
+
+4
+00:00:17,798 --> 00:00:23,731
+O Calda cobra uma vez, guarda os dados no seu aparelho e mostra o preço por canal. Ele não sincroniza entre aparelhos.
+
+5
+00:00:23,731 --> 00:00:29,664
+Escolha o que cabe no seu jeito de vender. Veja como funciona no link.

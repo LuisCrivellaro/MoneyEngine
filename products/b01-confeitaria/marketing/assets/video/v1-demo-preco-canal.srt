@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:05,043
+Você soma a taxa do delivery ao custo?
+
+2
+00:00:05,043 --> 00:00:10,086
+A taxa é cobrada sobre o preço final. Por isso ela se divide, não se soma.
+
+3
+00:00:10,086 --> 00:00:15,130
+No Calda, você cadastra os insumos e monta a ficha técnica.
+
+4
+00:00:15,130 --> 00:00:20,173
+E vê o preço mínimo de balcão, WhatsApp, iFood, cartão e Pix, com a fórmula à vista.
+
+5
+00:00:20,173 --> 00:00:25,216
+Calda. Veja como funciona no link.

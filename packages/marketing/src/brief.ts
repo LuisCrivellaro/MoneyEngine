@@ -16,8 +16,10 @@ const readJson = (f: string): Record<string, unknown> | null =>
 
 export function parseTokens(css: string): Record<string, string> {
   const out: Record<string, string> = {};
+  // Primeira definição vence: é o tema principal (:root). Temas escuros vêm depois e não
+  // definem a identidade do anúncio.
   for (const m of css.matchAll(/--c-([\w-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\b/g))
-    out[m[1] as string] = (m[2] as string).toLowerCase();
+    out[m[1] as string] ??= (m[2] as string).toLowerCase();
   return out;
 }
 

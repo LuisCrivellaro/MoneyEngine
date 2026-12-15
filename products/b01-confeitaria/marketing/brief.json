@@ -1,0 +1,122 @@
+{
+  "$comment": "Complemento da ficha de marketing da Calda (Etapa 10). Lido por loadProductBrief junto com commerce.json, sales/page.json, product.json e design/tokens.css. Cada dor, desejo e diferencial tem fonte e data; HIPÓTESE fica marcada.",
+  "priceStatus": "hipotese",
+  "icp": {
+    "value": "Confeiteira autônoma que vende por encomenda e WhatsApp e às vezes por delivery, e hoje usa caderno, Excel ou app grátis.",
+    "source": { "ref": "docs/etapa06/fase-c/b01.json (icp)", "capturedAt": "2026-12-13", "kind": "hipotese" }
+  },
+  "pains": [
+    {
+      "value": "Somar a taxa ao custo deixa a margem menor do que a planejada, porque a taxa é cobrada sobre o preço final.",
+      "source": {
+        "ref": "products/b01-confeitaria/sales/page.json (problem); conta conferida na auditoria da Etapa 07",
+        "capturedAt": "2026-12-13",
+        "kind": "fato"
+      }
+    },
+    {
+      "value": "Não saber quanto custa e quanto sobra de cada produto vendido.",
+      "source": {
+        "ref": "Meta Ad Library, busca 'ficha técnica confeitaria' (BR): vários anunciantes usam esta dor como gancho",
+        "capturedAt": "2026-12-14",
+        "kind": "hipotese"
+      }
+    },
+    {
+      "value": "Custos sobem e o preço não acompanha; a taxa do delivery precisa entrar na conta.",
+      "source": {
+        "ref": "Meta Ad Library, busca 'ficha técnica confeitaria' (BR), anúncio da Academia Excel ativo desde 17/11/2026",
+        "capturedAt": "2026-12-14",
+        "kind": "hipotese"
+      }
+    },
+    {
+      "value": "Taxas do iFood mudam e as fontes divergem (3,2% e 3,5% de pagamento online; 23% de exemplo no blog).",
+      "source": {
+        "ref": "products/b01-confeitaria/comercial.md seção 6 (fontes lidas em 2026-12-13)",
+        "capturedAt": "2026-12-13",
+        "kind": "fato"
+      }
+    },
+    {
+      "value": "Apps do nicho cobram mensalidade de R$ 14,90 a R$ 39,90.",
+      "source": {
+        "ref": "docs/etapa06/fase-c/b01.json (competitors: Apreço, Lucro na Confeitaria, Gestão Viver de Confeitaria)",
+        "capturedAt": "2026-12-13",
+        "kind": "fato"
+      }
+    }
+  ],
+  "desires": [
+    {
+      "value": "Saber o preço mínimo de cada canal sem montar fórmula.",
+      "source": {
+        "ref": "products/b01-confeitaria/comercial.md seção 2",
+        "capturedAt": "2026-12-13",
+        "kind": "hipotese"
+      }
+    },
+    {
+      "value": "Mandar orçamento e cardápio em PDF com o nome do negócio.",
+      "source": {
+        "ref": "products/b01-confeitaria/sales/page.json (benefits)",
+        "capturedAt": "2026-12-13",
+        "kind": "hipotese"
+      }
+    },
+    {
+      "value": "Não depender de conta, login ou mensalidade.",
+      "source": {
+        "ref": "docs/etapa06/fase-c/b01.json (differentiators, HIPÓTESE)",
+        "capturedAt": "2026-12-13",
+        "kind": "hipotese"
+      }
+    }
+  ],
+  "differentiators": [
+    {
+      "value": "Preço mínimo de balcão, WhatsApp, iFood, cartão e Pix na mesma tela, com a fórmula de divisão à vista e taxas com data e fonte.",
+      "source": {
+        "ref": "products/b01-confeitaria/comercial.md seção 5",
+        "capturedAt": "2026-12-13",
+        "kind": "fato"
+      }
+    },
+    {
+      "value": "Sem login e dados só no aparelho, com backup cifrado em arquivo.",
+      "source": {
+        "ref": "products/b01-confeitaria/comercial.md seção 5",
+        "capturedAt": "2026-12-13",
+        "kind": "fato"
+      }
+    },
+    {
+      "value": "Pagamento único. ATENÇÃO: não é exclusivo; o Doonly anuncia pagamento único de R$ 17 e a Academia Excel anuncia preço por canal.",
+      "source": {
+        "ref": "Meta Ad Library, busca 'ficha técnica confeitaria' (BR)",
+        "capturedAt": "2026-12-14",
+        "kind": "fato"
+      }
+    }
+  ],
+  "forbiddenClaims": [
+    "mais lucro",
+    "nunca mais perde dinheiro",
+    "mais seguro que a nuvem",
+    "controle de estoque",
+    "emissão de nota",
+    "lucro garantido",
+    "sincroniza entre aparelhos",
+    "único app",
+    "o melhor app"
+  ],
+  "requiredDisclaimers": [
+    { "when": "iFood", "text": "Não afiliado ao iFood" },
+    { "when": "R$", "text": "exemplo" }
+  ],
+  "sources": [
+    "products/b01-confeitaria/comercial.md",
+    "docs/etapa06/fase-c/b01.json",
+    "products/b01-confeitaria/marketing/intel.json"
+  ]
+}

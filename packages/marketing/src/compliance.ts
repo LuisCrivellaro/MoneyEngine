@@ -78,6 +78,26 @@ const RULES: Rule[] = [
 /** Aspas atribuídas a uma pessoa ("..." — Ana) parecem depoimento. */
 const ATTRIBUTED_QUOTE = /["“][^"”]{8,}["”]\s*[-–—]\s*[A-ZÁÉÍÓÚ][a-zà-ú]+/;
 
+/**
+ * Trecho negado logo antes ("não sincroniza", "sem depoimento", "nem promete") é aviso honesto,
+ * não promessa. Só vale com até duas palavras entre a negação e o trecho e sem pontuação no
+ * meio: "não perca: últimas vagas" continua sendo escassez.
+ */
+const NEGATED = /\b(nao|nem|sem|nunca|jamais)\b(\s+[a-z]+){0,2}\s*$/;
+const NEGATION_EXEMPT = new Set(['marcador-pendente', 'preco-riscado']);
+
+/** Primeiro trecho que casa e não está negado. */
+function firstAffirmed(n: string, re: RegExp, allowNegation: boolean): string | null {
+  const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`);
+  for (const m of n.matchAll(g)) {
+    if (allowNegation && NEGATED.test(n.slice(Math.max(0, (m.index ?? 0) - 40), m.index))) continue;
+    return m[0];
+  }
+  return null;
+}
+
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 export function checkCompliance(
   text: string,
   brief?: Pick<ProductBrief, 'forbiddenClaims' | 'requiredDisclaimers'>,
@@ -85,8 +105,8 @@ export function checkCompliance(
   const n = norm(text);
   const out: Violation[] = [];
   for (const r of RULES) {
-    const m = r.re.exec(n);
-    if (m) out.push({ rule: r.id, severity: r.severity, excerpt: m[0].slice(0, 80), hint: r.hint });
+    const m = firstAffirmed(n, r.re, !NEGATION_EXEMPT.has(r.id));
+    if (m !== null) out.push({ rule: r.id, severity: r.severity, excerpt: m.slice(0, 80), hint: r.hint });
   }
   const q = ATTRIBUTED_QUOTE.exec(text);
   if (q)
@@ -98,7 +118,7 @@ export function checkCompliance(
     });
   if (brief) {
     for (const f of brief.forbiddenClaims) {
-      if (f.trim() && n.includes(norm(f)))
+      if (f.trim() && firstAffirmed(n, new RegExp(escapeRe(norm(f))), true) !== null)
         out.push({
           rule: 'promessa-proibida-do-produto',
           severity: 'bloqueia',

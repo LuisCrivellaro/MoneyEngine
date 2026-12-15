@@ -22,7 +22,8 @@ export interface MediaTools {
 
 export const LOCAL_TOOLS: MediaTools = {
   renderPng: renderHtmlToPng,
-  narrate: (t, o) => narrate(t, o),
+  // Voz um pouco mais rápida que o normal: anúncio curto (Reels/TikTok) pede ritmo.
+  narrate: (t, o) => narrate(t, o, 'Microsoft Maria Desktop', 2),
   slideshow: slideshowVideo,
   duration: mediaDuration,
 };

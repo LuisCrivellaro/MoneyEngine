@@ -88,15 +88,14 @@ export function createRun(store: MarketingStore, product: string, author: string
       now.toISOString(),
       author,
     );
-    STEPS.forEach((s, i) =>
+    for (const [i, s] of STEPS.entries())
       store.run(
         'INSERT INTO run_steps (run_id, step, position, status) VALUES (?, ?, ?, ?)',
         id,
         s.key,
         i + 1,
         'pendente',
-      ),
-    );
+      );
   });
   store.log(id, 'info', author, 'execucao_criada', `produto ${product}`, now);
   return id;
@@ -472,7 +471,7 @@ const STEP_IMPL: Record<StepKey, (c: Ctx) => Promise<string>> = {
       const base = {
         hook: v.scenes[0]?.onScreen,
         headline: v.title,
-        body: v.scenes.map((s) => s.voice).join(' '),
+        body: `${v.scenes.map((s) => s.voice).join(' ')}\n${v.disclosure}`,
         cta: v.scenes.at(-1)?.onScreen,
         onScreen: v.scenes.map((s) => s.onScreen),
         firstSceneSec: v.scenes[0]?.seconds,

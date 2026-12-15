@@ -241,8 +241,16 @@ export async function mediaDuration(file: string): Promise<number | null> {
  * Narração local com a voz do Windows (System.Speech). Gera WAV. O texto vai por arquivo,
  * nunca pela linha de comando. Qualidade "robótica": serve para rascunho e demonstração.
  */
-export async function narrate(text: string, out: string, voice = 'Microsoft Maria Desktop'): Promise<string> {
+/** `rate`: velocidade da voz SAPI, inteiro de -10 a 10 (0 = normal; anúncios curtos usam 2). */
+export async function narrate(
+  text: string,
+  out: string,
+  voice = 'Microsoft Maria Desktop',
+  rate = 0,
+): Promise<string> {
   if (process.platform !== 'win32') throw new ValidationError('narração local só no Windows (SAPI)');
+  if (!Number.isInteger(rate) || rate < -10 || rate > 10)
+    throw new ValidationError('narração: rate inteiro de -10 a 10');
   if (!text.trim()) throw new ValidationError('narração: texto vazio');
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const txt = `${out}.txt`;
@@ -251,7 +259,7 @@ export async function narrate(text: string, out: string, voice = 'Microsoft Mari
     'Add-Type -AssemblyName System.Speech',
     '$s = New-Object System.Speech.Synthesis.SpeechSynthesizer',
     `$s.SelectVoice('${voice.replace(/'/g, "''")}')`,
-    '$s.Rate = 0',
+    `$s.Rate = ${rate}`,
     `$s.SetOutputToWaveFile('${out.replace(/'/g, "''")}')`,
     `$s.Speak([System.IO.File]::ReadAllText('${txt.replace(/'/g, "''")}', [System.Text.Encoding]::UTF8))`,
     '$s.Dispose()',

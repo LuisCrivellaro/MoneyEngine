@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <!--
   Template MoneyEngine (Etapa 10): slide de carrossel e quadro de vídeo.
-  Variáveis: bg, ink, accent, accentInk, soft, brand, kicker, headline, sub, foot, padTop, padBottom; {{{shot}}} = data URI ou vazio.
+  Variáveis: bg, ink, accent, accentInk, soft, brand, kicker, headline, sub, foot, padTop, padBottom, layout (com-tela|texto); {{{shot}}} = data URI ou vazio.
 -->
 <head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -18,8 +18,12 @@ h1{font-size:calc({{width}}px*.07);line-height:1.08;font-weight:800;letter-spaci
 .shot img{height:100%;max-width:100%;object-fit:contain;border-radius:calc({{width}}px*.03);box-shadow:0 12px 40px rgba(59,36,24,.22)}
 .shot img[src=""]{display:none}
 .foot{font-size:calc({{width}}px*.022);opacity:.8}
+.texto h1{margin-top:auto;font-size:calc({{width}}px*.092)}
+.texto .sub{font-size:calc({{width}}px*.048);color:{{ink}};opacity:.85}
+.texto .shot{display:none}
+.texto .foot{margin-top:auto}
 </style></head>
-<body>
+<body class="{{layout}}">
 <div class="top"><span class="brand">{{brand}}</span><span class="kicker">{{kicker}}</span></div>
 <h1>{{headline}}</h1>
 <p class="sub">{{sub}}</p>

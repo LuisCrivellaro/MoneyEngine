@@ -68,7 +68,7 @@ export function contrast(a: string, b: string): number {
 }
 
 const CTA_VERBS =
-  /^(conhe[cç]a|veja|calcule|baixe|teste|experimente|saiba|quero|acesse|descubra|comece|garanta|assista|confira|monte)/i;
+  /^(conhe[cç]a|veja|calcule|baixe|teste|experimente|saiba|quero|acesse|descubra|comece|garanta|assista|confira|monte|compare)/i;
 const VIDEO_KINDS: CreativeKind[] = ['reel', 'tiktok', 'video', 'video_script', 'ugc_script', 'demo_script'];
 const RATIOS: Record<Platform, number[]> = {
   meta: [1, 0.8, 0.5625],
@@ -201,7 +201,7 @@ export function scoreCreative(
     const t = all.toLowerCase();
     for (const nf of ['estoque', 'nota fiscal', 'sincroniza', 'traz cliente', 'vende por você']) {
       const i = t.indexOf(nf);
-      if (i >= 0 && !/\bn[ãa]o\b[^.]{0,30}$/.test(t.slice(Math.max(0, i - 40), i))) {
+      if (i >= 0 && !/\bn[ãa]o\b[^.]{0,45}$/.test(t.slice(Math.max(0, i - 60), i))) {
         s -= 50;
         why.push(`promete "${nf}", que o produto não faz`);
       }

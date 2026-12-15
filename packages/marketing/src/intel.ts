@@ -147,7 +147,7 @@ export function analyzeIntel(intel: IntelFile, now = new Date()): IntelAnalysis 
   const longevity: IntelAnalysis['longevity'] = [];
   for (const o of intel.observations) {
     inc(formats, o.format);
-    inc(hookTypes, classifyHook(o.hookSummary));
+    if (o.hookSummary.trim()) inc(hookTypes, classifyHook(o.hookSummary));
     inc(kinds, o.advertiserKind);
     if (o.angle) inc(angles, o.angle);
     for (const p of o.pains) painCount.set(p, (painCount.get(p) ?? 0) + 1);
