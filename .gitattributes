@@ -1,0 +1,15 @@
+# Quebra de linha LF em qualquer sistema: o Biome (npm run lint) exige LF,
+# e o core.autocrlf=true do Git para Windows converteria para CRLF no checkout.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.mp4 binary
+*.mp3 binary
+*.woff binary
+*.woff2 binary
+*.ico binary
+*.pdf binary
+*.sqlite binary
