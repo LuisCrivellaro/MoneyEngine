@@ -150,6 +150,42 @@ export function rehearsal(agents: AgentRegistry) {
   );
 }
 
+export function correctionParent(args: string[], queue: Pick<TaskQueue, 'get'>) {
+  const flag = (name: string) => args[args.indexOf(name) + 1];
+  if (
+    flag('--from') !== 'orchestrator' ||
+    !args.includes('--parent') ||
+    args.filter((x) => x === '--from').length !== 1 ||
+    args.filter((x) => x === '--parent').length !== 1 ||
+    args.some(
+      (x) =>
+        x.startsWith('--') &&
+        ![
+          '--from',
+          '--parent',
+          '--to',
+          '--type',
+          '--title',
+          '--objective',
+          '--criteria',
+          '--depends',
+          '--product',
+          '--expected',
+        ].includes(x),
+    )
+  )
+    throw new ValidationError('Delegação restrita ao Orchestrator do ensaio.');
+  const parent = queue.get(flag('--parent') ?? '');
+  if (
+    parent.agent !== 'orchestrator' ||
+    parent.status !== 'succeeded' ||
+    parent.inputs.runId !== 'calda-12-1' ||
+    parent.inputs.step !== 'report'
+  )
+    throw new ValidationError('Use a tarefa de relatório concluída do ensaio como origem.');
+  return parent.id;
+}
+
 async function main() {
   const root = findRootDir();
   const local = path.join(root, 'data');
@@ -191,7 +227,7 @@ async function main() {
   }
   const allowed: Record<string, string[]> = {
     status: [''],
-    tasks: ['list', 'next', 'show', 'message', 'complete', 'fail', 'events'],
+    tasks: ['delegate', 'list', 'next', 'show', 'message', 'complete', 'fail', 'events'],
     workflows: ['status', 'report'],
     brain: ['read', 'context', 'recall', 'search', 'checkpoint', 'new'],
     tools: ['list', 'matrix'],
@@ -200,6 +236,19 @@ async function main() {
   if (!allowed[cmd ?? '']?.includes(sub ?? '')) throw new ValidationError('Comando fora do ensaio.');
   if (cmd === 'brain' && ['new', 'checkpoint'].includes(sub ?? '') && !process.argv.includes('--agent'))
     throw new ValidationError('Identifique o agente.');
+  if (cmd === 'tasks' && sub === 'delegate') {
+    const args = process.argv.slice(4);
+    const queue = new TaskQueue({
+      dbPath: path.join(db, 'moneyengine.db'),
+      agents: AgentRegistry.load(root),
+      limits: loadConfig().limits,
+    });
+    try {
+      correctionParent(args, queue);
+    } finally {
+      queue.close();
+    }
+  }
   await import('../../src/main.ts');
 }
 

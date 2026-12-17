@@ -162,7 +162,7 @@ const HELP = `MoneyEngine ${VERSION} — Discover. Build. Sell. Scale.
   me brain search "termos" [--type T] [--limit N]
   me brain recall "tema"                      Decisões, aprendizados, erros e estratégias sobre o tema
   me brain read <nota>
-  me brain new <tipo> "Título" [--agent ID]   Cria nota pelo template, na pasta certa
+  me brain new <tipo> "Título" [--agent ID] [--body-stdin]   Corpo opcional pela entrada padrão
   me brain set <nota> chave=valor ... [--agent ID]
   me brain checkpoint --summary "..." [--tool claude-code] [--agent ID] [--detail "..."] [--state "linha" ...]
 
@@ -355,7 +355,22 @@ async function main(argv: string[]): Promise<number> {
         case 'new': {
           const [type, ...title] = rest;
           const t = oneOf(type, 'tipo', NOTE_TYPE_NAMES) as NoteType;
-          const note = await vault(actorId).createNote(t, title.join(' '));
+          let body: string | undefined;
+          if (a.flags['body-stdin'] !== undefined) {
+            if (a.flags['body-stdin'] !== true || !actorId || process.stdin.isTTY)
+              throw new ValidationError('Use --agent ID e envie o corpo pela entrada padrão.');
+            const chunks: Buffer[] = [];
+            let size = 0;
+            for await (const chunk of process.stdin) {
+              size += chunk.length;
+              if (size > 65536) throw new ValidationError('Corpo maior que 64 KiB.');
+              chunks.push(chunk);
+            }
+            body = Buffer.concat(chunks).toString('utf8').trim();
+            if (!body || body.includes('\0') || body.includes('\uFFFD'))
+              throw new ValidationError('Informe um texto UTF-8 válido e não vazio.');
+          }
+          const note = await vault(actorId).createNote(t, title.join(' '), { body });
           out(`Criada: ${note.path}`);
           return 0;
         }

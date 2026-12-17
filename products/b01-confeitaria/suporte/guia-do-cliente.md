@@ -27,4 +27,4 @@ Este guia aparece na área do cliente. Fonte: base de conhecimento de suporte (s
 
 **O app calcula imposto ou emite nota?** Não. Para imposto e nota, procure um contador.
 
-Precisa de ajuda? Use o formulário de suporte desta página. Nunca envie senhas ou dados de cartão.
+Precisa de ajuda? Consulte a base de conhecimento da Calda. Nunca envie senhas ou dados de cartão.

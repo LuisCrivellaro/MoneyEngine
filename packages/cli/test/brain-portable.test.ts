@@ -39,6 +39,38 @@ const exported = (out: string) => {
 const baseline = brainBaseline(root);
 
 describe('MoneyEngine Brain portátil', () => {
+  test('corpo pela entrada padrão passa pelo escopo do papel e pelo filtro de segredos', () => {
+    const d = tmp('stdin');
+    assert.equal(me(d, ['install']).code, 0);
+    const create = (type: string, title: string, input: string) =>
+      spawnSync(
+        process.execPath,
+        [main, 'brain', 'new', type, title, '--agent', 'orchestrator', '--body-stdin'],
+        {
+          cwd: root,
+          input,
+          encoding: 'utf8',
+          env: {
+            ...baseEnv(),
+            MONEYENGINE_DATA_DIR: d,
+            MONEYENGINE_ENV: 'test',
+            MONEYENGINE_SKIP_DOTENV: '1',
+            MONEYENGINE_LOG_DIR: path.join(d, 'logs'),
+            MONEYENGINE_EXECUTOR: 'ensaio-local',
+          },
+        },
+      );
+    const ok = create('aprendizado', 'Ensaio', 'Registro sintético\ncom duas linhas.');
+    assert.equal(ok.status, 0, ok.stderr);
+    const file = ok.stdout.replace('Criada: ', '').trim();
+    const note = fs.readFileSync(path.join(brainDir(d), file), 'utf8');
+    assert.match(note, /Registro sintético\ncom duas linhas/);
+    assert.match(note, /Orchestrator/);
+    assert.match(create('oferta', 'Negado', 'Texto').stderr, /não pode escrever/);
+    assert.match(create('aprendizado', 'Bloqueado', `ghp_${'Zz9'.repeat(12)}`).stderr, /segredo/);
+    assert.match(create('aprendizado', 'Vazio', ' ').stderr, /UTF-8/);
+    assert.match(create('aprendizado', 'Longo', 'a'.repeat(65537)).stderr, /64 KiB/);
+  });
   test('instala em pasta nova, verifica e repete a instalação sem sobrescrever', () => {
     const d = tmp('install');
     const first = me(d, ['install']);

@@ -25,6 +25,6 @@ Somente o que depende do titular (Luis) ou de colaborador autorizado. Tudo o que
 | 12 | Meta Ads | https://www.facebook.com/business/ads | Conta de anúncios e token de leitura (`META_ADS_*`) | Só após CAC real medido no orgânico | Baixa |
 | 13 | GA4 | https://analytics.google.com/ | Propriedade e `GA4_MEASUREMENT_ID`/`GA4_API_SECRET` | Analytics | Baixa |
 | 14 | OpenBot | ver [docs/openbot.md](docs/openbot.md) | Instalar o app, criar os 12 agentes conforme `data/openbot/CRIAR-AGENTES.md` (gerado por `npm run me -- openbot setup`), modo **Ask first**, definir `OPENBOT_CLI_PATH` | Orquestração prioritária; hoje não instalado | Média |
-| 15 | GitHub CLI | https://cli.github.com/ | Instalar `gh` neste computador | Catálogo marca como pronto, mas o binário não existe aqui | Baixa |
+| 15 | GitHub CLI | https://cli.github.com/ | Instalar `gh` neste computador | Opcional para recursos da CLI. Git funciona sem esse binário | Baixa |
 | 16 | Supabase | https://supabase.com/ | Só se o backend escolhido exigir | Futuro | Baixa |
 | 17 | Discord / LockIn Bot | — | Não localizados nem autorizados. Indicar se devem entrar | — | Baixa |

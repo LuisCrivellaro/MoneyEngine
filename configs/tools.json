@@ -585,9 +585,9 @@
       "category": "Desenvolvimento",
       "url": "https://cli.github.com/",
       "agents": ["product-developer", "auditor"],
-      "usage": "gh repo view, gh issue list, gh pr view (leitura)",
+      "usage": "Depende da máquina. Verifique gh --version e a autenticação antes de usar gh repo view, gh issue list ou gh pr view (leitura). O teste registrado é histórico.",
       "license": "MIT",
-      "status": "gratuita_funcional",
+      "status": "pendente",
       "environments": {
         "claudeCode": "Bash (pede aprovação)",
         "openbot": "Terminal (Ask first)"

@@ -123,3 +123,9 @@ dados do computador e do celular são separados; use o backup para levar de um p
   aparelho e navegador, print da tela com a mensagem.
 - **Não pede:** senha do backup, arquivo de backup, receitas, CPF, dados de cartão.
 - O código de licença identifica a compra; só pedir quando for preciso reemitir.
+
+## Pendências internas antes de abrir o suporte
+
+- O titular precisa definir o canal oficial e o endereço. `SUPPORT_EMAIL` está vazio em `src/config.ts`. O guia deixou de indicar um formulário inexistente. Se o titular escolher formulário, implementar e testar antes de divulgá-lo.
+- Após confirmar a revogação online, a versão atual volta ao modo demonstração, preservando os dados locais. A verificação está em `src/services.ts`, funções `licenseState` e `updateRevocations`. A descrição anterior de acesso somente para leitura divergia da implementação. Cabe ao titular aprovar a política definitiva.
+- O limite de aparelhos por licença está em aberto. Não prometer um número de ativações nem acesso ilimitado.
