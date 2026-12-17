@@ -119,6 +119,37 @@ function checkContent(name: string, text: string) {
     reject('Transferência bloqueada por conteúdo potencialmente sensível ou ativo. Revise localmente.');
 }
 
+/**
+ * Notas da base versionada (`resources/brain`) que faltam no cofre. Comparação sem diferenciar
+ * maiúsculas; nota que já existe no cofre nunca é tocada. Com `apply`, copia só as que faltam,
+ * criando o arquivo com `wx` (falha se surgir no meio do caminho).
+ */
+export function mergeBaseInto(baseDir: string, vaultRoot: string, apply: boolean): string[] {
+  const base = new Vault({ root: baseDir });
+  const vault = new Vault({ root: vaultRoot });
+  const existing = new Set(
+    vault
+      .walk()
+      .filter((f) => f.endsWith('.md'))
+      .map((f) => normalize(vault.relative(f))),
+  );
+  const missing: string[] = [];
+  for (const file of base.walk()) {
+    if (!file.endsWith('.md')) continue;
+    const name = base.relative(file);
+    if (existing.has(normalize(name))) continue;
+    const text = fs.readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
+    checkContent(name, text);
+    missing.push(name);
+    if (apply) {
+      const dest = vault.resolve(name);
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.writeFileSync(dest, text, { flag: 'wx' });
+    }
+  }
+  return missing;
+}
+
 function fileText(v: Vault, name: string) {
   checkPath(name);
   const file = v.resolve(name);

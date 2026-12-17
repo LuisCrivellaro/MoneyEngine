@@ -296,6 +296,7 @@ export async function run(ctx: TeamContext, a: CliArgs): Promise<number> {
       workerId: `${executor.name}:${os.hostname()}:${process.pid}`,
       limits: ctx.config.limits,
       agents: agentsFilter,
+      ...(flag(a, 'run') ? { runId: flag(a, 'run') as string } : {}),
       limit: Number(flag(a, 'limit') ?? 1),
       parallel: a.flags.parallel === true,
       timeoutMs:

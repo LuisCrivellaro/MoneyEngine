@@ -8,6 +8,7 @@ import {
   isManaged,
   loadTransfer,
   managedRoot,
+  mergeBaseInto,
   type Notes,
   saveTransfer,
   templateNotes,
@@ -15,6 +16,7 @@ import {
 } from '../../memory/src/portable.ts';
 import { Vault } from '../../memory/src/vault.ts';
 import { ConflictError, PermissionDeniedError, ValidationError } from '../../shared/src/index.ts';
+import { humanChannel } from './human.ts';
 import type { CliArgs, TeamContext } from './team.ts';
 
 /** Material de reconstrução revisado no Git. A cópia operacional fica fora do versionamento. */
@@ -103,6 +105,23 @@ export async function portableBrain(ctx: TeamContext, action: string, a: CliArgs
   const baseline = brainBaseline(rootDir);
   if (process.env.MONEYENGINE_EXECUTOR && action !== 'verify')
     throw new PermissionDeniedError('Transferência reservada ao ambiente de desenvolvimento.');
+  if (action === 'merge-base') {
+    if (!brainPath || path.relative(target, brainPath) === '')
+      throw new ValidationError('merge-base só se aplica ao cofre externo (MONEYENGINE_BRAIN_PATH).');
+    const apply = a.flags.apply === true;
+    if (apply) {
+      const ch = humanChannel();
+      if (!ch.ok)
+        throw new PermissionDeniedError(
+          `Cópia para o cofre original só no terminal interativo do Luis: ${ch.why}.`,
+        );
+    }
+    const names = mergeBaseInto(path.join(rootDir, 'resources', 'brain'), brainPath, apply);
+    for (const n of names) ctx.out(`  ${apply ? 'copiada' : 'copiaria'}: ${n}`);
+    return ctx.out(
+      `${names.length} nota(s) da base ${apply ? 'copiadas' : 'faltam'} no cofre. Nenhuma nota existente foi alterada.${apply ? '' : ' Use --apply para copiar.'}`,
+    );
+  }
   if (brainPath && path.relative(target, brainPath) !== '') {
     if (action === 'restore' || action === 'export')
       throw new ConflictError(

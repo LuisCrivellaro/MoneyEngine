@@ -338,7 +338,29 @@ describe('Etapa 05: canal humano, central, rotinas e comércio', () => {
     assert.equal(humanChannel({}, true).ok, true);
     assert.equal(humanChannel({ MONEYENGINE_EXECUTOR: 'claude-code' }, true).ok, false);
     assert.equal(humanChannel({}, false).ok, false);
-    assert.equal(humanChannel({ NODE_TEST_CONTEXT: 'child-v8' }, false).ok, true);
+    const tmpQueue = { MONEYENGINE_ENV: 'test', MONEYENGINE_DATA_DIR: path.join(os.tmpdir(), 'me-x') };
+    assert.equal(humanChannel({ NODE_TEST_CONTEXT: 'child-v8', ...tmpQueue }, false).ok, true);
+    // Achado A1 (17/12/2026): forjar NODE_TEST_CONTEXT não libera agir como Luis na fila real.
+    assert.equal(humanChannel({ NODE_TEST_CONTEXT: 'child-v8' }, false).ok, false);
+    assert.equal(humanChannel({ NODE_TEST_CONTEXT: '1', MONEYENGINE_ENV: 'test' }, false).ok, false);
+    assert.equal(
+      humanChannel(
+        {
+          NODE_TEST_CONTEXT: '1',
+          MONEYENGINE_ENV: 'production',
+          MONEYENGINE_DATA_DIR: tmpQueue.MONEYENGINE_DATA_DIR,
+        },
+        false,
+      ).ok,
+      false,
+    );
+    assert.equal(
+      humanChannel(
+        { NODE_TEST_CONTEXT: '1', MONEYENGINE_ENV: 'test', MONEYENGINE_DATA_DIR: path.resolve('data') },
+        false,
+      ).ok,
+      false,
+    );
   });
 
   test('dentro de um executor de agente a CLI recusa aprovar, retomar, cancelar e iniciar workflow como Luis', () => {

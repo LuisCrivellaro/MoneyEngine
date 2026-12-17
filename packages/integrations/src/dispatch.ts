@@ -9,6 +9,8 @@ export interface DispatchOptions {
   limits: OperationLimits;
   /** Restringe a agentes específicos (padrão: todos). */
   agents?: string[];
+  /** Restringe a uma rodada de workflow (inputs.runId); sem isso, qualquer tarefa pronta do agente entra. */
+  runId?: string;
   limit?: number;
   /** Executa as tarefas reservadas em paralelo (só tarefas já independentes ficam prontas juntas). */
   parallel?: boolean;
@@ -69,7 +71,11 @@ export async function dispatchOnce(
   );
   if (!eligible.length) return { ...report, stoppedBy: 'limite diário de execuções por agente atingido' };
 
-  const tasks = queue.claim(opts.workerId, { agents: eligible, limit: opts.limit ?? 1 });
+  const tasks = queue.claim(opts.workerId, {
+    agents: eligible,
+    limit: opts.limit ?? 1,
+    ...(opts.runId ? { runId: opts.runId } : {}),
+  });
   report.claimed = tasks.length;
   const remaining = opts.limits.execution.dailyBudgetUsd - spent;
   // Em paralelo, o teto restante do dia é dividido entre as execuções.

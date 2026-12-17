@@ -269,3 +269,50 @@ describe('MoneyEngine Brain portátil', () => {
     assert.equal(me(d, ['verify']).code, 0);
   });
 });
+
+describe('brain merge-base (cofre externo)', () => {
+  test('simula por padrão, copia só o que falta, nunca sobrescreve e recusa executor', () => {
+    const data = tmp('merge-data');
+    const ext = tmp('merge-ext');
+    const write = (rel: string, text: string) => {
+      fs.mkdirSync(path.dirname(path.join(ext, rel)), { recursive: true });
+      fs.writeFileSync(path.join(ext, rel), text);
+    };
+    write('00 - Command Center/CHECKPOINT.md', 'nota original do cofre\n');
+    write('17 - Inbox/triagem.md', 'mesma nota com outra caixa\n');
+    const env = { MONEYENGINE_BRAIN_PATH: ext };
+    const base = fs
+      .readdirSync(path.join(root, 'resources', 'brain'), { recursive: true })
+      .filter((f) => String(f).endsWith('.md')).length;
+
+    const dry = me(data, ['merge-base'], env);
+    assert.equal(dry.code, 0, dry.out);
+    assert.match(dry.out, /copiaria: 04 - Product Factory\/Produtos Planejados\/Calda\.md/);
+    assert.doesNotMatch(dry.out, /17 - Inbox\/Triagem|Command Center\/CHECKPOINT/i);
+    assert.equal(fs.existsSync(path.join(ext, '04 - Product Factory')), false, 'simulação não grava');
+
+    const blocked = me(data, ['merge-base', '--apply'], { ...env, MONEYENGINE_EXECUTOR: 'teste' });
+    assert.notEqual(blocked.code, 0);
+
+    const run = me(data, ['merge-base', '--apply'], env);
+    assert.equal(run.code, 0, run.out);
+    assert.match(run.out, new RegExp(`^${base - 2} nota\\(s\\) da base copiadas`, 'm'));
+    assert.equal(
+      fs.readFileSync(path.join(ext, '00 - Command Center/CHECKPOINT.md'), 'utf8'),
+      'nota original do cofre\n',
+    );
+    assert.equal(
+      fs.readFileSync(path.join(ext, '17 - Inbox/triagem.md'), 'utf8'),
+      'mesma nota com outra caixa\n',
+    );
+    assert.ok(fs.existsSync(path.join(ext, '04 - Product Factory/Produtos Planejados/Calda.md')));
+
+    assert.match(me(data, ['merge-base', '--apply'], env).out, /^0 nota\(s\)/m, 'repetir não duplica');
+  });
+
+  test('sem cofre externo configurado, merge-base recusa', () => {
+    const r = me(tmp('merge-none'), ['merge-base']);
+    assert.notEqual(r.code, 0);
+    assert.match(r.out, /cofre externo/);
+  });
+});

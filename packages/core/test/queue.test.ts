@@ -86,6 +86,9 @@ describe('Fila: aprovação humana', () => {
     assert.equal(c.status, 'awaiting_approval');
     assert.equal(q.approvals({ pendingOnly: true }).length, 2);
     assert.throws(() => q.approve(t.id, 'orchestrator'), PermissionDeniedError);
+    // Achado A2 (17/12/2026): agente não tira da fila uma decisão que é do Luis.
+    assert.throws(() => q.cancel(t.id, 'traffic-manager', 'agente tentando'), PermissionDeniedError);
+    assert.equal(q.get(t.id).status, 'awaiting_approval');
     assert.equal(q.approve(t.id, 'luis', 'ok').status, 'ready');
     assert.equal(q.reject(c.id, 'luis', 'caro').status, 'blocked');
     assert.equal(q.approvals({ pendingOnly: true }).length, 0);
@@ -111,6 +114,15 @@ describe('Fila: dependências, execução e falhas', () => {
     assert.equal(claimed?.id, a.id, 'só a tarefa pronta é reservada');
     q.complete(a.id, 'w1', { nota: 'x' });
     assert.equal(q.get(b.id).status, 'ready');
+  });
+  test('reserva restrita a uma rodada não pega tarefa pronta de outra rodada do mesmo agente', () => {
+    const { q } = setup();
+    const antiga = q.submit({ ...research, title: 'Rodada antiga', inputs: { runId: 'run_antiga' } }, 'luis');
+    const nova = q.submit({ ...research, title: 'Rodada nova', inputs: { runId: 'run_nova' } }, 'luis');
+    const [r] = q.claim('w1', { agents: ['market-researcher'], limit: 5, runId: 'run_nova' });
+    assert.equal(r?.id, nova.id);
+    assert.equal(q.get(antiga.id).status, 'ready', 'a tarefa da outra rodada continua na fila');
+    assert.equal(q.claim('w1', { agents: ['market-researcher'], runId: 'run_inexistente' }).length, 0);
   });
   test('falha com nova tentativa e espera crescente; depois falha de vez e bloqueia dependentes', () => {
     const { q, advance } = setup();

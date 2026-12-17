@@ -773,7 +773,7 @@ export class TaskQueue {
    * Reserva tarefas prontas para um worker. Respeita pausa, concorrência global e por agente.
    * `agents`: só tarefas de agentes que este worker sabe executar (nada é "simulado").
    */
-  claim(workerId: string, opts: { agents: string[]; limit?: number }): Task[] {
+  claim(workerId: string, opts: { agents: string[]; limit?: number; runId?: string }): Task[] {
     if (!opts.agents.length) return [];
     return this.tx(() => {
       if (this.isPaused()) return [];
@@ -786,10 +786,10 @@ export class TaskQueue {
       const marks = opts.agents.map(() => '?').join(',');
       const candidates = this.db
         .prepare(
-          `SELECT * FROM tasks WHERE status = 'ready' AND agent IN (${marks}) AND (run_after IS NULL OR run_after <= ?)
+          `SELECT * FROM tasks WHERE status = 'ready' AND agent IN (${marks}) AND (run_after IS NULL OR run_after <= ?)${opts.runId ? " AND json_extract(inputs, '$.runId') = ?" : ''}
            ORDER BY priority_rank DESC, created_at ASC LIMIT 100`,
         )
-        .all(...opts.agents, this.iso()) as Row[];
+        .all(...opts.agents, this.iso(), ...(opts.runId ? [opts.runId] : [])) as Row[];
       const claimed: Task[] = [];
       for (const r of candidates) {
         if (claimed.length >= (opts.limit ?? 1) || total >= this.limits.tasks.maxGlobalConcurrency) break;
@@ -1056,6 +1056,8 @@ export class TaskQueue {
       const t = this.get(taskId);
       if (TERMINAL_STATUSES.includes(t.status))
         throw new ConflictError(`Tarefa ${taskId} já terminou (${t.status})`);
+      // Tarefa que espera decisão humana só sai da fila pela mão de um aprovador.
+      if (t.status === 'awaiting_approval') this.assertHuman(by, 'cancelar tarefa que aguarda aprovação');
       this.db
         .prepare(
           "UPDATE tasks SET status = 'cancelled', lease_owner = NULL, lease_expires_at = NULL, updated_at = ? WHERE id = ?",

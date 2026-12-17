@@ -165,6 +165,7 @@ const HELP = `MoneyEngine ${VERSION} — Discover. Build. Sell. Scale.
   me brain new <tipo> "Título" [--agent ID] [--body-stdin]   Corpo opcional pela entrada padrão
   me brain set <nota> chave=valor ... [--agent ID]
   me brain checkpoint --summary "..." [--tool claude-code] [--agent ID] [--detail "..."] [--state "linha" ...]
+  me brain merge-base [--apply]               Copia ao cofre externo só as notas de resources/brain que faltam (nunca sobrescreve; --apply só no terminal do Luis)
 
   me agents list | show <id> [--prompt]
   me agents sync [--check]                    Gera .claude/agents/<id>.md a partir de agents/<id>/
@@ -188,7 +189,7 @@ const HELP = `MoneyEngine ${VERSION} — Discover. Build. Sell. Scale.
   me approvals approve|reject <taskId> --by luis [--note "..."]
   me ops status | pause --by luis|orchestrator|auditor --reason "..." | resume --by luis
   me report [--since AAAA-MM-DD] [--save]     Relatório consolidado (fila, aprovações, execuções, custo)
-  me run --executor claude-code|openbot [--agent ID,ID] [--limit N] [--parallel] [--timeout-min M]
+  me run --executor claude-code|openbot [--agent ID,ID] [--run RUN_ID] [--limit N] [--parallel] [--timeout-min M]
   me openbot status | setup | install [--apply]
   me workflows list | plan <id> --param chave=valor ... [--product P] [--by orchestrator]
   me products new <slug> --name "Nome"
@@ -312,6 +313,7 @@ async function main(argv: string[]): Promise<number> {
         case 'restore':
         case 'export':
         case 'verify':
+        case 'merge-base':
           return portableBrain(team, sub, a);
         case 'context': {
           const c = vault().context();
