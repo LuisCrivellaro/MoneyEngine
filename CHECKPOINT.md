@@ -1,5 +1,7 @@
 # Etapa 12.2 · 17/12/2026
 
+**Atualização (mesmo dia, depois do push de b092380):** A6 corrigido. A restauração e a migração da Calda trocam os dados numa única transação do IndexedDB (`KeyValue.replacePrefix`). `npm run check` 437/437; e2e Calda 14/14; e2e vendas 20/20.
+
 Estado: consolidação local concluída, **NO-GO** para lançamento. Relatório: [ETAPA_12_2_REPORT.md](ETAPA_12_2_REPORT.md). Ações do titular: [HUMAN_ACTIONS_REQUIRED.md](HUMAN_ACTIONS_REQUIRED.md).
 
 - Mudou: restauração da Calda (revogação unida, licença válida preservada, erro claro), `me run --run`, canal humano só com fila temporária em teste (A1), cancelamento de tarefa em aprovação só por humano (A2), `me brain merge-base`, `.gitattributes` (LF), workflow `homologacao-12-2`, procedimento de troca de celular, correções de texto da Calda, `docs/etapa12-2/`, D-046.
@@ -20,7 +22,7 @@ Depois da regressão só foi removida uma função exportada sem uso em `package
 
 1. Titular: HUMAN_ACTIONS A1 (`npm run me -- brain merge-base --apply`), C5, C6 e a prova C7 do OpenBot.
 2. Titular: preço, oferta, suporte, garantia, aparelhos, fornecedor e impostos (A3 a A7, B1 a B3).
-3. Técnico: A6 (restauração em transação única), refazer `offer.triage` com fonte (M1, M2), reauditar criativos e concorrência.
+3. Técnico: refazer `offer.triage` com fonte (M1, M2), reauditar criativos e concorrência.
 
 ## Retomada autorizada · 15/12/2026
 

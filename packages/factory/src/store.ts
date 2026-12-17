@@ -11,6 +11,11 @@ export interface KeyValue {
   set(key: string, value: unknown): Promise<void>;
   delete(key: string): Promise<void>;
   keys(prefix: string): Promise<string[]>;
+  /**
+   * Troca, de uma vez só, todas as chaves que começam com `prefix` (menos as que `keep` preserva)
+   * por `entries`. Tudo ou nada: se falhar, os dados anteriores ficam intactos.
+   */
+  replacePrefix(prefix: string, keep: (key: string) => boolean, entries: [string, unknown][]): Promise<void>;
 }
 
 /** Implementação em memória (testes e modo "sem armazenamento"). Copia os valores para isolar. */
@@ -28,6 +33,12 @@ export class MemoryKV implements KeyValue {
   }
   async keys(prefix: string) {
     return [...this.map.keys()].filter((k) => k.startsWith(prefix)).sort();
+  }
+  async replacePrefix(prefix: string, keep: (key: string) => boolean, entries: [string, unknown][]) {
+    // Serializa tudo antes de mexer no mapa: um valor inválido não deixa nada pela metade.
+    const serialized = entries.map(([k, v]) => [k, JSON.stringify(v)] as const);
+    for (const k of [...this.map.keys()]) if (k.startsWith(prefix) && !keep(k)) this.map.delete(k);
+    for (const [k, v] of serialized) this.map.set(k, v);
   }
 }
 
@@ -137,10 +148,12 @@ export class LocalStore {
     return out;
   }
 
+  /** Substitui todos os dados do app numa única operação do armazenamento (achado A6, 17/12/2026). */
   private async replaceAll(s: Snapshot) {
-    for (const k of await this.kv.keys(`${this.app}:`)) if (!k.endsWith(`:${META}`)) await this.kv.delete(k);
+    const entries: [string, unknown][] = [];
     for (const [collection, docs] of Object.entries(s.collections))
-      for (const d of docs) await this.kv.set(this.key(collection, d.id), d);
+      for (const d of docs) entries.push([this.key(collection, d.id), d]);
+    await this.kv.replacePrefix(`${this.app}:`, (k) => k.endsWith(`:${META}`), entries);
   }
 
   /**

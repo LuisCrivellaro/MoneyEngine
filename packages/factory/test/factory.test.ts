@@ -262,6 +262,52 @@ describe('armazenamento local', () => {
     assert.equal((await store.list(receitas)).length, 1);
   });
 
+  it('restauração é uma operação só: falha no meio não deixa dados pela metade (A6)', async () => {
+    class FalhaNaTroca extends MemoryKV {
+      parciais = 0;
+      falhar = false;
+      override async set(key: string, value: unknown) {
+        if (this.falhar) this.parciais++;
+        return super.set(key, value);
+      }
+      override async delete(key: string) {
+        if (this.falhar) this.parciais++;
+        return super.delete(key);
+      }
+      override async replacePrefix(
+        prefix: string,
+        keep: (k: string) => boolean,
+        entries: [string, unknown][],
+      ) {
+        if (this.falhar) throw new Error('aba fechada no meio da gravação');
+        return super.replacePrefix(prefix, keep, entries);
+      }
+    }
+    const kv = new FalhaNaTroca();
+    const store = new LocalStore(kv, 'app', [], clock);
+    await store.open();
+    await store.put(receitas, { id: 'bolo', nome: 'Bolo', custoCents: 1500 });
+    const backup = await store.snapshot();
+    await store.put(receitas, { id: 'pao', nome: 'Pão', custoCents: 200 });
+    kv.falhar = true;
+    await assert.rejects(store.restore(backup, [receitas as CollectionSpec<Doc>]), /aba fechada/);
+    assert.equal(kv.parciais, 0, 'nenhuma gravação ou exclusão avulsa durante a restauração');
+    kv.falhar = false;
+    assert.deepEqual((await store.list(receitas)).map((r) => r.id).sort(), ['bolo', 'pao']);
+  });
+
+  it('troca em memória é tudo ou nada e preserva as chaves indicadas', async () => {
+    const kv = new MemoryKV();
+    await kv.set('app:__meta', { schemaVersion: 1 });
+    await kv.set('app:receitas:bolo', { id: 'bolo' });
+    await kv.set('outro:receitas:x', { id: 'x' });
+    await assert.rejects(kv.replacePrefix('app:', () => false, [['app:receitas:ruim', { n: 1n }]]));
+    assert.deepEqual(await kv.keys('app:'), ['app:__meta', 'app:receitas:bolo']);
+    await kv.replacePrefix('app:', (k) => k.endsWith(':__meta'), [['app:receitas:pao', { id: 'pao' }]]);
+    assert.deepEqual(await kv.keys('app:'), ['app:__meta', 'app:receitas:pao']);
+    assert.deepEqual(await kv.keys('outro:'), ['outro:receitas:x']);
+  });
+
   it('recusa dados de versão mais nova', async () => {
     const kv = new MemoryKV();
     await kv.set('app:__meta', { schemaVersion: 3 });

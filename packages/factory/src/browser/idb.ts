@@ -55,6 +55,28 @@ export class IdbKV implements KeyValue {
     const all = await this.run('readonly', (s) => s.getAllKeys(range));
     return (all as string[]).sort();
   }
+
+  /** Apaga e regrava tudo numa única transação: se a aba fechar ou o espaço acabar, nada muda. */
+  async replacePrefix(
+    prefix: string,
+    keep: (key: string) => boolean,
+    entries: [string, unknown][],
+  ): Promise<void> {
+    const serialized = entries.map(([k, v]) => [k, JSON.stringify(v)] as const);
+    const db = await this.open();
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction('kv', 'readwrite');
+      const store = tx.objectStore('kv');
+      const req = store.getAllKeys(IDBKeyRange.bound(prefix, `${prefix}\uffff`));
+      req.onsuccess = () => {
+        for (const k of req.result as string[]) if (!keep(k)) store.delete(k);
+        for (const [k, v] of serialized) store.put(v, k);
+      };
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error ?? new Error('falha no IndexedDB'));
+      tx.onabort = () => reject(tx.error ?? new Error('gravação cancelada (espaço cheio?)'));
+    });
+  }
 }
 
 /** Pede armazenamento persistente. Devolve se o navegador concedeu (ou já tinha concedido). */

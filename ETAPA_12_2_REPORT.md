@@ -111,7 +111,7 @@ As suítes não se somam: o `npm test` não inclui os e2e.
 
 ## 18 a 20. Auditoria, problemas corrigidos e restantes
 
-Duas auditorias separadas: Auditor pela fila (0 crítico, 0 alto) e Auditor de código (1 alto, 5 médios, 2 baixos). Corrigidos e testados: A1 (canal humano contornável por variável de ambiente, **alto**), A2 (agente cancelava tarefa em aprovação), A3 (backup trocava licença válida por cancelada), M3 (backup desfazia cancelamento), A7, B2 e B4. Restam: A6 (restauração sem transação única, pré-existente), M1 e M2 (fontes do Offer Hunter), decisões A4 e M4 do titular. A8 não procede. Detalhes em [AUDIT_REPORT.md](AUDIT_REPORT.md).
+Duas auditorias separadas: Auditor pela fila (0 crítico, 0 alto) e Auditor de código (1 alto, 5 médios, 2 baixos). Corrigidos e testados: A1 (canal humano contornável por variável de ambiente, **alto**), A2 (agente cancelava tarefa em aprovação), A3 (backup trocava licença válida por cancelada), M3 (backup desfazia cancelamento), A7, B2 e B4. A6 (restauração sem transação única) também foi corrigido depois do primeiro push. Restam: M1 e M2 (fontes do Offer Hunter), decisões A4 e M4 do titular. A8 não procede. Detalhes em [AUDIT_REPORT.md](AUDIT_REPORT.md).
 
 ## 21. Commits locais
 
