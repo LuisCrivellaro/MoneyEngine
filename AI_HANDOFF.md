@@ -1,3 +1,13 @@
+# Etapa 12.2 · 17/12/2026 (Claude Code, máquina do titular)
+
+Esta seção prevalece sobre as abaixo. Relatório: [ETAPA_12_2_REPORT.md](ETAPA_12_2_REPORT.md). Pedido: [ETAPA_12_2.md](docs/prompts/retomada/ETAPA_12_2.md). **NO-GO.**
+
+- Máquina: tem o cofre original (`MONEYENGINE_BRAIN_PATH`), Claude Code 2.1.347 **logado** (fora do PATH: passe `CLAUDE_CLI_PATH`), OpenBot instalado (9 agentes com nome fora do padrão), `gh` logado.
+- Feito: rodada `homologacao-12-2` 13/13 pela fila real; troca de celular; correções de restauração da Calda (D-046), `--run`, canal humano (A1), cancelamento protegido (A2), `brain merge-base`, `.gitattributes`; documentos em `docs/etapa12-2/`.
+- Pendente técnico: A6 (restauração sem transação única), M1/M2 (refazer `offer.triage` com fonte), reauditar inventário de criativos e concorrência, prova do OpenBot.
+- Pendente humano: [HUMAN_ACTIONS_REQUIRED.md](HUMAN_ACTIONS_REQUIRED.md). Commits locais sem coautoria de IA; push só com autorização.
+- A fila real tem 6 tarefas abertas do teste da Etapa 05, de 13/12 (1 pronta do Auditor, 1 em revisão, 3 bloqueadas, 1 falha): triar com o titular, não executar em lote. Use sempre `me run --run <runId>`.
+
 ## Retomada autorizada · 15/12/2026
 
 O titular confirmou a identidade Git e autorizou commit e pull, sem push. A pausa de uso foi suspensa. A única referência remota encontrada foi main em b860809, ancestral dos dois commits locais. Brain verificado com 58 notas e fila calda-12-1 em 13/13. Seguir as correções do [roteiro](docs/prompts/retomada/ETAPA_12_1_CONTINUACAO.md). **NO-GO.**

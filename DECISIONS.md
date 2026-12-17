@@ -289,3 +289,11 @@ Os relatórios de vendas em teste usam o livro da própria base. A liquidação 
 - **Motivo:** o cofre original não foi encontrado nos locais autorizados; evitar duas fontes de verdade, vazamento de dado pessoal e diagnóstico falso de executor.
 - **Alternativas:** versionar o cofre inteiro (risco de dado sensível e conflito); copiar `data/` entre contas (leva bancos e credenciais).
 - **Consequência:** colaborador novo roda `npm run setup`; memória antiga não é inventada; notas editadas só viajam com revisão explícita.
+
+### D-046 · 17/12/2026 · Etapa 12.2: restauração que não desfaz revogação, rodada filtrada e LF no Git
+
+- **Restauração da Calda:** `restoreSnapshot` une a lista de revogação do aparelho com a do backup e mantém a licença ativa quando o backup não traz licença. Motivo: o Product Developer provou pela fila que restaurar um backup antigo reativava um código cancelado (mesmo princípio da D-040: revogação só cresce). Testes em `products/b01-confeitaria/test/services.test.ts` reprovam sem a correção.
+- **Execução por rodada:** `me run --run <runId>` (e `claim({ runId })`) restringe o despacho a uma rodada de workflow. Motivo: em 17/12 uma tarefa pronta da Etapa 05 entrou num lote filtrado só por agente.
+- **Memória:** `me brain merge-base [--apply]` copia ao cofre externo só as notas da base que faltam, sem sobrescrever, com o filtro de dado sensível; `--apply` só no terminal interativo do titular. A escolha da memória oficial e do modo de transporte entre computadores continua com o titular (HUMAN_ACTIONS A1).
+- **Git:** `.gitattributes` com `* text=auto eol=lf` e binários marcados. Motivo: um clone limpo no Windows (`core.autocrlf=true`) falhava no lint com 281 erros.
+- **Alternativas descartadas:** limite técnico de aparelhos (exige ativação online e é decisão comercial); renomear agentes do OpenBot pelo código (os nomes vivem no app; mudar `openbotName` para nomes genéricos arriscaria colidir com agentes de outros projetos no mesmo OpenBot).

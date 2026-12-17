@@ -1,3 +1,27 @@
+# Etapa 12.2 · 17/12/2026
+
+Estado: consolidação local concluída, **NO-GO** para lançamento. Relatório: [ETAPA_12_2_REPORT.md](ETAPA_12_2_REPORT.md). Ações do titular: [HUMAN_ACTIONS_REQUIRED.md](HUMAN_ACTIONS_REQUIRED.md).
+
+- Mudou: restauração da Calda (revogação unida, licença válida preservada, erro claro), `me run --run`, canal humano só com fila temporária em teste (A1), cancelamento de tarefa em aprovação só por humano (A2), `me brain merge-base`, `.gitattributes` (LF), workflow `homologacao-12-2`, procedimento de troca de celular, correções de texto da Calda, `docs/etapa12-2/`, D-046.
+- Rodada real `run_0mxrt53j0f5081e9d8f1a`: 13/13 pela fila, executor Claude Code headless, US$ 4,84 informados.
+
+## Regressão final (Windows 11, Node 24.15.0, código desta etapa)
+
+| Suíte | Comando | Resultado |
+|---|---|---|
+| Lint, tipos, testes e build | `npm run check` | **435/435**, 117 suítes |
+| Navegador Calda | `ME_E2E_TEMP=1 npm run e2e:calda` | 1ª execução 12/14 (apagar receita e offline), com a máquina carregada por outros testes em paralelo; 2ª e 3ª execuções **14/14**. Classificado como intermitência de tempo, em observação |
+| Navegador vendas | `ME_E2E_TEMP=1 npm run e2e:sales` | **20/20**, axe em 28 telas |
+| Clone limpo do commit desta etapa | `git clone` + `npm ci` + `npm run setup` + `npm run lint` + `tsc` | todos OK; 0 arquivos em CRLF (antes: lint com 281 erros) |
+
+Depois da regressão só foi removida uma função exportada sem uso em `packages/memory/src/portable.ts`; `tsc` e as suítes de memória e portabilidade (25/25) passaram de novo.
+
+## Próximos passos
+
+1. Titular: HUMAN_ACTIONS A1 (`npm run me -- brain merge-base --apply`), C5, C6 e a prova C7 do OpenBot.
+2. Titular: preço, oferta, suporte, garantia, aparelhos, fornecedor e impostos (A3 a A7, B1 a B3).
+3. Técnico: A6 (restauração em transação única), refazer `offer.triage` com fonte (M1, M2), reauditar criativos e concorrência.
+
 ## Retomada autorizada · 15/12/2026
 
 O titular confirmou a identidade Git e autorizou commit e pull, sem push. A pausa de uso foi suspensa. A única referência remota encontrada foi main em b860809, ancestral dos dois commits locais. Brain verificado com 58 notas e fila calda-12-1 em 13/13. Seguir as correções do [roteiro](docs/prompts/retomada/ETAPA_12_1_CONTINUACAO.md). **NO-GO.**

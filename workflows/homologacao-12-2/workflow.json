@@ -1,0 +1,183 @@
+{
+  "id": "homologacao-12-2",
+  "name": "Homologação operacional 12.2",
+  "description": "Retoma a revisão interrompida da 12.1 (troca de celular, fórmula com imposto, sensibilidade de preço) e homologa os 12 papéis com entregas reais da Etapa 12.2, sem gasto, publicação ou contato externo.",
+  "status": "defined",
+  "params": ["produto"],
+  "steps": [
+    {
+      "key": "plan",
+      "agent": "orchestrator",
+      "type": "ops.plan",
+      "title": "Plano da rodada 12.2 de {{produto}}",
+      "objective": "Ler AI_HANDOFF.md (primeira seção), ETAPA_12_1_REPORT.md e HUMAN_ACTIONS_REQUIRED.md. Registrar que a revisão de cinco tarefas da 12.1 rodou em fila isolada de outra máquina (data/ não é versionado) e que os artefatos das tarefas concluídas não vieram no Git. Listar o que esta rodada refaz, quem executa, dependências e bloqueios. Não abrir tarefas fora deste workflow.",
+      "dependsOn": [],
+      "expectedResult": "Plano curto com responsáveis, dependências, bloqueios e o que foi perdido na troca de máquina",
+      "acceptanceCriteria": ["Separa fato de hipótese e não declara como concluído o que não tem artefato"],
+      "sensitiveActions": [],
+      "priority": "high"
+    },
+    {
+      "key": "phone-switch",
+      "agent": "customer-success",
+      "type": "support.answer_kb",
+      "title": "Procedimento de troca de celular de {{produto}}",
+      "objective": "Tarefa interrompida da 12.1. Escrever o procedimento de suporte para quem trocou, perdeu ou substituiu o celular: migração por backup, recuperação de acesso, reativação da licença, revogação, proteção contra uso indevido, experiência da cliente e escalonamento. Fontes: products/b01-confeitaria/src/services.ts (activate, updateRevocations, exportBackup, openBackup), packages/factory/src/store.ts (snapshot leva a licença), products/b01-confeitaria/suporte/base-de-conhecimento.md e procedimentos.md. Separar limitação técnica de política comercial não aprovada (limite de aparelhos, reemissão, e-mail de suporte). Não decidir o limite de aparelhos.",
+      "dependsOn": ["plan"],
+      "expectedResult": "Procedimento em Markdown com respostas prontas, escalonamento e decisões pendentes do titular",
+      "acceptanceCriteria": [
+        "Cada afirmação técnica cita arquivo e linha",
+        "Nenhuma política comercial decidida pelo agente",
+        "Sem dado pessoal e sem promessa de recuperação sem backup"
+      ],
+      "sensitiveActions": [],
+      "priority": "high"
+    },
+    {
+      "key": "phone-tech",
+      "agent": "product-developer",
+      "type": "product.component",
+      "title": "Comportamento técnico da troca de aparelho de {{produto}}",
+      "objective": "Conferir no código e nos testes da Calda o que acontece numa troca de aparelho: o backup leva a licença e a lista de revogação; o mesmo código ativa em quantos aparelhos (há limite técnico?); um código revogado em aparelho novo sem internet e com internet; restauração com senha errada. Rodar node --test products/b01-confeitaria/test/services.test.ts e informar as lacunas de teste. Não alterar código nesta tarefa.",
+      "dependsOn": ["plan"],
+      "expectedResult": "Parecer técnico com comportamento observado, testes executados e lacunas",
+      "acceptanceCriteria": ["Cita arquivo, linha e saída real do teste executado"],
+      "sensitiveActions": [],
+      "priority": "high"
+    },
+    {
+      "key": "pricing",
+      "agent": "financial-analyst",
+      "type": "finance.viability",
+      "title": "Sensibilidade de preço de {{produto}} em R$ 29, 39, 49 e 97",
+      "objective": "Achado médio da auditoria da 12.1. Com npm run me -- finance unit e finance max-cac, calcular para R$ 29, R$ 39, R$ 49 e R$ 97: contribuição por venda antes da publicidade, CAC de equilíbrio, CAC máximo para margem de 20%, ROAS de equilíbrio. Premissas (todas HIPÓTESE salvo a taxa): taxa Hotmart 9,9% + R$ 2,49 (reconfirmada em 15/12/2026), imposto 6% e 15,5%, reserva de reembolso 7%, suporte R$ 2,50. Mostrar a memória de cálculo de pelo menos um cenário para conferência independente. Não recomendar preço só pela margem.",
+      "dependsOn": ["plan"],
+      "expectedResult": "Tabela dos 4 preços x 2 impostos com memória de cálculo e limites",
+      "acceptanceCriteria": [
+        "Valores reproduzíveis pelo motor do projeto",
+        "Separa contribuição por venda de lucro da empresa"
+      ],
+      "sensitiveActions": [],
+      "priority": "high"
+    },
+    {
+      "key": "formula-design",
+      "agent": "designer",
+      "type": "design.review",
+      "title": "Revisar fórmula e exemplo das peças de {{produto}}",
+      "objective": "Achado médio da 12.1. Revisar as peças em products/b01-confeitaria/marketing (library.json, content, complemento) e docs/etapa10: o exemplo do bolo de custo R$ 30 com margem de 40% e taxas de canal deve bater com channelPrices em products/b01-confeitaria/src/domain (preço = custo / (1 - taxas - imposto - margem)). Apontar peça por peça onde há confusão entre margem e markup ou fórmula sem imposto, com o valor certo calculado. Não editar arquivos originais.",
+      "dependsOn": ["pricing"],
+      "expectedResult": "Lista de peças com erro, valor exibido, valor correto e correção sugerida",
+      "acceptanceCriteria": ["Cada valor correto é reproduzível pela função do produto"],
+      "sensitiveActions": [],
+      "priority": "high"
+    },
+    {
+      "key": "formula-copy",
+      "agent": "copywriter",
+      "type": "copy.sales_page",
+      "title": "Corrigir a fórmula na copy de {{produto}}",
+      "objective": "Achado médio da 12.1. Revisar products/b01-confeitaria/comercial.md e os textos das peças: a fórmula citada precisa incluir imposto e margem como o produto faz, sem confundir margem com markup. Propor o texto corrigido (título, explicação curta e exemplo) sem promessa de ganho.",
+      "dependsOn": ["pricing"],
+      "expectedResult": "Trechos atuais e trechos corrigidos, com o cálculo do exemplo",
+      "acceptanceCriteria": ["Exemplo numérico bate com o produto", "Sem promessa de ganho ou de resultado"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "market",
+      "agent": "market-researcher",
+      "type": "market.pricing",
+      "title": "Atualizar concorrência e disposição de pagamento de {{produto}}",
+      "objective": "Atualizar com fontes públicas datadas: planilhas gratuitas, apps de precificação para confeitaria, preços praticados, reclamações e avaliações. Responder por que um confeiteiro pagaria pela Calda em vez de uma planilha grátis, separando o que o produto atual demonstra do que é hipótese. Reaproveitar products/b01-confeitaria/comercial.md e ETAPA_12_1_REPORT.md (seção 7). Pesquisa documental não é intenção de compra.",
+      "dependsOn": ["plan"],
+      "expectedResult": "Tabela de concorrentes com preço, fonte e data, e análise de diferenciais demonstráveis",
+      "acceptanceCriteria": ["Toda afirmação de mercado tem URL e data de acesso"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "offer",
+      "agent": "offer-hunter",
+      "type": "offer.triage",
+      "title": "Retriagem da oportunidade B01 ({{produto}})",
+      "objective": "Reconferir o registro original da oportunidade B01 (ETAPA_06_REPORT.md e docs/etapa06) contra os concorrentes novos registrados na 12.1 (Precifica R$ 9,90, Doonly R$ 17). Dizer se a pontuação ainda se sustenta e quais sinais de demanda faltam. Sem inventar venda.",
+      "dependsOn": ["plan"],
+      "expectedResult": "Retriagem curta com pontuação revista e sinais faltantes",
+      "acceptanceCriteria": ["Cada sinal com fonte e data"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "creative-inventory",
+      "agent": "creative-producer",
+      "type": "creative.library",
+      "title": "Inventário dos materiais de {{produto}}",
+      "objective": "Localizar os 6 vídeos, 12 artes, 3 carrosséis e o calendário de 30 dias (products/b01-confeitaria/marketing, complemento e docs/etapa10). Medir formato e dimensões com ffprobe, classificar cada um (finalizado, rascunho, aguardando revisão, aguardando aprovação, incompleto, indisponível) e anotar origem e licença dos recursos. Usar o parecer do Designer para marcar as peças com fórmula errada. Não publicar nem apagar.",
+      "dependsOn": ["formula-design"],
+      "expectedResult": "Inventário em tabela com caminho, formato, dimensões, status e pendência",
+      "acceptanceCriteria": ["Dimensões medidas por ferramenta, não presumidas"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "traffic",
+      "agent": "traffic-manager",
+      "type": "ads.max_cac",
+      "title": "Teto de aquisição paga de {{produto}}",
+      "objective": "Com a tabela do Financial Analyst, definir para cada preço o CPA máximo e o ROAS mínimo, o critério de pausa e o tamanho mínimo de teste. Orçamento executável continua R$ 0 até aprovação expressa; nada de API de anúncios.",
+      "dependsOn": ["pricing"],
+      "expectedResult": "Tabela de limites e regras de corte para quando houver orçamento aprovado",
+      "acceptanceCriteria": ["Limites derivados da tabela financeira", "Orçamento real zero"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "organic",
+      "agent": "organic-growth",
+      "type": "organic.plan",
+      "title": "Experimento de validação sem mídia paga de {{produto}}",
+      "objective": "Desenhar um experimento enxuto sem publicidade paga para medir intenção de compra e depois venda: público, canal, peça do calendário existente, métrica, meta mínima, prazo e critério de parada. Incluir roteiro de entrevista com 8 a 10 perguntas sem indução. Nada é publicado nem enviado sem aprovação.",
+      "dependsOn": ["market"],
+      "expectedResult": "Plano do experimento e roteiro de entrevista",
+      "acceptanceCriteria": [
+        "Métrica e critério de sucesso definidos antes do teste",
+        "Sem contato real nesta tarefa"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "audit",
+      "agent": "auditor",
+      "type": "audit.quality",
+      "title": "Auditoria adversarial da rodada 12.2 de {{produto}}",
+      "objective": "Revisão independente. Tentar reprovar as entregas desta rodada: afirmações sem evidência, cálculo errado (refazer pelo menos um), política comercial decidida por agente, dado pessoal, promessa enganosa, margem confundida com markup, executor declarado sem prova. Classificar achados em crítico, alto, médio e baixo.",
+      "dependsOn": [
+        "phone-switch",
+        "phone-tech",
+        "formula-copy",
+        "creative-inventory",
+        "traffic",
+        "organic",
+        "offer"
+      ],
+      "expectedResult": "Parecer com achados classificados e evidências",
+      "acceptanceCriteria": ["Cada achado cita a tarefa e a evidência", "Não força aprovação"],
+      "sensitiveActions": [],
+      "priority": "high"
+    },
+    {
+      "key": "report",
+      "agent": "orchestrator",
+      "type": "ops.report",
+      "title": "Consolidar a rodada 12.2 de {{produto}}",
+      "objective": "Consolidar resultados, executor de cada tarefa, achados do Auditor e pendências. Registrar um aprendizado verificável no MoneyEngine Brain. Manter bloqueios de publicação, gasto e contato.",
+      "dependsOn": ["audit"],
+      "expectedResult": "Resumo, pendências e nota no Brain",
+      "acceptanceCriteria": ["Evidência por tarefa", "Nada declarado validado comercialmente"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    }
+  ]
+}

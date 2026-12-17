@@ -1,3 +1,7 @@
+# Etapa 12.2 · 17/12/2026
+
+Consolidação local concluída: 12 papéis pela fila real (13/13), troca de celular, correções de licença e de canal humano, financeiro e marketing auditados, portabilidade do Git. **NO-GO.** Próximo: ações humanas ([HUMAN_ACTIONS_REQUIRED.md](HUMAN_ACTIONS_REQUIRED.md)) e homologação externa com a Hotmart em modo privado. A Etapa 13 só com aprovação expressa.
+
 # Etapa 12.1 · 15/12/2026
 
 Recuperação operacional executada localmente: memória reconstruída e portátil, 12 papéis exercitados pela fila, regressão 420/420 + 14/14 + 20/20. Status das 13 etapas em [ETAPA_12_1_REPORT.md](ETAPA_12_1_REPORT.md) e [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md). Próximo: ações humanas obrigatórias ([HUMAN_ACTIONS_REQUIRED.md](HUMAN_ACTIONS_REQUIRED.md)), nova homologação e só então a Etapa 13, com aprovação expressa.

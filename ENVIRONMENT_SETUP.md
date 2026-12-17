@@ -4,17 +4,17 @@ Vale para qualquer colaborador autorizado, em qualquer computador ou conta do Cl
 
 ## 1. Pré-requisitos
 
-| Item | Versão verificada (15/12/2026) | Obrigatório |
+| Item | Versão verificada (15/12 na máquina A; 17/12 na máquina B) | Obrigatório |
 |---|---|---|
-| Node.js | 24.22.1 (`engines: >=24`) | sim |
+| Node.js | 24.22.1 (A) e 24.15.0 (B) (`engines: >=24`) | sim |
 | npm | o que acompanha o Node 24 | sim |
 | Git | qualquer recente | sim |
 | Microsoft Edge ou Chromium | Edge estável (ou `MONEYENGINE_BROWSER_PATH`) | para e2e, criativos e auditoria a11y |
 | FFmpeg | 9.0.2 | para vídeos e verificação de mídia |
 | uv/uvx | atual | para Semgrep (`me audit code`) |
-| GitHub CLI (`gh`) | — | opcional; ausente na máquina de 15/12 |
-| Claude Code CLI | 2.1.314 | para `me run --executor claude-code`; exige login do titular |
-| OpenBot | não instalado | opcional, ver [docs/openbot.md](docs/openbot.md) |
+| GitHub CLI (`gh`) | ausente (A); 2.103.3 autenticado (B) | opcional: o Git convencional atende clone, commit e push |
+| Claude Code CLI | 2.1.314 sem login (A); 2.1.347 com login (B) | para `me run --executor claude-code`; exige login do titular e `CLAUDE_CLI_PATH` no `.env` quando o executável não está em `~/.local/bin` (no app desktop do Windows ele fica em `%APPDATA%\Claude\claude-code\<versão>\...\claude.exe`) |
+| OpenBot | não instalado (A); instalado com 12 agentes, 9 com nome fora do padrão (B) | opcional, ver [docs/openbot.md](docs/openbot.md); precisa estar aberto para executar |
 
 ## 2. Clonar e instalar
 
@@ -25,6 +25,8 @@ git switch continuidade/homologacao-calda   # quando publicada
 npm ci
 npm run setup
 ```
+
+Quebras de linha: o `.gitattributes` força LF em todos os arquivos de texto. Sem ele, o Git para Windows (`core.autocrlf=true`) converte para CRLF no checkout e o `npm run lint` falha (281 erros num clone limpo em 17/12/2026). Se você clonou antes desse arquivo existir, o mais seguro é fazer um clone novo.
 
 `npm run setup` executa, em ordem:
 
@@ -75,6 +77,14 @@ ME_E2E_TEMP=1 npm run e2e:sales
 
 No Windows (PowerShell), use `npm.cmd` e defina `$env:ME_E2E_TEMP='1'` antes do e2e. O Windows pode pedir permissão para criar a junção temporária e abrir o Edge.
 
-## 6. O que não se transfere
+## 6. Executar a fila
+
+```bash
+npm run me -- run --executor claude-code --agent financial-analyst --run <runId> --limit 1
+```
+
+Use `--run` para executar só as tarefas de uma rodada de workflow; sem ele, qualquer tarefa pronta do agente entra (em 17/12 uma tarefa antiga da Etapa 05 entrou assim). Tetos de custo em `configs/operation.json` → `execution`.
+
+## 7. O que não se transfere
 
 Bancos de fila, vendas, ledger e marketing (`data/*.sqlite`), logs, credenciais, sessões do Claude Code e do OpenBot, e a configuração do OpenBot gerada em `data/openbot` (regere com `npm run me -- openbot setup`).
