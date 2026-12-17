@@ -198,7 +198,7 @@ describe('preço por canal', () => {
     }
   });
 
-  it('exemplo do comercial: 60 / 0,77 = R$ 77,92', () => {
+  it('exemplo do comercial: 60 / 0,77 = R$ 77,93 (arredondado para cima)', () => {
     // 23% de taxa e nenhuma margem: o preço cobre custo e taxa, nada mais.
     const ch = { ...(chans[0] as Channel), percentBps: 2_300 };
     const [p] = channelPrices(6_000, [ch], { marginBps: 0, taxBps: 0 }, today);

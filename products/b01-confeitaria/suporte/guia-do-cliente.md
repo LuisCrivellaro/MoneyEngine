@@ -19,7 +19,7 @@ Este guia aparece na área do cliente. Fonte: base de conhecimento de suporte (s
 
 **Meus dados ficam onde?** Só no aparelho em que você usa o app. Ninguém, nem o suporte, consegue ver ou recuperar seus dados.
 
-**Troquei de celular.** No aparelho antigo, salve um backup. No novo, abra o app, vá em Ajustes > Backup > Restaurar e escolha o arquivo. Depois ative a licença com o mesmo código.
+**Troquei de celular.** No aparelho antigo, salve um backup. No novo, abra o app, vá em Ajustes > Backup > Restaurar e escolha o arquivo. A licença vem junto no backup; se Ajustes > Licença pedir, cole o mesmo código do e-mail.
 
 **Esqueci a senha do backup.** Não há como abrir o arquivo sem a senha. Se o aparelho antigo ainda tem os dados, faça um backup novo.
 

@@ -29,7 +29,7 @@ Saber o custo de cada receita e o preço certo em cada canal, com a conta de tax
 3. **Custos do negócio:** custos fixos mensais (lista), horas de produção por mês e valor da hora da cliente. O app rateia o fixo e a mão de obra pelo tempo de preparo de cada receita.
 4. **Canais e preço:** canais com taxas percentuais e fixas, data da conferência e fonte; margem desejada e imposto sobre a venda configuráveis. Preço sugerido por porção em cada canal: preço = custo ÷ (1 − taxas − imposto − margem); a taxa fixa do canal entra uma vez por pedido: taxa fixa ÷ (mesmo divisor) (achado A03, Etapa 07). Aviso quando a taxa tem mais de 180 dias.
 5. **PDF de orçamento ou cardápio:** receitas escolhidas, canal, nome do negócio e data. Gerado no aparelho.
-6. **Backup e restauração:** arquivo cifrado com senha (PBKDF2 600 mil iterações + AES-GCM), lembrete quando o último backup tem mais de 7 dias, pedido de instalação na tela inicial e pedido de armazenamento persistente.
+6. **Backup e restauração:** arquivo cifrado com senha (PBKDF2 600 mil iterações + AES-GCM), lembrete quando o último backup tem mais de 30 dias (`BACKUP_REMINDER_DAYS` em src/domain/calc.ts), pedido de instalação na tela inicial e pedido de armazenamento persistente.
 7. **Ativação:** código de licença assinado (Ed25519) conferido no aparelho, sem servidor. Sem código, **modo demonstração**: tudo funciona, limitado a 3 receitas e com "demonstração" no PDF. Lista pública de licenças revogadas conferida quando houver internet.
 8. **Onboarding** de até 3 passos e estados vazios explicativos.
 

@@ -67,7 +67,7 @@ Ninguém, nem o suporte, consegue ver ou recuperar seus dados.
 **Troquei de celular. Como levo meus dados?** No aparelho antigo: Ajustes > Backup > Salvar backup
 agora. No novo: abrir o app, Ajustes > Backup > Restaurar de um arquivo, escolher o `.calda` e
 digitar a senha. A restauração substitui o que estiver no aparelho novo (o app mostra o resumo
-antes de confirmar). Depois, ativar a licença com o mesmo código.
+antes de confirmar). A licença ativa viaja dentro do backup; confira em Ajustes > Licença e, só se pedir, cole o mesmo código do e-mail.
 
 **Esqueci a senha do backup.** Não há como abrir o arquivo sem a senha: ele é cifrado de propósito
 e não guardamos cópia da senha. Se o aparelho antigo ainda tem os dados, faça um backup novo.

@@ -13,7 +13,7 @@ Só estas funções podem aparecer como benefício. O que não está aqui não e
 1. Cadastro de insumos com preço e conversão de unidades (kg, g, litro, ml, unidade).
 2. Ficha técnica de receita: ingredientes, rendimento, perda, custo total e custo por porção.
 3. Custos fixos com rateio.
-4. Preço por canal (balcão, WhatsApp, iFood, cartão, Pix) pela fórmula preço = custo / (1 - taxas), com taxas editáveis, datadas e com fonte.
+4. Preço por canal (balcão, WhatsApp, iFood, cartão, Pix) pela fórmula preço = custo / (1 - taxas - imposto - margem), com margem sobre o preço (não markup) e taxas editáveis, datadas e com fonte.
 5. PDF de orçamento e de cardápio, com o nome do negócio e o contato da usuária (sem logotipo: o gerador de PDF não leva imagem; achado A01 da auditoria).
 6. Backup cifrado por arquivo (exportar e importar).
 7. PWA instalável, sem login, dados no aparelho, funciona sem internet depois de instalado.
@@ -33,7 +33,7 @@ Fora do MVP, e dito como tal: estoque, nota fiscal, pedidos, sincronização ent
 
 ## 2. Proposta de valor
 
-Para confeiteira, doceira e pequena cozinha que vende por WhatsApp, balcão e às vezes iFood, o app calcula o custo de cada receita e o preço de cada canal descontando as taxas pela divisão (custo / (1 - taxas)), com pagamento único e os dados no seu aparelho, em vez de planilha que você mesma monta e mensalidade.
+Para confeiteira, doceira e pequena cozinha que vende por WhatsApp, balcão e às vezes iFood, o app calcula o custo de cada receita e o preço de cada canal descontando taxas, imposto e margem pela divisão (custo / (1 - taxas - imposto - margem)), com pagamento único e os dados no seu aparelho, em vez de planilha que você mesma monta e mensalidade.
 
 Versão curta para a página: "Descubra o preço que cobre custo e taxa em cada canal. Pagamento único, dados no seu aparelho."
 
@@ -174,7 +174,7 @@ Rodapé do onboarding: "Valores de exemplo não são recomendação de preço."
 | Promessa | Cumprimento |
 |---|---|
 | Custo por porção com perda e rendimento | Ficha técnica (MVP 2) |
-| Preço por canal pela fórmula de divisão | MVP 4; teste de unidade `exemplo do comercial: 60 / 0,77 = R$ 77,92` em `test/domain.test.ts` |
+| Preço por canal pela fórmula de divisão | MVP 4; teste de unidade `exemplo do comercial: 60 / 0,77 = R$ 77,93` (77,922… arredondado para cima) em `test/domain.test.ts` |
 | Taxas editáveis, datadas, com fonte | MVP 4 |
 | PDF de orçamento e cardápio | MVP 5 |
 | Dados no aparelho, backup cifrado | MVP 6 e 7 |

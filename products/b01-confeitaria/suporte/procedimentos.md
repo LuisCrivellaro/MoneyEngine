@@ -82,3 +82,5 @@ O comando não grava o e-mail: guarda só a referência derivada.
 Tempo até a primeira resposta, taxa de resolução sem escalonamento, motivos de reembolso
 (agregados), as 5 perguntas mais frequentes. Nenhum desses números existe hoje; não apresentar
 valores inventados.
+
+Procedimento detalhado de troca, perda ou substituição de celular (rascunho, aguarda aprovação): [troca-de-celular.md](troca-de-celular.md).

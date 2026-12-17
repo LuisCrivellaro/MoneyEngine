@@ -299,9 +299,47 @@ export class AppService {
     };
   }
 
-  /** Substitui os dados atuais pelo backup já aberto (valida tudo antes de apagar). */
+  /**
+   * Substitui os dados atuais pelo backup já aberto (valida tudo antes de apagar). A licença é a
+   * exceção: a lista de revogação une a do aparelho com a do backup (um backup antigo nunca desfaz
+   * um cancelamento, D-040); um backup sem licença não apaga a licença ativa deste aparelho; e uma
+   * licença válida do aparelho não é trocada por uma do backup que não vale mais (por exemplo, a
+   * licença antiga cancelada depois que o suporte emitiu outra).
+   */
   async restoreSnapshot(snapshot: Snapshot): Promise<{ restored: number }> {
-    return this.store.restore(snapshot, ALL_SPECS);
+    const fromBackup = snapshot.collections?.[licenses.name] ?? [];
+    if (!Array.isArray(fromBackup))
+      throw new ValidationError('Backup inválido: a licença está num formato desconhecido.');
+    const current = await this.store.get(licenses, 'main');
+    if (!current) return this.store.restore(snapshot, ALL_SPECS);
+    const incoming = (fromBackup as Partial<LicenseDoc>[]).find((d) => d?.id === 'main');
+    let merged: LicenseDoc = current;
+    if (incoming) {
+      const revoked = [
+        ...new Set([...(Array.isArray(incoming.revoked) ? incoming.revoked : []), ...current.revoked]),
+      ];
+      const keepCurrent =
+        !(await this.tokenValid(incoming.token, revoked)) && (await this.tokenValid(current.token, revoked));
+      merged = keepCurrent ? { ...current, revoked } : { ...(incoming as LicenseDoc), revoked };
+    }
+    return this.store.restore(
+      { ...snapshot, collections: { ...snapshot.collections, [licenses.name]: [merged] } },
+      ALL_SPECS,
+    );
+  }
+
+  private async tokenValid(token: unknown, revoked: string[]): Promise<boolean> {
+    if (typeof token !== 'string' || !token) return false;
+    try {
+      const r = await verifyLicense(token, this.publicKey, {
+        product: APP_ID,
+        now: this.now(),
+        revoked: new Set(revoked),
+      });
+      return r.valid;
+    } catch {
+      return false;
+    }
   }
 
   async importBackup(text: string, password: string): Promise<{ restored: number }> {
