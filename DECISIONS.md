@@ -303,3 +303,31 @@ Os relatórios de vendas em teste usam o livro da própria base. A liquidação 
 - **`me intel score --data` e `--file -`:** papéis sem escrita no disco, e cuja guarda barra redirecionamento, pontuam pela régua oficial com o JSON entre aspas simples. Motivo: a nota da B01 ficou duas vezes como soma manual.
 - **Entrega parcial:** continua liberando as dependentes (comportamento anterior), mas evento, `workflows status` e relatório mostram "parcial". Se deve travar a rodada fica com o titular (HUMAN_ACTIONS A11).
 - **Claude Code do app desktop:** sem `CLAUDE_CLI_PATH`, o MoneyEngine usa `~/.local/bin` ou a versão mais nova em `%APPDATA%\Claude\claude-code`. Motivo: o caminho muda a cada atualização do app, e um valor fixo quebrou o executor em 18/12.
+
+### D-048 · 18/12/2026 · Lançamento da Calda num contêiner Node com disco persistente
+
+- **Decisão (proposta técnica; contratar é do Luis):**
+  - o servidor de vendas sobe em produção como está: Node 24 e SQLite;
+  - um contêiner (`Dockerfile`) com disco persistente em `/data`;
+  - recomendação: Railway Hobby (cerca de US$ 5/mês); alternativa Fly.io (região São Paulo). Guia: [docs/lancamento/hospedagem.md](docs/lancamento/hospedagem.md).
+- **Modo de produção:** `me sales serve --env producao` só sobe com:
+  - `SALES_PRODUCTION_APPROVED=sim`;
+  - `SALES_PUBLIC_URL` em HTTPS;
+  - `HOTMART_WEBHOOK_HOTTOK`.
+
+  Ao subir, lista o que ainda impede vender (`AINDA NÃO VENDE`).
+- **Outras mudanças do modo de produção:**
+  - com HTTPS, toda resposta leva HSTS;
+  - para com SIGTERM;
+  - esvazia a fila de e-mail a cada minuto, só com `email.enabled` e a chave do Resend.
+- **IP do visitante atrás do proxy:** vem do cabeçalho que a própria hospedagem grava (`SALES_CLIENT_IP_HEADER`: `x-real-ip` na Railway, `fly-client-ip` na Fly.io), nunca de `x-forwarded-for`. Motivo: sem isso, o limite de tentativas valeria para todos os visitantes juntos, inclusive o webhook. A documentação oficial da Fly.io mostra que o último item do `x-forwarded-for` é o IP do app, então a regra "último item" que cheguei a escrever estava errada e foi trocada antes do commit.
+- **Licença de produção:**
+  - par próprio (`me products license keygen <slug> --env producao`), criado uma vez e nunca sobrescrito;
+  - privada no segredo `LICENSE_PRIVATE_KEY_<APP>` da hospedagem;
+  - pública em `src/config.producao.ts`, que o build de produção (`--env producao`) põe no lugar de `config.ts` e recusa com PENDENTE ou com a chave de teste.
+- **App no mesmo endereço:** o servidor serve o build em `/apps/<app>/`, onde o `./revoked.json` do app já era atendido dinamicamente. O link de acesso do e-mail passa a ser absoluto.
+- **Alternativas descartadas:**
+  - Cloudflare Workers + D1: reescrita assíncrona do banco e do uso de arquivos antes da primeira venda;
+  - servidor virtual: manutenção de sistema, HTTPS e backup;
+  - túnel do PC: vendas param com o PC desligado.
+- **Não testado:** `docker build` (não há Docker nesta máquina), o entrypoint em Linux e a hospedagem real. A imagem foi simulada copiando exatamente os mesmos arquivos.

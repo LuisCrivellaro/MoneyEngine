@@ -40,6 +40,7 @@ import {
   workflowsOps,
 } from './ops.ts';
 import { salesCmd } from './sales.ts';
+import { licenseKeyEnvName, productionAppConfigProblems } from './sales-prod.ts';
 import {
   createLogger,
   type FmValueLike,
@@ -193,20 +194,22 @@ const HELP = `MoneyEngine ${VERSION} — Discover. Build. Sell. Scale.
   me openbot status | setup | install [--apply]
   me workflows list | plan <id> --param chave=valor ... [--product P] [--by orchestrator]
   me products new <slug> --name "Nome"
-  me products build <slug> [--version V]       Build estático (PWA) em products/<slug>/dist
+  me products build <slug> [--version V] [--env producao]  Build estático (PWA); produção usa src/config.producao.ts
   me products serve <slug> [--port 4173]      Serve o build em localhost para avaliar (offline, instalação)
   me products icons <slug> [--svg design/icon.svg]  PNGs do manifesto a partir do SVG (Edge)
   me products license keygen <slug> [--force]  Par de chaves de TESTE (privada em data/keys, fora do git)
+  me products license keygen <slug> --env producao   Par de PRODUÇÃO (uma vez; nunca sobrescreve)
   me products license issue <slug> --buyer E   Código de licença de TESTE (e-mail vira hash, não é guardado)
       [--plan P] [--days N] [--order ID]
   me products license revoke <slug> --lic ID   Cancela um código (lista revoked.json do app)
       [--out arquivo]
   me sales check                              Valida catálogo, páginas de venda e bloqueios de publicação
   me sales serve [--port 4180]                Páginas, checkout de TESTE, webhook, área do cliente e Command Center
+  me sales serve --env producao               Produção na hospedagem (exige SALES_PRODUCTION_APPROVED=sim; docs/lancamento/hospedagem.md)
   me sales admin-token                        Gera token novo do Command Center (mostrado uma vez)
   me sales simulate <EVENTO> --product P --email E [--transaction T]   Evento Hotmart simulado (teste)
   me sales deliver (entregas, feedback e recuperação de carrinho) | reprocess | status [--json] | report [--from --to] [--json]
-  me sales backup  (cópia consistente do banco em data/backups; contém dados de clientes)
+  me sales backup [--env producao]  (cópia consistente do banco em data/backups; contém dados de clientes)
   me sales reconcile --file vendas.json | support [context <ticket>] | launch <slug> [--json]
   me integrations status|check|env-example|send-emails|conversions|sync-hotmart|meta-insights|alerts
   ${MARKETING_USAGE}
@@ -607,6 +610,21 @@ async function main(argv: string[]): Promise<number> {
       if (sub === 'build') {
         const id = slug(rest[0], 'slug');
         const dir = path.join(config.rootDir, 'products', id);
+        const buildEnv = flag(a, 'env') ?? 'teste';
+        if (buildEnv !== 'teste' && buildEnv !== 'producao')
+          throw new ValidationError('--env teste|producao');
+        if (buildEnv === 'producao') {
+          const prodCfg = path.join(dir, 'src', 'config.producao.ts');
+          if (!fs.existsSync(prodCfg))
+            throw new ValidationError(`Sem src/config.producao.ts em products/${id}`);
+          const testKey =
+            fs
+              .readFileSync(path.join(dir, 'src', 'config.ts'), 'utf8')
+              .match(/LICENSE_PUBLIC_KEY = '([^']*)'/)?.[1] ?? '';
+          const problems = productionAppConfigProblems(fs.readFileSync(prodCfg, 'utf8'), testKey);
+          if (problems.length)
+            throw new ValidationError(`config.producao.ts não está pronto: ${problems.join('; ')}.`);
+        }
         const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'product.json'), 'utf8')) as {
           pwa?: PwaConfig;
           build?: { copy?: { from: string; to: string }[] };
@@ -620,9 +638,13 @@ async function main(argv: string[]): Promise<number> {
           outDir: path.join(dir, 'dist'),
           version: flag(a, 'version') ?? Date.now().toString(36),
           pwa: manifest.pwa,
+          substitute:
+            buildEnv === 'producao'
+              ? { [`products/${id}/src/config.ts`]: `products/${id}/src/config.producao.ts` }
+              : undefined,
         });
         out(
-          `Build em products/${id}/dist: ${r.modules.length} módulos, ${r.files.length} arquivos. Entrada: ${r.entryUrl}`,
+          `Build${buildEnv === 'producao' ? ' de PRODUÇÃO' : ''} em products/${id}/dist: ${r.modules.length} módulos, ${r.files.length} arquivos. Entrada: ${r.entryUrl}`,
         );
         return 0;
       }
@@ -656,6 +678,32 @@ async function main(argv: string[]): Promise<number> {
         const action = rest[0];
         const id = slug(rest[1], 'slug');
         const keyFile = path.join(config.dataDir, 'keys', `${id}-teste.json`);
+        if (action === 'keygen' && flag(a, 'env') === 'producao') {
+          // Produção: nunca troca uma chave existente (licenças vendidas deixariam de valer).
+          const prodFile = path.join(config.dataDir, 'keys', `${id}-producao.json`);
+          if (fs.existsSync(prodFile))
+            throw new ValidationError(
+              `Já existe chave de PRODUÇÃO para ${id}. Ela não é trocada por este comando.`,
+            );
+          const k = await generateLicenseKeys();
+          fs.mkdirSync(path.dirname(prodFile), { recursive: true });
+          fs.writeFileSync(
+            prodFile,
+            JSON.stringify(
+              { environment: 'producao', product: id, createdAt: new Date().toISOString(), ...k },
+              null,
+              2,
+            ),
+            { mode: 0o600, flag: 'wx' },
+          );
+          out(
+            `Chave de PRODUÇÃO criada em data/keys/${id}-producao.json (fora do git). Guarde uma cópia no gerenciador de senhas.`,
+          );
+          out(`Chave pública (vai em src/config.producao.ts): ${k.publicKey}`);
+          return out(
+            `Chave privada: cole o campo privateKey do arquivo no segredo ${licenseKeyEnvName(id)} da hospedagem. Não envie por chat.`,
+          );
+        }
         if (action === 'keygen') {
           if (fs.existsSync(keyFile) && !a.flags.force)
             throw new ValidationError(

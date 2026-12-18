@@ -36,6 +36,16 @@ interface Row {
   ref: string;
 }
 
+/** Link de acesso absoluto (vai no e-mail): caminhos como /apps/<id>/ ganham o endereço do servidor. */
+export function absoluteAccessUrl(accessUrl: string | undefined, memberUrl: string): string | null {
+  if (!accessUrl) return null;
+  try {
+    return new URL(accessUrl, memberUrl).toString();
+  } catch {
+    return null;
+  }
+}
+
 export async function runDeliveries(ctx: EngineContext, opts: DeliveryOptions) {
   const rows = ctx.db.all<Row>(
     `SELECT d.id, d.order_id, d.customer_id, d.product_id, d.kind, d.attempts, o.provider, o.provider_order_id, c.ref
@@ -81,13 +91,13 @@ export async function runDeliveries(ctx: EngineContext, opts: DeliveryOptions) {
           },
           key,
         );
-        payload = { lic, token, accessUrl: d.accessUrl ?? null };
+        payload = { lic, token, accessUrl: absoluteAccessUrl(d.accessUrl, ctx.memberUrl) };
       } else if (r.kind === 'download') {
         const missing = (d.files ?? []).filter((f) => !opts.fileExists(product.productId, f));
         if (missing.length) throw new Error(`arquivo de entrega ausente: ${missing.join(', ')}`);
         payload = { files: d.files };
       } else if (r.kind === 'web_app') {
-        payload = { accessUrl: d.accessUrl ?? null };
+        payload = { accessUrl: absoluteAccessUrl(d.accessUrl, ctx.memberUrl) };
       } else if (r.kind === 'hotmart_club') {
         payload = { delegated: 'hotmart_club' };
         status = 'delegated';

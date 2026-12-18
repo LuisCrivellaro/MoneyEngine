@@ -21,6 +21,12 @@ import { backupTargetProblem, loadOrCreateSecret, SalesDb } from '../../sales/sr
 import { ticketContext } from '../../sales/src/support.ts';
 import { ValidationError } from '../../shared/src/index.ts';
 import { openMarketing } from './marketing.ts';
+import {
+  licenseKeyEnvName,
+  licensePrivateKey,
+  productionServeSettings,
+  startOutboxLoop,
+} from './sales-prod.ts';
 import type { CliArgs, TeamContext } from './team.ts';
 
 /**
@@ -31,6 +37,11 @@ import type { CliArgs, TeamContext } from './team.ts';
 const flag = (a: CliArgs, k: string): string | undefined =>
   typeof a.flags[k] === 'string' ? (a.flags[k] as string) : undefined;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Leitura e manutenção (backup, status) também valem no banco de produção, dentro da hospedagem. */
+function envMaintenance(a: CliArgs): 'teste' | 'producao' {
+  return flag(a, 'env') === 'producao' ? 'producao' : env(a);
+}
 
 function env(a: CliArgs): 'teste' {
   const e = flag(a, 'env') ?? 'teste';
@@ -55,14 +66,13 @@ export function testHottok(dataDir: string): string {
   return t;
 }
 
-export function deliveryOptions(rootDir: string, dataDir: string): DeliveryOptions {
+export function deliveryOptions(
+  rootDir: string,
+  dataDir: string,
+  environment: 'teste' | 'producao' = 'teste',
+): DeliveryOptions {
   return {
-    licenseKey(appId) {
-      const f = path.join(dataDir, 'keys', `${appId}-teste.json`);
-      return fs.existsSync(f)
-        ? (JSON.parse(fs.readFileSync(f, 'utf8')) as { privateKey: string }).privateKey
-        : null;
-    },
+    licenseKey: (appId) => licensePrivateKey(dataDir, appId, environment),
     fileExists: (productId, file) =>
       /^[\w.-]{1,80}$/.test(file) &&
       fs.existsSync(path.join(rootDir, 'products', productId, 'delivery', file)),
@@ -205,11 +215,17 @@ export async function salesCmd(
       return ctx.out(t);
     }
     case 'serve': {
-      const environment = env(a);
-      const port = Number(flag(a, 'port') ?? 4180);
+      const prod = flag(a, 'env') === 'producao';
+      // Produção só com as variáveis da hospedagem conferidas (ver docs/lancamento/hospedagem.md).
+      const p = prod ? productionServeSettings(process.env, flag(a, 'port')) : null;
+      const environment: 'teste' | 'producao' = prod ? 'producao' : env(a);
+      const port = p?.port ?? Number(flag(a, 'port') ?? 4180);
       if (!Number.isInteger(port) || port < 1024) throw new ValidationError('--port: inteiro >= 1024');
+      const host = p?.host ?? '127.0.0.1';
       const db = openSalesDb(dataDir, environment);
-      const baseUrl = `http://127.0.0.1:${port}`;
+      const baseUrl = p?.publicUrl ?? `http://127.0.0.1:${port}`;
+      const settings = loadIntegrationSettings(rootDir);
+      const log = (l: string) => process.stderr.write(`${new Date().toISOString()} ${l}\n`);
       const { server } = createSalesServer({
         rootDir,
         dataDir,
@@ -217,10 +233,11 @@ export async function salesCmd(
         catalog: cat(),
         environment,
         baseUrl,
+        clientIpHeader: p?.clientIpHeader,
         hotmartToken: environment === 'teste' ? testHottok(dataDir) : null,
-        hotmartRealToken: process.env.HOTMART_WEBHOOK_HOTTOK?.trim() || null,
-        integrationSettings: loadIntegrationSettings(rootDir),
-        delivery: deliveryOptions(rootDir, dataDir),
+        hotmartRealToken: p?.hottok ?? (process.env.HOTMART_WEBHOOK_HOTTOK?.trim() || null),
+        integrationSettings: settings,
+        delivery: deliveryOptions(rootDir, dataDir, environment),
         marketing: openMarketing(dataDir),
         ops: () => {
           try {
@@ -230,18 +247,43 @@ export async function salesCmd(
           }
         },
         extraLedger: () => [], // O livro real não pertence ao ambiente de teste.
-        log: (l) => process.stderr.write(`${new Date().toISOString()} ${l}\n`),
+        log,
       });
-      await new Promise<void>((resolve) => server.listen(port, '127.0.0.1', resolve));
-      ctx.out(`Vendas (TESTE) em ${baseUrl}`);
+      await new Promise<void>((resolve) => server.listen(port, host, resolve));
+      // E-mails (licença, acesso, reembolso): em produção o próprio servidor esvazia a fila a cada
+      // minuto, só com o e-mail ligado em configs/integrations.json e a chave do Resend presente.
+      const mailer = prod ? startOutboxLoop(db, settings, log) : null;
+      ctx.out(
+        `Vendas (${prod ? 'PRODUÇÃO' : 'TESTE'}) em ${baseUrl}${prod ? ` (escutando em ${host}:${port})` : ''}`,
+      );
       ctx.out(
         `  vitrine: ${baseUrl}/  ·  área do cliente: ${baseUrl}/conta  ·  Command Center: ${baseUrl}/admin/`,
       );
+      if (prod) {
+        ctx.out(
+          `  e-mails automáticos: ${mailer ? 'ligados' : 'desligados (email.enabled ou EMAIL_PROVIDER_API_KEY)'}`,
+        );
+        // O servidor sobe para homologar a hospedagem, mas diz em voz alta o que ainda impede vender.
+        const c = cat();
+        for (const prd of c.products) {
+          const brand = c.brands.find((b) => b.id === prd.brandId);
+          const blockers = brand
+            ? publishBlockers(prd, brand, loadSalesPage(rootDir, prd.productId))
+            : ['marca ausente'];
+          const appId = prd.delivery.kind === 'license' ? prd.delivery.appId : undefined;
+          if (appId && !licensePrivateKey(dataDir, appId, 'producao'))
+            blockers.push(`chave de licença de produção ausente (${licenseKeyEnvName(appId)})`);
+          for (const b of blockers) ctx.out(`  AINDA NÃO VENDE ${prd.productId}: ${b}`);
+        }
+      }
       ctx.out('  Token do Command Center: npm run me -- sales admin-token (gera um novo).');
       ctx.out('  Ctrl+C para parar.');
       await new Promise<void>((resolve) => {
-        process.once('SIGINT', () => server.close(() => resolve()));
+        const stop = () => server.close(() => resolve());
+        process.once('SIGINT', stop);
+        process.once('SIGTERM', stop); // a hospedagem para o contêiner com SIGTERM
       });
+      if (mailer) clearInterval(mailer);
       db.close();
       return 0;
     }
@@ -404,7 +446,7 @@ export async function salesCmd(
       }
     }
     case 'backup': {
-      const environment = env(a);
+      const environment = envMaintenance(a);
       const db = openSalesDb(dataDir, environment);
       try {
         const stamp = new Date().toISOString().replace(/[:.]/g, '-');
@@ -420,7 +462,7 @@ export async function salesCmd(
       }
     }
     case 'status': {
-      const environment = env(a);
+      const environment = envMaintenance(a);
       const db = openSalesDb(dataDir, environment);
       try {
         const n = (sql: string) => db.get<{ n: number }>(sql, environment)?.n ?? 0;

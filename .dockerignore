@@ -1,0 +1,15 @@
+# Lista fechada: só entra na imagem o que o Dockerfile usa. Nunca .env, data/, chaves ou o cofre.
+*
+!package.json
+!deploy/docker-entrypoint.sh
+!configs/**
+!packages/**
+!products/b01-confeitaria/**
+**/test/**
+**/node_modules/**
+**/dist/**
+products/b01-confeitaria/marketing/**
+**/.env
+**/.env.*
+**/*.pem
+**/*.key

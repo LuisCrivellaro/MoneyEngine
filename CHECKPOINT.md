@@ -1,3 +1,26 @@
+# Preparação do lançamento da Calda · 18/12/2026
+
+Branch `lancamento/calda` (a partir de `732d8e0`), commit local, **sem push**. Estado: código pronto para hospedar; **AGUARDANDO USUÁRIO** (contas, decisões comerciais, credenciais). Não está pronto para vender.
+
+- CI: o teste `vault.test.ts` que falhava no Linux desde a Etapa 09 já é atendido pelo código atual (componente com `:` recusado). O CI só rodava em `main`; agora roda também em `continuidade/**` e `lancamento/**`. A confirmação no Linux depende do push.
+- Novo modo de produção: `me sales serve --env producao`. Exige aprovação, HTTPS e hottok. Também:
+  - HSTS;
+  - IP do visitante pelo cabeçalho da hospedagem;
+  - parada com SIGTERM;
+  - envio automático de e-mails;
+  - lista `AINDA NÃO VENDE`.
+- Licença de produção: `keygen --env producao` (nunca sobrescreve), segredo `LICENSE_PRIVATE_KEY_<APP>`, build `--env producao` com `config.producao.ts`.
+- App servido pelo próprio servidor em `/apps/<app>/`; link de acesso absoluto no e-mail; `sales backup` e `sales status` aceitam `--env producao`.
+- `Dockerfile`, `.dockerignore`, `deploy/docker-entrypoint.sh`.
+- Docs em `docs/lancamento/`: hospedagem, política financeira (proposta) e homologação em 12 passos. Também D-048 e as atualizações de HUMAN_ACTIONS (A8, A12, C2, C4, D1, D2), SETUP_INTEGRATIONS e GO_LIVE_CHECKLIST.
+- Testes:
+  - `npm run check` **447/447**;
+  - e2e vendas **20/20** (capturas da área do cliente atualizadas: botão "Abrir o produto");
+  - e2e Calda **14/14**;
+  - imagem simulada sem Docker (cópia dos mesmos arquivos), com o ciclo compra → licença de produção → e-mails → reembolso → revogação.
+- Não testado: `docker build`, entrypoint em Linux, hospedagem, Hotmart, Resend e compra reais.
+- Próximo: passos 1 a 3 de [docs/lancamento/homologacao.md](docs/lancamento/homologacao.md), todos do Luis.
+
 # Etapa 12.2 · 17/12/2026
 
 **Atualização 18/12/2026:** revisão pós-auditoria (`revisao-12-2`, 4/4 pela fila, 3 parciais). Régua oficial confirma B01 = 55/100, "investigar". Novos: `me intel score --data` e `--file -`, entrega parcial visível, Claude Code do app desktop detectado sozinho (C5 resolvido), D-047. `npm run check` 438/438. Pendências: URL do anúncio da Doonly, justificativa da nota de demanda, fontes InfinitePay/Loggi/Nuvemshop, ajustes de texto e licença da voz (titular), decisão A11.

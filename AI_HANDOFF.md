@@ -1,3 +1,14 @@
+# Lançamento da Calda · 18/12/2026 (prevalece sobre o resto)
+
+Branch `lancamento/calda`, commit local sem push.
+- Produção do servidor de vendas pronta no código (D-048).
+- Guias em `docs/lancamento/`:
+  - `hospedagem.md`: Railway ou Fly.io, Dockerfile e variáveis;
+  - `politica-financeira.md`: proposta;
+  - `homologacao.md`: prontidão e 12 passos.
+- O próximo movimento é do Luis: decisões comerciais, contas, chave de licença de produção e aprovação da política.
+- Não ligar `SALES_PRODUCTION_APPROVED`, `email.enabled` nem checkout real sem autorização expressa.
+
 # Etapa 12.2 · 17/12/2026 (Claude Code, máquina do titular)
 
 Esta seção prevalece sobre as abaixo. Relatório: [ETAPA_12_2_REPORT.md](ETAPA_12_2_REPORT.md). Pedido: [ETAPA_12_2.md](docs/prompts/retomada/ETAPA_12_2.md). **NO-GO.**

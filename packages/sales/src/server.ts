@@ -71,6 +71,13 @@ export interface SalesServerOptions {
    * evidência na central de integrações. Sem nenhum dos dois tokens, o webhook fica desligado (503).
    */
   hotmartRealToken?: string | null;
+  /**
+   * Atrás do proxy HTTPS da hospedagem todo pedido chega do IP do proxy. Com `clientIpHeader`, o IP do
+   * visitante vem do cabeçalho que a PRÓPRIA hospedagem grava (Fly.io: fly-client-ip; Railway:
+   * x-real-ip), para que o limite de tentativas seja por visitante e não para todos juntos. Nunca
+   * x-forwarded-for, que o visitante consegue preencher (e cujo último item, na Fly.io, é o IP do app).
+   */
+  clientIpHeader?: string;
   /** Ativação das integrações (configs/integrations.json). */
   integrationSettings?: IntegrationSettings;
   /** Variáveis de ambiente para a central (só nomes presentes são mostrados). */
@@ -87,6 +94,9 @@ export interface SalesServerOptions {
 }
 
 const ASSETS = path.join(import.meta.dirname, '..', 'assets');
+/** Política do app entregue: a mesma do index.html do app (blob: para imagens geradas, worker próprio). */
+const APP_CSP =
+  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 const TYPES: Record<string, string> = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -100,6 +110,7 @@ const TYPES: Record<string, string> = {
   '.zip': 'application/zip',
   '.pdf': 'application/pdf',
   '.json': 'application/json',
+  '.webmanifest': 'application/manifest+json',
 };
 
 class HttpError extends Error {
@@ -108,6 +119,16 @@ class HttpError extends Error {
     super(message);
     this.status = status;
   }
+}
+
+/** IP do visitante: o cabeçalho gravado pela hospedagem, quando configurado e válido; senão o socket. */
+export function clientIp(req: http.IncomingMessage, header?: string): string {
+  if (header) {
+    const raw = req.headers[header.toLowerCase()];
+    const value = (Array.isArray(raw) ? raw[0] : raw)?.trim();
+    if (value && /^[0-9a-fA-F:.]{2,45}$/.test(value)) return value;
+  }
+  return req.socket.remoteAddress ?? 'local';
 }
 
 export function createSalesServer(o: SalesServerOptions) {
@@ -124,7 +145,16 @@ export function createSalesServer(o: SalesServerOptions) {
     ],
   };
   const secure = o.baseUrl.startsWith('https://');
+  // Com HTTPS, o navegador passa a recusar a versão sem criptografia do endereço (HSTS).
+  const baseHeaders: Record<string, string> = secure
+    ? { ...SECURITY_HEADERS, 'Strict-Transport-Security': 'max-age=31536000' }
+    : SECURITY_HEADERS;
   const origin = new URL(o.baseUrl).origin;
+  const appIds = new Set(
+    o.catalog.products
+      .filter((x) => x.delivery.kind === 'license' && x.delivery.appId)
+      .map((x) => x.delivery.appId as string),
+  );
   const limits = {
     memberLogin: new RateLimiter(20, 15 * 60_000),
     memberLoginEmail: new RateLimiter(5, 15 * 60_000),
@@ -233,11 +263,11 @@ export function createSalesServer(o: SalesServerOptions) {
     try {
       url = new URL(req.url ?? '/', origin);
     } catch {
-      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS });
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8', ...baseHeaders });
       res.end('requisição inválida');
       return;
     }
-    const ip = req.socket.remoteAddress ?? 'local';
+    const ip = clientIp(req, o.clientIpHeader);
     const send = (
       status: number,
       body: string | Buffer,
@@ -245,7 +275,7 @@ export function createSalesServer(o: SalesServerOptions) {
       extra: Record<string, string | string[]> = {},
     ) => {
       res.writeHead(status, {
-        ...SECURITY_HEADERS,
+        ...baseHeaders,
         'Content-Security-Policy': CSP,
         'Content-Type': type,
         'Cache-Control': 'no-store',
@@ -291,18 +321,18 @@ export function createSalesServer(o: SalesServerOptions) {
         throw new HttpError(404, 'produto não encontrado');
       return p;
     };
-    const serveFile = (file: string, download = false) => {
+    const serveFile = (file: string, download = false, opts: { csp?: string; cache?: string } = {}) => {
       if (!fs.existsSync(file) || !fs.statSync(file).isFile())
         throw new HttpError(404, 'arquivo não encontrado');
       const type = TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream';
       const size = fs.statSync(file).size;
       const range = req.headers.range?.match(/^bytes=(\d*)-(\d*)$/);
       const base: Record<string, string> = {
-        ...SECURITY_HEADERS,
-        'Content-Security-Policy': CSP,
+        ...baseHeaders,
+        'Content-Security-Policy': opts.csp ?? CSP,
         'Content-Type': type,
         'Accept-Ranges': 'bytes',
-        'Cache-Control': download ? 'no-store' : 'public, max-age=300',
+        'Cache-Control': opts.cache ?? (download ? 'no-store' : 'public, max-age=300'),
       };
       if (download)
         base['Content-Disposition'] =
@@ -340,6 +370,21 @@ export function createSalesServer(o: SalesServerOptions) {
       ) {
         res.setHeader('Cache-Control', 'no-store');
         return send(200, JSON.stringify(revokedList(ctx, revocationPath[1] as string)), 'application/json');
+      }
+      // ---------- app entregue (PWA) no mesmo endereço: ./revoked.json acima fica no lugar certo ----------
+      const appPath = /^\/apps\/([a-z0-9-]+)(\/.*)?$/.exec(p);
+      if (req.method === 'GET' && appPath && appIds.has(appPath[1] as string)) {
+        const id = appPath[1] as string;
+        if (!appPath[2]) return redirect(`/apps/${id}/`);
+        const rel = (appPath[2] as string).slice(1) || 'index.html';
+        if (!/^[\w./-]{1,200}$/.test(rel) || rel.split('/').some((s) => !s || s.startsWith('.')))
+          throw new HttpError(404, 'arquivo não encontrado');
+        const dir = path.join(o.rootDir, 'products', id, 'dist');
+        const file = path.resolve(dir, rel);
+        if (path.relative(dir, file).startsWith('..')) throw new HttpError(404, 'arquivo não encontrado');
+        // index e service worker sem cache longo: a versão nova do app chega na próxima abertura.
+        const fresh = rel === 'index.html' || rel === 'sw.js' || rel.endsWith('.webmanifest');
+        return serveFile(file, false, { csp: APP_CSP, cache: fresh ? 'no-cache' : 'public, max-age=3600' });
       }
       // ---------- arquivos comuns ----------
       mm = req.method === 'GET' ? m(/^\/p\/_\/(sales\.css|sales\.js|app\.css)$/) : null;
@@ -840,7 +885,7 @@ export function createSalesServer(o: SalesServerOptions) {
           if (!file) throw new HttpError(404, 'arquivo não encontrado');
           const size = fs.statSync(file).size;
           const headers: Record<string, string | number> = {
-            ...SECURITY_HEADERS,
+            ...baseHeaders,
             'Content-Security-Policy': CSP,
             'Content-Type': ASSET_TYPES[path.extname(file)] ?? 'application/octet-stream',
             'Cache-Control': 'private, no-store',

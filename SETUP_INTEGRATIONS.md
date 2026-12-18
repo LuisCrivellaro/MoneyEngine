@@ -113,6 +113,8 @@ Custo fixo mínimo para vender: **o domínio** (A CONFERIR). Todo o resto tem pl
 
 ## 3. Hospedagem e domínio (OBRIGATÓRIA; decisão do Luis, adiada em 2026-12-13)
 
+> **Atualização 18/12/2026 (D-048):** a recomendação mudou para um contêiner Node com disco persistente (Railway Hobby, cerca de US$ 5/mês; alternativa Fly.io), que roda o código atual sem migração. O passo a passo, as variáveis e o que foi testado estão em [docs/lancamento/hospedagem.md](docs/lancamento/hospedagem.md). A tabela abaixo fica como registro da análise de 13/12.
+
 O servidor de vendas (`me sales serve`) é Node 24 com SQLite e hoje só escuta em 127.0.0.1. Ele precisa de HTTPS público para três coisas:
 - o webhook;
 - a página de vendas;
@@ -164,6 +166,7 @@ O servidor de vendas (`me sales serve`) é Node 24 com SQLite e hoje só escuta 
   4. Rodar `npm run me -- integrations check email`. O teste envia uma mensagem só para `delivered@resend.dev`, o endereço de teste do Resend, e o esperado é "Validado em ambiente de testes".
   5. Ligar `email.enabled` em `configs/integrations.json`. Manter `allowMarketing: false` até decidir a origem do consentimento.
   6. Rodar `npm run me -- integrations send-emails`. No ambiente de teste, só os endereços de `EMAIL_TEST_RECIPIENTS` recebem.
+  7. Em produção (`me sales serve --env producao`), o servidor esvazia a fila sozinho a cada minuto, só com `email.enabled: true` e `EMAIL_PROVIDER_API_KEY` e `EMAIL_FROM` no painel da hospedagem.
 - **Proteções no código:**
   - limite diário de 90 (o teto aceito é 95, abaixo dos 100/dia do plano grátis);
   - `Idempotency-Key` por item do outbox, para não haver mensagem duplicada;

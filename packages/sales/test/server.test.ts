@@ -9,7 +9,7 @@ import { after, before, describe, it } from 'node:test';
 import { generateLicenseKeys } from '../../factory/src/license.ts';
 import { rotateAdminToken } from '../src/auth.ts';
 import { setConsent, unsubscribeUrl } from '../src/emails.ts';
-import { createSalesServer } from '../src/server.ts';
+import { clientIp, createSalesServer } from '../src/server.ts';
 import { simulateHotmart } from '../src/simulator.ts';
 import { testCatalog, testContext } from './helpers.ts';
 
@@ -46,6 +46,13 @@ function writeFixtures() {
     );
     fs.writeFileSync(path.join(root, 'products', id, 'segredo.txt'), 'não pode sair');
   }
+  fs.mkdirSync(path.join(root, 'products', 'app-a', 'dist', 'app'), { recursive: true });
+  fs.writeFileSync(
+    path.join(root, 'products', 'app-a', 'dist', 'index.html'),
+    '<!doctype html><title>App A</title>',
+  );
+  fs.writeFileSync(path.join(root, 'products', 'app-a', 'dist', 'app', 'main.js'), 'export {};');
+  fs.writeFileSync(path.join(root, 'products', 'app-a', 'dist', 'revoked.json'), '["estatico"]');
   fs.mkdirSync(path.join(root, 'products', 'kit-b', 'delivery'), { recursive: true });
   fs.writeFileSync(path.join(root, 'products', 'kit-b', 'delivery', 'kit.zip'), 'conteúdo do kit');
 }
@@ -321,6 +328,30 @@ describe('servidor de vendas', () => {
     assert.equal(post.status, 403);
   });
 
+  it('app entregue no mesmo endereço: index, módulos, revogação dinâmica e sem travessia', async () => {
+    const r = await fetch(`${base}/apps/app-a`, { redirect: 'manual' });
+    assert.equal(r.status, 303);
+    const idx = await fetch(`${base}/apps/app-a/`);
+    assert.equal(idx.status, 200);
+    assert.match(await idx.text(), /App A/);
+    assert.equal(idx.headers.get('cache-control'), 'no-cache');
+    assert.match(idx.headers.get('content-security-policy') ?? '', /img-src 'self' data: blob:/);
+    const js = await fetch(`${base}/apps/app-a/app/main.js`);
+    assert.equal(js.status, 200);
+    assert.match(js.headers.get('content-type') ?? '', /javascript/);
+    // A lista de revogação vem do banco, nunca do arquivo estático do build.
+    const rev = await fetch(`${base}/apps/app-a/revoked.json`);
+    assert.doesNotMatch(await rev.text(), /estatico/);
+    for (const bad of [
+      '/apps/app-a/../segredo.txt',
+      '/apps/app-a/%2e%2e/segredo.txt',
+      '/apps/app-a/.env',
+      '/apps/kit-b/',
+      '/apps/nao-existe/',
+    ])
+      assert.notEqual((await fetch(`${base}${bad}`)).status, 200, bad);
+  });
+
   it('arquivos da página: só os citados no page.json, sem travessia', async () => {
     assert.equal((await fetch(`${base}/p/app-a/f/demo/tela.png`)).status, 200);
     assert.equal((await fetch(`${base}/p/app-a/f/demo/outra.png`)).status, 404);
@@ -434,5 +465,39 @@ describe('servidor de vendas', () => {
         })
       ).status;
     assert.equal(last, 429);
+  });
+});
+
+describe('servidor atrás do proxy da hospedagem', () => {
+  const req = (headers: Record<string, string>, remote = '10.0.0.1') =>
+    ({ headers, socket: { remoteAddress: remote } }) as never;
+  it('sem cabeçalho configurado, vale o socket (não dá para forjar IP)', () => {
+    assert.equal(clientIp(req({ 'x-real-ip': '1.2.3.4', 'x-forwarded-for': '1.2.3.4' })), '10.0.0.1');
+  });
+  it('com o cabeçalho da hospedagem, vale ele; x-forwarded-for nunca', () => {
+    assert.equal(clientIp(req({ 'fly-client-ip': '200.1.2.3' }), 'Fly-Client-IP'), '200.1.2.3');
+    assert.equal(clientIp(req({ 'x-real-ip': '2804:14c::1' }), 'x-real-ip'), '2804:14c::1');
+    assert.equal(clientIp(req({ 'x-real-ip': 'lixo<script>' }), 'x-real-ip'), '10.0.0.1');
+    assert.equal(clientIp(req({ 'x-forwarded-for': '9.9.9.9' }), 'x-real-ip'), '10.0.0.1');
+  });
+  it('com HTTPS, toda resposta leva HSTS', async () => {
+    const ctx = testContext();
+    const { server } = createSalesServer({
+      rootDir: root,
+      dataDir,
+      db: ctx.db,
+      catalog,
+      environment: 'teste',
+      baseUrl: 'https://loja.exemplo.test',
+      hotmartToken: null,
+      delivery: { licenseKey: () => null, fileExists: () => false },
+    });
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+    try {
+      const r = await fetch(`http://127.0.0.1:${(server.address() as AddressInfo).port}/saude`);
+      assert.equal(r.headers.get('strict-transport-security'), 'max-age=31536000');
+    } finally {
+      await new Promise((r) => server.close(() => r(null)));
+    }
   });
 });

@@ -13,6 +13,7 @@
     "appId": "b01-confeitaria",
     "plan": "vitalicia",
     "days": null,
+    "accessUrl": "/apps/b01-confeitaria/",
     "docsPath": "products/b01-confeitaria/suporte/guia-do-cliente.md"
   },
   "checkout": { "provider": "hotmart", "productUcode": null, "productNumericId": null, "liveUrl": null },

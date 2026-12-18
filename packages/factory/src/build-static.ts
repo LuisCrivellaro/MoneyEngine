@@ -31,6 +31,11 @@ export interface StaticBuildInput {
   outDir: string;
   /** Versão do cache do service worker (ex.: hash curto do commit). */
   version: string;
+  /**
+   * Troca de módulo no build (caminho relativo à raiz → arquivo que entra no lugar), com a mesma saída.
+   * Uso: config de produção do app (chave pública e suporte de produção) sem editar o config de teste.
+   */
+  substitute?: Record<string, string>;
   pwa?: PwaConfig;
 }
 
@@ -78,7 +83,10 @@ export function buildStatic(i: StaticBuildInput): StaticBuildResult {
       );
     if (!abs.endsWith('.ts') || !fs.existsSync(abs))
       throw new ValidationError(`build: módulo não encontrado: ${toPosix(path.relative(root, abs))}`);
-    const src = fs.readFileSync(abs, 'utf8');
+    const swap = i.substitute?.[toPosix(path.relative(root, abs))];
+    if (swap && (!inAllowed(path.resolve(root, swap)) || !fs.existsSync(path.resolve(root, swap))))
+      throw new ValidationError(`build: substituto fora das pastas permitidas ou ausente: ${swap}`);
+    const src = fs.readFileSync(swap ? path.resolve(root, swap) : abs, 'utf8');
     const js = strip(src).replace(IMPORT_RE, (_full, head: string, q: string, spec: string) => {
       if (spec.startsWith('node:') || !spec.startsWith('.'))
         throw new ValidationError(

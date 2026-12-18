@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-15T02:32:22.249Z",
+  "data": "2026-12-18T03:36:01.638Z",
   "ambiente": "teste (banco e chaves temporários)",
   "navegador": "Microsoft Edge sem janela (playwright-core)",
   "passos": [
@@ -43,7 +43,7 @@
       "n": 7,
       "passo": "Criação do pedido",
       "ok": true,
-      "detalhe": "pedido HP-TESTE-8D5A470D82, origem e2e-dez"
+      "detalhe": "pedido HP-TESTE-0D03AA7A25, origem e2e-dez"
     },
     {
       "n": 8,
@@ -115,7 +115,7 @@
       "n": 19,
       "passo": "Registro de logs",
       "ok": true,
-      "detalhe": "87 linhas sem e-mail nem token; auditoria de login e reprocessamento"
+      "detalhe": "88 linhas sem e-mail nem token; auditoria de login e reprocessamento"
     },
     {
       "n": 20,
