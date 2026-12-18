@@ -1,5 +1,7 @@
 # Etapa 12.2 · 17/12/2026
 
+**Atualização 18/12/2026:** revisão pós-auditoria (`revisao-12-2`, 4/4 pela fila, 3 parciais). Régua oficial confirma B01 = 55/100, "investigar". Novos: `me intel score --data` e `--file -`, entrega parcial visível, Claude Code do app desktop detectado sozinho (C5 resolvido), D-047. `npm run check` 438/438. Pendências: URL do anúncio da Doonly, justificativa da nota de demanda, fontes InfinitePay/Loggi/Nuvemshop, ajustes de texto e licença da voz (titular), decisão A11.
+
 **Atualização (mesmo dia, depois do push de b092380):** A6 corrigido. A restauração e a migração da Calda trocam os dados numa única transação do IndexedDB (`KeyValue.replacePrefix`). `npm run check` 437/437; e2e Calda 14/14; e2e vendas 20/20.
 
 Estado: consolidação local concluída, **NO-GO** para lançamento. Relatório: [ETAPA_12_2_REPORT.md](ETAPA_12_2_REPORT.md). Ações do titular: [HUMAN_ACTIONS_REQUIRED.md](HUMAN_ACTIONS_REQUIRED.md).

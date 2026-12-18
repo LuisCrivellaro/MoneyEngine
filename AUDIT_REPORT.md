@@ -38,3 +38,21 @@ Duas auditorias independentes, separadas da implementação:
 ## Fora do alcance
 
 Ambiente publicado, provedores externos, resistência dos modelos a instruções maliciosas em produção, validação jurídica e fiscal. A auditoria da 15/12 (máquina A) continua valendo para pedidos, entrega e conciliação: ver o histórico do Git deste arquivo.
+
+## Revisão pós-auditoria · 18/12/2026
+
+Rodada `run_0mxseerrr1b5c7dd8e8a1` (workflow [revisao-12-2](workflows/revisao-12-2/workflow.json)), 4/4 pela fila real com Claude Code headless (3 entregas declaradas parciais pelos próprios agentes).
+
+| # | Gravidade | Achado | Tratamento |
+|---|---|---|---|
+| M1 (12.2) | Média | Sinais do Offer Hunter sem fonte | **Quase fechado.** Precifica, Doce no Preço, iFood e a busca na Meta têm URL e data; "580 anúncios" virou ~520 resultados de busca (com cursos e consultorias). Falta a URL do anúncio da Doonly (R$ 17). O Auditor reabriu 4 fontes em 18/12 e todas conferem. |
+| M2 (12.2) | Média | CAC sem cenário de imposto | **Fechado.** Os dois cenários citados (R$ 32,79 com 6%, R$ 28,13 com 15,5%), com o conservador pesando na nota. Ainda falta justificar a nota 10 de demanda. |
+| R-A1 | Alta | Nota 55 só por soma manual: `me intel score` não rodava porque exigia arquivo, a guarda dos agentes barra heredoc e redirecionamento, e eles não escrevem no disco | **Corrigido.** `me intel score --data '<json>'` (e `--file -`). A régua oficial, rodada pela sessão com as notas por critério do agente, confirma **55/100, confiança média, "investigar"**. Instrução do Offer Hunter atualizada. Testes na CLI e na guarda. |
+| R-A2 | Alta | Entrega parcial registrada como concluída sem distinção | **Corrigido na visibilidade:** evento "Concluída com entrega parcial", `workflows status` e relatório mostram "(parcial)" e contam as parciais. Se a entrega parcial deve travar a rodada é decisão do titular (HUMAN_ACTIONS A11). |
+| R-A3 | Alta | Licença comercial da voz sintética (v1 a v3) não conferida | Bloqueia a publicação dos vídeos; com o titular (A9). |
+| R-M | Média | Fórmula sem imposto em `content.json:263` e rótulos de 40% sem explicar taxa + margem | Ajustes de texto aguardando aprovação (A9). |
+| R-M | Média | Auditor e Creative Producer não podem rodar `ffprobe` | Medições feitas pela sessão em [marketing.md](docs/etapa12-2/marketing.md); o Auditor corroborou pela duração das legendas. |
+| R-M | Média | InfinitePay, Loggi e Nuvemshop citados como alternativa grátis sem abrir o conteúdo; nota de concorrente no cofre sem corpo | Aberto (Market Researcher). |
+| R-B | Baixa | Contagem de PNG ambígua; roteiro v2 com tempos antigos; captura k3-2 corta o rendimento; data da reclamação do Lucro na Confeitaria (2024) | Contagem corrigida em marketing.md; o resto aberto. |
+
+Outra correção da noite: o Claude Code do app desktop muda de pasta a cada atualização (2.1.347 → 2.1.352) e o executor parou de achá-lo. Agora ele é detectado sozinho, e `CLAUDE_CLI_PATH` não é mais necessário (C5 resolvido).

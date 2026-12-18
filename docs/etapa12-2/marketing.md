@@ -15,7 +15,7 @@ Fontes: tarefa do Creative Producer (tsk_0mxrt53k2499848790029, parcial), Design
 | Calendário de 30 dias | `docs/etapa10/calendario.md` | Markdown | Rascunho, sem agenda (datas relativas ao lançamento) |
 | Roteiros UGC u1 a u3 | `marketing/assets/u*.md` | Roteiro, **não renderizado** | Incompleto (só especificação) |
 
-Contagem medida: 6 MP4 (todos 1080×1920) e 23 PNG (19 em 1080×1350, 3 em 1080×1920, 1 em 1080×1080). Bate com o relatório da 12.1.
+Contagem medida: 6 MP4 (todos 1080×1920) e 23 PNG de peças (19 em 1080×1350, 3 em 1080×1920, 1 em 1080×1080). Bate com o relatório da 12.1. A pasta `marketing/` tem ao todo 47 PNG e 4 JPG: os outros 24 PNG são quadros de vídeo e os 4 JPG, prévias; não são peças.
 
 ## Cálculos e promessas
 

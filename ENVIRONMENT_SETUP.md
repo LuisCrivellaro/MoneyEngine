@@ -13,7 +13,7 @@ Vale para qualquer colaborador autorizado, em qualquer computador ou conta do Cl
 | FFmpeg | 9.0.2 | para vídeos e verificação de mídia |
 | uv/uvx | atual | para Semgrep (`me audit code`) |
 | GitHub CLI (`gh`) | ausente (A); 2.103.3 autenticado (B) | opcional: o Git convencional atende clone, commit e push |
-| Claude Code CLI | 2.1.314 sem login (A); 2.1.347 com login (B) | para `me run --executor claude-code`; exige login do titular e `CLAUDE_CLI_PATH` no `.env` quando o executável não está em `~/.local/bin` (no app desktop do Windows ele fica em `%APPDATA%\Claude\claude-code\<versão>\...\claude.exe`) |
+| Claude Code CLI | 2.1.314 sem login (A); 2.1.352 com login (B) | para `me run --executor claude-code`; exige login do titular. Achado sozinho em `~/.local/bin` ou, no app desktop do Windows, na versão mais nova de `%APPDATA%\Claude\claude-code`. Use `CLAUDE_CLI_PATH` só para outro local fixo |
 | OpenBot | não instalado (A); instalado com 12 agentes, 9 com nome fora do padrão (B) | opcional, ver [docs/openbot.md](docs/openbot.md); precisa estar aberto para executar |
 
 ## 2. Clonar e instalar

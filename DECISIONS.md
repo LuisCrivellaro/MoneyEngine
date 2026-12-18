@@ -297,3 +297,9 @@ Os relatórios de vendas em teste usam o livro da própria base. A liquidação 
 - **Memória:** `me brain merge-base [--apply]` copia ao cofre externo só as notas da base que faltam, sem sobrescrever, com o filtro de dado sensível; `--apply` só no terminal interativo do titular. A escolha da memória oficial e do modo de transporte entre computadores continua com o titular (HUMAN_ACTIONS A1).
 - **Git:** `.gitattributes` com `* text=auto eol=lf` e binários marcados. Motivo: um clone limpo no Windows (`core.autocrlf=true`) falhava no lint com 281 erros.
 - **Alternativas descartadas:** limite técnico de aparelhos (exige ativação online e é decisão comercial); renomear agentes do OpenBot pelo código (os nomes vivem no app; mudar `openbotName` para nomes genéricos arriscaria colidir com agentes de outros projetos no mesmo OpenBot).
+
+### D-047 · 18/12/2026 · Revisão pós-auditoria: score sem arquivo, parcial visível e Claude desktop detectado
+
+- **`me intel score --data` e `--file -`:** papéis sem escrita no disco, e cuja guarda barra redirecionamento, pontuam pela régua oficial com o JSON entre aspas simples. Motivo: a nota da B01 ficou duas vezes como soma manual.
+- **Entrega parcial:** continua liberando as dependentes (comportamento anterior), mas evento, `workflows status` e relatório mostram "parcial". Se deve travar a rodada fica com o titular (HUMAN_ACTIONS A11).
+- **Claude Code do app desktop:** sem `CLAUDE_CLI_PATH`, o MoneyEngine usa `~/.local/bin` ou a versão mais nova em `%APPDATA%\Claude\claude-code`. Motivo: o caminho muda a cada atualização do app, e um valor fixo quebrou o executor em 18/12.

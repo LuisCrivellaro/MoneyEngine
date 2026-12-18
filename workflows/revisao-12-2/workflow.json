@@ -1,0 +1,65 @@
+{
+  "id": "revisao-12-2",
+  "name": "Revisão pós-auditoria da 12.2",
+  "description": "Fecha os achados M1 e M2 da auditoria da 12.2 (sinais sem fonte e CAC sem cenário de imposto) e reaudita as duas entregas que ficaram sem auditoria por limite de orçamento. Sem gasto, publicação ou contato externo.",
+  "status": "defined",
+  "params": ["produto"],
+  "steps": [
+    {
+      "key": "offer-sources",
+      "agent": "offer-hunter",
+      "type": "offer.triage",
+      "title": "Retriagem da B01 ({{produto}}) com fonte e data em cada sinal",
+      "objective": "Refazer a retriagem de tsk_0mxrt53jzb742d897612d corrigindo os achados M1 e M2 do AUDIT_REPORT.md. (1) Para cada sinal citado (cerca de 580 anúncios na Meta, Precifica R$ 9,90, Doonly R$ 17), registrar URL e data de consulta; o que não tiver fonte verificável sai da pontuação e vira hipótese. A página do Precifica na App Store já foi achada pelo Market Researcher: https://apps.apple.com/br/app/precifica/id6756502357. (2) Usar o CAC de equilíbrio dos dois cenários de imposto de docs/etapa12-2/financeiro.md (R$ 49: R$ 32,79 com 6% e R$ 28,13 com 15,5%) e dizer qual pesa na nota. (3) Pontuar pela régua oficial com npm run me -- intel score --file - --json, enviando o JSON pela entrada padrão com heredoc (o comando começa por npm run me --). Sem inventar venda.",
+      "dependsOn": [],
+      "expectedResult": "Retriagem com nota calculada por me intel score, cada sinal com URL e data, e os dois cenários de CAC",
+      "acceptanceCriteria": [
+        "Cada sinal com URL e data, ou marcado como hipótese e fora da nota",
+        "Nota vinda de me intel score, com a saída citada",
+        "Cenários de 6% e 15,5% citados com a fonte"
+      ],
+      "sensitiveActions": [],
+      "priority": "high"
+    },
+    {
+      "key": "audit-creative",
+      "agent": "auditor",
+      "type": "audit.creative",
+      "title": "Reauditoria do inventário de criativos de {{produto}}",
+      "objective": "Auditar a entrega tsk_0mxrt53k2499848790029 (Creative Producer), que ficou sem auditoria na 12.2. Conferir contra as medições de docs/etapa12-2/marketing.md e os arquivos em products/b01-confeitaria/marketing: contagens, dimensões, duração, áudio, valores de preço nas peças, margem confundida com markup, promessa enganosa, depoimento ou prova inventada, direitos (voz sintética). Refazer pelo menos uma conta. Classificar achados em crítico, alto, médio e baixo.",
+      "dependsOn": [],
+      "expectedResult": "Parecer com achados classificados e evidências",
+      "acceptanceCriteria": ["Cada achado cita arquivo e evidência", "Não força aprovação"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "audit-market",
+      "agent": "auditor",
+      "type": "audit.quality",
+      "title": "Reauditoria da concorrência e da retriagem de {{produto}}",
+      "objective": "Auditar a entrega tsk_0mxrt53jwc3a2c85cb6ea (Market Researcher), que ficou sem auditoria na 12.2, o resumo em docs/etapa12-2/validacao-comercial.md e a nova retriagem do Offer Hunter desta rodada. Abrir pelo menos 3 URLs citadas e conferir preço e data; apontar afirmação sem fonte, conclusão de demanda sem prova e nota que não bate com me intel score. Classificar achados em crítico, alto, médio e baixo.",
+      "dependsOn": ["offer-sources"],
+      "expectedResult": "Parecer com achados classificados e evidências",
+      "acceptanceCriteria": [
+        "Pelo menos 3 fontes reabertas",
+        "Cada achado cita a tarefa e a evidência",
+        "Não força aprovação"
+      ],
+      "sensitiveActions": [],
+      "priority": "normal"
+    },
+    {
+      "key": "report",
+      "agent": "orchestrator",
+      "type": "ops.report",
+      "title": "Consolidar a revisão pós-auditoria de {{produto}}",
+      "objective": "Consolidar a retriagem e as duas reauditorias: o que fechou M1 e M2, achados novos e pendências para o Luis. Manter bloqueios de publicação, gasto e contato. Nada declarado validado comercialmente.",
+      "dependsOn": ["offer-sources", "audit-creative", "audit-market"],
+      "expectedResult": "Resumo com evidência por tarefa e pendências",
+      "acceptanceCriteria": ["Evidência por tarefa", "Nada declarado validado comercialmente"],
+      "sensitiveActions": [],
+      "priority": "normal"
+    }
+  ]
+}

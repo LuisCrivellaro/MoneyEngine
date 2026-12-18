@@ -4,7 +4,8 @@ Esta seção prevalece sobre as abaixo. Relatório: [ETAPA_12_2_REPORT.md](ETAPA
 
 - Máquina: tem o cofre original (`MONEYENGINE_BRAIN_PATH`), Claude Code 2.1.347 **logado** (fora do PATH: passe `CLAUDE_CLI_PATH`), OpenBot instalado (9 agentes com nome fora do padrão), `gh` logado.
 - Feito: rodada `homologacao-12-2` 13/13 pela fila real; troca de celular; correções de restauração da Calda (D-046), `--run`, canal humano (A1), cancelamento protegido (A2), `brain merge-base`, `.gitattributes`; documentos em `docs/etapa12-2/`.
-- Pendente técnico: M1/M2 (refazer `offer.triage` com fonte), reauditar inventário de criativos e concorrência, prova do OpenBot.
+- 18/12: revisão pós-auditoria feita (ver CHECKPOINT e AUDIT_REPORT). Claude Code achado sozinho; não precisa de `CLAUDE_CLI_PATH`.
+- Pendente técnico: URL do anúncio da Doonly e justificativa da nota de demanda (Offer Hunter), fontes InfinitePay/Loggi/Nuvemshop (Market Researcher); restos de M1/M2 (refazer `offer.triage` com fonte), reauditar inventário de criativos e concorrência, prova do OpenBot.
 - Pendente humano: [HUMAN_ACTIONS_REQUIRED.md](HUMAN_ACTIONS_REQUIRED.md). Commits locais sem coautoria de IA; push só com autorização.
 - A fila real tem 6 tarefas abertas do teste da Etapa 05, de 13/12 (1 pronta do Auditor, 1 em revisão, 3 bloqueadas, 1 falha): triar com o titular, não executar em lote. Use sempre `me run --run <runId>`.
 
