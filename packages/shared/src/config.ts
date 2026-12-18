@@ -145,6 +145,43 @@ export function parseLimits(raw: unknown): OperationLimits {
  * Carrega a configuração: `.env` da raiz (se existir, sem sobrescrever variáveis já definidas),
  * variáveis de ambiente e `configs/operation.json`. Nenhum caminho pessoal fica no código.
  */
+/**
+ * Claude Code embutido no app desktop do Windows: %APPDATA%\\Claude\\claude-code\\<versão>\\<hash>\\claude.exe.
+ * A pasta muda a cada atualização do app; escolhe a versão mais nova que tenha o executável.
+ * Um CLAUDE_CLI_PATH fixo nessa pasta quebraria na próxima atualização (visto em 17/12/2026).
+ */
+export function findDesktopClaude(appData: string | undefined): string | undefined {
+  if (!appData) return undefined;
+  const base = path.join(appData, 'Claude', 'claude-code');
+  const num = (v: string) => v.split('.').map((n) => Number.parseInt(n, 10) || 0);
+  const newer = (a: string, b: string) => {
+    const [x, y] = [num(a), num(b)];
+    for (let i = 0; i < Math.max(x.length, y.length); i++)
+      if ((x[i] ?? 0) !== (y[i] ?? 0)) return (y[i] ?? 0) - (x[i] ?? 0);
+    return 0;
+  };
+  let versions: string[];
+  try {
+    versions = fs
+      .readdirSync(base)
+      .filter((v) => /^\d+(\.\d+)*$/.test(v))
+      .sort(newer);
+  } catch {
+    return undefined;
+  }
+  for (const v of versions) {
+    let hashes: string[] = [];
+    try {
+      hashes = fs.readdirSync(path.join(base, v));
+    } catch {}
+    for (const h of hashes) {
+      const exe = path.join(base, v, h, 'claude.exe');
+      if (fs.lstatSync(exe, { throwIfNoEntry: false })?.isFile()) return exe;
+    }
+  }
+  return undefined;
+}
+
 export function loadConfig(
   overrides: Partial<MoneyEngineConfig> & { env?: Environment } = {},
 ): MoneyEngineConfig {
@@ -174,8 +211,10 @@ export function loadConfig(
     process.platform === 'win32' ? 'claude.exe' : 'claude',
   );
   const defaultClaude =
-    env !== 'test' && e.MONEYENGINE_SKIP_DOTENV !== '1' && fs.existsSync(localClaude)
-      ? localClaude
+    env !== 'test' && e.MONEYENGINE_SKIP_DOTENV !== '1'
+      ? fs.existsSync(localClaude)
+        ? localClaude
+        : findDesktopClaude(e.APPDATA)
       : undefined;
   return {
     env,

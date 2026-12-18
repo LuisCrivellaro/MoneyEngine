@@ -7,6 +7,7 @@ import {
   atomicWriteFile,
   ConfigError,
   createLogger,
+  findDesktopClaude,
   findRootDir,
   findSecrets,
   LockTimeoutError,
@@ -127,5 +128,25 @@ describe('config e validação', () => {
     assert.ok(!content.includes(FAKE_GH));
     assert.ok(!content.includes('Bearer abc'));
     assert.equal(JSON.parse(content).msg, 'teste');
+  });
+});
+
+describe('Claude Code do app desktop', () => {
+  test('acha o executável da versão mais nova e ignora pasta sem executável', () => {
+    const appData = fs.mkdtempSync(path.join(os.tmpdir(), 'me-claude-'));
+    const put = (v: string, h: string, exe = true) => {
+      fs.mkdirSync(path.join(appData, 'Claude', 'claude-code', v, h), { recursive: true });
+      if (exe) fs.writeFileSync(path.join(appData, 'Claude', 'claude-code', v, h, 'claude.exe'), '');
+    };
+    put('2.1.347', 'aaa');
+    put('2.1.352', 'bbb');
+    put('2.1.400', 'ccc', false); // atualização incompleta: sem executável
+    put('2.1.99', 'ddd');
+    assert.equal(
+      findDesktopClaude(appData),
+      path.join(appData, 'Claude', 'claude-code', '2.1.352', 'bbb', 'claude.exe'),
+    );
+    assert.equal(findDesktopClaude(path.join(appData, 'nao-existe')), undefined);
+    assert.equal(findDesktopClaude(undefined), undefined);
   });
 });

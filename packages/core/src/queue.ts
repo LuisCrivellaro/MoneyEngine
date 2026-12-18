@@ -842,7 +842,12 @@ export class TaskQueue {
           "UPDATE tasks SET status = 'succeeded', result = ?, lease_owner = NULL, lease_expires_at = NULL, last_error = NULL, updated_at = ? WHERE id = ?",
         )
         .run(JSON.stringify(redact(result)), this.iso(), taskId);
-      this.event(taskId, 'succeeded', workerId, 'Concluída');
+      this.event(
+        taskId,
+        'succeeded',
+        workerId,
+        result.status === 'partial' ? 'Concluída com entrega parcial (ver resultado)' : 'Concluída',
+      );
       this.promoteDependents(taskId);
       return this.get(taskId);
     });

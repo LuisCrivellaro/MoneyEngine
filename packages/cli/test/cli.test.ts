@@ -566,6 +566,26 @@ describe('Etapa 06: me intel', () => {
     assert.equal(r.code, 0, r.err);
     assert.match(r.out, / 77 +media +finalista +forte/);
     assert.match(r.out, /investigar +fraca .*confiança baixa/);
+    // Pela entrada padrão (papéis sem escrita no disco): mesmo resultado; lixo vira erro de validação.
+    const piped = spawnSync(process.execPath, [main, 'intel', 'score', '--file', '-'], {
+      env,
+      encoding: 'utf8',
+      input: fs.readFileSync(file, 'utf8'),
+    });
+    assert.equal(piped.status, 0, piped.stderr);
+    assert.equal(piped.stdout, r.out);
+    const junk = spawnSync(process.execPath, [main, 'intel', 'score', '--file', '-'], {
+      env,
+      encoding: 'utf8',
+      input: 'não é json',
+    });
+    assert.equal(junk.status, 2);
+    assert.match(junk.stderr, /JSON inválido na entrada padrão/);
+    // Inline (guarda dos papéis aceita texto entre aspas simples): mesmo resultado.
+    const inl = me('intel', 'score', '--data', fs.readFileSync(file, 'utf8'));
+    assert.equal(inl.code, 0, inl.err);
+    assert.equal(inl.out, r.out);
+    assert.match(me('intel', 'score', '--data', '{quebrado').err, /JSON inválido em --data/);
     const prev = path.join(dataDir, 'reg-a.json');
     const next = path.join(dataDir, 'reg-b.json');
     const p = (amountCents: number, capturedAt: string) => ({

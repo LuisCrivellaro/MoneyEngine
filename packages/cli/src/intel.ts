@@ -24,7 +24,32 @@ const flag = (a: CliArgs, k: string): string | undefined =>
  * Só lê dentro do repositório ou da pasta de dados configurada (MONEYENGINE_DATA_DIR).
  * Caminho relativo: procura primeiro a partir da raiz do repositório, depois da pasta de dados.
  */
+/** `--file -` lê o JSON da entrada padrão: papéis sem escrita no disco (Offer Hunter) também pontuam. */
+function readStdinJson<T>(
+  read: () => Buffer = () => fs.readFileSync(0),
+  isTTY = Boolean(process.stdin.isTTY),
+): T {
+  if (isTTY) throw new ValidationError('Com --file -, envie o JSON pela entrada padrão.');
+  const buf = read();
+  if (buf.length > 262_144) throw new ValidationError('JSON da entrada padrão maior que 256 KiB.');
+  try {
+    return JSON.parse(buf.toString('utf8')) as T;
+  } catch {
+    throw new ValidationError('JSON inválido na entrada padrão.');
+  }
+}
+
+function parseInline<T>(text: string): T {
+  if (text.length > 65_536) throw new ValidationError('--data maior que 64 KiB.');
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    throw new ValidationError('JSON inválido em --data.');
+  }
+}
+
 function readJson<T>(ctx: TeamContext, file: string): T {
+  if (file === '-') return readStdinJson<T>();
   const inside = (base: string, p: string) => {
     const rel = path.relative(base, p);
     return !rel.startsWith('..') && !path.isAbsolute(rel);
@@ -57,7 +82,11 @@ export function intel(ctx: TeamContext, sub: string | undefined, a: CliArgs): nu
   switch (sub) {
     case 'score': {
       // Arquivo: [{ id, score: ScoreInput, evidence: Evidence[] }]
-      const items = readJson<{ id: string; score: ScoreInput; evidence?: [] }[]>(ctx, need(a, 'file'));
+      type Item = { id: string; score: ScoreInput; evidence?: [] };
+      // --data: JSON na própria linha, entre aspas simples (papéis cuja guarda barra redirecionamento).
+      const inline = flag(a, 'data');
+      const items =
+        inline !== undefined ? parseInline<Item[]>(inline) : readJson<Item[]>(ctx, need(a, 'file'));
       const rows = items.map((it) => {
         const s = scoreOpportunity(it.score);
         const g = opportunityGate(s, it.evidence ?? []);

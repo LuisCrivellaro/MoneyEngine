@@ -10,6 +10,7 @@ import path from 'node:path';
 import { CommerceEventStore } from '../../commerce/src/index.ts';
 import {
   checkRoutines,
+  isPartial,
   loadRoutines,
   loadWorkflows,
   planRoutine,
@@ -121,18 +122,18 @@ export async function workflowsOps(
     if (sub === 'status') {
       if (a.flags.json) return ctx.out(JSON.stringify(st, null, 2));
       ctx.out(
-        `${st.workflow} ${runId}: ${st.done}/${st.total} concluídas${st.finished ? ' (encerrado)' : ''}`,
+        `${st.workflow} ${runId}: ${st.done}/${st.total} concluídas${st.partial ? ` (${st.partial} com entrega parcial)` : ''}${st.finished ? ' (encerrado)' : ''}`,
       );
       for (const s of st.steps)
         ctx.out(
-          `  ${s.step.padEnd(16)} ${STATUS_LABELS[s.status].padEnd(22)} ${s.agent.padEnd(18)} ${s.taskId}`,
+          `  ${s.step.padEnd(16)} ${(s.partial ? 'Concluída (parcial)' : STATUS_LABELS[s.status]).padEnd(22)} ${s.agent.padEnd(18)} ${s.taskId}`,
         );
       return 0;
     }
     const lines = [
       `# Workflow ${st.workflow}: ${runId}`,
       '',
-      `Gerado em ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC a partir da fila (fonte da verdade). ${st.done}/${st.total} etapas concluídas.`,
+      `Gerado em ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC a partir da fila (fonte da verdade). ${st.done}/${st.total} etapas concluídas${st.partial ? `, ${st.partial} com entrega parcial` : ''}.`,
       '',
       '| Etapa | Agente | Estado | Custo informado |',
       '|---|---|---|---|',
@@ -141,7 +142,7 @@ export async function workflowsOps(
     for (const t of tasks) {
       const env = taskEnvelope(t, q.events(t.id), STATUS_LABELS, (d) => q.get(d).status);
       lines.push(
-        `| ${String(t.inputs.step)} | ${t.agent} | ${env.statusLabel} | ${env.actualCostUsd === null ? 'não informado' : `US$ ${env.actualCostUsd}`} |`,
+        `| ${String(t.inputs.step)} | ${t.agent} | ${env.statusLabel}${isPartial(t) ? ' (parcial)' : ''} | ${env.actualCostUsd === null ? 'não informado' : `US$ ${env.actualCostUsd}`} |`,
       );
     }
     for (const t of tasks) {

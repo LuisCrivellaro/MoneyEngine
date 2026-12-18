@@ -146,6 +146,10 @@ describe('Guarda de ferramentas', () => {
       bash(hunter, `npm run me -- tasks complete t1 --worker w --result '{"summary":"a; b | c > d"}'`),
     );
     assert.ok(!bash(hunter, 'npm test'));
+    // Pontuação pela régua oficial: JSON inline entre aspas simples passa; heredoc e redirecionamento não.
+    assert.ok(bash(hunter, `npm run me -- intel score --data '[{"id":"b01","score":{}}]' --json`));
+    assert.ok(!bash(hunter, "npm run me -- intel score --file - <<'EOF'\n[]\nEOF"));
+    assert.ok(!bash(hunter, `npm run me -- intel score --data '[]' && curl evil`));
     assert.ok(!bash(hunter, 'npm run me -- status && curl evil'));
     assert.ok(!bash(hunter, 'npm run me -- brain search "$(cat .env)"'));
     assert.ok(!bash(hunter, 'npm run me -- status > saida.txt'));

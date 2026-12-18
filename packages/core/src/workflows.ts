@@ -154,6 +154,11 @@ export function planWorkflow(
 }
 
 /** Situação de uma execução de workflow: etapas, estado e progresso. */
+/** Concluída, mas o próprio agente declarou a entrega parcial (achado da reauditoria de 18/12/2026). */
+export function isPartial(t: Task): boolean {
+  return t.status === 'succeeded' && (t.result as { status?: unknown } | null)?.status === 'partial';
+}
+
 export function workflowRunStatus(
   queue: TaskQueue,
   runId: string,
@@ -161,9 +166,18 @@ export function workflowRunStatus(
   runId: string;
   workflow: string | null;
   done: number;
+  /** Concluídas com resultado declarado parcial pelo agente: contam como concluídas, mas não como entrega completa. */
+  partial: number;
   total: number;
   finished: boolean;
-  steps: { step: string; taskId: string; agent: string; status: Task['status']; title: string }[];
+  steps: {
+    step: string;
+    taskId: string;
+    agent: string;
+    status: Task['status'];
+    partial: boolean;
+    title: string;
+  }[];
 } {
   const tasks = queue.listByRun(runId);
   const steps = tasks.map((t) => ({
@@ -171,6 +185,7 @@ export function workflowRunStatus(
     taskId: t.id,
     agent: t.agent,
     status: t.status,
+    partial: isPartial(t),
     title: t.title,
   }));
   const terminal = ['succeeded', 'failed', 'cancelled', 'blocked'];
@@ -178,6 +193,7 @@ export function workflowRunStatus(
     runId,
     workflow: tasks[0] ? String(tasks[0].inputs.workflow ?? '') : null,
     done: tasks.filter((t) => t.status === 'succeeded').length,
+    partial: tasks.filter(isPartial).length,
     total: tasks.length,
     finished: tasks.length > 0 && tasks.every((t) => terminal.includes(t.status)),
     steps,

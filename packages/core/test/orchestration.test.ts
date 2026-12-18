@@ -345,6 +345,17 @@ describe('Workflows da Etapa 05', () => {
     assert.equal(st.total, 17);
     assert.equal(st.steps.filter((s) => s.status === 'ready').length, 1);
     assert.equal(q.get(run.tasks[6]?.id ?? '').reviewer, 'auditor', 'funcionalidade revisada pelo Auditor');
+    // Entrega declarada parcial pelo agente segue o fluxo, mas aparece como parcial (reauditoria de 18/12/2026).
+    const first = run.tasks[0];
+    assert.ok(first);
+    const [claimed] = q.claim('w-parcial', { agents: [first.agent], runId: 'run_e2e' });
+    assert.equal(claimed?.id, first.id);
+    q.complete(first.id, 'w-parcial', { status: 'partial', summary: 'faltou medir' });
+    const after = workflowRunStatus(q, 'run_e2e');
+    assert.equal(after.done, 1);
+    assert.equal(after.partial, 1);
+    assert.equal(after.steps.find((s) => s.taskId === first.id)?.partial, true);
+    assert.ok(q.events(first.id).some((e) => /entrega parcial/.test(e.message ?? '')));
     q.close();
   });
 });
